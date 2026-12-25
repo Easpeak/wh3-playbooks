@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WH3 Immortal Empires — Tactical Playbook Command Hub</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090d16',
+            slatepanel: '#111827',
+            slatecard: '#161f30',
+            gold: '#d4af37',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#090d16] text-slate-200 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Sticky Top Command Bar -->
+  <header class="sticky top-0 z-50 bg-[#090d16]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg shadow-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <!-- Brand & Calibration Badges -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500/20 via-sky-500/15 to-slate-800 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-inner">
+            <!-- Compass / War Room Shield SVG -->
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2L20 6V12C20 17 16.5 20.5 12 22C7.5 20.5 4 17 4 12V6L12 2Z" stroke-linejoin="round" />
+              <path d="M12 7V17M8.5 11.5L12 8L15.5 11.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-slate-50">
+              WH3 IMMORTAL EMPIRES &mdash; PLAYBOOK COMMAND HUB
+            </h1>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">Vanilla Patch 9.0.5</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-400/35">Hard / Hard (+2% SL)</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/35">Live localStorage Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Vault Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="refreshAll()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer" title="Reload saved progress from browser storage">
+            &#8635; Refresh Progress
+          </button>
+          <button onclick="toggleVaultPanel()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-400 transition cursor-pointer shadow-sm">
+            &#128190; Backup / Restore Saves
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline Status Toast Banner (No alert() or confirm()) -->
+    <div id="status-banner" class="hidden border-t px-4 py-2.5 text-xs font-semibold">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <span id="status-text"></span>
+        <button onclick="hideStatus()" class="px-2 py-0.5 rounded bg-black/25 hover:bg-black/40 text-current cursor-pointer">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Collapsible JSON Backup & Restore Vault -->
+    <section id="vault-panel" class="hidden rounded-xl bg-[#111827] border border-amber-500/40 p-5 shadow-xl shadow-black/40 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-800 pb-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Cross-Device Save Vault (Zero Backend Required)</div>
+          <h2 class="text-sm sm:text-base font-bold text-slate-50 mt-0.5">1-Click JSON Export &amp; Import for All Playbooks</h2>
+        </div>
+        <button onclick="toggleVaultPanel()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+          Close Vault
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Export Column -->
+        <div class="rounded-xl bg-[#161f30] border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">EXPORT BACKUP</span>
+            <span class="text-[11px] text-slate-400 font-mono" id="vault-key-count">0 saved campaigns</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Export every tracked skill rank, Turn 1&ndash;10 checklist, Adventure completion, Defeat Trait, and unlocked Legendary Hero across all playbooks into a single portable JSON file.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="downloadBackup()" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer">
+              &#11015; Download .json File
+            </button>
+            <button onclick="copyBackupToClipboard()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer">
+              &#128203; Copy JSON to Clipboard
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Column -->
+        <div class="rounded-xl bg-[#161f30] border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/35">RESTORE BACKUP</span>
+            <span class="text-[11px] text-slate-400">Upload file or paste JSON</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3.5 py-2 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 transition cursor-pointer">
+              &#11014; Choose .json File
+              <input type="file" id="import-file-input" accept=".json,application/json" onchange="handleFileImport(event)" class="hidden" />
+            </label>
+            <button onclick="togglePasteBox()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+              Paste Raw JSON
+            </button>
+          </div>
+
+          <div id="paste-restore-box" class="hidden space-y-2 pt-2">
+            <textarea id="paste-json-input" rows="4" placeholder='Paste exported JSON backup here (e.g. {"version":1,"playbooks":{...}})' class="w-full rounded-lg bg-[#090d16] border border-slate-700 p-2.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-sky-400"></textarea>
+            <div class="flex gap-2">
+              <button onclick="restoreFromPastedJson()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 cursor-pointer">
+                Apply Pasted Backup
+              </button>
+              <button onclick="togglePasteBox()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden textarea used for reliable execCommand('copy') inside iframes -->
+      <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+    </section>
+
+    <!-- Global Command Overview KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 shadow-md">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Playbooks Online</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpi-ready" class="text-2xl font-extrabold text-amber-400 font-mono">0</span>
+          <span id="kpi-total" class="text-xs text-slate-400">/ 0 Roster</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 shadow-md">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Campaigns</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpi-active" class="text-2xl font-extrabold text-emerald-400 font-mono">0</span>
+          <span class="text-xs text-slate-400">With saved progress</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 shadow-md">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Skill Points</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpi-sp" class="text-2xl font-extrabold text-sky-400 font-mono">0</span>
+          <span id="kpi-sp-max" class="text-xs text-slate-400">/ 147 Spent</span>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 shadow-md">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Story Acts &amp; Traits</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="kpi-acts" class="text-2xl font-extrabold text-purple-400 font-mono">0</span>
+          <span class="text-xs text-slate-400">Milestones cleared</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="rounded-xl bg-[#111827] border border-slate-800 p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="status-filter-bar">
+          <button onclick="setStatusFilter('ALL')" data-stfilter="ALL" class="st-pill px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-slate-950 border border-amber-400 cursor-pointer transition">All Roster</button>
+          <button onclick="setStatusFilter('READY')" data-stfilter="READY" class="st-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer transition">Ready to Play</button>
+          <button onclick="setStatusFilter('PLANNED')" data-stfilter="PLANNED" class="st-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 cursor-pointer transition">Planned Slots</button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            type="text"
+            id="search-input"
+            oninput="renderGrid()"
+            placeholder="Search Lord, faction, or race..."
+            class="w-full rounded-lg bg-[#090d16] border border-slate-700 pl-3.5 pr-8 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+          />
+          <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-100 text-sm cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/80" id="race-filter-bar"></div>
+    </section>
+
+    <!-- Ready Playbooks Section -->
+    <section id="ready-section" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
+          <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-slate-100">Active Playbooks (Ready to Launch)</h2>
+        </div>
+        <span class="text-xs text-slate-400 hidden sm:inline">Live progress syncs automatically when you return to this tab</span>
+      </div>
+      <div id="ready-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Planned Roster Section -->
+    <section id="planned-section" class="space-y-3 pt-2">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+          <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-slate-300">Planned Campaign Slots (Future Builds)</h2>
+        </div>
+        <span class="text-xs text-slate-500">Easy 1-line activation in <code class="text-slate-400">index.html</code></span>
+      </div>
+      <div id="planned-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden rounded-xl bg-[#111827] border border-slate-800 p-10 text-center space-y-2">
+      <p class="text-sm font-bold text-slate-200">No Legendary Lords match your current filter.</p>
+      <button onclick="resetFilters()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 cursor-pointer">Show All Roster</button>
+    </div>
+
+    <!-- Standards & Difficulty Reminder Footer Card -->
+    <section class="rounded-xl bg-gradient-to-r from-slate-900 via-[#131b2c] to-slate-900 border border-slate-800 p-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300">
+        <div>
+          <div class="font-bold text-amber-400 uppercase tracking-wider text-[11px] mb-1">Standardized 9-Tab Architecture</div>
+          <p class="leading-relaxed">Every completed playbook includes a Turn 1&ndash;10 Hard/Hard Opener, live 49-pt Leveling Tracker, 4-Preset 20/20 Armies, True 1:1 Multi-Select SVG Tactical Map, BiS Gear/Forge, Spells/Micro, Holding Stacks, Interactive Strategic Map + Tech Tree, and Spoiler-Gated Lore &amp; LHs.</p>
+        </div>
+        <div>
+          <div class="font-bold text-sky-400 uppercase tracking-wider text-[11px] mb-1">Hard / Hard Baseline + Pro Tip</div>
+          <p class="leading-relaxed">Calibrated for <strong>Hard Campaign (+2% Supply Lines, -2 Control)</strong> and <strong>Hard Battle (Neutral Auto-Resolve)</strong>. Optional Pro Tip: drag the WH3 AI Battle Stat Modifier slider to <strong>0%</strong> for smart Battle AI without hidden enemy melee cheats.</p>
+        </div>
+        <div>
+          <div class="font-bold text-emerald-400 uppercase tracking-wider text-[11px] mb-1">Adding Future Lords</div>
+          <p class="leading-relaxed">Drop any new <code class="text-amber-300">&lt;lord&gt;_playbook.html</code> file into your GitHub repo root, switch its status in <code class="text-amber-300">PLAYBOOKS</code> below from <code class="text-slate-200">'PLANNED'</code> to <code class="text-emerald-300">'READY'</code>, and GitHub Pages updates your Hub in ~60 seconds.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-4 text-center text-[11px] text-slate-500">
+    Total War: WARHAMMER III (Vanilla Patch 9.0.5) &bull; Self-Contained GitHub Pages Repository Hub &bull; All Saves Stored Locally in Your Browser
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MASTER PLAYBOOK REGISTRY
+    // To activate a new Lord after uploading its HTML file, change status to
+    // 'READY', verify its file & storageKey, and commit index.html.
+    // =========================================================================
+    const PLAYBOOKS = [
+      // --- READY PLAYBOOKS (LIVE & INTERACTIVE) ---
+      {
+        id: "tyrion",
+        name: "Tyrion",
+        faction: "Eataine",
+        race: "High Elves",
+        status: "READY",
+        file: "tyrion_playbook.html",
+        storageKey: "tyrion_wh3_905_8tab_v1",
+        accentBorder: "border-blue-500/45 hover:border-amber-400/75",
+        accentBg: "from-blue-500/15 via-slate-900 to-[#111827]",
+        accentBadge: "bg-blue-500/15 text-blue-300 border-blue-400/35",
+        accentBar: "from-blue-500 to-amber-400",
+        identity: "180 m Flaming AP Killbox • Patrons of the Realms • 27-Node Ulthuan & Colonies Map",
+        highlights: ["Defender of Ulthuan (-10% Upkeep)", "Sisters + Silverin + Life Mage", "5 Elven Colonies (+15% Ports)"],
+        maxOpener: 5,
+        maxTraits: 5,
+        maxActs: 3,
+        maxLHs: 2,
+        extraMetric: null
+      },
+      {
+        id: "thorgrim",
+        name: "Thorgrim Grudgebearer",
+        faction: "Karaz-a-Karak",
+        race: "Dwarfs",
+        status: "READY",
+        file: "thorgrim_playbook.html",
+        storageKey: "thorgrim_wh3_905_v1",
+        accentBorder: "border-amber-500/45 hover:border-amber-300/80",
+        accentBg: "from-amber-500/15 via-slate-900 to-[#111827]",
+        accentBadge: "bg-amber-500/15 text-amber-300 border-amber-400/35",
+        accentBar: "from-orange-500 to-amber-400",
+        identity: "Armoured Chevron Gunline • Age of Reckoning + The Deeps • Zero-RNG BiS Forge",
+        highlights: ["20-Node Karaz Ankor & Gems Map", "Toolmakers vs Traders' Audit", "0-WoM Runes + Tankard Thanes"],
+        maxOpener: 5,
+        maxTraits: 5,
+        maxActs: 3,
+        maxLHs: 3,
+        extraMetric: null
+      },
+      {
+        id: "malakai",
+        name: "Malakai Makaisson",
+        faction: "Masters of Innovation",
+        race: "Dwarfs",
+        status: "READY",
+        file: "malakai_playbook.html",
+        storageKey: "malakai_wh3_905_v1",
+        accentBorder: "border-orange-500/45 hover:border-sky-400/80",
+        accentBg: "from-orange-500/15 via-sky-500/10 to-[#111827]",
+        accentBadge: "bg-orange-500/15 text-orange-300 border-orange-400/35",
+        accentBar: "from-orange-500 to-sky-400",
+        identity: "Spirit of Grungni Semi-Horde • 7 Adventures • Gotrek, Felix & Ulrika Shadows",
+        highlights: ["Grapeshot Cannons & Sky Fleet", "Airship Camp (0% Move)", "18-Node Northern Cauldron Map"],
+        maxOpener: 5,
+        maxTraits: 5,
+        maxActs: 3,
+        maxLHs: 3,
+        extraMetric: { field: "advDone", label: "Adventures", max: 7 }
+      },
+
+      // --- PLANNED CAMPAIGN SLOTS (FUTURE LORDS) ---
+      { id: "thorek", name: "Thorek Ironbrow", faction: "Ironbrow's Expedition", race: "Dwarfs", status: "PLANNED", file: "thorek_playbook.html", storageKey: "thorek_wh3_905_v1", identity: "Runic Quarrellers, Artifact Vault & Yoked Carnosaur" },
+      { id: "belegar", name: "Belegar Ironhammer", faction: "Clan Angrund", race: "Dwarfs", status: "PLANNED", file: "belegar_playbook.html", storageKey: "belegar_wh3_905_v1", identity: "4 Ethereal Ancestors & Eight Peaks Reclamation Rush" },
+      { id: "ungrim", name: "Ungrim Ironfist", faction: "Karak Kadrin", race: "Dwarfs", status: "PLANNED", file: "ungrim_playbook.html", storageKey: "ungrim_wh3_905_v1", identity: "Unbreakable Slayer Throng, Garagrim & Doomseekers" },
+      { id: "elspeth", name: "Elspeth von Draken", faction: "Wissenland & Nuln", race: "The Empire", status: "PLANNED", file: "elspeth_playbook.html", storageKey: "elspeth_wh3_905_v1", identity: "Amethyst Gunnery School, Gardens of Morr & Death Magic" },
+      { id: "karl", name: "Karl Franz", faction: "Reikland", race: "The Empire", status: "PLANNED", file: "karl_playbook.html", storageKey: "karl_wh3_905_v1", identity: "Elector Counts Imperial Authority & Combined-Arms Gunline" },
+      { id: "gelt", name: "Balthasar Gelt", faction: "The Golden Order", race: "The Empire", status: "PLANNED", file: "gelt_playbook.html", storageKey: "gelt_wh3_905_v1", identity: "Colleges of Magic Wizard Doomstacks & Cathay/Old World Pivot" },
+      { id: "alarielle", name: "Alarielle the Radiant", faction: "Avelorn", race: "High Elves", status: "PLANNED", file: "alarielle_playbook.html", storageKey: "alarielle_wh3_905_v1", identity: "Early Sisters of Avelorn, Handmaidens & Defender of Ulthuan" },
+      { id: "eltharion", name: "Eltharion the Grim", faction: "Yvresse", race: "High Elves", status: "PLANNED", file: "eltharion_playbook.html", storageKey: "eltharion_wh3_905_v1", identity: "Mistwalkers, Athel Tamarha Prison & Dual-Theater Start" },
+      { id: "imrik", name: "Imrik", faction: "Knights of Caledor", race: "High Elves", status: "PLANNED", file: "imrik_playbook.html", storageKey: "imrik_wh3_905_v1", identity: "5 Unique Legendary Dragons & Dark Lands Survival" },
+      { id: "miaoying", name: "Miao Ying", faction: "The Northern Provinces", race: "Grand Cathay", status: "PLANNED", file: "miaoying_playbook.html", storageKey: "miaoying_wh3_905_v1", identity: "Great Bastion, Harmony Gunlines & Ivory Road Caravans" },
+      { id: "zhao", name: "Zhao Ming", faction: "The Western Provinces", race: "Grand Cathay", status: "PLANNED", file: "zhao_playbook.html", storageKey: "zhao_wh3_905_v1", identity: "Ogre Diplomacy, Alchemist Armies & Caravan Riches" },
+      { id: "katarin", name: "Tzarina Katarin", faction: "The Ice Court", race: "Kislev", status: "PLANNED", file: "katarin_playbook.html", storageKey: "katarin_wh3_905_v1", identity: "Hybrid Ice Guard, Bear Riders & Chaos Shield" },
+      { id: "gorrok", name: "Gor-Rok", faction: "Itza", race: "Lizardmen", status: "PLANNED", file: "gorrok_playbook.html", storageKey: "gorrok_wh3_905_v1", identity: "Turn 1 Lord Kroak, Saurus Anvil & Lustrian Geomantic Web" },
+      { id: "louen", name: "King Louen Leoncoeur", faction: "Couronne", race: "Bretonnia", status: "PLANNED", file: "louen_playbook.html", storageKey: "louen_wh3_905_v1", identity: "0% Supply Lines, Vows, Hippogryph Knights & Chivalry" }
+    ];
+
+    // =========================================================================
+    // HUB UI STATE
+    // =========================================================================
+    let statusFilter = "ALL";
+    let raceFilter = "ALL";
+    let pendingResetId = null;
+
+    // =========================================================================
+    // SAFE LOCALSTORAGE READING
+    // =========================================================================
+    function readPlaybookSave(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function computeStats(pb) {
+      const save = readPlaybookSave(pb.storageKey);
+      const sp = save && Array.isArray(save.checked) ? save.checked.length : 0;
+      const rank = sp === 0 ? 1 : sp + 1;
+      const opener = save && Array.isArray(save.openerDone) ? save.openerDone.length : 0;
+      const traits = save && Array.isArray(save.traitsDone) ? save.traitsDone.length : 0;
+      const acts = save && Array.isArray(save.rpActsDone) ? save.rpActsDone.length : 0;
+      const lhs = save && Array.isArray(save.unlockedLHs) ? save.unlockedLHs.length : 0;
+      const extra = (pb.extraMetric && save && Array.isArray(save[pb.extraMetric.field]))
+        ? save[pb.extraMetric.field].length
+        : 0;
+      const hasProgress = (sp + opener + traits + acts + lhs + extra) > 0;
+      return { save, sp, rank, opener, traits, acts, lhs, extra, hasProgress };
+    }
+
+    // =========================================================================
+    // STATUS TOAST HELPERS (ZERO alert()/confirm())
+    // =========================================================================
+    function showStatus(msg, tone) {
+      const banner = document.getElementById("status-banner");
+      const text = document.getElementById("status-text");
+      if (!banner || !text) return;
+      const styles = {
+        success: "bg-emerald-950/95 border-emerald-500/40 text-emerald-200",
+        warn: "bg-amber-950/95 border-amber-500/40 text-amber-200",
+        error: "bg-red-950/95 border-red-500/40 text-red-200",
+        info: "bg-sky-950/95 border-sky-500/40 text-sky-200"
+      };
+      banner.className = "border-t px-4 py-2.5 text-xs font-semibold " + (styles[tone] || styles.info);
+      text.textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function hideStatus() {
+      const banner = document.getElementById("status-banner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // FILTERS & SEARCH
+    // =========================================================================
+    function buildRacePills() {
+      const races = ["ALL", ...new Set(PLAYBOOKS.map(p => p.race))];
+      const bar = document.getElementById("race-filter-bar");
+      bar.innerHTML = `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Race:</span>` +
+        races.map(r => {
+          const active = raceFilter === r;
+          const count = r === "ALL" ? PLAYBOOKS.length : PLAYBOOKS.filter(p => p.race === r).length;
+          return `<button onclick="setRaceFilter('${r}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+            active
+              ? "bg-sky-400 text-slate-950 border-sky-300 font-bold"
+              : "bg-slate-800/80 text-slate-300 border-slate-700 hover:border-slate-500"
+          }">${r === "ALL" ? "All Races" : r} (${count})</button>`;
+        }).join("");
+    }
+
+    function setStatusFilter(val) {
+      statusFilter = val;
+      document.querySelectorAll(".st-pill").forEach(btn => {
+        const active = btn.dataset.stfilter === val;
+        btn.className = "st-pill px-3 py-1.5 rounded-full text-xs border cursor-pointer transition " + (
+          active
+            ? "font-bold bg-amber-500 text-slate-950 border-amber-400"
+            : "font-semibold bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500"
+        );
+      });
+      renderGrid();
+    }
+
+    function setRaceFilter(val) {
+      raceFilter = val;
+      buildRacePills();
+      renderGrid();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById("search-input");
+      if (inp) inp.value = "";
+      renderGrid();
+    }
+
+    function resetFilters() {
+      statusFilter = "ALL";
+      raceFilter = "ALL";
+      clearSearch();
+      setStatusFilter("ALL");
+      buildRacePills();
+    }
+
+    // =========================================================================
+    // PER-CARD INLINE RESET (NO window.confirm)
+    // =========================================================================
+    function askResetPlaybook(id) {
+      pendingResetId = id;
+      renderGrid();
+    }
+
+    function cancelResetPlaybook() {
+      pendingResetId = null;
+      renderGrid();
+    }
+
+    function executeResetPlaybook(id) {
+      const pb = PLAYBOOKS.find(p => p.id === id);
+      if (!pb) return;
+      try {
+        localStorage.removeItem(pb.storageKey);
+        showStatus(`Cleared saved browser progress for ${pb.name} (${pb.faction}).`, "warn");
+      } catch (err) {
+        showStatus("Could not access browser localStorage to clear progress.", "error");
+      }
+      pendingResetId = null;
+      refreshAll();
+    }
+
+    // =========================================================================
+    // RENDER KPIs & PLAYBOOK CARDS
+    // =========================================================================
+    function renderKPIs() {
+      const ready = PLAYBOOKS.filter(p => p.status === "READY");
+      let activeCount = 0;
+      let totalSP = 0;
+      let totalMilestones = 0;
+      let savedKeysCount = 0;
+
+      ready.forEach(pb => {
+        const st = computeStats(pb);
+        if (st.save) savedKeysCount++;
+        if (st.hasProgress) activeCount++;
+        totalSP += st.sp;
+        totalMilestones += st.acts + st.traits + st.extra;
+      });
+
+      document.getElementById("kpi-ready").textContent = ready.length;
+      document.getElementById("kpi-total").textContent = `/ ${PLAYBOOKS.length} Roster`;
+      document.getElementById("kpi-active").textContent = activeCount;
+      document.getElementById("kpi-sp").textContent = totalSP;
+      document.getElementById("kpi-sp-max").textContent = `/ ${ready.length * 49} Spent`;
+      document.getElementById("kpi-acts").textContent = totalMilestones;
+      document.getElementById("vault-key-count").textContent = `${savedKeysCount} saved campaign${savedKeysCount === 1 ? "" : "s"}`;
+    }
+
+    function renderGrid() {
+      const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !query);
+
+      const matches = PLAYBOOKS.filter(pb => {
+        if (statusFilter !== "ALL" && pb.status !== statusFilter) return false;
+        if (raceFilter !== "ALL" && pb.race !== raceFilter) return false;
+        if (query) {
+          const hay = `${pb.name} ${pb.faction} ${pb.race} ${pb.identity}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const readyList = matches.filter(p => p.status === "READY");
+      const plannedList = matches.filter(p => p.status === "PLANNED");
+
+      const readySection = document.getElementById("ready-section");
+      const plannedSection = document.getElementById("planned-section");
+      const emptyState = document.getElementById("empty-state");
+
+      readySection.classList.toggle("hidden", readyList.length === 0);
+      plannedSection.classList.toggle("hidden", plannedList.length === 0);
+      emptyState.classList.toggle("hidden", matches.length > 0);
+
+      // Render Ready Playbook Cards
+      document.getElementById("ready-grid").innerHTML = readyList.map(pb => {
+        const st = computeStats(pb);
+        const pct = Math.round((st.sp / 49) * 100);
+        const isConfirming = pendingResetId === pb.id;
+
+        return `
+          <article class="rounded-xl bg-gradient-to-br ${pb.accentBg} border ${pb.accentBorder} p-5 flex flex-col justify-between gap-4 shadow-lg shadow-black/35 transition">
+            <div class="space-y-3">
+              <!-- Top Row -->
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${pb.accentBadge}">${pb.race}</span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${st.hasProgress ? "bg-emerald-500/15 text-emerald-300 border border-emerald-400/35" : "bg-slate-800 text-slate-400 border border-slate-700"}">
+                      ${st.hasProgress ? "IN PROGRESS" : "FRESH START"}
+                    </span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-slate-50 leading-tight">${pb.name}</h3>
+                  <div class="text-xs font-semibold text-amber-300/90">${pb.faction}</div>
+                </div>
+
+                <!-- Live Rank Badge -->
+                <div class="text-right shrink-0 rounded-lg bg-[#090d16]/90 border border-slate-700/80 px-2.5 py-1.5">
+                  <div class="text-[10px] uppercase font-bold text-slate-400">Rank</div>
+                  <div class="text-base font-extrabold text-amber-400 font-mono leading-none mt-0.5">${st.rank}</div>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">${pb.identity}</p>
+
+              <!-- Live Skill Progress Bar -->
+              <div class="rounded-lg bg-[#090d16]/80 border border-slate-800 p-3 space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-semibold">
+                  <span class="text-slate-300">49-Pt Leveling Tracker</span>
+                  <span class="font-mono text-sky-300">${st.sp} / 49 pts (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                  <div class="h-full bg-gradient-to-r ${pb.accentBar} transition-all duration-300" style="width: ${pct}%;"></div>
+                </div>
+
+                <!-- Live Module Readouts -->
+                <div class="grid ${pb.extraMetric ? "grid-cols-4" : "grid-cols-3"} gap-1.5 pt-1 text-center">
+                  <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
+                    <div class="text-[10px] text-slate-400">Opener</div>
+                    <div class="text-[11px] font-bold font-mono ${st.opener === pb.maxOpener ? "text-emerald-400" : "text-slate-200"}">${st.opener}/${pb.maxOpener}</div>
+                  </div>
+                  <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
+                    <div class="text-[10px] text-slate-400">Traits</div>
+                    <div class="text-[11px] font-bold font-mono ${st.traits === pb.maxTraits ? "text-amber-400" : "text-slate-200"}">${st.traits}/${pb.maxTraits}</div>
+                  </div>
+                  <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
+                    <div class="text-[10px] text-slate-400">Acts</div>
+                    <div class="text-[11px] font-bold font-mono ${st.acts === pb.maxActs ? "text-emerald-400" : "text-slate-200"}">${st.acts}/${pb.maxActs}</div>
+                  </div>
+                  ${pb.extraMetric ? `
+                    <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
+                      <div class="text-[10px] text-slate-400">Adv.</div>
+                      <div class="text-[11px] font-bold font-mono ${st.extra === pb.extraMetric.max ? "text-sky-400" : "text-slate-200"}">${st.extra}/${pb.extraMetric.max}</div>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+
+              <!-- Key Highlights -->
+              <div class="flex flex-wrap gap-1.5">
+                ${pb.highlights.map(h => `<span class="px-2 py-0.5 rounded bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300">${h}</span>`).join("")}
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="pt-3 border-t border-slate-800/80 space-y-2">
+              ${isConfirming ? `
+                <div class="rounded-lg bg-red-950/90 border border-red-500/50 p-2.5 flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-red-200">Clear ${pb.name} save?</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="executeResetPlaybook('${pb.id}')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer">Yes</button>
+                    <button onclick="cancelResetPlaybook()" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 text-slate-200 cursor-pointer">No</button>
+                  </div>
+                </div>
+              ` : `
+                <div class="flex items-center gap-2">
+                  <a href="./${pb.file}" class="flex-1 text-center px-4 py-2.5 rounded-lg text-xs font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-sm">
+                    Open Playbook &rarr;
+                  </a>
+                  ${st.hasProgress ? `
+                    <button onclick="askResetPlaybook('${pb.id}')" class="px-3 py-2.5 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-red-950/80 hover:text-red-300 hover:border-red-500/40 text-slate-400 border border-slate-700 transition cursor-pointer" title="Clear saved progress for ${pb.name}">
+                      Reset
+                    </button>
+                  ` : ""}
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Render Planned Roster Cards
+      document.getElementById("planned-grid").innerHTML = plannedList.map(pb => `
+        <article class="rounded-xl bg-[#111827]/90 border border-slate-800/90 p-4 flex flex-col justify-between gap-2.5 opacity-85 hover:opacity-100 hover:border-slate-700 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">${pb.race}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-900 text-slate-500 border border-slate-800 font-mono">PLANNED</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-100">${pb.name}</h3>
+            <div class="text-[11px] font-medium text-slate-400">${pb.faction}</div>
+            <p class="text-[11.5px] text-slate-400 mt-2 leading-relaxed">${pb.identity}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-800/70 text-[10.5px] font-mono text-slate-500 truncate">
+            ${pb.file}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // =========================================================================
+    // JSON BACKUP & RESTORE ENGINE
+    // =========================================================================
+    function toggleVaultPanel() {
+      const panel = document.getElementById("vault-panel");
+      if (panel) panel.classList.toggle("hidden");
+    }
+
+    function togglePasteBox() {
+      const box = document.getElementById("paste-restore-box");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function buildBackupPayload() {
+      const playbooksData = {};
+      PLAYBOOKS.forEach(pb => {
+        const save = readPlaybookSave(pb.storageKey);
+        if (save) {
+          playbooksData[pb.storageKey] = save;
+        }
+      });
+      return {
+        app: "WH3-Playbooks-Hub",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        playbooks: playbooksData
+      };
+    }
+
+    function downloadBackup() {
+      try {
+        const payload = buildBackupPayload();
+        const count = Object.keys(payload.playbooks).length;
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `wh3_playbooks_backup_${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatus(`Downloaded backup JSON (${count} campaign save${count === 1 ? "" : "s"} included).`, "success");
+      } catch (err) {
+        showStatus("Failed to generate backup file. Try Copy JSON to Clipboard instead.", "error");
+      }
+    }
+
+    function copyBackupToClipboard() {
+      try {
+        const payload = buildBackupPayload();
+        const count = Object.keys(payload.playbooks).length;
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const helper = document.getElementById("clipboard-helper");
+        helper.value = jsonStr;
+        helper.classList.remove("sr-only");
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+        const ok = document.execCommand("copy");
+        helper.classList.add("sr-only");
+        if (ok) {
+          showStatus(`Copied backup JSON (${count} campaign save${count === 1 ? "" : "s"}) to clipboard!`, "success");
+        } else {
+          showStatus("Clipboard copy blocked by browser. Use Download .json File instead.", "warn");
+        }
+      } catch (err) {
+        showStatus("Clipboard copy failed. Use Download .json File instead.", "error");
+      }
+    }
+
+    function applyBackupObject(parsed) {
+      if (!parsed || typeof parsed !== "object" || !parsed.playbooks || typeof parsed.playbooks !== "object") {
+        throw new Error("Invalid backup format: missing 'playbooks' object.");
+      }
+      const validKeys = new Set(PLAYBOOKS.map(p => p.storageKey));
+      let restoredCount = 0;
+
+      Object.entries(parsed.playbooks).forEach(([key, value]) => {
+        if (validKeys.has(key) && value && typeof value === "object") {
+          localStorage.setItem(key, JSON.stringify(value));
+          restoredCount++;
+        }
+      });
+
+      refreshAll();
+      if (restoredCount > 0) {
+        showStatus(`Successfully restored ${restoredCount} campaign save${restoredCount === 1 ? "" : "s"}!`, "success");
+      } else {
+        showStatus("Backup parsed cleanly, but contained 0 matching playbook saves.", "warn");
+      }
+    }
+
+    function handleFileImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          applyBackupObject(parsed);
+        } catch (err) {
+          showStatus("Restore failed: " + (err.message || "Invalid JSON file."), "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.onerror = function () {
+        showStatus("Could not read the selected file.", "error");
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreFromPastedJson() {
+      const inp = document.getElementById("paste-json-input");
+      if (!inp || !inp.value.trim()) {
+        showStatus("Paste your exported JSON text first.", "warn");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(inp.value.trim());
+        applyBackupObject(parsed);
+        inp.value = "";
+        togglePasteBox();
+      } catch (err) {
+        showStatus("Invalid JSON: " + (err.message || "Check that you copied the full backup."), "error");
+      }
+    }
+
+    // =========================================================================
+    // LIVE SYNC & INITIALIZATION
+    // =========================================================================
+    function refreshAll() {
+      renderKPIs();
+      renderGrid();
+    }
+
+    // Automatically refresh progress when returning from a playbook tab or modifying storage
+    window.addEventListener("storage", refreshAll);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshAll();
+    });
+
+    buildRacePills();
+    refreshAll();
+  </script>
+</body>
+</html>
