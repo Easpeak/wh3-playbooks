@@ -1,0 +1,1 @@
+Fonts of the playbook pages, latin letters only: Barlow, Barlow Semi Condensed and Big Shoulders Display. All three are under the SIL Open Font License 1.1, taken from the npm packages `@fontsource/*`. The icons on the pages are from Lucide, ISC License.

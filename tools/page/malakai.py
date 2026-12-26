@@ -1,0 +1,119 @@
+"""Page file of Malakai Makaisson: theme, short lines for the first page, icons and map positions.
+Facts and strategy come from strategy/malakai.md. A short line names the line of the brief it stands for (`ref`),
+and the build stops when that line is gone. So a changed brief cannot leave an old short line behind."""
+
+META = dict(lord="Malakai Makaisson", brand="Malakai", faction="Masters of Innovation", race="dwarfs", storageKey="malakai_wh3_905_v1", maxTurn=90,
+            lead="A disgraced Slayer-Engineer with an airship. Every battle is a field trial: each trial you finish makes your guns better for good.",
+            description="Campaign playbook for Malakai Makaisson in Total War: WARHAMMER III, Vanilla, Immortal Empires: timeline with badges, 49 skill points, armies, formation, gear and empire.")
+THEME = {"sheet": "#123a5a", "panel": "#0c2a43", "deepsheet": "#0a2439", "raise": "#1a4a70", "line": "#3f7097", "rule": "#24557c", "grid": "rgba(120,170,205,.13)", "ink": "#f4f8fb", "deep": "#06182a",
+         "soft": "#bdd3e3", "mute": "#7fa3bf", "hot": "#ff8f52", "onhot": "#1c1006", "glow": "rgba(255,143,82,.22)", "ok": "#63d8a2", "bad": "#ff9f96", "barc": "#1d527c", "own": "#5b9bd5"}
+SHIP = ('<path fill="#12395a" d="M4 19C8 9 28 3 52 3s42 6 48 16c-6 10-24 16-48 16S8 29 4 19z"/><path d="M22 6.500c-4 8-4 17 0 25M38 3.800c-3 10-3 20 0 30.400M56 3c2 10 2 22 0 32M74 5c3 9 3 19 0 28M4 19h96"/>'
+        '<path fill="#12395a" d="M4 19-1 9h9l6 5M4 19l-5 10h9l6-5"/><path d="M34 35l3 7M50 35.500V42M66 35l-2 7"/><path fill="#ff8f52" stroke="#ff8f52" d="M28 42h44l7-2-6 13H36z"/><path d="M28 47h-6M22 41v12"/>')
+
+# how the airship guild talks about the number of badges. Decoration only
+STANDING = [(0, "Expelled from the guild"), (1, "Tinkerer on trial"), (4, "Field engineer"), (8, "Airship captain"), (12, "Master of the sky fleet"), (16, "Redeemed by the guild")]
+STAGES = {"Early": "Stage 1: Field trials", "Mid": "Stage 2: Flying fortress", "Late": "Stage 3: Redemption"}
+BADGE_ICONS = ["mountain-snow", "flame", "rat", "bomb", "plane-takeoff", "moon", "axe", "eye", "landmark", "ship-wheel", "droplet", "trophy", "crosshair", "shield-check", "gem", "crown"]
+
+# short name of every bar of the timeline, in the order of the brief, and the badges that show it is done
+BARS = [("Unite Gianthome Mountains", [0]), ("Take Hell Pit", [2]), ("Start Dragonsbane", [1]), ("Second army guards home", []), ("Start Dreadquake Destruction", [4]),
+        ("Guilds: growth, replenishment, a Decree", []), ("Ulrika and Garagrim join", [5, 6]), ("Chaos and Norsca attack", []), ("Clans: gunpowder and artillery", []),
+        ("Reinforced Airship Frame, then Short Victory", [9, 11]), ("Dark Lands and Chaos Dwarfs, Rune-Etched Hull", [12])]
+TRACKS = {"opening": "Opening", "faction mechanic": "Airship and Adventures", "army": "Army", "threats": "Threats", "research": "Research"}
+
+CYCLE = dict(mid="Trial, upgrade, bigger trial", nodes=[
+    ("Run a field trial", "Start one of Malakai's Adventures every 5 turns, from turn 5. It hires units and gives you missions.", "goals-adventures", "missions done"),
+    ("Keep the upgrade", "Each mission improves one kind of gun or flyer for good, in all your armies.", "goals-adventures", "better guns win bigger battles"),
+    ("Grow the airship", "The Spirit of Grungni recruits on the move. Every better frame opens better compartments.", "empire-airship", "it goes where the fight is"),
+    ("Hold only good ground", "Keep Frozen, Mountain, Savannah and Wasteland. Sell Chaotic settlements to your Kislev allies.", "empire-places", "gold pays for the next trial")])
+
+WIN = [
+    ("Short Victory requires 4 Legendary Battles in Malakai's Adventures", "Short Victory", "Win 4 Legendary Battles of Malakai's Adventures, build Reinforced Airship Frame and The Silver Hall in Kraka Drak, end the Age of Reckoning in Gorm twice, settle 1 Legendary Grudge."),
+    ("Long Victory adds 3 Legendary Grudges", "Long Victory", "Adds 3 Legendary Grudges, all 7 Legendary Battles of Malakai's Adventures and 2000 Oathgold spent in the Forge."),
+]
+REFRESH = ["Where you start", "The first army", "Where Malakai stands", "Whom Felix heals", "What the airship can do", "What a Thunderbarge can take", "How the Adventures work", "How other Dwarf lords join"]
+NEVER = [
+    ("Never fly a Thunderbarge", "Never send a Thunderbarge ahead alone", "It has 11560 health, 4 melee defence and a speed of 30. Flying duelists and +500 vs large rockets with 420 m range kill it fast."),
+    ("Never drop Ulrika Magdova's Pit of Shades", "Never cast Pit of Shades or The Penumbral Pendulum on your own line", "Both spells hurt allies, Gotrek included."),
+    ("Never rely on Rune of Wrath & Ruin", "Never use Rune of Wrath & Ruin to slow something", "It only deals explosion damage to targets on the ground. Rune of Slowness and Master Rune of Slowness slow them."),
+    ("Never treat Gyrocopters (Brimstone Guns)", "Never use Gyrocopters (Brimstone Guns) as snipers", "60 m range, flaming, little armour-piercing damage and no bonus vs large."),
+    ("Never count on Airship Camp alone", "Never trust Airship Camp alone against ambushes", "It gives +75% ambush defence, not 100%. The Eyes of Grungni, Alert or Blight of the Skaven close the gap."),
+    ("Never invest heavily in Uninhabitable", "Never develop Chaotic settlements", "Uninhabitable: +100% construction time, +50% construction cost, -50% building income, -7 growth, -3 Control, -15% replenishment."),
+    ("Never assume Guard Hall adds walls", "Never count on walls in minor settlements", "Guard Hall adds troops, but the battle stays unwalled."),
+    ("Never build Guild Foundries", "Never build Guild Foundries while you own more settlements than the turn number", "Their income is +5% per turn number and -5% per settlement. Repurposed Guild Foundries has no such penalty."),
+]
+# (part of the brief that must exist, choice, effect, link)
+WHY = [
+    ("Cannot be razed on the map; Reinforced Airship Frame", "Airship frame before towns", "It cannot be razed, and Reinforced Airship Frame is a condition of the Short Victory.", "empire-airship"),
+    ("Removes a dangerous southern neighbour", "Hell Pit early", "Clan Moulder is gone, and beating Throt gives Malakai +10% hit points.", "empire-places"),
+    ("Grapeshot ammunition switch for all Cannon units factionwide", "Dragonsbane as the first Adventure", "3 Cannons at once, and 800 Cannon kills give Grapeshot to every Cannon you own.", "goals-adventures"),
+    ("Malakai has 0 armour and 4620 base health", "Malakai shoots, Gotrek blocks", "Malakai has 0 armour. At 180 m he stays out of melee and makes the guns around him stronger.", "battle-map"),
+    ("Hard supply lines add only +2% upkeep per extra army", "A Runelord army at Kraka Drak", "It guards home while Malakai is south, for +2% upkeep and -15% on its guns.", "empire-defence"),
+    ("grants +5 Thane recruit rank across all provinces", "The Silver Hall in Kraka Drak", "Condition of the Short Victory, and new Thanes start 5 ranks higher everywhere.", "empire-buildings"),
+    ("turning Kislev into an allied shield", "Sell Chaotic settlements to Kislev", "You lose a burden and gain an allied shield in the north.", "empire-places"),
+    ("Regeneration adds -20% fire weakness on top of listed resistance", "Fire for Trolls, magic for Daemons and ghosts", "Regeneration makes a unit 20% weaker to fire. Daemons resist 20% to 25% of physical damage, ghosts 55%, but not magical attacks.", "battle-drills"),
+]
+BEATS = [
+    ("Cannonball deals 84 + 336 AP per shot", "300 to 450 m", "Cannons shoot Cannonball at artillery and monsters. Gyrocopters go wide to kill the guns that outrange you."),
+    ("Toggle Cannons to Grapeshot (200 m)", "Inside 200 m", "Switch Cannons to Grapeshot. Put Deranged Munitions and Ballistics Calibration on the busiest guns."),
+    ("10 to 15 m ahead of infantry", "Contact", "Gotrek and Felix stand 10 to 15 m ahead of the line. Ironbreakers hold it, Thunderers fire through the gaps."),
+    ("120 seconds have elapsed in battle", "After 120 seconds", "Summon the Spirit of Grungni over enemies that are already fighting. Fire Spear of Grungni at once."),
+    ("Fast flying duelists or monsters dive", "When something dives on you", "Master Rune of Slowness or Flash Bomb first, then all guns on the slowed target."),
+]
+EVERY_TURN = [
+    ("End every turn in Airship Camp", "End the turn in Airship Camp when enemies are near", "+75% ambush defence, immune to most attrition, replenishment."),
+    ("5 turn cooldown between starts", "Can the next Adventure start?", "One every 5 turns. Keep the gold for it: 2000 to 5000."),
+    ("Unhired Adventure units sit in the Hire Mercenaries pool", "Leave units you do not need in the pool", "They cost no upkeep there and make an emergency army in 1 turn."),
+    ("Keeps Control at 50 or higher", "Keep Control at 50 or more where you have Deeps", "Below that Repurposed Counting Room loses its bonuses."),
+]
+HARD = [("+2% supply lines per extra army", "+2%", "upkeep per extra army"), ("-2 Control in all provinces", "-2", "Control in every province"), ("+5% Age of Reckoning target", "+5%", "Age of Reckoning target")]
+
+# armies: id, start of the name in the brief, short name, when, tips = who stands in front
+ARMIES = [
+    ("flagship", "Spirit of Grungni Flagship", "Spirit of Grungni Flagship", "Malakai, late game", "His endgame army"),
+    ("early", "Early Northern Crusher", "Early Northern Crusher", "Malakai, turns 1 to 25", "Skaven, Nurgle and Norsca"),
+    ("gunline", "Standard Karaz Ankor Gunline", "Standard Karaz Ankor Gunline", "Runelord, every second army", "Frontier defence and the south"),
+    ("sky", "Sky Fleet Supreme", "Sky Fleet Supreme", "Runelord, the sky army", "Chaos Dwarfs and long-range artillery"),
+    ("steel", "Runic Steel and Grapeshot", "Runic Steel and Grapeshot", "Runelord, the magic army", "Khorne Daemons"),
+]
+ARMS = [(-56, 16, -45), (-34, 16, 45), (34, 16, -45), (56, 16, 45)]          # 45 degrees as in the brief: two tips to the enemy, an open lane in the middle
+BATTERY = {"Cannons": [(-12, 80, 0), (12, 80, 0)], "Organ Guns": [(-28, 74, 0), (28, 74, 0)], "Master Engineer": [(0, 94, 0)]}
+ARMY_BY_TURN = [(1, "early"), (26, "flagship")]                              # turns 1 to 25 are the brief's own window for the first army
+MAPS = {
+    "flagship": {"Malakai Makaisson": [(0, 44, 0)], "Gotrek": [(-6, 2, 0)], "Felix": [(6, 4, 0)], "Ulrika Magdova": [(18, 46, 0)], "Ironbreakers": ARMS, "Thunderers": [(-42, 42, 0), (42, 42, 0)], **BATTERY,
+                 "Gyrocopters": [(-92, 40, 0), (92, 40, 0), (0, -26, 0)], "Thunderbarge": [(-62, 100, 0), (62, 100, 0)]},
+    "early": {"Malakai Makaisson": [(0, 46, 0)], "Gotrek": [(-6, 2, 0)], "Felix": [(6, 4, 0)], "Master Engineer": [(0, 94, 0)], "Doomseekers": [(112, 34, 18)], "Miners (Blasting Charges)": [(-108, 24, -18), (-100, 52, -18)],
+              "Dwarf Warriors": ARMS, "Thunderers": [(-42, 42, 0), (42, 42, 0), (0, 62, 0)], "Cannons": [(0, 78, 0)], "Cannons (Malakai's Adventures)": [(-18, 80, 0), (18, 80, 0)],
+              "Gyrocopters (Brimstone Guns)": [(0, -26, 0)], "Gyrocopters (Malakai's Adventures)": [(-96, -8, 0), (96, -8, 0)]},
+    "gunline": {"Runelord": [(0, 32, 0)], "Thane": [(-45, -4, 0), (45, -4, 0)], "Ironbreakers": ARMS, "Longbeards": [(-108, 34, -20), (108, 34, 20)], "Thunderers": [(-62, 44, 0), (-21, 46, 0), (21, 46, 0), (62, 44, 0)],
+                "Irondrakes (Trollhammer Torpedoes)": [(-42, 58, 0), (42, 58, 0)], **BATTERY},
+    "sky": {"Gyrocopters": [(x, -14 if abs(x) < 60 else -4, 0) for x in (-105, -75, -45, -15, 15, 45, 75, 105)], "Gyrobombers": [(-60, 22, 0), (-20, 18, 0), (20, 18, 0), (60, 22, 0)], "Thunderbarge": [(-24, 72, 0), (24, 72, 0)],
+            "Bugman's Rangers": [(-111, 80, 0), (-81, 80, 0)], "Runelord": [(-96, 92, 0)], "Master Engineer": [(-96, 103, 0)], "Thane": [(-112, 96, 0), (-80, 96, 0)]},
+    "steel": {"Runelord": [(0, 32, 0)], "Thane": [(-45, -4, 0)], "Garagrim Ironfist": [(45, -4, 0)], "Ironbreakers": ARMS, "Giant Slayers": [(-108, 34, -20), (108, 34, 20)], "Thunderers": [(-21, 46, 0), (21, 46, 0)],
+              "Irondrakes (Trollhammer Torpedoes)": [(-60, 46, 0), (60, 46, 0)], "Gyrobombers": [(-84, -16, 0), (84, -16, 0)], **BATTERY},
+}
+MAP_NOTES = {"sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
+
+# reach chart: name in the data, shot (None = longest), label, extra range with its reason
+REACH_OWN = [("Cannons", "Cannonball", "Cannons, Cannonball", (506, "Laboured +15%")), ("Organ Guns", None, "Organ Guns", (420, "Dig In! x1.4")), ("*Spear of Grungni", None, "Spear of Grungni (Thunderbarge)", None),
+             ("Cannons", "Grapeshot", "Cannons, Grapeshot", (230, "Laboured +15%")), ("Malakai Makaisson", None, "Malakai Makaisson", None), ("Ulrika Magdova", None, "Ulrika Magdova", None),
+             ("Irondrakes (Trollhammer Torpedoes)", None, "Irondrakes (Trollhammer Torpedoes)", None), ("Thunderers", None, "Thunderers", (174, "two technologies +20%")), ("Gyrobombers", None, "Gyrobombers", None),
+             ("Gyrocopters", None, "Gyrocopters", None), ("Thunderbarge", None, "Thunderbarge, all guns", None), ("Goblin Hewers", None, "Goblin Hewers", None), ("Gyrocopters (Brimstone Guns)", None, "Gyrocopters (Brimstone Guns)", None), ("Ironbreakers", None, "Ironbreakers, Blasting Charges", None)]
+REACH_FOE = [("chaos_dwarfs", "Dreadquake Mortar"), ("skaven", "Warp Lightning Cannons"), ("chaos_dwarfs", "Deathshrieker Rocket Launcher"), ("warriors_of_chaos", "Hellcannon"), ("skaven", "Plagueclaw Catapults"), ("khorne", "Skullcannon"),
+             ("chaos_dwarfs", "Magma Cannon"), ("skaven", "Warplock Jezzails"), ("chaos_dwarfs", "Infernal Castellan"), ("chaos_dwarfs", "Infernal Guard (Fireglaives)")]
+
+TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway."), ("tr2", "Zhatan the Black", "Pushes Cannons from 440 m to 506 m, past the 450 m of the Dreadquake Mortar. Counts for the army of the lord who has it."), ("tr3", "Daemon Prince", "Conquer in the Chaos Wastes only for the trait, then sell the land."),
+          ("tr4", "Archaon the Everchosen", "Conquer in the Chaos Wastes only for the trait, then sell the land."), ("tr5", "Drazhoath the Ashen", "More income from every province."), ("tr6", "Throgg", "Found at The Monolith of Flesh.")]
+# the ids are those of the older page, so finished Adventures stay finished
+ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
+
+MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
+OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page
+CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill
+CHECKS_EXTRA = ["Does Ulrika Magdova's one slot take a Rune? The tables give her a slot of that kind and do not shut her out.",
+                "Is Malakai immortal from the start? His skill tree has no such skill."]
+ACT_IDS, OATH_IDS, LEGEND_IDS = ["act1", "act2", "act3"], ["oath1", "oath3", "oath2"], ["gotrek_felix", "ulrika", "garagrim"]
+
+WORDS = dict(ownarmy="Malakai's own army", advtitle="Malakai's Adventures", advhead="Malakai's Adventures, in this order", advtext="One start every 5 turns. The price buys the units, the missions give the upgrades for good.",
+             special="* The version you hire from Malakai's Adventures.", ship="The Spirit of Grungni", shiptab="Spirit of Grungni", shiptext="Your moving city, and the only one that cannot be razed. The better frame opens the better compartments, so the frame comes first.",
+             story="Expelled, then redeemed", slots={" (Malakai's Adventures)": "*", "Irondrakes (Trollhammer Torpedoes)": "Trollhammers", "Gyrocopters (Brimstone Guns)": "Brimstone Guns", "Miners (Blasting Charges)": "Miners"})

@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Tests a built page against the brief it comes from. Every line must say PASS.
+
+  python3 -B tools/check_page.py --lord malakai [--browser]
+
+1. The page in the repo is what build_page.py makes of the brief and the data of today.
+2. Every table row and list line of the brief is on the page, word for word after our marks and shorthand are written out.
+3. No marks ([a], [U17], [NO DATA], [CHECK]), no long dashes, nothing loaded from another site, the save key is unchanged.
+4. --browser (needs playwright and Chromium): every page opens without an error on a desktop and a phone, no sideways scrolling, every link has a target,
+   every control has a name, a save of the older page still loads, a badge and an Adventure can be ticked and are still there after a reload.
+"""
+import argparse, html, json, os, re, subprocess, sys, tempfile
+
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+ap.add_argument("--lord", required=True)
+ap.add_argument("--browser", action="store_true")
+A = ap.parse_args()
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+FILE = f"{ROOT}/{A.lord}_playbook.html"
+fail = 0
+
+
+def say(ok, what, extra=""):
+    global fail
+    fail += not ok
+    print(("PASS  " if ok else "FAIL  ") + what + (f"  {extra}" if extra else ""))
+
+
+page = open(FILE, encoding="utf-8").read()
+subprocess.run([sys.executable, "-B", f"{HERE}/build_page.py", "--lord", A.lord], check=True, stdout=subprocess.DEVNULL)
+again = open(FILE, encoding="utf-8").read()
+say(page == again, "the page is up to date with the brief and the data")
+page = again
+data = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', page, re.S)[1])
+
+# ------------------------------------------------------------ the brief is on the page
+sys.argv = ["build_page.py", "--lord", A.lord]
+import contextlib, importlib.util, io
+with contextlib.redirect_stdout(io.StringIO()):
+    spec = importlib.util.spec_from_file_location("bp", f"{HERE}/build_page.py")
+    bp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bp)
+texts = []
+
+
+def walk(x):
+    if isinstance(x, str):
+        texts.append(x)
+    elif isinstance(x, dict):
+        [walk(v) for v in x.values()]
+    elif isinstance(x, list):
+        [walk(v) for v in x]
+
+
+walk(data)
+word = lambda t: re.sub(r"[^a-z0-9%+]+", " ", html.unescape(re.sub(r"<button.*?</button>|<[^>]+>", "", t)).lower()).strip()
+have = " | ".join(word(t) for t in texts)
+SKIP = {"Track", "Hero", "Risk", "Unit"}                     # read below cell by cell, their first or second column is split up on the page
+missing, cells = [], 0
+for sec in (1, 3, 4, 5, 6, 7, 8, 9):
+    for above, head, rows in bp.tables(bp.SEC[sec]):
+        for r in rows:
+            for h, c in zip(head, r):
+                if re.fullmatch(r"[\d ,to]*", c) or h.startswith(("Track", "Skills in order", "Stage", "Order", "Count", "Points in this")) or h in ("Line", "Rank"):
+                    continue                                # numbers and columns that the page splits up. check_brief.py tests them
+                cells += 1
+                if word(bp.T(c)) not in have:
+                    missing.append((sec, c[:80]))
+    for l in bp.SEC[sec]:
+        if l.startswith(" * "):
+            cells += 1
+            t = l[3:]
+            parts = [t] if word(bp.T(t)) in have else t.split(":", 1)
+            missing += [(sec, p[:80]) for p in parts if word(bp.T(p)) not in have]
+say(not missing, f"{cells} cells and lines of the brief are on the page", str(missing[:4]) if missing else "")
+heroes = sum(len(h["s"]) for h in data["heroes"])
+want = sum(len(re.findall(r"\(\d of \d", r[1])) for r in bp.table(6, "Hero"))
+say(heroes == want, f"{want} hero skills", f"page has {heroes}")
+
+# ------------------------------------------------------------ rules for the text
+visible = " ".join(texts) + re.sub(r"<style>.*?</style>|<script.*?</script>", "", page, flags=re.S)
+marks = re.findall(r"\[(?:[a-d]|U\d+|NO DATA|CHECK|T)\]", visible)
+say(not marks, "no marks of ours in the text", str(marks[:5]) if marks else "")
+say(not re.search(r"[\u2013\u2014]", page), "no long dashes")
+say(not re.search(r"(?:src|href)=[\"']https?:|url\(https?:|@import", page), "nothing is loaded from another site")
+old = data["meta"]["storageKey"]
+say(old in open(f"{ROOT}/index.html", encoding="utf-8").read(), "the start page reads the same save", old)
+say(len(data["badges"]) == 16 and len({b["st"] for b in data["badges"]}) == 3, "16 badges in three stages")
+say(all(sum(u["c"] for u in a["u"]) == 20 for a in data["armies"]), "every army has 20 units")
+
+# ------------------------------------------------------------ in a browser
+if A.browser:
+    from playwright.sync_api import sync_playwright
+    url = "file://" + FILE
+    save = {"checked": [2, 3, 4], "flexMode": "anvil", "rosterPreset": "malakai", "mapPreset": "x", "openerDone": ["op1"], "traitsDone": ["tr1"], "advDone": ["adv1"], "rpActsDone": ["act1"], "rpOathsActive": ["oath2"], "unlockedLHs": ["ulrika"], "somethingelse": 7}
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for name, w, h in (("desktop", 1280, 900), ("phone", 390, 844), ("small phone", 340, 700)):
+            c = b.new_context(viewport={"width": w, "height": h})
+            pg, errs = c.new_page(), []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            pg.on("request", lambda r: errs.append("request to " + r.url[:80]) if r.url.startswith("http") else None)
+            pg.goto(url)
+            pg.evaluate("s => localStorage.setItem(s[0], s[1])", [old, json.dumps(save)])
+            wide = []
+            for x in ("overview", "battle", "lord", "goals", "empire", "lore"):
+                pg.goto("about:blank")
+                pg.goto(f"{url}#{x}")
+                pg.evaluate("document.querySelectorAll('.page.on details').forEach(d => d.open = true)")
+                if pg.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                    wide.append(x)
+            say(not wide, f"{name}: no sideways scrolling", ", ".join(wide))
+            dead = pg.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.hash.slice(1)).filter(h => !document.getElementById(h) && !document.getElementById('p-' + h))")
+            say(not dead, f"{name}: every link has a target", str(dead[:5]) if dead else "")
+            mute = pg.evaluate("[...document.querySelectorAll('button,input,a')].filter(e => !(e.textContent.trim() || e.ariaLabel || e.placeholder || e.closest('label'))).length")
+            say(not mute, f"{name}: every control has a name", str(mute) if mute else "")
+            pg.goto("about:blank")
+            pg.goto(url)
+            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').textContent, v: document.querySelector('#variants [aria-pressed=true]').dataset.var, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
+            say(got["rank"] == "4" and got["v"] == "A" and got["m"] == "Finished" and got["t"] == 11, f"{name}: a save of the older page loads", str(got))
+            pg.locator("#where input.check").first.click()
+            toast = pg.locator("#toast").inner_text()
+            pg.locator('[data-step="turn1"]').click()
+            pg.goto(f"{url}#goals-adventures")
+            pg.evaluate("document.querySelectorAll('#advs details').forEach(d => d.open = true)")
+            for i in range(pg.locator('[data-id^="adv2-"]').count()):
+                pg.locator(f'[data-id="adv2-{i}"]').click()
+            pg.reload()
+            s = json.loads(pg.evaluate("k => localStorage.getItem(k)", old))
+            first, second = data["badges"][:2]
+            say(s["badges"] == [first["id"]] and s["turn"] == 2 and "adv2" in s["advDone"] and s["somethingelse"] == 7, f"{name}: badge, turn and Adventure are saved, unknown fields stay")
+            say(first["n"] in toast and "Next goal: " + second["n"] in toast, f"{name}: the message names the gain and the next goal")
+            pg.goto("about:blank")
+            pg.goto(url)
+            pg.locator("#opensearch").click()
+            pg.locator("#q").fill("wrath & ruin")
+            hit = pg.locator("#res button").first.inner_text() if pg.locator("#res button").count() else ""
+            say("Wrath & Ruin" in hit, f"{name}: the search finds a skill", hit.split("\n")[0])
+            say(not errs, f"{name}: no errors", str(errs[:3]) if errs else "")
+            c.close()
+        b.close()
+print("\n" + ("no errors found" if not fail else f"{fail} FAILED"))
+sys.exit(bool(fail))

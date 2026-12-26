@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is in `strategy/malakai.md`, with the corrected sections of its second answer. `reviews/malakai_brief.md` lists the five points that are left. Next: Gemini sends those rows, then the page. Update this line when the phase changes.
+**Status, 2026-12-26:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
 
 ## Repo
 
@@ -28,7 +28,8 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `reviews/<lord>.md` | Mismatches between a playbook and the data. Format: `reviews/README.md` | Claude |
 | `reviews/<lord>_brief.md` | Result of the check of Gemini's brief | Claude |
 | `strategy/<lord>.md` | Gemini's brief, saved exactly as written | Gemini, saved by Claude |
-| `*_playbook.html`, `index.html` | The pages | Claude, phase 3 only |
+| `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` is generated, never edit it by hand | Claude, phase 3 only |
+| `tools/page/` | Style, logic, fonts and icons of the new pages, and one file per lord with theme, short lines and map positions | Claude |
 
 ## Workflow for each playbook
 
@@ -36,7 +37,14 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 310 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
-5. When the brief is clean, update the HTML page.
+5. When the brief is clean, build the page. Copy `tools/page/malakai.py` to `tools/page/<lord>.py` and change the theme, the short lines of the first tab and the positions on the battle map. Every short line names the line of the brief it stands for, and the build stops when that line is gone. Then:
+
+   ```bash
+   python3 -B tools/build_page.py --lord malakai          # --icons <Lucide folder> only for a new icon, npm package lucide-static
+   python3 -B tools/check_page.py --lord malakai --browser   # needs playwright, every line must say PASS
+   ```
+
+   Look at the page yourself, on a desktop and a phone size. In `index.html` set `checkedPatch`, `maxBadges` and the highlights of the lord. After a change of the brief or the data, build again.
 
 ## Naming rule
 
@@ -50,10 +58,11 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
   - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
   - Achievements: about 16 named badges in three stages. The player ticks a badge once the thing has happened in the game. A short message then says what was gained, and the page shows the next goal. Progress is saved in the browser.
-  - Model: the user's artifact "Malakai Makaisson Tactical & Empire Playbook" of 2026-12-25. Copy its first page, not its facts: it still has the old skill names. The four pages in this repo only have a checklist of five steps.
+  - Model: the user's artifact "Malakai Makaisson Tactical & Empire Playbook" of 2026-12-25. Copy its first page, not its facts: it still has the old skill names. Malakai's page has it since 2026-12-26. The other three pages still have a checklist of five steps.
 - Every page has a theme from the lord's own lore, in the title, the headings, the badge names and the look. The user finds this immersive: keep the Eight Peaks theme of Belegar and the airship and engineering theme of Malakai. The theme is decoration. It never replaces an exact in-game name.
 - Plain English, no em or en dashes.
-- Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it.
+- Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it. The same goes for the ids inside a save (`adv1`, `tr1`, `act1`, `oath1`, `gotrek_felix`): a new page keeps the ids of the old one.
+- No drawn map of settlements unless the user sends a screenshot of the campaign map: the game files hold no positions, and the source of the maps on the older pages is unknown. The list of settlements with take, ally or sell stays.
 
 ## Working rules
 
@@ -110,12 +119,14 @@ After a game patch: update the dump, rebuild every finished race, read the git d
 
 Remove a line when it is settled.
 
-- Malakai, Fire & Fury: does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
+- Malakai, Fire & Fury (his build does not take it, so nothing depends on it now): does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
-- `index.html` lists Belegar as PLANNED although his page exists, and all pages name patch 9.0.5.
+- The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
+- Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
+- Malakai: is he immortal from the start? His skill tree has no such skill.
 
 Confirmed by the user in the game on 2026-12-26, all as in `data/`:
 
