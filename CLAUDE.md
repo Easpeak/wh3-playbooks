@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
+**Status, 2026-12-26:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. Waiting for Gemini: the five newer parts for Malakai (file `malakai_7_additions.txt`, see step 6 of the workflow). Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
 
 ## Repo
 
@@ -28,6 +28,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `reviews/<lord>.md` | Mismatches between a playbook and the data. Format: `reviews/README.md` | Claude |
 | `reviews/<lord>_brief.md` | Result of the check of Gemini's brief | Claude |
 | `strategy/<lord>.md` | Gemini's brief, saved exactly as written | Gemini, saved by Claude |
+| `strategy/<lord>_additions.md` | Optional: control groups, abilities and Runes, what if, swaps, holding armies, if Gemini sends them after the brief. Saved exactly as written. The page shows each part only when it is there | Gemini, saved by Claude |
 | `strategy/malakai_map.md` | Tiers from Gemini's older map. Used only while the brief has no Tier column | Gemini, saved by Claude |
 | `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` is generated, never edit it by hand | Claude, phase 3 only |
 | `tools/page/` | Style, logic, fonts and icons of the new pages, and one file per lord with theme, short lines and map positions | Claude |
@@ -46,6 +47,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
    ```
 
    Look at the page yourself, on a desktop and a phone size. In `index.html` set `checkedPatch`, `maxBadges` and the highlights of the lord. After a change of the brief or the data, build again.
+6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The user does not want movable units on the battle map, nor battle scenarios by the second.
 
 ## Naming rule
 
@@ -64,8 +66,10 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - Plain English, no em or en dashes.
 - Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it. The same goes for the ids inside a save (`adv1`, `tr1`, `act1`, `oath1`, `gotrek_felix`): a new page keeps the ids of the old one.
 - Every page has the map of the land: a tier S to D for each settlement, why it is worth holding or a trap, and the way of the campaign. The user values it highly (2026-12-26). Tiers and reasons come from Gemini. Positions, climate, walls, resources and neighbours come from `data/map_<lord>_*.md`.
+- The maps are the largest thing on their tab, and text is small in wide boxes (user, 2026-12-26: maps too small, text too big for its box). Body text 14.5 px, side notes 13 to 14 px, page up to 1720 px wide, the map as high as the window allows, with a button that fills the window. `check_page.py` tests the size of the maps.
+- The settlements can be filtered by tier, reason, climate and walls, on the map and in the list.
 - Both maps can be dragged and zoomed freely: mouse, wheel, two fingers, buttons, arrow keys (user, 2026-12-26). They share one `camera()` in `tools/page/page.js`. A plain wheel turn while the page scrolls stays with the page.
-- The battle map is to scale: size and firing arc of a unit from `data/formation_<race>.md`, ranges and auras from the unit and ability tables. The steps of a battle come from the brief. `check_page.py` fails if two ground units cover each other.
+- The battle map is to scale: size, firing arc and skirmish mode of a unit from `data/formation_<race>.md`, ranges and auras from the unit and ability tables. The steps of a battle come from the brief. `check_page.py` fails if two ground units cover each other.
 - The page must work in the preview of the Claude app, a frame without an address: wrap `history` and `localStorage` in try and catch. `check_page.py` tests it.
 
 ## Working rules

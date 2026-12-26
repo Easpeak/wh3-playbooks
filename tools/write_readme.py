@@ -9,7 +9,7 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("skills_*_lookup", "Exact unit lists and ability numbers for the skill files"),
     ("units_*_special", "Regiments of Renown, reward units, summoned units"),
     ("units_", "Every recruitable unit: price, building, numbers, shots, attributes, abilities"),
-    ("formation_*", "Room a unit takes on the battlefield and its firing arc"),
+    ("formation_*", "Room a unit takes on the battlefield, its firing arc and skirmish mode"),
     ("characters_gotrek_felix_ulrika", "Gotrek, Felix and Ulrika: numbers on foot and mounted"),
     ("characters_", "Lords and heroes: numbers on foot and on every mount"),
     ("buildings_*_core", "Military, support and economy buildings"),

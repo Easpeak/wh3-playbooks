@@ -5,6 +5,7 @@
 
 - strategy/<lord>.md     every table, choice and reason. The text goes in as it is, only our own marks ([a], [U17], [NO DATA]) and shorthand (MD, BvL) are written out.
 - data/                  Adventures, ranges, health, traits, unit lists, skill lines
+- strategy/<lord>_additions.md  optional: control groups, abilities, swaps, holding armies, what if. The page shows these parts only when they are there
 - tools/page/<lord>.py   theme, short lines for the first page, icons, positions on the battle map
 - tools/page/page.css, page.js, fonts/, icons.json: the same for every lord
 It runs check_brief.py first and stops when the brief has an error. --icons is only needed when a new icon is used.
@@ -28,7 +29,7 @@ with contextlib.redirect_stdout(io.StringIO()) as said:
     import check_brief as cb                                # runs every test of the brief
 if cb.bad:
     raise SystemExit(said.getvalue() + "\nthe brief has errors, no page built")
-B = open(BRIEF, encoding="utf-8").read()
+B = open(BRIEF, encoding="utf-8").read()                   # the additions come through cb.extra
 DATA = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{ROOT}/data/*.md"))}
 
 
@@ -226,7 +227,7 @@ def reach_of(shots):
 ROOM = {}                                                   # name -> (models, ranks, width, depth, arc) of data/formation_<race>.md
 for l in DATA[f"formation_{M['race']}"].split("\n"):
     c = cells(l) if l.startswith("|") else []
-    if len(c) == 5 and " x " in c[3]:
+    if len(c) == 6 and " x " in c[3]:
         ROOM[c[0]] = (c[1], c[2], *map(float, c[3].split(" x ")), 0 if c[4] == "-" else float(c[4]))
 PRICE = {}                                                  # name -> [cost, upkeep, first building]
 for f, t in DATA.items():
@@ -324,6 +325,24 @@ for race, n in L.REACH_FOE:
     need(m, "range of " + n)
     reach.append({"n": n, "m": int(m[1]), "x": 0, "xw": "", "f": 1})
 D["reach"] = sorted(reach, key=lambda r: (-r["m"], r["f"]))
+
+# ------------------------------------------------------------ additions
+OWN = lambda t: [(next((a[0] for a in L.ARMIES if a[1].startswith(t) or t.startswith(a[1])), None)), t]
+bill = lambda us: [sum(c * PRICE[u if u in PRICE else base(u)][i] for c, u in us) for i in (0, 1)]      # recruitment, upkeep
+listed = lambda us: ", ".join(f"{c} {clean(u)}" for c, u in us)
+D["ctrl"] = {}
+for g in cb.extra["Control group"]:
+    aid = OWN(g["army"])[0]
+    need(aid, "army of the control group " + g["army"])
+    us = next(a for a in D["armies"] if a["id"] == aid)["u"]
+    D["ctrl"].setdefault(aid, []).append({"n": T(g["name"]), "u": [[next(i for i, u in enumerate(us) if u["n"] == n), c] for c, n in cb.counted(g["units"])], "s": [g[k].lower() for k in ("guard", "fire", "skirmish")], "p": T(g["use"]), "w": T(g["why"])})
+D["abil"] = [{"n": clean(r["name"]), "who": T(r["who"]), "v": r["verdict"].lower(), "p": T(r["when"]), "x": T(r["leave"]), "w": T(r["why"]), "k": cb.ABILITY[r["name"]][0], "u": T(cb.ABILITY[r["name"]][1]), "d": T(re.sub(r" ?game notes:.*", "", cb.ABILITY[r["name"]][2]))} for r in cb.extra["Ability or Rune"]]
+D["swap"] = []
+for r in cb.extra["Enemy race"]:
+    o, i = cb.counted(r["out"]), cb.counted(r["in"])
+    D["swap"].append({"n": T(r["name"]), "a": next(a["n"] for a in D["armies"] if a["id"] == OWN(r["army"])[0]), "o": listed(o), "i": listed(i), "w": T(r["why"]), "up": bill(i)[1] - bill(o)[1]})
+D["holding"] = [{"n": T(r["name"]), "t": T(r["when"]), "at": T(r["where"]), "u": listed(cb.counted(r["units"])), "c": sum(c for c, _ in cb.counted(r["units"])), "p": T(r["job"]), "w": T(r["why"]), "g": bill(cb.counted(r["units"]))} for r in cb.extra["Holding army"]]
+D["whatif"] = [{"h": T(r["name"]), "sign": T(r["sign"]), "p": T(r["do"]), "x": T(r["give"]), "w": T(r["why"])} for r in cb.extra["What happens"]]
 
 # ------------------------------------------------------------ 5. skills, heroes, gear
 S, groups, locks = cb.tree(M["lord"])
@@ -466,7 +485,7 @@ for u in sorted(USED):
     D["groups"][u] = ("Rank 7 and above: " if rank == "from rank 7" else "") + units
 
 # ------------------------------------------------------------ icons, fonts, page
-FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "maximize",
+FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "locate-fixed", "big": "maximize-2", "small": "minimize-2",
          "k-lord": "crown", "k-hero": "star", "k-line": "shield", "k-shot": "crosshair", "k-gun": "bomb", "k-air": "plane"}
 want = {v: v for v in [b["ic"] for b in D["badges"]] + [a["ic"] for a in D["adv"]]} | FIXED
 store = f"{HERE}/page/icons.json"

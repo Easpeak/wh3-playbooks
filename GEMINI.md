@@ -31,7 +31,7 @@ If a file is missing, if you cannot open it, or if you cannot see the END line o
 |---|---|
 | 1. Overview | `factions_<race>` for the start, the lord effect and the victory conditions, `mechanics_<race>`, `campaign_rules` for difficulty and supply lines |
 | 3. Skill build | `skills_<race>_shared`, then `_lords`, then `_lookup` for the unit lists |
-| 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>`, `formation_<race>` (width, depth and firing arc of each unit, so a formation can be checked for room) |
+| 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>`, `formation_<race>` (width, depth, firing arc and skirmish mode of each unit) |
 | Every claim about an enemy, in any section | `enemies_<race of the enemy>`. Dwarfs and High Elves as enemies: `units_` and `characters_` of that race |
 | 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika`, `characters_gotrek_felix_ulrika` |
 | 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |
@@ -59,6 +59,16 @@ The page shows a map with a tier for every settlement in section 8. The user val
 - List the traps as carefully as the prizes, and say what goes wrong there. Look at the Climate, Walls and Neighbours columns: an Uninhabitable climate, a settlement that can never have walls, or many open borders are reasons.
 - Go through the 30 nearest settlements in `map_<lord>_1.md` first, then the landmarks further away. 15 to 25 rows are enough. Settlements that deserve the same answer can share a row, but only when they lie together.
 - Distances in `map_<lord>` are straight lines on the map, not turns.
+
+## The five newer parts
+
+The user asked for them on 2026-12-26. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
+
+1. **Control groups**, one row per group, for every army. Name every unit of the army once, so that each army adds up to 20. Write units with their count: `4 Ironbreakers, 1 Gotrek`. Guard mode, fire at will and skirmish are `on`, `off` or `none`. `none` means that the switch does nothing for this group. Skirmish can only be `on` if every unit of the group has a skirmish mode: the column "Skirmish" in `formation_<race>` says which ones do.
+2. **Abilities and Runes**: the 12 to 20 that matter most for this lord, his heroes and his units. Verdict is `core` (use it in every battle), `situational` or `ignore`. Say when to use it and when to leave it. Include the ones that look good and are not. Do not repeat the numbers, the page adds them from the data.
+3. **What if**: 5 to 8 campaign cases that upset the plan, such as a lost capital, a second war on another border, an empty treasury or an ally who breaks the treaty. Say what to do and what to give up. Write conditions, not turns.
+4. **Swaps for one enemy**: 1 or 2 units out and the same number in, for the enemies this lord meets most. Both sides with counts. Only units the player can have at that time.
+5. **Holding armies**: cheap armies that guard the land, before and after the conquest that changes the map. Give units with counts, the lord included, not more than 20. The page adds the price.
 
 ## Turn numbers
 
@@ -160,6 +170,12 @@ Name, purpose, and when to use it:
 | Unit | Count | Job | Why this unit |
 |---|---|---|---|
 
+Swaps for one enemy, 1 or 2 units each way:
+
+| Enemy race | Army | Out | In | Why |
+|---|---|---|---|---|
+| <race> | <name of the army> | <2 Organ Guns> | <1 Flame Cannons, 1 Goblin Hewers> | <reason> |
+
 ## 5. Formation and battle
 
 | Unit | Place (front, second row, rear, flank, air) | Job | Why there |
@@ -167,6 +183,18 @@ Name, purpose, and when to use it:
 
 | When this happens | Do this | Why |
 |---|---|---|
+
+Control groups, one row per group, every army of section 4:
+
+| Control group | Army | Units | Guard mode | Fire at will | Skirmish | Use in battle | Why |
+|---|---|---|---|---|---|---|---|
+| <1, front line> | <name of the army> | <4 Ironbreakers> | <on, off or none> | <on, off or none> | <on, off or none> | <what the group does> | <reason> |
+
+Abilities and Runes, 12 to 20 rows:
+
+| Ability or Rune | Who uses it | Verdict | Use it when | Leave it when | Why |
+|---|---|---|---|---|---|
+| <exact name> | <unit or character> | <core, situational or ignore> | <condition> | <condition> | <reason> |
 
 ## 6. Heroes, items and runes
 
@@ -182,6 +210,18 @@ Name, purpose, and when to use it:
 |---|---|---|---|
 
 Garrison or defence army, and why:
+
+Holding armies, before and after the conquest that changes the map:
+
+| Holding army | When | Where | Units | Job | Why |
+|---|---|---|---|---|---|
+| <name> | <condition> | <settlement> | <1 Runelord, 5 Dwarf Warriors, 5 Quarrellers> | <what it stops> | <reason> |
+
+What if, 5 to 8 cases:
+
+| What happens | First sign | What to do | What to give up | Why |
+|---|---|---|---|---|
+| <case> | <what you see> | <action> | <what you let go> | <reason> |
 
 ## 8. Empire
 

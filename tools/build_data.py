@@ -893,24 +893,26 @@ class Files(Campaign):
             s, e = space.get(l["spacing"], {}), u.eng.get(l.get("engine") or "", {})
             h, v = (float(s.get(f"close_formation_spacing_{x}") or 0) for x in ("horizontal", "vertical"))
             men, guns, ranks = int(m["num_men"]), int(l.get("num_engines") or 0), max(1, int(l["rank_depth"] or 1))
+            skirmish = "yes" if l.get("can_skirmish") == "true" else "no"
             body = u.ent.get(e.get("battle_entity") or u.mount.get(l.get("mount") or "", {}).get("entity") or l.get("man_entity") or "", {})
             shoots = bool(l.get("primary_missile_weapon") or e.get("missile_weapon"))
             arc = num(body["fire_arc_close"]) if shoots and body.get("fire_arc_close") else "-"
             if guns:
-                rows.append([n, f"{guns} guns", 1, f"{num(guns * h)} x {num(h)}", arc])
+                rows.append([n, f"{guns} guns", 1, f"{num(guns * h)} x {num(h)}", arc, skirmish])
             elif men == 1 or h > 20:
                 r = 2 * float(body.get("radius") or 0)
-                rows.append([n, "1 model", 1, f"{num(r)} x {num(r)}", arc])
+                rows.append([n, "1 model", 1, f"{num(r)} x {num(r)}", arc, skirmish])
             else:
-                rows.append([n, f"{men} models", ranks, f"{num(-(-men // ranks) * h)} x {num(ranks * v)}", arc])
+                rows.append([n, f"{men} models", ranks, f"{num(-(-men // ranks) * h)} x {num(ranks * v)}", arc, skirmish])
         rows.sort(key=lambda r: r[0])
         self.add(f"formation_{self.race}", f"{self.title}: room on the battlefield and firing arcs", self.meta,
                  ["Units, and the lords and heroes who shoot (on foot).",
                   "Line = width x depth in metres of the first formation on Ultra unit size: models per rank times the spacing of the tables. In battle the player can drag a unit wider or deeper, the area stays about the same.",
                   "Guns stand side by side here. The tables give their spacing, but not the number of rows. The depth of a row of guns is the spacing too, because the crew stands around them.",
                   "Firing arc = degrees in front of the unit, the whole angle. 360 = to all sides. A unit without guard mode turns by itself.",
+                  "Skirmish = the game table gives the unit a skirmish mode, in which it backs away from an enemy by itself. The tables start no unit in guard mode, and they say nothing about fire at will.",
                   "`[T]` for the whole file: only the game tables (unit_spacings, land_units, battle_entities), no second source."],
-                 [table(["Unit", "Models", "Ranks", "Line in m", "Firing arc"], rows[i:i + 40]) + [""] for i in range(0, len(rows), 40)])
+                 [table(["Unit", "Models", "Ranks", "Line in m", "Firing arc", "Skirmish"], rows[i:i + 40]) + [""] for i in range(0, len(rows), 40)])
 
     # ------------------------------------------------------------ technologies
     def technologies(self):

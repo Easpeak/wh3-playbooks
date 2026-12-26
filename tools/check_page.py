@@ -126,7 +126,7 @@ if A.browser:
     save = {"checked": [2, 3, 4], "flexMode": "anvil", "rosterPreset": "malakai", "mapPreset": "x", "openerDone": ["op1"], "traitsDone": ["tr1"], "advDone": ["adv1"], "rpActsDone": ["act1"], "rpOathsActive": ["oath2"], "unlockedLHs": ["ulrika"], "somethingelse": 7}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for name, w, h in (("desktop", 1280, 900), ("phone", 390, 844), ("small phone", 340, 700)):
+        for name, w, h in (("desktop", 1440, 900), ("side panel", 820, 900), ("phone", 390, 844), ("small phone", 340, 700)):
             c = b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
             pg, errs = c.new_page(), []
             pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -173,9 +173,10 @@ if A.browser:
             seen = []
             for v in range(len(data["views"])):
                 pg.locator(f'[data-view="{v}"]').click()
-                _, x, y, vw, vh = data["views"][v]
+                _, ax, ay, aw, ah = data["views"][v]
+                x, y, vw, vh = (float(n) for n in pg.locator("#land").get_attribute("viewBox").split())
                 pins = sum(x < data["land"][i][1] < x + vw and y < data["land"][i][2] < y + vh for p in data["places"] for i, _ in p["pins"])
-                seen.append(pg.locator("#land g[data-pin]").count() == pins)
+                seen.append(pg.locator("#land g[data-pin]").count() == pins and x <= ax + 1 and y <= ay + 1 and x + vw >= ax + aw - 1 and y + vh >= ay + ah - 1)
             pg.locator('[data-view="0"]').click()
             wrong = []
             for i, p in enumerate(data["places"]):
@@ -183,6 +184,19 @@ if A.browser:
                 if p["n"].split(" (")[0] not in html.unescape(pg.locator("#landcard h3").first.inner_text()):
                     wrong.append(p["n"])
             say(all(seen) and not wrong, f"{name}: the map shows every pin and its card", str(wrong[:3]) if wrong else "")
+            wrong = []
+            for g, v, fits in [("t", t, lambda p, i, pt, t=t: pt == t) for t in {x[1] for p in data["places"] for x in p["pins"]}] + [("k", k, lambda p, i, pt, k=k: k in [v[0] for v in p["v"]]) for k in data["kinds"]] \
+                    + [("c", str(n), lambda p, i, pt, n=n: data["land"][i][3] == n) for n in range(3)] + [("w", "1", lambda p, i, pt: data["land"][i][4] == "yes")]:
+                pill = pg.locator(f'#filters [data-filter="{g}"][data-v="{v}"]')
+                if not pill.count():
+                    continue
+                pill.click()
+                want = [i for i, p in enumerate(data["places"]) if any(fits(p, *x) for x in p["pins"])]
+                got = pg.evaluate("[...document.querySelectorAll('#places .fold:not([hidden])')].map(e => +e.id.slice(6)).sort((a, b) => a - b)")
+                if got != want:
+                    wrong.append(f"{g}={v}")
+                pill.click()
+            say(not wrong and pg.locator("#places .fold:not([hidden])").count() == len(data["places"]), f"{name}: every filter shows the right settlements", str(wrong[:4]) if wrong else "")
             for page_id, svg in (("empire-map", "land"), ("battle-map", "map")):
                 pg.goto("about:blank")
                 pg.goto(f"{url}#{page_id}")
@@ -206,6 +220,12 @@ if A.browser:
                 pg.locator(f'[data-cam="{svg}"][data-do="home"]').click()
                 say(moved[0] > first[0] + 5 and moved[1] > first[1] + 5 and abs(moved[2] - first[2]) < 1 and near[2] < moved[2] * .95 and far[2] > near[2] and max(abs(a - b) for a, b in zip(box(), first)) < 1, f"{name}: {svg} can be dragged, zoomed and sent back")
                 say(pg.locator(".page.on .insp").inner_text() == card, f"{name}: a drag on {svg} selects nothing")
+                share = r["width"] / w
+                say(r["height"] >= 330 and share >= (.68 if w > 1099 else .85), f"{name}: {svg} is large", f"{r['width']:.0f} x {r['height']:.0f} px")
+                pg.locator(f'[data-cam="{svg}"][data-do="big"]').click()
+                r2, vb = pg.locator(f"#{svg}").bounding_box(), box()
+                pg.keyboard.press("Escape")
+                say(r2["width"] * r2["height"] > r["width"] * r["height"] and abs(vb[2] / vb[3] - r2["width"] / r2["height"]) < .02 and not pg.locator(".field.big").count() and abs(pg.locator(f"#{svg}").bounding_box()["width"] - r["width"]) < 1, f"{name}: {svg} opens large and closes with Escape", f"{r2['width']:.0f} x {r2['height']:.0f} px")
             bad = []
             for a in data["armies"]:
                 pg.locator(f'#armies [data-army="{a["id"]}"]').click()

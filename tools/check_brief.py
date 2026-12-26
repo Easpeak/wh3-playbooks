@@ -3,6 +3,8 @@
 hero builds, army sizes, technology order, item prices, and whether every name in the tables exists.
 
   python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"
+
+strategy/<lord>_additions.md, if it exists, is read as a part of the brief: control groups, abilities, swaps, holding armies, what if.
 """
 import argparse, collections, glob, os, re
 
@@ -15,6 +17,8 @@ D = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(
 MINE = {n: t for n, t in D.items() if not n.startswith("enemies_") and (A.race in n or not re.search("dwarfs|high_elves", n))}     # a unit of an enemy is no unit of ours
 ALL = "\n".join(MINE.values())
 B = open(A.brief, encoding="utf-8").read()
+if os.path.exists(A.brief[:-3] + "_additions.md"):
+    B += "\n\n" + open(A.brief[:-3] + "_additions.md", encoding="utf-8").read()
 bad = []
 
 
@@ -211,7 +215,78 @@ for r in rows(sec[6]):
                 err.append(f"{first}: written {m[0].strip()}, data {want}")
 say(not err, "items and prices", "; ".join(err))
 
-# ------------------------------------------------------------ 6. unit lists such as [U17]
+# ------------------------------------------------------------ 6. additions: tables that a brief can have, known by their first column
+EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
+         "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why")}
+counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
+SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
+SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
+ABILITY = {}                                                # name -> [type, use, what it does]
+for n, t in MINE.items():
+    for m in re.finditer(r"^\| Ability \| Type \| Use \| What it does \|\n\|[-|]+\n((?:\|[^\n]*\n?)+)", t, re.M):
+        for r in rows(m[1]):
+            ABILITY.setdefault(r[0], r[1:])
+extra = {k: [] for k in EXTRA}
+for m in re.finditer(r"^\|([^\n]*)\|[ ]*\n\|[-:| ]+\|[ ]*\n((?:\|[^\n]*\n?)+)", B, re.M):
+    first = m[1].split("|")[0].strip()
+    if first in EXTRA:
+        for r in rows(m[2]):
+            if len(r) == len(EXTRA[first]) + 1:
+                extra[first].append(dict(zip(("name",) + EXTRA[first], r)))
+            else:
+                say(False, f"{first}: {r[0]}", f"{len(r)} columns instead of {len(EXTRA[first]) + 1}")
+short_army = lambda a: next((k for k in armies if "Starting" not in k and k.startswith(a)), None) if a else None
+base_unit = lambda u: u if u in SKIRMISH else u.replace(" (Malakai's Adventures)", "")
+if extra["Control group"]:
+    err, seen = [], collections.defaultdict(collections.Counter)
+    for g in extra["Control group"]:
+        a, us = short_army(g["army"]), counted(g["units"])
+        if not a or not us:
+            err.append(f"{g['name']}: {'no army ' + g['army'] if not a else 'units need a count, such as 2 Cannons'}")
+            continue
+        for c, u in us:
+            seen[a][u] += c
+        for k in ("guard", "fire", "skirmish"):
+            if g[k].lower() not in ("on", "off", "none"):
+                err.append(f"{g['name']}, {a[:30]}: {k} is '{g[k]}', must be on, off or none")
+        if g["skirmish"].lower() == "on" and not all(SKIRMISH.get(base_unit(u)) for _, u in us):
+            err.append(f"{g['name']}, {a[:30]}: no skirmish mode for {[u for _, u in us if not SKIRMISH.get(base_unit(u))]}")
+        if g["fire"].lower() == "on" and not any(base_unit(u) in SHOOTS for _, u in us):
+            err.append(f"{g['name']}, {a[:30]}: nobody in it can shoot")
+    for a, have in seen.items():
+        want = collections.Counter()
+        for u, c in armies[a]:
+            want[u] += c
+        if have != want:
+            err.append(f"{a[:40]}: missing {dict(want - have)}, too many {dict(have - want)}")
+    say(not err, "control groups", f"{len(extra['Control group'])} groups in {len(seen)} armies" + ("; " + "; ".join(err) if err else ""))
+if extra["Ability or Rune"]:
+    err = [f"{r['name']}: not in the ability tables" for r in extra["Ability or Rune"] if r["name"] not in ABILITY] + [f"{r['name']}: verdict '{r['verdict']}'" for r in extra["Ability or Rune"] if r["verdict"].lower() not in ("core", "situational", "ignore")]
+    say(not err, "abilities and Runes", f"{len(extra['Ability or Rune'])} rows" + ("; " + "; ".join(err) if err else ""))
+if extra["Enemy race"]:
+    err = []
+    for r in extra["Enemy race"]:
+        a, o, i = short_army(r["army"]), counted(r["out"]), counted(r["in"])
+        if not a:
+            err.append(f"{r['name']}: no army {r['army']}")
+            continue
+        left = collections.Counter()
+        for u, c in armies[a]:
+            left[u] += c
+        err += [f"{r['name']}: {c} {u} are not in {a[:30]}" for c, u in o if left[u] < c] + [f"{r['name']}: {u} not in the data" for _, u in i if u not in units]
+        if sum(c for c, _ in o) != sum(c for c, _ in i) or not o:
+            err.append(f"{r['name']}: takes out {sum(c for c, _ in o)}, puts in {sum(c for c, _ in i)}")
+    say(not err, "army swaps", f"{len(extra['Enemy race'])} rows" + ("; " + "; ".join(err) if err else ""))
+if extra["Holding army"]:
+    err = []
+    for r in extra["Holding army"]:
+        us = counted(r["units"])
+        err += [f"{r['name']}: {u} not in the data" for _, u in us if u not in units] + ([f"{r['name']}: {sum(c for c, _ in us)} units"] if not 1 <= sum(c for c, _ in us) <= 20 else [])
+    say(not err, "holding armies", f"{len(extra['Holding army'])} armies" + ("; " + "; ".join(err) if err else ""))
+if extra["What happens"]:
+    say(all(r["do"] and r["why"] for r in extra["What happens"]), "what if", f"{len(extra['What happens'])} cases")
+
+# ------------------------------------------------------------ 7. unit lists such as [U17]
 ids = set(re.findall(r"^\| (U\d+) \|", ALL, re.M))
 say(not set(re.findall(r"\[(U\d+)\]", B)) - ids, "every unit list exists")
 
