@@ -182,6 +182,7 @@ Owners and climates on turn 1: `map_settlements_1.md`, `map_settlements_2.md`. L
 | Drinking Halls in the Deeps | Locked until Construction Guilds, Toolmakers' Guild and Warrior's Guild are researched | Page does not say so | Yes |
 | Repurposed Counting Room needs Control 50 for +5 research | +5 research always, +5 more at Control 50. The -1% upkeep needs Control 50 | Wrong | No |
 | Beer Hall, Mess Hall and Cargo Racks double airship growth | The hull gives +10. Cargo Racks +5, Storage Hold +10. Beer Hall and Mess Hall lower upkeep and give no growth. `buildings_dwarfs_airship.md` | Wrong | Yes |
+| Engineering Workbench to Assembly Line unlock Cannons, Organ Guns and Thunderers | They unlock Gyrocopters, Gyrobombers and the Thunderbarge. Cannons and Organ Guns come from Streamlined Smelters and Automated Foundry, Thunderers from Arms Store. `buildings_dwarfs_airship.md` | Wrong | Yes |
 | Phase 2: Firing Range, Signals Network, Larger Propellers and Optimised External Access Port add missile strength, ammunition and lower upkeep | Firing Range gives recruit rank and experience. No airship building gives missile strength or ammunition. Lower upkeep comes from Beer Hall, Mess Hall and Air Distillery | Wrong | Yes |
 | Guard Hall = walls | Guard Hall adds defences, but battles there are still unwalled. `buildings_dwarfs_settlement.md` | Wrong | Yes |
 | High King's Authority after Rat Poison | Needs Dwarf Treasuries. `technologies_dwarfs.md` | Wrong | Yes |

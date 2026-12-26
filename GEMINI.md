@@ -10,7 +10,9 @@ The user plays, tests, decides, and carries text between you and Claude.
 
 Revise one existing playbook. The user names the lord. Your old playbooks were a test and contain wrong data, so treat them as unverified drafts.
 
-You can only read this repo. Your answer is one brief in the template below. The user passes it to Claude.
+The user uploads four text files: `1_start_here`, `2_skills`, `3_army` and `4_empire`. They hold the files of the repo that you need. Each one starts with a line `===== FILE: data/... =====`, and each upload ends with a line `===== END OF ... =====`. When these instructions name a file, look for its FILE line.
+
+Your answer is one brief in the template below. The user passes it to Claude.
 
 ## Read in this order
 
@@ -18,9 +20,10 @@ You can only read this repo. Your answer is one brief in the template below. The
 2. `data/README.md`: which data files exist and for which patch.
 3. The data files of the lord's race and the files for all races. The table below says which file answers which section of your brief. Some files are split: read `_1`, `_2` and `_3`.
 4. `reviews/<lord>.md`: every place where the old playbook and the data disagree.
-5. `<lord>_playbook.html`: your old playbook. Read the text and the data blocks. Ignore the styling and the drawing code.
+5. `<lord>_playbook.html`: your old playbook, as text. Use it only to see what has to change. Never take a name or a number from it.
+6. The screenshot of turn 1, if the user sends one. It shows the starting army.
 
-If a file is missing or you cannot open it, say so and stop. Do not continue from memory.
+If a file is missing, if you cannot open it, or if you cannot see the END line of an upload, say so and stop. Do not continue from memory.
 
 `<race>` is `dwarfs` or `high_elves`:
 
@@ -40,7 +43,7 @@ A unit list such as [U12] stands in `skills_<race>_lookup` or, for higher number
 ## Rules for facts
 
 1. Use only names and numbers that are in `data/`. Your own memory, wikis and other patches are not sources.
-2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate. Never in the data: starting armies, travel time on the map, what the AI does, auto-resolve results. For a starting army, ask the user for a screenshot of turn 1.
+2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate. Never in the data: starting armies, travel time on the map, what the AI does, auto-resolve results. The starting army comes from the user's screenshot. Match each unit card to an exact name in `units_<race>`: the models, the upkeep and the name on the card must fit. If a card is unclear, ask.
 3. Vanilla only. No mods, no Warhammer II rules.
 4. If the data and the old playbook differ, the data wins. If you think the data is wrong, say why under "Questions for the user" and still use the data.
 5. A row marked `[T]` has one source. A row marked `[CHECK]` has two sources that disagree. Mention it if your build depends on it.
@@ -132,6 +135,11 @@ Variants for the last points (optional): the same table for each variant, only t
 Skills to skip, and why:
 
 ## 4. Armies
+
+Starting army, read from the screenshot:
+
+| Unit | Count |
+|---|---|
 
 One block per army.
 
