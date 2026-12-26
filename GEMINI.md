@@ -29,7 +29,7 @@ If a file is missing or you cannot open it, say so and stop. Do not continue fro
 | 1. Overview | `factions_<race>` for the start, the lord effect and the victory conditions, `mechanics_<race>`, `campaign_rules` for difficulty and supply lines |
 | 3. Skill build | `skills_<race>_shared`, then `_lords`, then `_lookup` for the unit lists |
 | 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>` |
-| 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika` |
+| 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika`, `characters_gotrek_felix_ulrika` |
 | 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |
 | 8. Empire | `map_settlements`, `factions_<race>` for climates, `buildings_<race>_core`, `_settlement`, `_landmarks`, `_foreign`, `technologies_<race>`, `traits_defeated_lords` |
 
