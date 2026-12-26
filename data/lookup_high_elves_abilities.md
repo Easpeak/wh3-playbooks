@@ -33,13 +33,15 @@ Abilities that come from skills stand in `skills_high_elves_lookup_1.md` to `ski
 | Channelling Staff | Augment (Area) | lasts 29 s, recharge 60 s, max 1 ally unit | self: ability recharge -15 s |
 | Charmed Shield | Ward Save | lasts 17 s, recharge 60 s | self: Missile Block Chance +25, Damage Resistance +20% |
 | Crown of Command | Augment | lasts 30 s, recharge 90 s, reach 100 m, max 1 ally unit | self, allies: Unbreakable |
+| Crumbling | Direct Damage | passive | only while: Leadership is broken. self: 28 damage every 1 s to up to 1 models. game notes: Causes damage to self |
 | Diamond Guardian Phoenix | Ward Save (Area) | passive, radius 35 m | self, allies: Damage Resistance +5% |
+| Disintegrating | Direct Damage | passive | only while: Leadership is shattered. self: 133 damage every 0.2 s to up to 5 models. game notes: Causes severe damage to self |
 | Dragonship Assault | Bombardment | lasts 6 s, recharge 60 s, first use after 60 s, 3 uses | game notes: Good against armour, Good damage, Medium strike area |
-| Dragonship Blitz | Bombardment | lasts 6 s, recharge 60 s, first use after 60 s, 3 uses | game notes: Good against armour, Good damage, Large strike area |
-| Dragonship Volley | Bombardment | lasts 6 s, recharge 60 s, first use after 60 s, 3 uses | game notes: Good against armour, Good damage, Small strike area |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Dragonship Blitz | Bombardment | lasts 6 s, recharge 60 s, first use after 60 s, 3 uses | game notes: Good against armour, Good damage, Large strike area |
+| Dragonship Volley | Bombardment | lasts 6 s, recharge 60 s, first use after 60 s, 3 uses | game notes: Good against armour, Good damage, Small strike area |
 | Eagle Sanctuary | Summon Unit | lasts 1 s, recharge 120 s, first use after 45 s, 3 uses | only on: Not climbing or manning equipment or on a platform. game notes: Summons a Great Eagle unit, Powerful unit ideal for combat, Spawned unit fights in this battle only |
 | Earthing Rod | Augment | lasts 36 s, recharge 60 s, 1 use | self: Miscast Chance x0 |
 | Elemental Instability | Direct Damage | passive | only while: Leadership is broken. self: 66 damage every 1 s to up to 4 models. game notes: Causes damage to self |
@@ -64,15 +66,16 @@ Abilities that come from skills stand in `skills_high_elves_lookup_1.md` to `ski
 | Heart of Avelorn | Regeneration | passive, lasts 1.1 s, recharge 120 s | only while: Hit Points less than 25%. self: heals 25% health every 1.1 s. game notes: Burst of life-saving hit points |
 | Helm of Discord | Hex (Area) | lasts 25 s, recharge 90 s, radius 35 m | enemies: Melee Attack -24, Melee Defence -24 |
 | Helm of Yvresse | Augment | lasts 17 s, recharge 120 s, reach 50 m, max 1 ally unit | self, allies: Cannot Die, Unbreakable. game notes: Entities cannot die while ability is active |
+| Heroic Fortitude | Regeneration | passive, 1 use, miscast 50% | only while: Hit Points less than 10%. self: heals 12% health every 1 s, for 2 s. game notes: Chance of unit gaining hit points |
 | Horn of Isha | Augment (Area) | passive, radius 55 m | self, allies: Melee Attack +5, Reload Skill +5 |
 | Horn of Vaul | Augment (Area) | lasts 28 s, 1 use, radius 35 m | self, allies: Base Missile Damage x1.25, Base Weapon Damage x1.3 |
 | Invocation of Ending | Explosion | lasts 12 s, recharge 120 s, first use after 45 s | enemies: ability recharge +30 s. damage area: 24 + 0 armour-piercing per hit, radius 25 m, 2 s. game notes: Explosion does not affect friendly troops, Strong vs a single unit, Large explosion area |
-| Kindleflame | Ward Save Hex (Area) | passive, radius 55 m | enemies: Weakness to Fire Damage -20 |
-| Loec's Shroud | Hiding | lasts 44 s, recharge 120 s, max 1 ally unit | self: Speed x1.25, Stalk, Unspottable |
-| Loremaster's Cloak | Ward Save (Area) | passive, radius 55 m | self, allies: Spell Resistance +20% |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Kindleflame | Ward Save Hex (Area) | passive, radius 55 m | enemies: Weakness to Fire Damage -20 |
+| Loec's Shroud | Hiding | lasts 44 s, recharge 120 s, max 1 ally unit | self: Speed x1.25, Stalk, Unspottable |
+| Loremaster's Cloak | Ward Save (Area) | passive, radius 55 m | self, allies: Spell Resistance +20% |
 | Mark of Asuryan | Direct Damage (Area) | passive, radius 35 m | only while: Grounded and Hit Points less than 25%. enemies: 4 damage every 1 s to up to 25 models. game notes: Causes severe damage to combatants |
 | Martial Prowess | Augment | passive | only while: Hit Points greater than 25%. self: Melee Attack +2, Melee Defence +12 |
 | Mask of the Merlord | Summon Unit | lasts 3 s, recharge 120 s, 1 use, reach 100 m | game notes: Summons a Merwyrm |
@@ -100,12 +103,12 @@ Abilities that come from skills stand in `skills_high_elves_lookup_1.md` to `ski
 | Restock! | Augment | lasts 10 s, recharge 60 s, 4 uses, reach 100 m, max 1 ally unit | allies: ammunition +30%. game notes: Replenishes ammunition |
 | Ring of Corin | Direct Damage | lasts 22 s, recharge 90 s, 2 uses, reach 200 m, max 1 enemy unit | enemies: 67 damage every 1 s to up to 1 models, ability recharge +30 s. game notes: Strong vs characters, Strong vs a single combatant, Weak vs multiple combatants |
 | Ritual of the Beast | Summon Unit | lasts 1 s, recharge 300 s, 1 use, reach 50 m, max 1 ally unit | game notes: Summons an Elemental Incarnate of Beasts, Summoned units degrade over time |
-| Sacred Incense | Ward Save (Area) | passive, radius 35 m | self, allies: Missile Resistance +10% |
-| Scarecrow Banner | Hex (Area) | passive, radius 55 m | only on: Flying unit. enemies: Leadership -8 |
-| Sceptre of Stability | Ward Save | lasts 22 s, recharge 60 s, reach 100 m, max 1 ally unit | self, allies: Spell Resistance +40% |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Sacred Incense | Ward Save (Area) | passive, radius 35 m | self, allies: Missile Resistance +10% |
+| Scarecrow Banner | Hex (Area) | passive, radius 55 m | only on: Flying unit. enemies: Leadership -8 |
+| Sceptre of Stability | Ward Save | lasts 22 s, recharge 60 s, reach 100 m, max 1 ally unit | self, allies: Spell Resistance +40% |
 | Scroll of Hoeth | Hex of the Winds | passive, lasts 32 s, recharge 90 s, reach 150 m, max 1 enemy unit | only on: Casting and Is a spellcaster and Unit is a Lord or Hero. enemies: Winds of Magic recharge -0.4, ability recharge +30 s |
 | Scroll of Leeching | Hex of the Winds | lasts 44 s, recharge 60 s, 1 use, reach 100 m, max 1 enemy unit | enemies: Winds of Magic recharge -0.4 |
 | Scroll of Power | Augment | lasts 57 s, 1 use | self, allies: ability recharge -60 s |
@@ -133,12 +136,12 @@ Abilities that come from skills stand in `skills_high_elves_lookup_1.md` to `ski
 | Talisman of Loec | Augment | lasts 67 s, 1 use | self: Melee Attack +24, Base Weapon Damage x1.3 |
 | Temakador's Gauntlets | Augment | passive, reach 15 m | only while: Large enemy presence in ability range.. self: Armour +15, Bonus vs. Large +8, Damage Resistance +5% |
 | Tempest | Direct Damage (Area) | lasts 17 s, recharge 44 s, first use after 60 s, 2 uses, radius 35 m, miscast 50% | only on: Flying unit. enemies: Speed x0.4, 133 damage every 1 s to up to 1 models. game notes: Strong vs characters, Good against flying, Strong vs a single combatant |
-| The Amber Trance | Hex (Area) | lasts 25 s, recharge 60 s, 1 use, reach 100 m, max 1 enemy unit | enemies: Leadership -16. self: Leadership +16 |
-| The Bane Shield | Augment (Area) | lasts 44 s, 1 use, radius 35 m | self, allies: Armour +30, Missile Block Chance +24 |
-| The Book of the Phoenix | Regeneration | passive, miscast 50% | only while: Hit Points less than 10%. self: heals 12% health every 1 s, for 1.1 s. game notes: Chance of unit gaining hit points, Chance of unit instantly dying |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| The Amber Trance | Hex (Area) | lasts 25 s, recharge 60 s, 1 use, reach 100 m, max 1 enemy unit | enemies: Leadership -16. self: Leadership +16 |
+| The Bane Shield | Augment (Area) | lasts 44 s, 1 use, radius 35 m | self, allies: Armour +30, Missile Block Chance +24 |
+| The Book of the Phoenix | Regeneration | passive, miscast 50% | only while: Hit Points less than 10%. self: heals 12% health every 1 s, for 1.1 s. game notes: Chance of unit gaining hit points, Chance of unit instantly dying |
 | The Brass Cleaver | Augment (Area) | passive, radius 35 m | self, allies: Melee Attack +8 |
 | The Chilling Aura | Hex | passive, radius 35 m | enemies: Speed x0.7 |
 | The Gem of Sunfire | Vortex | lasts 26 s, recharge 90 s, 1 use, reach 150 m | damage area: 11 + 6 armour-piercing per hit, radius 10 m, 27 s, also hurts allies. game notes: Causes major magical & fire damage, Medium, randomly-moving area of effect, Strong vs multiple units, Weak vs a single combatant |

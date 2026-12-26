@@ -29,6 +29,7 @@ RACES = {
 }
 CAMPAIGN = "wh3_main_combi"
 MAX_KB = 28
+NEUTRAL = ["wh2_pro08_neu_cha_gotrek", "wh2_pro08_neu_cha_felix", "wh3_dlc23_neu_cha_ulrika"]     # can join several races
 
 
 def num(v):
@@ -154,7 +155,11 @@ class Game:
                 return f" x[{len(free) - 1}] "
             e = re.sub(r"(?:Region|Province|Owner)\.\w+(?:\.\w+)*(?:\([^()]*(?:\([^()]*\))?[^()]*\))?(?:\s*(?:==|!=|>=|<=|>|<)\s*[\w.\"]+)?", other, e)
             e = re.sub(r"!(?!=)", " not ", e.replace("&&", " and ").replace("||", " or "))
-            got = {bool(eval(e, {"x": x})) for x in itertools.product((False, True), repeat=len(free))}
+            got = set()
+            for x in itertools.chain([(True,) * len(free)], itertools.product((False, True), repeat=len(free))):
+                got.add(bool(eval(e, {"x": x})))
+                if len(got) == 2:
+                    break
             result[f] = got.pop() if len(got) == 1 else "open"
         yes = [f for f in factions if result[f] is not False]
         if not yes:
@@ -363,6 +368,37 @@ class Units:
         return [num(m["num_men"]), num(self.health(u)), self.arm.get(l["armour"], "0"), num(self.shield.get(l["shield"], 0)) + "%", num(l["morale"]),
                 self.speed(u), num(l["melee_attack"]), num(l["melee_defence"]), num(l["charge_bonus"]), dmg, ", ".join(plus) or "-", ", ".join(res) or "-"]
 
+    def crew_guns(self, land_unit):
+        """[(missile weapon, number of crew places)] of a unit whose crew has weapons of its own."""
+        if not hasattr(self, "_crew"):
+            T = self.g.T
+            gun = {r["key"]: r["primary_missile_weapon"] for r in T("battle_entity_stats") if r["primary_missile_weapon"]}
+            man = {r["key"]: gun.get(r["battle_entity_stats"]) for r in T("battle_personalities")}
+            self._crew = collections.defaultdict(collections.Counter)
+            for r in T("land_units_to_battle_personalities_junctions"):
+                if man.get(r["battle_personality"]):
+                    self._crew[r["land_unit"]][man[r["battle_personality"]]] += 1
+        return sorted(self._crew.get(land_unit, {}).items())
+
+    def gun_name(self, w):
+        return re.sub(r"^wh\d?_[a-z0-9]+_[a-z]+_(thunderbarge_)?", "", w).replace("_grungni", "").replace("_", " ")
+
+    def switch_ammo(self, u):
+        """[(missile weapon, text of the effect that unlocks it)]"""
+        if not hasattr(self, "_switch"):
+            T = self.g.T
+            eff = collections.defaultdict(list)
+            for r in T("effect_bonus_value_missile_weapon_junctions"):
+                eff[r["missile_weapon_junction"]].append(r["effect"])
+            self._switch = collections.defaultdict(list)
+            for r in T("unit_missile_weapon_junctions"):
+                for e in eff.get(r["id"], []):
+                    t = self.g.w.effect_line(e, "", [1.0]) or ""
+                    q = re.search(r'"([^"]+)"', t)
+                    if q:
+                        self._switch[r["unit"]].append((r["missile_weapon"], q[1]))
+        return sorted(set(self._switch.get(u, [])), key=lambda x: (x[1], x[0]))
+
     def missile_rows(self, u):
         """One row per weapon and ammunition: [weapon, range, damage, explosion, strength per 10 s, reload, ammo, notes]"""
         l, out = self.land[self.main[u]["land_unit"]], []
@@ -372,6 +408,15 @@ class Units:
         en = self.eng.get(l["engine"])
         if en and en["missile_weapon"]:
             weapons.append(en["missile_weapon"])
+        label = {}
+        for w, n in self.crew_guns(self.main[u]["land_unit"]):      # guns of the crew, for example on a Thunderbarge
+            if w not in weapons:
+                weapons.append(w)
+                label[w] = f"{n} x {self.gun_name(w)}"
+        for w, t in self.switch_ammo(u):                            # ammunition from a skill, a mission or a rune
+            if w not in weapons:
+                weapons.append(w)
+                label[w] = f"with {t}"
         for w in dict.fromkeys(weapons):
             mw = self.missile.get(w)
             if not mw:
@@ -392,6 +437,10 @@ class Units:
                 if self.f(s, "minimum_range"):
                     notes.append(f"minimum range {num(s['minimum_range'])} m")
                 nm = self.g.get("projectile_shot_type_displays", "projectile_shot_type_displays_onscreen_name_" + s["projectile_shot_type_display"]).replace("placeholder", "")
+                if w in label:
+                    if label[w].startswith("with ") and i == 0 and len(set(self.more[w])) > 1:
+                        continue                            # the normal shot, already in its own row
+                    nm = label[w]
                 out.append([nm or ("second ammunition" if i else "standard"), num(s["effective_range"]),
                             f"{num(s['damage'])} + {num(s['ap_damage'])}",
                             f"{num(b['detonation_damage'])} + {num(b['detonation_damage_ap'])}, radius {num(b['detonation_radius'])} m" if b else "-",
@@ -601,6 +650,11 @@ class Files(Campaign):
         for r in g.T("units_custom_battle_mounts"):
             cbm[r["base_unit"]].append((r["mounted_unit"], r["icon_name"]))
         us = [u for u in U.all if U.kind(u) in ("lord", "hero")]
+        self.character_file(f"characters_{self.race}", f"{self.title}: lords and heroes, numbers and mounts", us, cbm)
+        self.character_file("characters_gotrek_felix_ulrika", "Gotrek, Felix and Ulrika Magdova: numbers and mounts", [u for u in NEUTRAL if u in U.main], cbm)
+
+    def character_file(self, stem, title, us, cbm):
+        g, U = self.g, self.u
         child = {m for v in cbm.values() for m, _ in v}
         stat = ["Mount", "Health", "Armour", "Block", "Leadership", "Speed", "Melee attack", "Melee defence", "Charge", "Weapon damage", "Bonus vs", "Resistance"]
         shot = ["Mount", "Range", "Damage", "Explosion", "Strength per 10 s", "Reload s", "Ammo", "Notes"]
@@ -614,14 +668,14 @@ class Files(Campaign):
                  + "Attributes: " + (", ".join(U.attributes(u)) or "none") + ". Abilities without any skill: "
                  + (", ".join(a for a in U.abilities(u) if a != "Wounds") or "none") + ".", ""]
             b += table(stat, [[n + self.mark("units", x)] + U.stat_row(x)[1:] for x, n in fam])
-            ms = [[n] + r[1:] for x, n in fam for r in U.missile_rows(x)]
+            ms = [[n + (", " + r[0] if r[0].startswith("with ") else "")] + r[1:] for x, n in fam for r in U.missile_rows(x)]
             if ms:
                 b += [""] + table(shot, ms)
             ex = [f"{n}: {', '.join(sorted(set(U.attributes(x)) ^ set(U.attributes(u))))}" for x, n in fam[1:] if set(U.attributes(x)) != set(U.attributes(u))]
             if ex:
                 b += ["", "Attributes that differ on a mount: " + "; ".join(ex) + "."]
             blocks.append(b + [""])
-        self.add(f"characters_{self.race}", f"{self.title}: lords and heroes, numbers and mounts", self.meta,
+        self.add(stem, title, self.meta,
                  ["Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing.",
                   self.second("units", "character"), "The same lord can stand here twice when the game has several variants."], blocks)
 

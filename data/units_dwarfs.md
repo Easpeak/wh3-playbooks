@@ -129,14 +129,23 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|
 | Bolt Throwers | standard | 340 | 20 + 90 | - | 61 | 18 | 22 | +50 vs large, minimum range 8 m |
+| Bolt Throwers | with Rune of Burning | 340 | 20 + 90 | 4 + 10, radius 3 m | 69 | 18 | 22 | +50 vs large, flaming, minimum range 8 m |
 | Grudge Throwers | standard | 440 | 30 + 140 | 50 + 70, radius 4 m | 145 | 20 | 22 | minimum range 40 m |
+| Grudge Throwers | with Flakkson's Rune of Seeking | 440 | 30 + 140 | 50 + 70, radius 4 m | 145 | 20 | 22 | +30 vs large, minimum range 40 m |
 | Cannons | Cannonball | 440 | 84 + 336 | - | 191 | 22 | 22 | minimum range 10 m |
+| Cannons | with Explosive | 440 | 84 + 336 | 90 + 30, radius 5 m | 245 | 22 | 22 | minimum range 10 m |
+| Cannons | with Grapeshot | 440 | 84 + 336 | - | 191 | 22 | 22 | minimum range 10 m |
+| Cannons | with Grapeshot | 200 | 18 + 80 | - | 223 | 22 | 22 | 5 projectiles per volley |
 | Gyrocopters | standard | 100 | 8 + 18 | 2 + 4, radius 3 m | 40 | 8 | 25 | - |
 | Gyrocopters (Brimstone Guns) | standard | 60 | 14 + 4 | 10 + 2, radius 3 m | 133 | 9 | 60 | flaming, 4 projectiles per volley |
 | Goblin Hewers | standard | 80 | 6 + 26 | - | - | 0 | 152 | +10 vs large, 38 projectiles per volley |
 | Organ Guns | standard | 300 | 22 + 68 | - | 300 | 12 | 96 | 4 projectiles per volley |
 | Flame Cannons | Single-Shot Projectile | 280 | 45 + 25 | 12 + 5, radius 5 m | 522 | 10 | 150 | flaming, 6 projectiles per volley, minimum range 7 m |
 | Gyrobombers | standard | 130 | 4 + 16 | 14 + 4, radius 3 m | 507 | 6 | 240 | 8 projectiles per volley |
+| Thunderbarge | 2 x cannon | 100 | 64 + 286 | - | 318 | 11 | 40 | minimum range 10 m |
+| Thunderbarge | 2 x cinderblast bomb | 100 | 1 + 0 | 60 + 15, radius 4 m | 190 | 4 | 40 | minimum range 5 m |
+| Thunderbarge | 12 x grudge raker | 100 | 8 + 24 | - | 274 | 7 | 50 | 6 projectiles per volley, minimum range 5 m |
+| Thunderbarge | with Flaming | 100 | 32 + 143 | 5 + 2, radius 5 m | 827 | 11 | 40 | flaming, 5 projectiles per volley, minimum range 10 m |
 
 ### Attributes and abilities
 

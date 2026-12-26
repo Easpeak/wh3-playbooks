@@ -10,9 +10,9 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `skills_dwarfs_lords.md` | Skill trees of the lords | 23 KB |
 | `skills_dwarfs_heroes.md` | Skill trees of the heroes | 11 KB |
 | `skills_dwarfs_lookup.md` | Exact unit lists and ability numbers for the skill files | 18 KB |
-| `units_dwarfs_special.md` | Regiments of Renown, reward units, summoned units | 11 KB |
-| `units_dwarfs.md` | Every recruitable unit: price, building, numbers, shots, attributes, abilities | 13 KB |
-| `characters_dwarfs.md` | Lords and heroes: numbers on foot and on every mount | 10 KB |
+| `units_dwarfs_special.md` | Regiments of Renown, reward units, summoned units | 12 KB |
+| `units_dwarfs.md` | Every recruitable unit: price, building, numbers, shots, attributes, abilities | 14 KB |
+| `characters_dwarfs.md` | Lords and heroes: numbers on foot and on every mount | 11 KB |
 | `buildings_dwarfs_core.md` | Military, support and economy buildings | 10 KB |
 | `buildings_dwarfs_settlement.md` | Settlements, garrisons, ports, trade goods | 18 KB |
 | `buildings_dwarfs_landmarks_1.md` to `buildings_dwarfs_landmarks_2.md` | Landmarks and special settlements | 42 KB |
@@ -22,9 +22,9 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `technologies_dwarfs.md` | Every technology: price, what it needs, effects | 12 KB |
 | `items_dwarfs_1.md` to `items_dwarfs_2.md` | Quest items with rank, forge or rare items, followers, banners | 27 KB |
 | `factions_dwarfs.md` | Start position, lord effect, victory conditions with rewards, climates | 9 KB |
-| `mechanics_dwarfs.md` | Faction mechanics with their numbers, legendary heroes | 19 KB |
+| `mechanics_dwarfs.md` | Faction mechanics with their numbers, legendary heroes | 22 KB |
 | `lookup_dwarfs_groups.md` | Unit lists that the skill files do not use | 5 KB |
-| `lookup_dwarfs_abilities.md` | Abilities of units, items and buildings | 18 KB |
+| `lookup_dwarfs_abilities.md` | Abilities of units, items and buildings | 19 KB |
 
 ## High Elves
 
@@ -48,16 +48,17 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `factions_high_elves.md` | Start position, lord effect, victory conditions with rewards, climates | 4 KB |
 | `mechanics_high_elves.md` | Faction mechanics with their numbers, legendary heroes | 18 KB |
 | `lookup_high_elves_groups.md` | Unit lists that the skill files do not use | 9 KB |
-| `lookup_high_elves_abilities.md` | Abilities of units, items and buildings | 24 KB |
+| `lookup_high_elves_abilities.md` | Abilities of units, items and buildings | 25 KB |
 
 ## All races
 
 | File | Contents | Size |
 |---|---|---|
 | `skills_gotrek_felix_ulrika.md` | Skills of Gotrek (lord and hero), Felix and Ulrika | 24 KB |
+| `characters_gotrek_felix_ulrika.md` | Gotrek, Felix and Ulrika: numbers on foot and mounted | 3 KB |
 | `items_common.md` | Items every race can find | 7 KB |
 | `map_settlements_1.md` to `map_settlements_2.md` | Every settlement on turn 1: province, climate, owner | 38 KB |
-| `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord | 15 KB |
+| `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1 | 20 KB |
 | `campaign_rules.md` | Difficulty effects and supply lines | 9 KB |
 
 ## Rules for an AI that uses these files

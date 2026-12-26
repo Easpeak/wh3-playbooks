@@ -382,6 +382,21 @@ class Campaign:
         g = self.g
         return sorted(g.region(r["region"]) for r in g.T("regions_to_region_groups_junctions") if r["region_group"] == key)
 
+    def confederation(self):
+        """The Legendary Lords tab of the Great Book of Grudges."""
+        g, T = self.g, self.g.T
+        c = self.lua("wh3_campaign_grudges.lua", "book_of_grudges")
+        rit = {r["key"]: r for r in T("rituals")}
+        rs = {f: rit[x["ritual"]] for f, x in c["faction_confederation_data"].items()}
+        price = {g.cost(r["required_resources"] or r["expended_resources"]) for r in rs.values()}
+        pause = {r["global_cooldown_time"] for r in rs.values()}
+        assert len(price) == len(pause) == 1
+        return ["## Confederating Dwarf legendary lords", "",
+                f"- Book of Grudges, tab Legendary Lords. Price per lord: {price.pop()}, plus {num(c['percent_scale_cost_per_settlement'])}% of that for each settlement his faction owns at the time. {pause.pop()} turns pause between two of them.",
+                "- Factions: " + ", ".join(sorted(g.faction(f) for f in rs)) + ". The lord you play is not on the list.",
+                f"- The book opens once the faction has {num(c['grudges_required_to_unlock'])} settled grudges.",
+                "- This is separate from the Age of Reckoning, which has its own rewards.", ""]
+
     def dwarf_mechanics(self):
         g, blocks = self.g, []
         c = self.lua("wh3_dlc25_grudge_cycles.lua", "grudge_cycle")
@@ -453,8 +468,10 @@ class Campaign:
                 self.items_prepare()
                 prize.append("one of these items every few turns: " + ", ".join(self.item_name(x) for x in p["ancillaries"]))
             rows.append([g.get("missions", "missions_localised_title_" + mk) or mk, "; ".join(goal), "; ".join(x for x in prize if x)])
+        blocks.append(self.confederation())
         blocks.append(["## Legendary Grudges", "", "Every faction with the Dwarf culture counts as Dwarfs for the settlements.", ""] + table(["Grudge", "Goal", "Reward"], rows) + [""])
         blocks += self.deeps()
+        blocks.append(self.stances())
         blocks += self.adventures()
         return blocks
 
@@ -472,10 +489,13 @@ class Campaign:
         tot = sum(w for _, w in weights)
         val = lambda n: re.search(rf"local {n} = (-?\d+)", src).group(1)
         res = g.get("pooled_resources", "pooled_resources_display_name_dwf_underdeeps")
+        deep_slots = collections.Counter(r["slot_set"].replace("wh3_main_slot_set_underdeep_dwarf_", "") for r in g.T("slot_set_items"))
         techs = [g.get("technologies", "technologies_onscreen_name_" + t) for t in dict.fromkeys(re.findall(r'has_technology\("(\w+)"\)', src[:src.index("UnderdeepBuildingCompleted")]))]
         b = ["## The Deeps", "",
              f"- Every Great Gate costs 1 of the {res}. On turn 1: " + ", ".join(f"{g.faction(f)} {n}" for f, n in start.items()) + f", other Dwarf factions {other}. The second and the third level of the Entrance Halls give 1 back each.",
              f"- {g.building('wh3_main_underdeep_dwf_economy_drinking_2')} stays locked until the technologies {', '.join(techs)} are researched.",
+             "- Building slots, the Entrance Halls included: " + ", ".join(f"{n} {deep_slots[k]}" for n, k in (("province capital", "major"), ("minor settlement", "minor"), ("Karak Eight Peaks", "karak_eight_peaks"),
+                                                                                                             ("Skavenblight", "skavenblight"), ("Zharr-Naggrund", "zharr_naggrund"))) + ".",
              "- Slots counted from the Entrance Halls as 0. In a province capital slots 1, 2, 4 and 5 start with Blocked Tunnels and slot 3 rolls for a special find. In a minor settlement 1 and 3 are blocked and 2 rolls. "
              "In a mountain climate the second level of the Entrance Halls clears slots 1 and 4 (capital) or 3 (minor), the third level clears all. "
              + g.get("technologies", "technologies_onscreen_name_wh_main_tech_dwf_civ_6_2") + " removes and prevents Blocked Tunnels everywhere.",
@@ -487,10 +507,45 @@ class Campaign:
              "- If the gate or the Entrance Halls are gone at the start of a turn, the whole Deeps of that settlement is removed.", ""]
         return [b]
 
+    def adventure_start(self, a):
+        """How an adventure begins: price, pause, units. Table rituals, the first turn from the script."""
+        g, T = self.g, self.g.T
+        rit = {r["key"]: r for r in T("rituals")}
+        units = collections.defaultdict(list)
+        for r in T("campaign_payload_unit_components"):
+            units[r["payload"]].append((r["unit"], r["amount"]))
+        opened = re.search(r"malakai_faction and cm:turn_number\(\) == (\d+)", open(f"{g.dump}/script/campaign/wh3_dlc25_malakai_battles.lua", encoding="utf-8").read())[1]
+        rows, pause = [], set()
+        for name in a["mission_set_list"]:
+            r = rit[a["mission_data"][name]["activate_ritual"]]
+            pause.add(r["global_cooldown_time"])
+            m = a["mission_data"][name]["missions_required_to_unlock_battle_mission"][0]
+            rows.append([g.get("missions", "missions_localised_title_" + m) or name, g.cost(r["required_resources"] or r["expended_resources"]),
+                         ", ".join(f"{n} {self.u.name(u)}" for u, n in units[r["completion_payload"]])])
+        return ["### How an adventure starts", "",
+                f"- The panel opens on turn {opened}. After one adventure is started, the next can be started {' or '.join(sorted(pause))} turns later. Several can run at the same time.",
+                "- Starting one costs gold and puts the units below into the Hire Mercenaries panel. They cost nothing to hire. Their upkeep is in `units_dwarfs_special.md`.",
+                "- The script never cancels a mission when the final battle of its adventure is won.",
+                "- Some adventures are locked until a number of final battles is won. That number is not in the tables. The panel shows it in red on a locked adventure.", ""] \
+            + table(["Adventure", "Price", "Units for hire"], rows) + [""]
+
+    def stances(self):
+        """Stances that only Malakai's army has."""
+        g, T = self.g, self.g.T
+        seen, b = set(), ["## Airship stances", "", "Only the army of Malakai Makaisson.", ""]
+        rows = []
+        for r in T("campaign_stance_effects_junctions"):
+            k = next((v for v in r.values() if v and v.startswith("wh3_dlc25_bundle_stance") and v.endswith("_malakai")), None)
+            if k and k not in seen:
+                seen.add(k)
+                n, e = self.bundle(k)
+                rows.append([n.replace("Stance: ", ""), g.get("effect_bundles", "effect_bundles_localised_description_" + k), e])
+        return b + table(["Stance", "Text of the game", "Effects"], rows) + ["", "Whether an enemy can intercept Airship Traversal is not in the tables.", ""]
+
     def adventures(self):
         g = self.g
         a = self.lua("wh3_dlc25_malakai_battles.lua", "malakai_battles")
-        blocks = [["## Malakai's Adventures", "", "Only the faction of Malakai Makaisson. The final battle opens when the given number of missions of the adventure is done.", ""]]
+        blocks = [["## Malakai's Adventures", "", "Only the faction of Malakai Makaisson. The final battle opens when the given number of missions of the adventure is done.", ""] + self.adventure_start(a)]
         for name in a["mission_set_list"]:
             m = a["mission_data"][name]
             keys = m["missions_required_to_unlock_battle_mission"]
@@ -693,6 +748,22 @@ class Campaign:
         code = {"emp": "Empire", "dwf": "Dwarfs", "wef": "Wood Elves", "grn": "Greenskins", "vmp": "Vampire Counts", "chs": "Warriors of Chaos", "bst": "Beastmen", "brt": "Bretonnia", "nor": "Norsca", "hef": "High Elves",
                 "def": "Dark Elves", "lzd": "Lizardmen", "skv": "Skaven", "tmb": "Tomb Kings", "cst": "Vampire Coast", "ksl": "Kislev", "cth": "Grand Cathay", "ogr": "Ogre Kingdoms", "kho": "Khorne", "nur": "Nurgle",
                 "sla": "Slaanesh", "tze": "Tzeentch", "dae": "Daemons of Chaos", "chd": "Chaos Dwarfs", "nag": "Undead Legions"}
+        self.world()
+        here = {v for r in T("start_pos_factions") if CAMPAIGN in r.values() for v in r.values()}
+        lead = collections.defaultdict(list)                 # which faction a lord leads in Immortal Empires
+        for r in T("frontend_faction_leaders"):
+            if r["faction"] in here and r["faction"] not in lead[r["agent_subtype_record"]]:
+                lead[r["agent_subtype_record"]].append(r["faction"])
+        held = collections.defaultdict(list)
+        for k, f in self.owner.items():
+            held[f].append(g.region(k))
+
+        def home(sub):
+            out = []
+            for f in lead.get(sub, []):
+                rs = sorted(held.get(f, []))
+                out.append(g.faction(f) + (": " + ", ".join(rs[:4]) + (f" and {len(rs) - 4} more" if len(rs) > 4 else "") if rs else ": no settlement in the tables"))
+            return "; ".join(out) or "not in the tables"
         for sub, tr in d.items():
             for t in (tr if isinstance(tr, list) else [tr]):
                 m = next((code[x] for x in sub.split("_") if x in code), "Other")
@@ -700,8 +771,8 @@ class Campaign:
                 if ls:
                     n = g.get("character_trait_levels", "character_trait_levels_onscreen_name_" + ls[0][1])
                     e = re.sub(r" \[U\d+\]", "", g.effects(eff[ls[0][1]]))
-                    by[m].append([g.d.char_name(sub) or sub, n + self.mark("traits", ls[0][1]), e or "-"])
-        blocks = [[f"## {m}", ""] + table(["Beaten lord", "Trait", "Effects"], sorted(rs)) + [""] for m, rs in sorted(by.items())]
+                    by[m].append([g.d.char_name(sub) or sub, home(sub), n + self.mark("traits", ls[0][1]), e or "-"])
+        blocks = [[f"## {m}", ""] + table(["Beaten lord", "Faction and settlements on turn 1", "Trait", "Effects"], sorted(rs)) + [""] for m, rs in sorted(by.items())]
         self.add("traits_defeated_lords", "Traits a lord gains by beating a legendary lord", self.meta,
                  ["Which lord gives which trait: script `wh2_campaign_traits.lua`, one source. Effects of the first level.", self.second("traits", "trait").split(" Health and")[0]], blocks)
 

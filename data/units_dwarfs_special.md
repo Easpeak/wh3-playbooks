@@ -55,7 +55,12 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | The Grimdelvers (Thunderers) | standard | 90 | 4 + 11 | - | 46 | 9.8 | 22 | 3 projectiles per volley |
 | The Skolder Guard (Irondrakes) | standard | 100 | 5 + 10 | 12 + 28, radius 3 m | 84 | 6.6 | 25 | minimum range 5 m |
 | Gob-Lobbers (Grudge Throwers) | standard | 440 | 30 + 140 | 50 + 70, radius 4 m | 177 | 16.4 | 22 | minimum range 40 m |
+| Gob-Lobbers (Grudge Throwers) | with Flakkson's Rune of Seeking | 440 | 30 + 140 | 50 + 70, radius 4 m | 177 | 16.4 | 22 | +30 vs large, minimum range 40 m |
 | Skyhammer Squadron (Gyrobombers) | standard | 130 | 4 + 16 | 14 + 4, radius 3 m | 618 | 4.9 | 240 | 8 projectiles per volley |
+| The Spirit of Grungni | 2 x cannon | 100 | 64 + 286 | - | 318 | 11 | 40 | minimum range 10 m |
+| The Spirit of Grungni | 2 x cinderblast bomb | 100 | 1 + 0 | 60 + 15, radius 4 m | 190 | 4 | 40 | minimum range 5 m |
+| The Spirit of Grungni | 12 x grudge raker | 100 | 8 + 24 | - | 480 | 4 | 50 | 6 projectiles per volley, minimum range 5 m |
+| The Spirit of Grungni | with Flaming | 100 | 32 + 143 | 5 + 2, radius 5 m | 827 | 11 | 40 | flaming, 5 projectiles per volley, minimum range 10 m |
 
 ### Attributes and abilities
 
@@ -136,7 +141,7 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | Organ Guns (Malakai's Adventures) | 0 | 250 |
 | Thunderbarge (Malakai's Adventures) | 0 | 0 |
 
-Base numbers, attributes and abilities are the same as those of the normal unit: Cannons, Flame Cannons, Goblin Hewers, Gyrobombers, Gyrocopters (Brimstone Guns), Gyrocopters, Organ Guns, Thunderbarge. The differences come from effects that name one of the two versions.
+Base numbers, attributes and abilities are the same as those of the normal unit: Cannons (differs: shots, attributes or abilities), Flame Cannons, Goblin Hewers, Gyrobombers, Gyrocopters (Brimstone Guns), Gyrocopters, Organ Guns, Thunderbarge. The differences come from effects that name one of the two versions.
 
 ## Other units in the tables
 

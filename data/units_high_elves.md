@@ -152,6 +152,7 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 |---|---|---|---|---|---|---|---|---|
 | Ellyrian Reaver Archers | standard | 140 | 16 + 3 | - | 17 | 11 | 18 | - |
 | Tiranoc Chariots | standard | 165 | 18 + 11 | - | 124 | 7 | 150 | magical, 3 projectiles per volley |
+| Tiranoc Chariots | 2 x skycutter bow | 140 | 18 + 11 | - | 109 | 8 | 150 | magical, 3 projectiles per volley |
 | Lothern Skycutters | standard | 140 | 18 + 11 | - | 109 | 8 | 75 | magical, 3 projectiles per volley |
 | Lothern Skycutters (Bolt Throwers) | Single-Shot Round | 250 | 20 + 90 | - | 122 | 9 | 16 | +30 vs large, minimum range 8 m |
 | Lothern Skycutters (Bolt Throwers) | Multi-Shot Round | 250 | 2 + 6 | - | 142 | 9 | 16 | +11 vs infantry, 16 projectiles per volley, minimum range 8 m |
