@@ -16,16 +16,31 @@ You can only read this repo. Your answer is one brief in the template below. The
 
 1. This file.
 2. `data/README.md`: which data files exist and for which patch.
-3. The data files of the lord's race. For skills: `_shared`, then `_lords` or `_heroes`, then `_lookup`.
+3. The data files of the lord's race and the files for all races. The table below says which file answers which section of your brief. Some files are split: read `_1`, `_2` and `_3`.
 4. `reviews/<lord>.md`: every place where the old playbook and the data disagree.
 5. `<lord>_playbook.html`: your old playbook. Read the text and the data blocks. Ignore the styling and the drawing code.
 
 If a file is missing or you cannot open it, say so and stop. Do not continue from memory.
 
+`<race>` is `dwarfs` or `high_elves`:
+
+| Section of the brief | Files in `data/` |
+|---|---|
+| 1. Overview | `factions_<race>` for the start, the lord effect and the victory conditions, `mechanics_<race>`, `campaign_rules` for difficulty and supply lines |
+| 3. Skill build | `skills_<race>_shared`, then `_lords`, then `_lookup` for the unit lists |
+| 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>` |
+| 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika` |
+| 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |
+| 8. Empire | `map_settlements`, `factions_<race>` for climates, `buildings_<race>_core`, `_settlement`, `_landmarks`, `_foreign`, `technologies_<race>`, `traits_defeated_lords` |
+
+Only for one lord: `buildings_dwarfs_airship` (Malakai), `buildings_high_elves_dragonship` and `buildings_high_elves_colonies` (Sea Lord Aislinn). For all Dwarfs: `buildings_dwarfs_deeps` (The Deeps).
+
+A unit list such as [U12] stands in `skills_<race>_lookup` or, for higher numbers, in `lookup_<race>_groups`. A bonus counts only for the units on its list, even if its text sounds wider.
+
 ## Rules for facts
 
 1. Use only names and numbers that are in `data/`. Your own memory, wikis and other patches are not sources.
-2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate.
+2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate. Never in the data: starting armies, travel time on the map, what the AI does, auto-resolve results. For a starting army, ask the user for a screenshot of turn 1.
 3. Vanilla only. No mods, no Warhammer II rules.
 4. If the data and the old playbook differ, the data wins. If you think the data is wrong, say why under "Questions for the user" and still use the data.
 5. A row marked `[T]` has one source. A row marked `[CHECK]` has two sources that disagree. Mention it if your build depends on it.
@@ -43,6 +58,14 @@ Write every skill with its exact in-game name, its line, the points spent and th
 - If the data shows a letter such as `[a]` after a name, keep it. It separates skills that share one name.
 
 The same goes for units, buildings, items, technologies, settlements and abilities: exact names, no nicknames, no two names joined with a slash.
+
+## Theme
+
+Every playbook has a theme from the lord's own lore. The user finds this immersive. Belegar's Eight Peaks theme and Malakai's airship and engineering theme stay. For another lord, propose one.
+
+- The theme lives in the title, the headings, the badge names and short flavour lines.
+- It never replaces an exact name. A badge may be called "The Banner over the Peaks", its goal must still say "Karak Eight Peaks".
+- Do not present flavour lines as facts or as quotes from the game.
 
 ## Check before you send
 
@@ -71,6 +94,8 @@ Difficulty: Hard campaign, Hard battle
 Files read: <list>
 
 ## 1. Overview
+
+Theme from the lore, and how it fits this lord:
 
 How the faction wins, and why:
 
