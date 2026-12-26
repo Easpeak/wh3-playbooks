@@ -30,6 +30,10 @@ If a file is missing or you cannot open it, say so and stop. Do not continue fro
 4. If the data and the old playbook differ, the data wins. If you think the data is wrong, say why under "Questions for the user" and still use the data.
 5. A row marked `[T]` has one source. A row marked `[CHECK]` has two sources that disagree. Mention it if your build depends on it.
 
+## Turn numbers
+
+No data can confirm when something happens in a campaign. Turn windows in the timeline are your estimate. Everywhere else, write a condition instead of a turn.
+
 ## Naming rule
 
 Write every skill with its exact in-game name, its line, the points spent and the rank.
@@ -74,6 +78,16 @@ Memory refresh after a break (5 to 8 lines):
 
 Never do this:
 - <what>, because <why>
+
+Timeline for the first tab. Usual windows, not deadlines:
+
+| Track (opening, threats, faction mechanic, research, army) | Usual turns | What happens |
+|---|---|---|
+
+Achievements for the first tab. About 16 in three stages, in the order you want them done. The player ticks one once it has happened in the game, so each must be something you can see happen:
+
+| Stage | Badge name | Goal | Why it matters | What you gain |
+|---|---|---|---|---|
 
 ## 2. Changes from the old playbook
 
@@ -136,8 +150,6 @@ Garrison or defence army, and why:
 |---|---|---|
 
 Faction mechanics, what to do with each, and why:
-
-Order of goals, each with its condition and the reason:
 
 ## 9. Story and milestones
 

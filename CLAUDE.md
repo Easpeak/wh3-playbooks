@@ -46,7 +46,10 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - First tab: a condensed overview. How to play the faction, a memory refresh after a break, what never to do.
 - Always show cause and effect: the why behind each action and choice.
 - Strong core structure, not turn-by-turn orders. Events are too random to script.
-- Keep the timeline mini game, the overview and the achievements. The pages do not use these names, so ask the user which parts are meant before phase 3.
+- Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
+  - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
+  - Achievements: about 16 named badges in three stages. The player ticks a badge once the thing has happened in the game. A short message then says what was gained, and the page shows the next goal. Progress is saved in the browser.
+  - Model: the user's artifact "Malakai Makaisson Tactical & Empire Playbook" of 2026-12-25. Copy its first page, not its facts: it still has the old skill names. The four pages in this repo only have a checklist of five steps.
 - Plain English, no em or en dashes.
 - Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it.
 
