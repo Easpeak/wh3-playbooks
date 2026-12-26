@@ -1,3 +1,8 @@
+> **Older plan, kept for its method (sections 3 to 6 and 9).** `CLAUDE.md` wins where the two differ:
+> - Sections 7 and 8, order of work: finish the four existing playbooks first (Malakai, Thorgrim, Belegar, Tyrion). High Elves come right after Dwarfs. No other race until the user says so.
+> - Section 8, who corrects: Gemini rewrites the playbooks. Claude lists mismatches and does not propose replacements.
+> - Section 8, Belegar: the wrong Quartermaster advice is in Tab 1 (twice) and Tab 7. Tab 8 has a wrong Wary tip.
+
 # Plan: skill reference for the WH3 playbooks
 
 Target: Total War: WARHAMMER III, Vanilla, patch 9.0.6 (8 December 2026). Repo: `https://github.com/Easpeak/wh3-playbooks`.
