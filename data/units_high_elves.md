@@ -127,11 +127,11 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 | Silver Helms (Shields) | 60 | 6240 | 100 | 30% | 72 | 84 | 34 | 32 | 64 | 23 + 9 | - | - |
 | Dragon Princes | 60 | 6840 | 120 | 35% | 85 | 84 | 36 | 32 | 80 | 31 + 13 | - | 20% physical, 25% fire |
 | Ellyrian Reaver Archers | 60 | 5520 | 40 | 0% | 64 | 92 | 30 | 22 | 24 | 21 + 7 | - | - |
-| Tiranoc Chariots | 12 | 4840 | 80 | 0% | 70 | 84 | 22 | 22 | 55 | 29 + 11 | +18 infantry | - |
-| Ithilmar Chariots | 8 | 5688 | 110 | 0% | 75 | 84 | 32 | 30 | 70 | 38 + 16 | +24 infantry | - |
-| Lothern Skycutters | 12 | 18384 | 80 | 0% | 70 | 90 flying | 30 | 26 | 60 | 36 + 18 | - | - |
-| Lion Chariots of Chrace | 8 | 6544 | 80 | 0% | 75 | 82 | 34 | 28 | 70 | 26 + 44 | +25 infantry | 30% missile |
-| Lothern Skycutters (Bolt Throwers) | 8 | 12320 | 80 | 0% | 70 | 90 flying | 30 | 26 | 60 | 36 + 18 | - | - |
+| Tiranoc Chariots | 12 | 4888 | 80 | 0% | 70 | 84 | 22 | 22 | 55 | 29 + 11 | +18 infantry | - |
+| Ithilmar Chariots | 8 | 5736 | 110 | 0% | 75 | 84 | 32 | 30 | 70 | 38 + 16 | +24 infantry | - |
+| Lothern Skycutters | 12 | 6192 | 80 | 0% | 70 | 90 flying | 30 | 26 | 60 | 36 + 18 | - | - |
+| Lion Chariots of Chrace | 8 | 6592 | 80 | 0% | 75 | 82 | 34 | 28 | 70 | 26 + 44 | +25 infantry | 30% missile |
+| Lothern Skycutters (Bolt Throwers) | 8 | 6192 | 80 | 0% | 70 | 90 flying | 30 | 26 | 60 | 36 + 18 | - | - |
 | War Lions of Chrace | 24 | 6336 | 35 | 0% | 55 | 82 | 34 | 30 | 40 | 16 + 34 | +12 infantry | 30% missile |
 | Tree Kin | 16 | 8768 | 90 | 0% | 70 | 34 | 26 | 46 | 12 | 60 + 26 magical | - | 20% physical, 15% missile, -25% fire |
 | Oceanids | 16 | 9440 | 0 | 0% | 65 | 54 | 24 | 55 | 16 | 64 + 31 | +14 infantry | 30% physical, 20% missile, 20% fire |

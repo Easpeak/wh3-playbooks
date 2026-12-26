@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. Next: the user pastes the message to Gemini and brings back the corrected sections. Update this line when the phase changes.
+**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. The units of every other race are in `data/enemies_*` since then. Next: the user gives Gemini the message and `5_enemies`, and brings back the corrected sections. Update this line when the phase changes.
 
 ## Repo
 
@@ -33,8 +33,8 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user the four files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. Do not commit the packed files. After a change, pack again and start a new chat.
-3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: enemies are not in `data/`, so look in the game tables. Write the result to `reviews/<lord>_brief.md`.
+2. Pack the lord for Gemini and send the user the five files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. Do not commit the packed files. After a change, pack again and start a new chat.
+3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, update the HTML page.
 
@@ -84,6 +84,7 @@ python3 -B tools/build_skills.py --dump ../WH3-Dump --race dwarfs --patch 9.0.6 
   --planner tools/planner_check_dwarfs.json --absent "Quartermaster,Wary,Ballistic Instructor" --out data
 python3 -B tools/build_data.py --dump ../WH3-Dump --race high_elves --patch 9.0.6 --stats tools/stats_check.json --out data
 python3 -B tools/build_data.py --dump ../WH3-Dump --race dwarfs --patch 9.0.6 --stats tools/stats_check.json --out data
+python3 -B tools/build_enemies.py --dump ../WH3-Dump --patch 9.0.6 --stats tools/stats_check.json --out data
 ```
 
 Test, once per race (`--race dwarfs --code dwf` and `--race high_elves --code hef`). Every line must say PASS, and a second build must change nothing but the date:
@@ -91,6 +92,7 @@ Test, once per race (`--race dwarfs --code dwf` and `--race high_elves --code he
 ```bash
 python3 -B tools/check_files.py --dump ../WH3-Dump --data data --race dwarfs --code dwf
 python3 -B tools/check_data.py --dump ../WH3-Dump --data data --race dwarfs --code dwf
+python3 -B tools/check_enemies.py --dump ../WH3-Dump --data data        # once, for all other races
 ```
 
 Second sources, read in a browser. The steps are at the top of each file:
@@ -98,7 +100,7 @@ Second sources, read in a browser. The steps are at the top of each file:
 | Script | Site | What it compares |
 |---|---|---|
 | `tools/planner_check.js` | totalwarhammerplanner.com, Vanilla 3 only | Skills, skill trees, abilities |
-| `tools/stats_check.js` | twwstats.com, the official patch only, no mod | Unit numbers, traits for beaten lords, difficulty effects |
+| `tools/stats_check.js` | twwstats.com, the official patch only, no mod | Unit numbers of all races, traits for beaten lords, difficulty effects |
 
 Both sites read the same game files. They catch mistakes of our scripts, not mistakes of the game's own tables. Buildings, technologies, items, victory conditions and mechanics have no second source, so they are marked `[T]`.
 

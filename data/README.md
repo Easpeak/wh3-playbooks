@@ -61,6 +61,36 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1 | 20 KB |
 | `campaign_rules.md` | Difficulty effects and supply lines | 9 KB |
 
+## Every other race, as an opponent
+
+Numbers, resistances, shots, attributes and ability names of all units, lords and heroes. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.
+
+| File | Race | Size |
+|---|---|---|
+| `enemies_beastmen.md` | Beastmen | 17 KB |
+| `enemies_bretonnia.md` | Bretonnia | 14 KB |
+| `enemies_cathay.md` | Grand Cathay | 17 KB |
+| `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 22 KB |
+| `enemies_daemons_of_chaos.md` | Daemons of Chaos | 6 KB |
+| `enemies_dark_elves.md` | Dark Elves | 23 KB |
+| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 33 KB |
+| `enemies_greenskins.md` | Greenskins | 25 KB |
+| `enemies_khorne.md` | Khorne | 16 KB |
+| `enemies_kislev.md` | Kislev | 17 KB |
+| `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 35 KB |
+| `enemies_norsca.md` | Norsca | 19 KB |
+| `enemies_nurgle.md` | Nurgle | 21 KB |
+| `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 12 KB |
+| `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 29 KB |
+| `enemies_slaanesh.md` | Slaanesh | 18 KB |
+| `enemies_tomb_kings.md` | Tomb Kings | 22 KB |
+| `enemies_tzeentch.md` | Tzeentch | 15 KB |
+| `enemies_undead_legions.md` | Undead Legions | 12 KB |
+| `enemies_vampire_coast.md` | Vampire Coast | 19 KB |
+| `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 30 KB |
+| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 48 KB |
+| `enemies_wood_elves.md` | Wood Elves | 21 KB |
+
 ## Rules for an AI that uses these files
 
 1. For the skills of one character, read the race's `_shared` files, then `_lords` or `_heroes`, then `_lookup` for unit lists and ability numbers.
@@ -69,6 +99,6 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 4. `[T]` = one source, the game tables. No mark = a second source shows the same. `[CHECK]` = two sources disagree: mention that to the user.
 5. Unit lists such as [U4] are exact. A bonus counts only for the units on the list, whatever the name in the text suggests.
 6. All numbers are base values. Skills, technologies, items, difficulty and rank change them.
-7. Not in these files: starting armies, travel times, what the AI does, auto-resolve results. Do not state them as facts.
+7. Not in these files: skills, buildings and technologies of races without a playbook, starting armies, travel times, what the AI does, auto-resolve results. Do not state them as facts.
 
 Raw link once a file is on the main branch: `https://raw.githubusercontent.com/Easpeak/wh3-playbooks/main/data/<file>`
