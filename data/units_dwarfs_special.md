@@ -44,7 +44,7 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | The Skolder Guard (Irondrakes) | 28 | 3584 | 125 | 0% | 95 | 26 | 27 | 35 | 6 | 17 + 3 | - | 20% physical, 35% spell, 40% fire |
 | Gob-Lobbers (Grudge Throwers) | 32 | 4576 | 40 | 0% | 74 | 28 | 22 | 27 | 2 | 21 + 7 | - | 35% spell |
 | Skyhammer Squadron (Gyrobombers) | 4 | 4248 | 100 | 0% | 76 | 90 flying | 50 | 6 | 30 | 68 + 20 | - | 35% spell |
-| The Spirit of Grungni | 29 | 358324 | 80 | 0% | 100 | 30 flying | 20 | 4 | 15 | 150 + 350 | - | 15% missile, 35% spell |
+| The Spirit of Grungni | 29 | 12580 | 80 | 0% | 100 | 30 flying | 20 | 4 | 15 | 150 + 350 | - | 15% missile, 35% spell |
 
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|

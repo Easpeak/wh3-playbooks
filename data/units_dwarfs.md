@@ -124,7 +124,7 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 | Organ Guns | 32 | 4476 | 40 | 0% | 64 | 28 | 16 | 20 | 2 | 21 + 7 | - | 35% spell |
 | Flame Cannons | 32 | 4476 | 40 | 0% | 64 | 28 | 16 | 20 | 2 | 21 + 7 | - | 35% spell |
 | Gyrobombers | 4 | 4248 | 100 | 0% | 64 | 90 flying | 40 | 4 | 30 | 68 + 20 | - | 35% spell |
-| Thunderbarge | 29 | 328744 | 80 | 0% | 100 | 30 flying | 20 | 4 | 15 | 150 + 350 | - | 15% missile, 35% spell |
+| Thunderbarge | 29 | 11560 | 80 | 0% | 100 | 30 flying | 20 | 4 | 15 | 150 + 350 | - | 15% missile, 35% spell |
 
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|

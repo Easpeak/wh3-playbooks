@@ -36,7 +36,8 @@ def unit_parts(U, u):
             "resist": j(l, "damage_mod_physical", "damage_mod_missile", "damage_mod_magic", "damage_mod_flame", "damage_mod_all"),
             "entities": ",".join([ent(U.ent.get(l["man_entity"])), ent(mount), ent(U.ent.get(en["battle_entity"]) if en else None)]),
             "missile": ",".join([n(l["primary_ammo"]), n(l["secondary_ammo"]), n(l["reload"]), shot(l["primary_missile_weapon"]), shot(en["missile_weapon"] if en else "")]),
-            "attributes": "+".join(sorted(U.attr.get(l["attribute_group"], [])))}
+            "attributes": "+".join(sorted(U.attr.get(l["attribute_group"], []))),
+            "health": str(round(U.health(u)))}
 
 
 def compare(U, raw):

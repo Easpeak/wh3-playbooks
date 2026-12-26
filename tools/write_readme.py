@@ -35,7 +35,8 @@ RACES = (("dwarfs", "Dwarfs"), ("high_elves", "High Elves"))
 
 def write(out, patch):
     files = [os.path.basename(p) for p in sorted(glob.glob(f"{out}/*.md")) if not p.endswith("README.md")]
-    left = list(files)
+    enemy = [f for f in files if f.startswith("enemies_")]
+    left = [f for f in files if f not in enemy]
 
     def lines(race):
         rows = []
@@ -62,6 +63,16 @@ def write(out, patch):
     rows = lines(None)
     if rows:
         t += ["## All races", ""] + head + rows + [""]
+    if enemy:
+        races = {}
+        for f in enemy:
+            races.setdefault(re.sub(r"(_\d+)?\.md$", "", f), []).append(f)
+        t += ["## Every other race, as an opponent", "", "Numbers, resistances, shots, attributes and ability names of all units, lords and heroes. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.", "",
+              "| File | Race | Size |", "|---|---|---|"]
+        for fs in races.values():
+            title = re.search(r"^# (.+?) as an opponent", open(f"{out}/{fs[0]}", encoding="utf-8").read(), re.M)[1]
+            t.append(f"| `{fs[0]}`" + (f" to `{fs[-1]}`" if len(fs) > 1 else "") + f" | {title} | {sum(os.path.getsize(f'{out}/{f}') for f in fs) / 1024:.0f} KB |")
+        t.append("")
     if left:
         t += ["Other files: " + ", ".join(f"`{f}`" for f in left) + ".", ""]
     t += ["## Rules for an AI that uses these files", "",
@@ -71,7 +82,7 @@ def write(out, patch):
           "4. `[T]` = one source, the game tables. No mark = a second source shows the same. `[CHECK]` = two sources disagree: mention that to the user.",
           "5. Unit lists such as [U4] are exact. A bonus counts only for the units on the list, whatever the name in the text suggests.",
           "6. All numbers are base values. Skills, technologies, items, difficulty and rank change them.",
-          "7. Not in these files: starting armies, travel times, what the AI does, auto-resolve results. Do not state them as facts.", "",
+          "7. Not in these files: skills, buildings and technologies of races without a playbook, starting armies, travel times, what the AI does, auto-resolve results. Do not state them as facts.", "",
           "Raw link once a file is on the main branch: `https://raw.githubusercontent.com/Easpeak/wh3-playbooks/main/data/<file>`", ""]
     with open(f"{out}/README.md", "w", encoding="utf-8") as fh:
         fh.write("\n".join(t))

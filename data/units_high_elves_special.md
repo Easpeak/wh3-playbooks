@@ -53,7 +53,7 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | Everqueen's Court Guards (Sisters of Avelorn) | 80 | 6720 | 40 | 0% | 92 | 36 | 45 | 48 | 7 | 22 + 10 | - | - |
 | The Fireborn (Dragon Princes) | 60 | 6840 | 120 | 35% | 95 | 84 | 45 | 41 | 80 | 13 + 31 flaming | +15 large | 20% physical, 35% fire |
 | Heralds of the Wind (Ellyrian Reavers, Bows) | 60 | 5520 | 40 | 0% | 74 | 105 | 38 | 31 | 40 | 21 + 7 | - | - |
-| Sons of Kalagan (Lothern Skycutter) | 8 | 13056 | 80 | 0% | 80 | 90 flying | 44 | 38 | 75 | 45 + 22 | +15 large | - |
+| Sons of Kalagan (Lothern Skycutter) | 8 | 6560 | 80 | 0% | 80 | 90 flying | 44 | 38 | 75 | 45 + 22 | +15 large | - |
 | Rahagra's Pride (War Lions of Chrace) | 24 | 6336 | 35 | 0% | 65 | 82 | 43 | 38 | 40 | 16 + 34 | +12 infantry | 30% missile |
 | Bruwor, Protector of Life | 1 | 8408 | 80 | 0% | 70 | 95 flying | 46 | 48 | 60 | 165 + 315 magical | +10 infantry | 20% physical, 25% missile |
 | Gordinar, Champion of the Flame | 1 | 8460 | 80 | 0% | 80 | 100 flying | 52 | 50 | 65 | 155 + 340 | - | 25% missile, 40% fire |

@@ -328,23 +328,22 @@ class Units:
         return float((row or {}).get(col) or 0)
 
     def health(self, u):
-        """Health on Ultra unit size, worked out the way twwstats.com does it."""
+        """Health on Ultra unit size. The same formula as twwstats.com, which goes by the caste of the unit, not by its category."""
         m, l = self.main[u], self.land[self.main[u]["land_unit"]]
-        e, f = self.ent[l["man_entity"]], self.f
-        men, man, plus, cat = f(m, "num_men"), f(e, "hit_points"), f(l, "bonus_hit_points"), l["category"]
+        e, f, caste = self.ent[l["man_entity"]], self.f, m["caste"]
+        men, man, plus = f(m, "num_men"), f(e, "hit_points"), f(l, "bonus_hit_points")
         en = self.eng.get(l["engine"])
         ee = self.ent.get(en["battle_entity"]) if en else None
-        mt = self.ent.get(self.mount[l["mount"]]["entity"]) if l["mount"] in self.mount else None
+        mt = f(self.ent.get(self.mount[l["mount"]]["entity"]) if l["mount"] in self.mount else None, "hit_points")
         n_eng, n_mnt = f(l, "num_engines"), f(l, "num_mounts")
-        art = self.ent.get(self.art[l["articulated_record"]]["articulated_entity"]) if l["articulated_record"] in self.art else None
-        if n_eng and ee:
-            if e["type"] == "man" and ee["type"] != "chariot" and "no_crew" not in en["engine_type"].lower() and cat in ("artillery", "war_machine"):
-                return men * (man + plus) + n_eng * (f(ee, "hit_points") + plus)
-            return men * man + n_mnt * f(mt, "hit_points") + n_eng * (f(ee, "hit_points") + plus) + n_eng * f(art, "hit_points")
-        if n_mnt and mt:
-            if cat in ("cavalry", "war_beast"):
-                return men * man + men * (f(mt, "hit_points") + plus)
-            return men * man + n_mnt * (f(mt, "hit_points") + plus)
+        art = f(self.ent.get(self.art[l["articulated_record"]]["articulated_entity"]) if l["articulated_record"] in self.art else None, "hit_points")
+        if n_eng:
+            engine = f(ee, "hit_points")
+            if caste == "warmachine" and e["type"] == "man" and ee and ee["type"] != "chariot" and "no_crew" not in en["engine_type"].lower():
+                return men * (man + plus) + n_eng * (engine + plus)
+            return men * man + n_mnt * (n_eng if caste == "chariot" else 1) * mt + n_eng * (engine + plus) + n_eng * art
+        if n_mnt:
+            return men * man + (men if caste in ("melee_cavalry", "missile_cavalry", "war_beast") else n_mnt) * (mt + plus)
         return men * (man + plus)
 
     def speed(self, u):

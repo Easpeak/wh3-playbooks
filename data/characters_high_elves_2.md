@@ -41,7 +41,7 @@ Recruitment 750, upkeep 200. Attributes: Charge Reflection, Encourage, Expert Ch
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | on foot | 4118 | 70 | 55% | 80 | 36 | 40 | 60 | 20 | 235 + 140 | +35 large | 15% missile |
 | great eagle | 4856 | 60 | 0% | 80 | 110 flying | 40 | 48 | 70 | 264 + 176 | - | 15% missile |
-| sky cutter | 12904 | 80 | 0% | 80 | 90 flying | 48 | 38 | 75 | 230 + 220 | - | 15% missile |
+| sky cutter | 6460 | 80 | 0% | 80 | 90 flying | 48 | 38 | 75 | 230 + 220 | - | 15% missile |
 
 Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Charge Reflection, Expert Charge Defence, Hide (forest); sky cutter: Can Fly, Causes Fear, Charge Reflection, Expert Charge Defence, Hide (forest).
 
@@ -53,7 +53,7 @@ Recruitment 1000, upkeep 250. Attributes: Causes Fear, Encourage, Hide (forest).
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | on foot | 4288 | 90 | 0% | 85 | 36 | 55 | 65 | 50 | 310 + 150 | +28 infantry | 15% missile |
 | star dragon | 9450 | 90 | 0% | 85 | 85 flying | 69 | 57 | 50 | 140 + 440 | - | 25% missile |
-| sky cutter | 13504 | 80 | 0% | 80 | 90 flying | 52 | 35 | 75 | 230 + 220 | +28 infantry | 15% missile |
+| sky cutter | 6760 | 80 | 0% | 80 | 90 flying | 52 | 35 | 75 | 230 + 220 | +28 infantry | 15% missile |
 
 Attributes that differ on a mount: star dragon: Can Fly, Causes Terror, Hide (forest); sky cutter: Can Fly, Hide (forest).
 
@@ -240,7 +240,7 @@ Recruitment 800, upkeep 200. Attributes: Encourage, Hide (forest), Strider. Abil
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | on foot | 3420 | 30 | 0% | 65 | 35 | 40 | 32 | 20 | 200 + 85 | - | 15% missile |
 | great eagle | 4768 | 60 | 0% | 65 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
-| sky cutter | 12904 | 80 | 0% | 70 | 90 flying | 45 | 30 | 60 | 230 + 220 | - | 15% missile |
+| sky cutter | 6460 | 80 | 0% | 70 | 90 flying | 45 | 30 | 60 | 230 + 220 | - | 15% missile |
 
 Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest), Strider; sky cutter: Can Fly, Hide (forest), Strider.
 

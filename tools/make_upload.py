@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Packs everything Gemini needs for one lord into four text files for upload. The GitHub import of the Gemini app shows
+"""Packs everything Gemini needs for one lord into five text files for upload. The GitHub import of the Gemini app shows
 only the file names, so the text itself has to be uploaded. Nothing is rewritten: data files go in as they are, and the
 sections of other legendary lords are left out and named at the top of their file. Needs node, which reads the data blocks of the old page.
 
@@ -19,6 +19,7 @@ PARTS = [
     ("3_army", "Units, characters, items, abilities", ["units_{r}", "units_{r}_special", "characters_{r}", "characters_gotrek_felix_ulrika", "items_{r}", "items_common", "lookup_{r}_groups", "lookup_{r}_abilities"]),
     ("4_empire", "Factions, mechanics, buildings, technologies, map", ["factions_{r}", "mechanics_{r}", "campaign_rules", "technologies_{r}", "buildings_{r}_airship", "buildings_{r}_core", "buildings_{r}_settlement",
                                                                       "buildings_{r}_deeps", "buildings_{r}_landmarks", "buildings_{r}_foreign", "map_settlements", "traits_defeated_lords"]),
+    ("5_enemies", "Units of every other race", ["enemies"]),
 ]
 READ_PAGE = r"""
 const fs = require("fs"), vm = require("vm");
@@ -115,6 +116,9 @@ def main():
         for s in stems:
             s = s.format(r=race)
             fs = sorted(p for p in glob.glob(f"{root}/data/*.md") if re.fullmatch(re.escape(s) + r"(_\d)?\.md", os.path.basename(p)))
+            if s == "enemies":                                              # the other race with a playbook, then all the rest
+                own = [f"{k}_{r}" for r in ("dwarfs", "high_elves") if r != race for k in ("units", "characters")]
+                fs = sorted(p for p in glob.glob(f"{root}/data/*.md") if re.fullmatch(f"({'|'.join(own)}|enemies_.*?)" + r"(_\d)?\.md", os.path.basename(p)))
             if s in drop or not fs:
                 continue
             for p in fs:

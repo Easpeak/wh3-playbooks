@@ -12,7 +12,7 @@ for a in ("brief", "race", "lord"):
 A = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{ROOT}/data/*.md"))}
-MINE = {n: t for n, t in D.items() if A.race in n or not re.search("dwarfs|high_elves", n)}
+MINE = {n: t for n, t in D.items() if not n.startswith("enemies_") and (A.race in n or not re.search("dwarfs|high_elves", n))}     # a unit of an enemy is no unit of ours
 ALL = "\n".join(MINE.values())
 B = open(A.brief, encoding="utf-8").read()
 bad = []
