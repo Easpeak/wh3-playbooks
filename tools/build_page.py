@@ -223,6 +223,55 @@ def reach_of(shots):
     return [["" if len(out) == 1 or s == "standard" else s, r] for r, s in out.items()]
 
 
+ROOM = {}                                                   # name -> (models, ranks, width, depth, arc) of data/formation_<race>.md
+for l in DATA[f"formation_{M['race']}"].split("\n"):
+    c = cells(l) if l.startswith("|") else []
+    if len(c) == 5 and " x " in c[3]:
+        ROOM[c[0]] = (c[1], c[2], *map(float, c[3].split(" x ")), 0 if c[4] == "-" else float(c[4]))
+PRICE = {}                                                  # name -> [cost, upkeep, first building]
+for f, t in DATA.items():
+    if re.fullmatch(rf"units_{M['race']}(_special)?(_\d)?", f):
+        head = []
+        for l in t.split("\n"):
+            c = cells(l) if l.startswith("|") else []
+            head = c if c and c[0] == "Unit" else head
+            if len(head) > 2 and "Cost" in head and "Upkeep" in head and c != head and len(c) == len(head) and c[0][0] != "-":
+                g = dict(zip(head, c))
+                PRICE.setdefault(re.sub(r" \[(?:T|CHECK)\]", "", c[0]), [int(g["Cost"]), int(g["Upkeep"]), T(g.get("First building that gives it", ""))])
+    if f.startswith("characters_"):
+        for m in re.finditer(r"^### (.+?) \((?:lord|hero)\)\n\nRecruitment (\d+), upkeep (\d+)", t, re.M):
+            PRICE.setdefault(m[1], [int(m[2]), int(m[3]), ""])
+SKILLTEXT = "\n".join(DATA.values())
+
+
+def ability(n):
+    """Radius or reach of an ability and what it does, from the ability tables."""
+    need(n in B, f"ability {n} in the brief")
+    m = re.search(rf"^\| {re.escape(n)} \| ([^|]*) \| ([^|]*(?:reach|radius) \d+ m[^|]*) \| ([^|]*) \|", SKILLTEXT, re.M)
+    need(m, "ability " + n)
+    size = {k: int(v) for k, v in re.findall(r"(reach|radius) (\d+) m", m[2])}
+    need(size, "radius of " + n)
+    now = "passive" in m[2]
+    return {"n": n, "r": size["radius"] if now or "reach" not in size else size["reach"], "k": "radius" if now or "reach" not in size else "reach", "now": now, "p": T(re.sub(r" game notes:.*", "", m[3])), "u": T(m[2])}
+
+
+D["auras"] = {n: [ability(a) for a in al] for n, al in L.AURAS.items()}
+
+
+def blocks(n, k):
+    """Size of the block on the map. Flyers stand in rows of four, because a line of 12 Gyrocopters would be 84 m wide."""
+    b = base(n) if base(n) in ROOM else n
+    if b not in ROOM:
+        return {"w": 0, "d": 0, "arc": 0, "room": ""}
+    models, ranks, w, d, arc = ROOM[b]
+    c = int(models.split()[0])
+    if k == "air" and c > 1:
+        gap = w / c
+        return {"w": gap * min(4, c), "d": gap * -(-c // 4), "arc": arc, "room": f"{models}, drawn in rows of 4"}
+    return {"w": w if c > 1 else 0 if k in ("lord", "hero") else w, "d": d if c > 1 else 0 if k in ("lord", "hero") else d, "arc": arc,
+            "room": "" if c == 1 else f"{models}, line {w:g} m wide" + (f" and {d:g} m deep" if "guns" not in models else "")}
+
+
 # ------------------------------------------------------------ 3. armies
 D["armies"] = []
 sec4 = tables(SEC[4])
@@ -237,10 +286,22 @@ for aid, start, name, who, foe in L.ARMIES:
         need(n in pos and len(pos[n]) == int(count), f"{count} map positions for {n} in {aid}")
         b = NUM[base(n)]
         units.append({"n": n, "c": int(count), "job": T(job), "why": T(why), "k": kind(n), "hp": b["hp"], "ar": b["ar"], "sp": b["sp"], "res": b["res"],
-                      "r": max([r for s, r, _ in b["shots"] if not s.startswith("with ")] or [0]), "shots": reach_of(b["shots"]), "at": pos[n]})
+                      "r": max([r for s, r, _ in b["shots"] if not s.startswith("with ")] or [0]), "shots": reach_of(b["shots"]), "at": pos[n], **blocks(n, kind(n)), "g": PRICE[n if n in PRICE else base(n)]})
     need(not set(pos) - {u["n"] for u in units}, f"a map position without a unit in {aid}: {set(pos) - {u['n'] for u in units}}")
-    D["armies"].append({"id": aid, "n": name, "who": who, "foe": foe, "p": T(text), "u": units, "note": L.MAP_NOTES.get(aid, "")})
+    D["armies"].append({"id": aid, "n": name, "who": who, "foe": foe, "p": T(text), "u": units, "note": L.MAP_NOTES.get(aid, L.MAP_NOTES[""] if len(pos.get("Cannons", [])) + len(pos.get("Organ Guns", [])) > 3 else "")})
+    groups = L.GROUPS_OF.get(aid, L.GROUPS)
+    need(all(sum(u["n"] in g for g in groups.values()) == 1 for u in units), "one group for every unit of " + aid)
+    index_of = {u["n"]: i for i, u in enumerate(units)}
+    pick = lambda ns: [index_of[n] for n in ns if n in index_of]
+    D["armies"][-1]["groups"] = {g: pick(ns) for g, ns in groups.items() if pick(ns)}
+    if aid in L.STEPS_OF:
+        steps = [(h, p, v, us, ab, foe) for ref, h, p, v, us, ab, foe in short(L.STEPS_OF[aid])]
+    else:
+        steps = [(h, p if L.STEP_NEEDS[3] in index_of else L.STEP_ALT.get(i, p), *st) for i, ((_, h, p), st) in enumerate(zip(L.BEATS, L.STEPS)) if i not in L.STEP_NEEDS or L.STEP_NEEDS[i] in index_of]
+    D["armies"][-1]["steps"] = [{"h": h, "p": p, "v": v, "u": pick(us), "a": ab, "f": foe} for h, p, v, us, ab, foe in steps]
+    D["armies"][-1]["forest"] = L.FOREST.get(aid)
 start_rows = next(t for t in sec4 if t[1] == ["Unit", "Count"])[2]
+D["fviews"] = [[n, *box] for n, box in L.FIELD_VIEWS]
 D["start"] = [[n, int(c)] for n, c in start_rows]
 
 # ------------------------------------------------------------ 4. battle
@@ -405,7 +466,7 @@ for u in sorted(USED):
     D["groups"][u] = ("Rank 7 and above: " if rank == "from rank 7" else "") + units
 
 # ------------------------------------------------------------ icons, fonts, page
-FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search",
+FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "maximize",
          "k-lord": "crown", "k-hero": "star", "k-line": "shield", "k-shot": "crosshair", "k-gun": "bomb", "k-air": "plane"}
 want = {v: v for v in [b["ic"] for b in D["badges"]] + [a["ic"] for a in D["adv"]]} | FIXED
 store = f"{HERE}/page/icons.json"

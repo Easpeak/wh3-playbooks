@@ -877,6 +877,41 @@ class Files(Campaign):
             self.add(f"buildings_{self.race}_foreign", T + "outposts and buildings in other settlements", self.meta, notes, block(kind["foreign"]))
 
 
+    # ------------------------------------------------------------ room on the field
+    def formation(self):
+        """How much room a unit takes in its first line, and how far it can shoot to the side."""
+        u, T = self.u, self.g.T
+        space = {r["key"]: r for r in T("unit_spacings")}
+        num = lambda v: "%g" % round(float(v), 1)
+        rows, seen = [], set()
+        chars = [k for k in u.all if u.kind(k) in ("lord", "hero")] + [k for k in NEUTRAL if k in u.main]
+        for k in [k for k in u.all if k not in chars] + chars:
+            m, l, n = u.main[k], u.land[u.main[k]["land_unit"]], u.name(k)
+            if n in seen or (k in chars and not l.get("primary_missile_weapon")):
+                continue
+            seen.add(n)
+            s, e = space.get(l["spacing"], {}), u.eng.get(l.get("engine") or "", {})
+            h, v = (float(s.get(f"close_formation_spacing_{x}") or 0) for x in ("horizontal", "vertical"))
+            men, guns, ranks = int(m["num_men"]), int(l.get("num_engines") or 0), max(1, int(l["rank_depth"] or 1))
+            body = u.ent.get(e.get("battle_entity") or u.mount.get(l.get("mount") or "", {}).get("entity") or l.get("man_entity") or "", {})
+            shoots = bool(l.get("primary_missile_weapon") or e.get("missile_weapon"))
+            arc = num(body["fire_arc_close"]) if shoots and body.get("fire_arc_close") else "-"
+            if guns:
+                rows.append([n, f"{guns} guns", 1, f"{num(guns * h)} x {num(h)}", arc])
+            elif men == 1 or h > 20:
+                r = 2 * float(body.get("radius") or 0)
+                rows.append([n, "1 model", 1, f"{num(r)} x {num(r)}", arc])
+            else:
+                rows.append([n, f"{men} models", ranks, f"{num(-(-men // ranks) * h)} x {num(ranks * v)}", arc])
+        rows.sort(key=lambda r: r[0])
+        self.add(f"formation_{self.race}", f"{self.title}: room on the battlefield and firing arcs", self.meta,
+                 ["Units, and the lords and heroes who shoot (on foot).",
+                  "Line = width x depth in metres of the first formation on Ultra unit size: models per rank times the spacing of the tables. In battle the player can drag a unit wider or deeper, the area stays about the same.",
+                  "Guns stand side by side here. The tables give their spacing, but not the number of rows. The depth of a row of guns is the spacing too, because the crew stands around them.",
+                  "Firing arc = degrees in front of the unit, the whole angle. 360 = to all sides. A unit without guard mode turns by itself.",
+                  "`[T]` for the whole file: only the game tables (unit_spacings, land_units, battle_entities), no second source."],
+                 [table(["Unit", "Models", "Ranks", "Line in m", "Firing arc"], rows[i:i + 40]) + [""] for i in range(0, len(rows), 40)])
+
     # ------------------------------------------------------------ technologies
     def technologies(self):
         g, T, code = self.g, self.g.T, self.g.code
@@ -1116,7 +1151,7 @@ def main():
         f.stats = stats_check.compare(f.u, json.load(open(a.stats)))
         for k in ("units", "traits", "difficulty"):
             print(f"twwstats.com, {k}: {dict(collections.Counter(f.stats[k].values()))}")
-    f.units(); f.characters(); f.buildings(); f.technologies(); f.items(); f.items_common(); f.factions(); f.mechanics(); f.settlements(); f.defeat_traits(); f.rules(); f.lookup()
+    f.units(); f.formation(); f.characters(); f.buildings(); f.technologies(); f.items(); f.items_common(); f.factions(); f.mechanics(); f.settlements(); f.defeat_traits(); f.rules(); f.lookup()
     os.makedirs(a.out, exist_ok=True)
     for stem in {re.sub(r"(_\d+)?\.md$", "", n) for n in f.out}:
         for p in glob.glob(f"{a.out}/{stem}.md") + glob.glob(f"{a.out}/{stem}_[0-9].md"):

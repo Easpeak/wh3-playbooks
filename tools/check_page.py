@@ -10,7 +10,7 @@
 4. --browser (needs playwright and Chromium): every page opens without an error on a desktop and a phone, no sideways scrolling, every link has a target,
    every control has a name, the map draws every pin in every view and shows the card of a pin, the page also works in a preview frame, a save of the older page still loads, a badge and an Adventure can be ticked and are still there after a reload.
 """
-import argparse, html, json, os, re, subprocess, sys, tempfile
+import argparse, html, json, math, os, re, subprocess, sys
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--lord", required=True)
@@ -95,6 +95,30 @@ where = {m[0]: (int(m[1]), int(m[2])) for f, t in bp.DATA.items() if f.startswit
 say(len(where) == len(land) and all(where[n] == (r[1], r[2]) for n, r in land.items()), f"{len(land)} settlements stand where the data puts them")
 say(all(p["t"] in data["tiers"] and p["pins"] and p["v"] for p in data["places"]), f"{len(data['places'])} rows of the brief have a tier, a pin and a value")
 
+def corners(u, at):
+    a = math.radians(at[2])
+    return [(at[0] + x * math.cos(a) - y * math.sin(a), at[1] + x * math.sin(a) + y * math.cos(a)) for x, y in ((-u["w"] / 2, -u["d"] / 2), (u["w"] / 2, -u["d"] / 2), (u["w"] / 2, u["d"] / 2), (-u["w"] / 2, u["d"] / 2))]
+
+
+def overlap(p, q):
+    """Do two blocks cover each other by more than half a metre? Checked along the sides of both."""
+    for poly in (p, q):
+        for i in range(4):
+            nx, ny = poly[(i + 1) % 4][1] - poly[i][1], poly[i][0] - poly[(i + 1) % 4][0]
+            n = math.hypot(nx, ny) or 1
+            a, b = ([(x * nx + y * ny) / n for x, y in z] for z in (p, q))
+            if min(max(a), max(b)) - max(min(a), min(b)) < .5:
+                return False
+    return True
+
+
+clash = []
+for a in data["armies"]:
+    bl = [(u["n"], corners(u, at)) for u in a["u"] if u["w"] and u["k"] != "air" for at in u["at"]]
+    clash += [f"{a['id']}: {m} and {n}" for i, (m, p) in enumerate(bl) for n, q in bl[i + 1:] if overlap(p, q)]
+say(not clash, "no ground unit stands on another in its true size", str(clash[:3]) if clash else "")
+say(all(u["w"] or u["k"] in ("lord", "hero") for a in data["armies"] for u in a["u"]) and all(u["arc"] for a in data["armies"] for u in a["u"] if u["r"] and u["k"] != "hero"), "every unit has its size, every shooter its firing arc")
+
 # ------------------------------------------------------------ in a browser
 if A.browser:
     from playwright.sync_api import sync_playwright
@@ -103,7 +127,7 @@ if A.browser:
     with sync_playwright() as p:
         b = p.chromium.launch()
         for name, w, h in (("desktop", 1280, 900), ("phone", 390, 844), ("small phone", 340, 700)):
-            c = b.new_context(viewport={"width": w, "height": h})
+            c = b.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
             pg, errs = c.new_page(), []
             pg.on("pageerror", lambda e: errs.append(str(e)))
             pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -159,6 +183,40 @@ if A.browser:
                 if p["n"].split(" (")[0] not in html.unescape(pg.locator("#landcard h3").first.inner_text()):
                     wrong.append(p["n"])
             say(all(seen) and not wrong, f"{name}: the map shows every pin and its card", str(wrong[:3]) if wrong else "")
+            for page_id, svg in (("empire-map", "land"), ("battle-map", "map")):
+                pg.goto("about:blank")
+                pg.goto(f"{url}#{page_id}")
+                pg.locator(f"#{svg}").scroll_into_view_if_needed()
+                pg.wait_for_timeout(400)
+                box = lambda: [float(x) for x in pg.locator(f"#{svg}").get_attribute("viewBox").split()]
+                r = pg.locator(f"#{svg}").bounding_box()
+                mx, my, first, card = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2, box(), pg.locator(".page.on .insp").inner_text()
+                pg.mouse.move(mx, my)
+                pg.mouse.down()
+                pg.mouse.move(mx - 40, my - 30, steps=4)
+                pg.mouse.move(mx - 80, my - 60, steps=4)
+                pg.mouse.up()
+                pg.wait_for_timeout(120)
+                moved = box()
+                pg.mouse.wheel(0, -300)
+                pg.wait_for_timeout(120)
+                near = box()
+                pg.locator(f'[data-cam="{svg}"][data-do="out"]').click()
+                far = box()
+                pg.locator(f'[data-cam="{svg}"][data-do="home"]').click()
+                say(moved[0] > first[0] + 5 and moved[1] > first[1] + 5 and abs(moved[2] - first[2]) < 1 and near[2] < moved[2] * .95 and far[2] > near[2] and max(abs(a - b) for a, b in zip(box(), first)) < 1, f"{name}: {svg} can be dragged, zoomed and sent back")
+                say(pg.locator(".page.on .insp").inner_text() == card, f"{name}: a drag on {svg} selects nothing")
+            bad = []
+            for a in data["armies"]:
+                pg.locator(f'#armies [data-army="{a["id"]}"]').click()
+                for i, st in enumerate(a["steps"]):
+                    pg.locator(f'[data-bstep="{i}"]').evaluate("b => b.click()")
+                    if pg.locator('.slot[aria-pressed="true"]').count() != sum(a["u"][j]["c"] for j in st["u"]):
+                        bad.append(f"{a['id']} step {i + 1}")
+                pg.locator('[data-group="*"]').evaluate("b => b.click()")
+                if pg.locator('.slot[aria-pressed="true"]').count() != sum(u["c"] for u in a["u"] if u["r"]):
+                    bad.append(a["id"] + " all who shoot")
+            say(not bad, f"{name}: the steps and groups of every army select the right units", str(bad[:3]) if bad else "")
             say(not errs, f"{name}: no errors", str(errs[:3]) if errs else "")
             c.close()
         for rights in ("allow-scripts", "allow-scripts allow-same-origin"):       # the preview of a chat app: a frame without an address, sometimes without storage

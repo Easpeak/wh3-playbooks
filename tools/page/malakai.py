@@ -76,23 +76,46 @@ ARMIES = [
     ("sky", "Sky Fleet Supreme", "Sky Fleet Supreme", "Runelord, the sky army", "Chaos Dwarfs and long-range artillery"),
     ("steel", "Runic Steel and Grapeshot", "Runic Steel and Grapeshot", "Runelord, the magic army", "Khorne Daemons"),
 ]
-ARMS = [(-56, 16, -45), (-34, 16, 45), (34, 16, -45), (56, 16, 45)]          # 45 degrees as in the brief: two tips to the enemy, an open lane in the middle
-BATTERY = {"Cannons": [(-12, 80, 0), (12, 80, 0)], "Organ Guns": [(-28, 74, 0), (28, 74, 0)], "Master Engineer": [(0, 94, 0)]}
+# Place of the middle of every unit in metres (x to the right, y to the rear, angle). Sizes come from data/formation_dwarfs.md, so blocks must not overlap
+ARMS = [(-58.5, 16, -45), (-31.5, 16, 45), (31.5, 16, -45), (58.5, 16, 45)]    # 45 degrees as in the brief: two tips to the enemy, an open lane in the middle. Closer, and the blocks cross
+BATTERY = {"Organ Guns": [(-21, 76, 0), (21, 76, 0)], "Cannons": [(-21, 90, 0), (21, 90, 0)], "Master Engineer": [(0, 102, 0)]}
 ARMY_BY_TURN = [(1, "early"), (26, "flagship")]                              # turns 1 to 25 are the brief's own window for the first army
 MAPS = {
-    "flagship": {"Malakai Makaisson": [(0, 44, 0)], "Gotrek": [(-6, 2, 0)], "Felix": [(6, 4, 0)], "Ulrika Magdova": [(18, 46, 0)], "Ironbreakers": ARMS, "Thunderers": [(-42, 42, 0), (42, 42, 0)], **BATTERY,
-                 "Gyrocopters": [(-92, 40, 0), (92, 40, 0), (0, -26, 0)], "Thunderbarge": [(-62, 100, 0), (62, 100, 0)]},
-    "early": {"Malakai Makaisson": [(0, 46, 0)], "Gotrek": [(-6, 2, 0)], "Felix": [(6, 4, 0)], "Master Engineer": [(0, 94, 0)], "Doomseekers": [(112, 34, 18)], "Miners (Blasting Charges)": [(-108, 24, -18), (-100, 52, -18)],
-              "Dwarf Warriors": ARMS, "Thunderers": [(-42, 42, 0), (42, 42, 0), (0, 62, 0)], "Cannons": [(0, 78, 0)], "Cannons (Malakai's Adventures)": [(-18, 80, 0), (18, 80, 0)],
-              "Gyrocopters (Brimstone Guns)": [(0, -26, 0)], "Gyrocopters (Malakai's Adventures)": [(-96, -8, 0), (96, -8, 0)]},
-    "gunline": {"Runelord": [(0, 32, 0)], "Thane": [(-45, -4, 0), (45, -4, 0)], "Ironbreakers": ARMS, "Longbeards": [(-108, 34, -20), (108, 34, 20)], "Thunderers": [(-62, 44, 0), (-21, 46, 0), (21, 46, 0), (62, 44, 0)],
+    "flagship": {"Malakai Makaisson": [(0, 46, 0)], "Gotrek": [(-6, -10, 0)], "Felix": [(6, -8, 0)], "Ulrika Magdova": [(14, 48, 0)], "Ironbreakers": ARMS, "Thunderers": [(-44, 44, 0), (44, 44, 0)], **BATTERY,
+                 "Gyrocopters": [(-104, 34, 0), (104, 34, 0), (0, -36, 0)], "Thunderbarge": [(-72, 104, 0), (72, 104, 0)]},
+    "early": {"Malakai Makaisson": [(0, 48, 0)], "Gotrek": [(-6, -10, 0)], "Felix": [(6, -8, 0)], "Master Engineer": [(0, 96, 0)], "Doomseekers": [(108, 34, 18)], "Miners (Blasting Charges)": [(-108, 34, -18), (-106, 56, -18)],
+              "Dwarf Warriors": ARMS, "Thunderers": [(-44, 44, 0), (44, 44, 0), (0, 60, 0)], "Cannons": [(0, 80, 0)], "Cannons (Malakai's Adventures)": [(-43, 80, 0), (43, 80, 0)],
+              "Gyrocopters (Brimstone Guns)": [(0, -36, 0)], "Gyrocopters (Malakai's Adventures)": [(-96, -4, 0), (96, -4, 0)]},
+    "gunline": {"Runelord": [(0, 34, 0)], "Thane": [(-45, -10, 0), (45, -10, 0)], "Ironbreakers": ARMS, "Longbeards": [(-108, 34, -20), (108, 34, 20)], "Thunderers": [(-65, 46, 0), (-22, 46, 0), (22, 46, 0), (65, 46, 0)],
                 "Irondrakes (Trollhammer Torpedoes)": [(-42, 58, 0), (42, 58, 0)], **BATTERY},
-    "sky": {"Gyrocopters": [(x, -14 if abs(x) < 60 else -4, 0) for x in (-105, -75, -45, -15, 15, 45, 75, 105)], "Gyrobombers": [(-60, 22, 0), (-20, 18, 0), (20, 18, 0), (60, 22, 0)], "Thunderbarge": [(-24, 72, 0), (24, 72, 0)],
-            "Bugman's Rangers": [(-111, 80, 0), (-81, 80, 0)], "Runelord": [(-96, 92, 0)], "Master Engineer": [(-96, 103, 0)], "Thane": [(-112, 96, 0), (-80, 96, 0)]},
-    "steel": {"Runelord": [(0, 32, 0)], "Thane": [(-45, -4, 0)], "Garagrim Ironfist": [(45, -4, 0)], "Ironbreakers": ARMS, "Giant Slayers": [(-108, 34, -20), (108, 34, 20)], "Thunderers": [(-21, 46, 0), (21, 46, 0)],
-              "Irondrakes (Trollhammer Torpedoes)": [(-60, 46, 0), (60, 46, 0)], "Gyrobombers": [(-84, -16, 0), (84, -16, 0)], **BATTERY},
+    "sky": {"Gyrocopters": [(x, y, 0) for x in (-96, -32, 32, 96) for y in (-30, -4)], "Gyrobombers": [(-60, 24, 0), (-20, 24, 0), (20, 24, 0), (60, 24, 0)], "Thunderbarge": [(-24, 76, 0), (24, 76, 0)],
+            "Bugman's Rangers": [(-125, 82, 0), (-91, 82, 0)], "Runelord": [(-108, 92, 0)], "Master Engineer": [(-108, 102, 0)], "Thane": [(-122, 97, 0), (-94, 97, 0)]},
+    "steel": {"Runelord": [(0, 34, 0)], "Thane": [(-45, -10, 0)], "Garagrim Ironfist": [(45, -10, 0)], "Ironbreakers": ARMS, "Giant Slayers": [(-112, 36, -20), (112, 36, 20)], "Thunderers": [(-22, 46, 0), (22, 46, 0)],
+              "Irondrakes (Trollhammer Torpedoes)": [(-60, 46, 0), (60, 46, 0)], "Gyrobombers": [(-84, -18, 0), (84, -18, 0)], **BATTERY},
 }
-MAP_NOTES = {"sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
+FOREST = {"sky": (-144, 72, 72, 40)}
+MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
+             "sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
+# groups for the quick selection, by the places of the formation table
+GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors"], "Second row": ["Malakai Makaisson", "Ulrika Magdova", "Runelord", "Thunderers", "Irondrakes (Trollhammer Torpedoes)"],
+          "Rear": ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Master Engineer"], "Flanks": ["Longbeards", "Giant Slayers", "Miners (Blasting Charges)", "Doomseekers"],
+          "Air": ["Gyrocopters", "Gyrocopters (Malakai's Adventures)", "Gyrocopters (Brimstone Guns)", "Gyrobombers", "Thunderbarge"]}
+GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers", "Runelord", "Master Engineer", "Thane"]}}
+# circles on the map: unit -> abilities of the brief. Radius or reach comes from the ability tables. The first one shows at once
+AURAS = {"Malakai Makaisson": ["Artillery Master", "The Eyes of Grungni", "Deranged Munitions Upgraded", "Makaisson's Persuader"], "Master Engineer": ["Gatekeeper's Helm", "Prospector's Spyglass", "Ballistics Calibration", "Restock!", "Flash Bomb"],
+         "Garagrim Ironfist": ["The War-Mourner"], "Felix": ["Blood Oath", "Committed Blood Oath"], "Runelord": ["Rune of Oath & Steel", "Rune of Negation", "Rune of Wrath & Ruin", "Master Rune of Slowness"], "Thunderbarge": ["Spear of Grungni"]}
+# steps of a battle on the map, in the order of BEATS: view, units to select, abilities to show, enemy gun. Only steps whose units are there appear
+STEPS = [(2, ["Cannons", "Cannons (Malakai's Adventures)", "Gyrocopters", "Gyrocopters (Malakai's Adventures)"], [], "Warp Lightning Cannons"), (1, ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Malakai Makaisson", "Master Engineer"], ["Deranged Munitions Upgraded", "Ballistics Calibration"], ""),
+         (0, ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors", "Thunderers"], [], ""), (1, ["Malakai Makaisson"], [], ""), (0, ["Runelord", "Master Engineer", "Thunderers", "Irondrakes (Trollhammer Torpedoes)", "Ulrika Magdova"], ["Master Rune of Slowness", "Flash Bomb"], "")]
+STEP_ALT = {1: "Switch Cannons to Grapeshot. Put Ballistics Calibration on the busiest guns.", 2: "The Thanes, or a Thane and Garagrim Ironfist, stand 10 to 15 m ahead of the line. Ironbreakers hold it, Thunderers fire through the gaps."}    # text for armies without Malakai
+STEP_NEEDS = {3: "Malakai Makaisson"}                                          # only he can summon the Spirit of Grungni
+# armies with steps of their own: (words of the brief, heading, text, view, units, abilities, enemy gun)
+STEPS_OF = {"sky": [
+    ("Hold Thunderbarges back beyond 420 m", "Barges wait", "Hold the Thunderbarges beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there. Deathshrieker rockets can aim at flyers and have +500 vs large.", 2, ["Thunderbarge"], [], "Dreadquake Mortar"),
+    ("sending 8 Vanguard non-flaming Gyrocopters", "Kill the guns", "Send the Gyrocopters onto Deathshrieker Rocket Launcher and Dreadquake Mortar first. They also kite Bale Taurus.", 1, ["Gyrocopters"], [], "Deathshrieker Rocket Launcher"),
+    ("use 4 standard Gyrobombers", "Kill the shooters", "Gyrobombers clear Infernal Guard (Fireglaives) at 145 m, Infernal Castellan at 180 m, Blunderbusses and K'daai.", 1, ["Gyrobombers"], [], "Infernal Castellan"),
+    ("move Thunderbarges into 300 m for Spear of Grungni", "Barges move in", "Now the Thunderbarges come to 300 m for Spear of Grungni, then to 100 m for the broadsides.", 1, ["Thunderbarge"], ["Spear of Grungni"], "")]}
+FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
 # reach chart: name in the data, shot (None = longest), label, extra range with its reason
 REACH_OWN = [("Cannons", "Cannonball", "Cannons, Cannonball", (506, "Laboured +15%")), ("Organ Guns", None, "Organ Guns", (420, "Dig In! x1.4")), ("*Spear of Grungni", None, "Spear of Grungni (Thunderbarge)", None),

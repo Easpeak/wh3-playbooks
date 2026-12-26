@@ -31,7 +31,7 @@ If a file is missing, if you cannot open it, or if you cannot see the END line o
 |---|---|
 | 1. Overview | `factions_<race>` for the start, the lord effect and the victory conditions, `mechanics_<race>`, `campaign_rules` for difficulty and supply lines |
 | 3. Skill build | `skills_<race>_shared`, then `_lords`, then `_lookup` for the unit lists |
-| 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>` |
+| 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>`, `formation_<race>` (width, depth and firing arc of each unit, so a formation can be checked for room) |
 | Every claim about an enemy, in any section | `enemies_<race of the enemy>`. Dwarfs and High Elves as enemies: `units_` and `characters_` of that race |
 | 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika`, `characters_gotrek_felix_ulrika` |
 | 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |

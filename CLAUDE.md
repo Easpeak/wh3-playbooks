@@ -35,10 +35,10 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 310 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
+2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 340 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
-5. When the brief is clean, build the page. Copy `tools/page/malakai.py` to `tools/page/<lord>.py` and change the theme, the short lines of the first tab and the positions on the battle map. Every short line names the line of the brief it stands for, and the build stops when that line is gone. Then:
+5. When the brief is clean, build the page. Copy `tools/page/malakai.py` to `tools/page/<lord>.py` and change the theme, the short lines of the first tab, and the battle map: positions, groups, auras and steps. Every short line names the line of the brief it stands for, and the build stops when that line is gone. Then:
 
    ```bash
    python3 -B tools/build_page.py --lord malakai          # --icons <Lucide folder> only for a new icon, npm package lucide-static
@@ -64,6 +64,8 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - Plain English, no em or en dashes.
 - Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it. The same goes for the ids inside a save (`adv1`, `tr1`, `act1`, `oath1`, `gotrek_felix`): a new page keeps the ids of the old one.
 - Every page has the map of the land: a tier S to D for each settlement, why it is worth holding or a trap, and the way of the campaign. The user values it highly (2026-12-26). Tiers and reasons come from Gemini. Positions, climate, walls, resources and neighbours come from `data/map_<lord>_*.md`.
+- Both maps can be dragged and zoomed freely: mouse, wheel, two fingers, buttons, arrow keys (user, 2026-12-26). They share one `camera()` in `tools/page/page.js`. A plain wheel turn while the page scrolls stays with the page.
+- The battle map is to scale: size and firing arc of a unit from `data/formation_<race>.md`, ranges and auras from the unit and ability tables. The steps of a battle come from the brief. `check_page.py` fails if two ground units cover each other.
 - The page must work in the preview of the Claude app, a frame without an address: wrap `history` and `localStorage` in try and catch. `check_page.py` tests it.
 
 ## Working rules

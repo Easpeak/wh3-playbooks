@@ -90,40 +90,141 @@ function overview() {
   + `<section class="band dark foot"><div class="wrap"><p class="soft sm">Turn, rank and badges are saved in this browser only.<span class="warn" data-savewarn hidden> This browser blocks saving, so they are lost when you close the page.</span><br>Patch ${D.meta.patch}. ${D.meta.setting}.</p><div class="seg"><a class="btn" href="./index.html">All playbooks</a><button data-act="backup">Copy my progress</button><button data-act="restore">Load progress</button><button data-act="reset">Clear all progress</button></div></div></section>`;
 }
 
+/* ---------- a map you can move: drag, wheel, two fingers, buttons, keys ---------- */
+const cams = {};
+let lastScroll = 0, dragged = false;
+function camera(id, start, limit, minW, draw) {
+  const el = document.getElementById(id), ratio = start[2] / start[3], [x0, y0, x1, y1] = limit, maxW = Math.max(x1 - x0, (y1 - y0) * ratio);
+  let b = [...start], raf = 0, run = 0, from = null, pinch = 0;
+  const pts = new Map(), clampB = v => { const w = Math.min(maxW, Math.max(minW, v[2])), h = w / ratio, cx = Math.min(x1, Math.max(x0, v[0] + v[2] / 2)), cy = Math.min(y1, Math.max(y0, v[1] + v[3] / 2)); return [cx - w / 2, cy - h / 2, w, h]; };
+  const set = v => { b = clampB(v); if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+  const zoomAt = (f, px = .5, py = .5) => { const w = Math.min(maxW, Math.max(minW, b[2] * f)), h = w / ratio; set([b[0] + (b[2] - w) * px, b[1] + (b[3] - h) * py, w, h]); };
+  const at = e => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  const to = v => { cancelAnimationFrame(run); const a = [...b], z = clampB(v); if (calm.matches || !el.clientWidth) { b = z; return draw(); } const t0 = performance.now(); (function step(t) { const k = Math.min(1, (t - t0) / 260), q = 1 - (1 - k) ** 3; b = k === 1 ? z : a.map((x, i) => x + (z[i] - x) * q); draw(); if (k < 1) run = requestAnimationFrame(step); })(t0); };
+  el.addEventListener("pointerdown", e => { if (e.button) return; cancelAnimationFrame(run); pts.set(e.pointerId, [e.clientX, e.clientY]); from = { x: e.clientX, y: e.clientY, b: [...b] }; pinch = 0; dragged = false; });
+  el.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (pinch) { const [mx, my] = at({ clientX: (p[0] + q[0]) / 2, clientY: (p[1] + q[1]) / 2 }); zoomAt(pinch / d, mx, my); } pinch = d; dragged = true; from = null; return; }
+    if (!from) return; const dx = e.clientX - from.x, dy = e.clientY - from.y; if (!dragged && Math.hypot(dx, dy) < 5) return;
+    if (!dragged) { dragged = true; el.setPointerCapture(e.pointerId); el.classList.add("moving"); }
+    const r = el.getBoundingClientRect(); set([from.b[0] - dx / r.width * from.b[2], from.b[1] - dy / r.height * from.b[3], from.b[2], from.b[3]]); });
+  const end = e => { pts.delete(e.pointerId); pinch = 0; from = null; el.classList.remove("moving"); if (dragged) setTimeout(() => dragged = false, 60); };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end); addEventListener("pointerup", e => pts.has(e.pointerId) && end(e));
+  /* the wheel belongs to the page while the page is moving, and to the map once the pointer rests on it */
+  el.addEventListener("wheel", e => { if (performance.now() - lastScroll < 300) return; const out = e.deltaY > 0; if (out && b[2] >= maxW - .5) return; e.preventDefault(); cancelAnimationFrame(run); const [px, py] = at(e); zoomAt(Math.exp(Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 24 : 1))) * (e.ctrlKey ? .012 : .0035)), px, py); }, { passive: false });
+  el.addEventListener("keydown", e => { if (e.target !== el) return; const s = b[2] * .12, k = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (k) set([b[0] + k[0], b[1] + k[1], b[2], b[3]]); else if (e.key === "+" || e.key === "=") zoomAt(.75); else if (e.key === "-") zoomAt(1 / .75); else return; e.preventDefault(); });
+  cams[id] = { get box() { return b; }, to, zoom: f => { const w = b[2] * f; to([b[0] + (b[2] - w) / 2, b[1] + (b[3] - w / ratio) / 2, w, w / ratio]); }, home: () => to(start), is: v => v.every((x, i) => Math.abs(x - b[i]) < 1.5), show: (x, y) => { if (x < b[0] + b[2] * .06 || x > b[0] + b[2] * .94 || y < b[1] + b[3] * .06 || y > b[1] + b[3] * .94) to([x - b[2] / 2, y - b[3] / 2, b[2], b[3]]); } };
+}
+const camButtons = id => `<div class="cam"><button data-cam="${id}" data-do="in" aria-label="Zoom in">+</button><button data-cam="${id}" data-do="out" aria-label="Zoom out">−</button><button data-cam="${id}" data-do="home" aria-label="Back to the start view">${ic("home")}</button></div>`;
+/* names that never cover each other: put() draws a name on the first free side, or not at all */
+function labeller(k, x0, y0, W, H) {
+  const boxes = [[x0 + W - 58 * k, y0, x0 + W, y0 + 152 * k]], out = [], hit = b => boxes.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
+  return { out, block: (a, b, c, d) => boxes.push([a, b, c, d]), put(x, y, gx, gy, text, size, fill, sides) {
+    const w = text.length * size * .5 * k, h = size * 1.1 * k;
+    for (const s of sides) { const cx = s === "c" || s === "t" || s === "b" ? x - w / 2 : s === "r" ? x + gx : s === "l" ? x - gx - w : s[1] === "l" ? x - w : x, cy = s[0] === "t" ? y - gy - h : s[0] === "b" ? y + gy : y - h / 2, b = [cx, cy, cx + w, cy + h];
+      if ((s !== "c" && hit(b)) || b[0] < x0 || b[2] > x0 + W || b[1] < y0 || b[3] > y0 + H) continue; boxes.push(b);
+      out.push(`<text x="${(cx + w / 2).toFixed(1)}" y="${(cy + h * .82).toFixed(1)}" text-anchor="middle" font-size="${(size * k).toFixed(2)}" font-weight="600" fill="${fill}" stroke="var(--deep)" stroke-width="${(3 * k).toFixed(2)}" paint-order="stroke" font-family="var(--cond)" pointer-events="none">${text}</text>`); return true; }
+    return false; } };
+}
+
 /* ---------- page 2: battle ---------- */
 const KINDS = { lord: "Lord", hero: "Hero", line: "Front line", shot: "Missile infantry", gun: "Artillery", air: "Flying" };
 const brief = n => Object.entries(D.w.slots).reduce((t, [a, b]) => t.replace(a, b), n);
-let sel = 0, zoom = false;
 const A = () => D.armies.find(a => a.id === army);
-function battle() {
-  $("#p-battle").innerHTML = title("battle", "Battle", "Five armies, where every unit stands, how far it shoots, and what to do when the fight changes.", [["battle-army", "Armies"], ["battle-map", "Formation"], ["battle-reach", "Ranges"], ["battle-drills", "What to do when"], ["battle-start", "Starting army"]])
-  + `<section class="band" id="battle-army"><div class="wrap"><header class="head"><h2>Choose the army</h2></header><div class="seg armies" id="armies"></div><p class="intro" id="armytext"></p><div class="slots" id="slots"></div><div class="field" id="battle-map"><div><div class="mapbox"><svg id="map" viewBox="-134 -56 268 176" role="img" aria-label="Formation from above"></svg></div><div class="maptools"><div class="legend">${Object.entries(KINDS).map(([k, n]) => `<span style="--c:var(--k-${k})">${n}</span>`).join("")}</div><button class="btn" data-act="zoom" id="zoom" aria-pressed="false">Show the whole range</button></div><p class="soft sm" id="mapnote" style="margin-top:10px"></p></div><aside class="insp" id="insp" aria-live="polite"></aside></div></div></section>`
-  + band("battle-line", "The formation, unit by unit", "It holds for every army with a front line. Distances are in metres.", `<div class="cols c2">${half(D.formation).map(h => `<ul class="lines plain">${h.map(f => `<li><h3>${f.u}</h3><p>${cap(f.at)}. ${f.job}.</p>${more(f.why, "Why there")}</li>`).join("")}</ul>`).join("")}</div>`, 1)
-  + band("battle-reach", "Who outranges whom", "Longest shot in metres. The striped part needs a skill, a trait or technologies.", `<div class="legend" style="margin-bottom:12px"><span style="--c:var(--own)">Ours</span><span style="--c:#c0605b">Enemy</span></div><div class="reach">${D.reach.map(r => { const m = 500, long = Math.max(r.m, r.x); return `<div class="r ${r.f ? "foe" : ""}"><span>${r.n}</span><div class="tr" style="--v:${long / m}">${r.x ? `<i class="ext"></i>` : ""}<i style="--v:${r.m / m}"></i><em>${r.m}${r.x ? `, ${r.x} with ${r.xw.replace(/ (\+|x).*/, "")}` : ""}</em></div></div>`; }).join("")}</div>`)
-  + band("battle-drills", "What to do when", "The decisions inside a battle, with the reason.", D.drills.map(d => `<details class="fold" id="drill-${slug(d.h)}"><summary><h3>${d.h}</h3></summary><div class="in"><dl class="dw"><div><dt>Do</dt><dd>${d.p}</dd></div><div class="y"><dt>Why</dt><dd>${d.why}</dd></div></dl></div></details>`).join(""), 1)
-  + band("battle-start", "The army of turn 1", "Read from your own save, since the game files do not hold it.", `<div class="chips">${D.start.map(([n, c]) => `<span class="chip">${c > 1 ? c + " x " : ""}${n}</span>`).join("")}</div>`);
-  drawArmy();
-}
 const cap = t => t[0].toUpperCase() + t.slice(1);
 const half = a => [a.slice(0, Math.ceil(a.length / 2)), a.slice(Math.ceil(a.length / 2))];
+const FIELD = { arcs: "picked", auras: true, lines: true, foe: "", many: false, step: -1, aura: {} };
+let picks = new Set(["0-0"]);
+const idsOf = i => A().u[i].at.map((_, j) => i + "-" + j);
+const unitOf = id => { const [i, j] = id.split("-").map(Number), u = A().u[i]; return { i, j, u, at: u.at[j] }; };
+const auraOf = n => { const l = D.auras[n]; return l ? l[FIELD.aura[n] ?? 0] : null; };
+function battle() {
+  const chip = (d, v, t) => `<button data-${d}="${v}">${t}</button>`;
+  $("#p-battle").innerHTML = title("battle", "Battle", "Five armies, where every unit stands, how far it shoots, and what to do when the fight changes.", [["battle-army", "Armies"], ["battle-map", "Battle map"], ["battle-line", "Formation"], ["battle-reach", "Ranges"], ["battle-drills", "What to do when"], ["battle-start", "Starting army"]])
+  + `<section class="band" id="battle-army"><div class="wrap"><header class="head"><h2>Choose the army</h2></header><div class="seg armies" id="armies"></div><p class="intro" id="armytext"></p><div class="facts" id="armyfacts"></div><div class="slots" id="slots"></div></div></section>
+  <section class="band dark" id="battle-map"><div class="wrap"><header class="head"><h2>The battle, step by step</h2><p>Tap a step to see who acts and how far they reach, or tap units yourself. Drag to move the map. Zoom with the wheel, two fingers or the buttons.</p></header><ol class="steps" id="steps"></ol>
+  <div class="field"><div><div class="mapbox"><svg id="map" class="cammap" viewBox="${D.fviews[0].slice(1).join(" ")}" tabindex="0" role="group" aria-label="Battle map from above. Arrow keys move it, plus and minus zoom."></svg>${camButtons("map")}</div>
+  <div class="tools"><div><b>View</b><div class="pills">${D.fviews.map((v, i) => chip("fview", i, v[0])).join("")}</div></div><div><b>Firing arcs</b><div class="pills">${[["off", "Off"], ["picked", "Selected units"], ["all", "All"]].map(([v, t]) => chip("arcs", v, t)).join("")}</div></div>
+  <div><b>Show</b><div class="pills">${chip("tog", "auras", "Auras")}${chip("tog", "lines", "Distances")}<label class="foe"><span class="sr">Enemy gun</span><select id="foe"><option value="">Enemy gun: none</option>${D.reach.filter(r => r.f).map(r => `<option value="${r.n}">${r.n}, ${r.m} m</option>`).join("")}</select></label></div></div>
+  <div><b>Select</b><div class="pills" id="groups"></div></div></div>
+  <div class="legend" style="margin-top:12px">${Object.entries(KINDS).map(([k, n]) => `<span style="--c:var(--k-${k})">${n}</span>`).join("")}</div><p class="soft sm" id="mapnote" style="margin-top:10px"></p></div><aside class="insp" id="insp" aria-live="polite"></aside></div></div></section>`
+  + band("battle-line", "The formation, unit by unit", "It holds for every army with a front line. Distances are in metres.", `<div class="cols c2">${half(D.formation).map(h => `<ul class="lines plain">${h.map(f => `<li><h3>${f.u}</h3><p>${cap(f.at)}. ${f.job}.</p>${more(f.why, "Why there")}</li>`).join("")}</ul>`).join("")}</div>`)
+  + band("battle-reach", "Who outranges whom", "Longest shot in metres. The striped part needs a skill, a trait or technologies.", `<div class="legend" style="margin-bottom:12px"><span style="--c:var(--own)">Ours</span><span style="--c:#c0605b">Enemy</span></div><div class="reach">${D.reach.map(r => { const m = 500, long = Math.max(r.m, r.x); return `<div class="r ${r.f ? "foe" : ""}"><span>${r.n}</span><div class="tr" style="--v:${long / m}">${r.x ? `<i class="ext"></i>` : ""}<i style="--v:${r.m / m}"></i><em>${r.m}${r.x ? `, ${r.x} with ${r.xw.replace(/ (\+|x).*/, "")}` : ""}</em></div></div>`; }).join("")}</div>`, 1)
+  + band("battle-drills", "What to do when", "The decisions inside a battle, with the reason.", D.drills.map(d => `<details class="fold" id="drill-${slug(d.h)}"><summary><h3>${d.h}</h3></summary><div class="in"><dl class="dw"><div><dt>Do</dt><dd>${d.p}</dd></div><div class="y"><dt>Why</dt><dd>${d.why}</dd></div></dl></div></details>`).join(""))
+  + band("battle-start", "The army of turn 1", "Read from your own save, since the game files do not hold it.", `<div class="chips">${D.start.map(([n, c]) => `<span class="chip">${c > 1 ? c + " x " : ""}${n}</span>`).join("")}</div>`, 1);
+  camera("map", D.fviews[0].slice(1), [-500, -560, 500, 170], 50, drawField);
+  drawArmy();
+}
+function chooseArmy(id) { army = id; picks = new Set(["0-0"]); FIELD.step = -1; FIELD.foe = ""; save(); drawArmy(); }
 function drawArmy() {
-  const a = A(); if (sel >= a.u.length) sel = 0;
+  const a = A();
   $("#armies").innerHTML = D.armies.map(x => `<button data-army="${x.id}" aria-pressed="${x.id === army}">${x.n}<small>${x.who}</small></button>`).join("");
   $("#armytext").innerHTML = a.p;
-  $("#slots").innerHTML = a.u.flatMap((u, i) => Array.from({ length: u.c }, () => `<button class="slot" style="--c:var(--k-${u.k})" data-u20="${i}" aria-pressed="${i === sel}" title="${u.n}">${ic("k-" + u.k)}<span>${brief(u.n)}</span></button>`)).join("");
-  $("#mapnote").innerHTML = (a.u.some(u => brief(u.n).endsWith("*")) ? D.w.special + " " : "") + (a.note || "A sketch of the table below, the enemy is at the top. Distances and ranges are to scale, the size of the blocks is not.");
-  const u = a.u[sel], top = zoom && u.r ? Math.min(-56, Math.min(...u.at.map(p => p[1])) - u.r - 12) : -56, H = 120 - top, W = H * 268 / 176, f = W / 268;
-  $("#map").setAttribute("viewBox", `${-W / 2} ${top} ${W} ${H}`);
-  const zb = $("#zoom"); zb.hidden = !u.r; zb.setAttribute("aria-pressed", zoom); zb.textContent = zoom ? "Show the formation" : `Show the whole range, ${u.r} m`;
-  const label = (x, y, t, c, size = 6) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size * f * (innerWidth < 620 ? 1.7 : 1)}" font-weight="600" fill="${c}" stroke="var(--deep)" stroke-width="${1.6 * f}" paint-order="stroke" font-family="var(--cond)">${t}</text>`;
-  let g = `<defs><pattern id="gr" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="var(--grid)" stroke-width=".4"/></pattern></defs><rect x="${-W / 2}" y="${top}" width="${W}" height="${H}" fill="url(#gr)"/>` + label(0, top + 9 * f, "Enemy side", "var(--bad)");
-  if (army === "sky") g += `<rect x="-128" y="70" width="64" height="40" rx="8" fill="rgba(99,216,162,.13)" stroke="var(--ok)" stroke-dasharray="2 2" stroke-width=".6"/><text x="-96" y="116" text-anchor="middle" font-size="4.500" fill="var(--ok)" font-family="var(--cond)">Forest</text>`;
-  if (u.r) { u.at.forEach(([x, y]) => g += `<circle cx="${x}" cy="${y}" r="${u.r}" fill="none" stroke="var(--hot)" stroke-width="${.7 * f}" stroke-dasharray="${3 * f} ${2 * f}"/>`); const [x, y] = u.at[0]; if (y - u.r > top) g += label(x, y - u.r + 19 * f, u.r + " m", "var(--hot)"); }
-  a.u.forEach((u, i) => u.at.forEach(([x, y, r]) => { const w = u.k === "lord" || u.k === "hero" ? 8 : u.k === "gun" ? 12 : u.k === "air" ? 14 : 26, h = u.k === "lord" || u.k === "hero" ? 8 : u.k === "gun" ? 8 : u.k === "air" ? 9 : 7, on = i === sel;
-    g += `<g data-u20="${i}" transform="translate(${x} ${y}) rotate(${r || 0})" style="cursor:pointer"><title>${u.n}</title><rect x="${-w / 2 - 2}" y="${-h / 2 - 2}" width="${w + 4}" height="${h + 4}" fill="transparent"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${w === 8 ? 4 : 1.4}" fill="var(--k-${u.k})" stroke="${on ? "var(--hot)" : "var(--deep)"}" stroke-width="${on ? 1.6 : .7}"/></g>`; }));
-  a.u.forEach((u, i) => u.at.slice(0, 1).forEach(([x, y]) => { if (i === sel) g += label(x, y - 8 * f, brief(u.n).replace("*", ""), "var(--ink)"); }));
-  $("#map").innerHTML = g;
-  $("#insp").innerHTML = `<h3>${u.n}</h3><p class="soft">${u.c > 1 ? u.c + " units. " : ""}${KINDS[u.k]}</p><p class="job">${u.job}</p><p>${u.why}</p><dl class="kv"><dt>Health</dt><dd>${u.hp}</dd><dt>Armour</dt><dd>${u.ar}</dd><dt>Speed</dt><dd>${u.sp}</dd>${u.shots.length ? `<dt>Range</dt><dd>${u.shots.map(s => `${s[1]} m${s[0] ? ", " + s[0] : ""}`).join("<br>")}</dd>` : ""}<dt>Resistance</dt><dd>${u.res}</dd></dl>`;
+  const buy = a.u.filter(u => u.k !== "lord" && u.k !== "hero"), sum = (l, f) => l.reduce((t, u) => t + f(u) * u.c, 0), shots = a.u.filter(u => u.r).sort((x, y) => y.r - x.r)[0];
+  $("#armyfacts").innerHTML = [[sum(a.u, u => u.g[1]), "gold upkeep each turn, before any discount"], [sum(buy, u => u.g[0]), "gold to recruit the units, without lords and heroes"], [sum(a.u.filter(u => u.r), u => 1), "of 20 can shoot"], [shots.r + " m", "longest shot: " + brief(shots.n).replace("*", "")]].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("");
+  $("#steps").innerHTML = a.steps.map((s, i) => `<li><button data-bstep="${i}"><span class="no">${i + 1}</span><span><b>${s.h}</b><span>${s.p}</span></span></button></li>`).join("");
+  $("#groups").innerHTML = Object.keys(a.groups).map(g => `<button data-group="${g}">${g}</button>`).join("") + `<button data-group="*">All who shoot</button><button data-tog="many">Several at once</button><button data-group="">None</button>`;
+  $("#slots").innerHTML = a.u.flatMap((u, i) => idsOf(i).map(id => `<button class="slot" style="--c:var(--k-${u.k})" data-unit="${id}" title="${u.n}">${ic("k-" + u.k)}<span>${brief(u.n)}</span></button>`)).join("");
+  $("#mapnote").innerHTML = (a.u.some(u => brief(u.n).endsWith("*")) ? D.w.special + " " : "") + "Ranges, firing arcs and unit sizes are to scale and come from the game files. A size is the first line of a unit on Ultra unit size, and in the game you can drag it wider. Flying units are drawn in rows of four to save room. " + a.note;
+  drawField();
+}
+const arc = (x, y, r, deg, rot) => { if (deg >= 360) return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; const p = t => [(x + r * Math.sin(t * Math.PI / 180)).toFixed(1), (y - r * Math.cos(t * Math.PI / 180)).toFixed(1)]; const [a, b] = [p(rot - deg / 2), p(rot + deg / 2)]; return `M${x} ${y}L${a}A${r} ${r} 0 ${deg > 180 ? 1 : 0} 1 ${b}Z`; };
+/* does a circle touch the block of a unit? The block can stand at an angle */
+const touches = (cx, cy, r, u, [x, y, rot]) => { const t = -(rot || 0) * Math.PI / 180, dx = cx - x, dy = cy - y, px = dx * Math.cos(t) - dy * Math.sin(t), py = dx * Math.sin(t) + dy * Math.cos(t); return Math.hypot(Math.max(0, Math.abs(px) - u.w / 2), Math.max(0, Math.abs(py) - u.d / 2)) <= r; };
+function reached(au, n, at) { const l = []; A().u.forEach(u => { const c = u.at.filter(p => u.n !== n && touches(at[0], at[1], au.r, u, p)).length; if (c) l.push((c > 1 ? c + " x " : "") + brief(u.n).replace("*", "")); }); return l; }
+function drawField() {
+  const svg = $("#map"); if (!svg || !cams.map) return;
+  const a = A(), [x0, y0, W, H] = cams.map.box, px = svg.clientWidth || 700, k = W / px, g = [], lab = labeller(k, x0, y0, W, H), small = px < 520, n1 = v => +v.toFixed(2);
+  svg.setAttribute("viewBox", [x0, y0, W, H].map(n1).join(" "));
+  const all = a.u.flatMap((u, i) => idsOf(i)), front = Math.min(...a.u.filter(u => a.forest || u.k !== "air").flatMap(u => u.at.map(p => p[1] - u.d / 2)));
+  /* ground: a grid of 10 m, of 50 m when far out, and lines that count from your front */
+  const cell = W < 420 ? 10 : 50, gx = Math.floor(x0 / cell) * cell, gy = Math.floor(y0 / cell) * cell; let grid = "";
+  for (let x = gx; x < x0 + W; x += cell) grid += `M${x} ${n1(y0)}v${n1(H)}`; for (let y = gy; y < y0 + H; y += cell) grid += `M${n1(x0)} ${y}h${n1(W)}`;
+  g.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="var(--deepsheet)"/><path d="${grid}" stroke="var(--grid)" stroke-width="${n1(k)}" fill="none"/>`);
+  const rule = (y, t, c, dash) => { if (y < y0 || y > y0 + H) return; g.push(`<path d="M${n1(x0)} ${n1(y)}h${n1(W)}" stroke="${c}" stroke-width="${n1(1.5 * k)}" stroke-dasharray="${n1(dash * k)} ${n1(5 * k)}" fill="none"/>`); lab.put(x0 + 8 * k, y, 0, 4 * k, t, small ? 12 : 14, c, ["tr", "br"]); };
+  const foe = D.reach.find(r => r.f && r.n === FIELD.foe); if (foe) { rule(front - foe.m, `${foe.n}: hits your front from here, ${foe.m} m`, "var(--bad)", 12); g.push(`<rect x="${n1(x0)}" y="${n1(Math.max(y0, front - foe.m))}" width="${n1(W)}" height="${n1(Math.max(0, y0 + H - Math.max(y0, front - foe.m)))}" fill="var(--bad)" opacity=".05"/>`); }
+  if (FIELD.lines) for (const m of W < 420 ? [50, 100, 150, 200] : [100, 200, 300, 400, 500]) rule(front - m, m + " m from your front", "var(--mute)", 3);
+  if (a.forest) { const [x, y, w, h] = a.forest; g.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="rgba(99,216,162,.13)" stroke="var(--ok)" stroke-dasharray="${n1(6 * k)} ${n1(5 * k)}" stroke-width="${n1(1.5 * k)}"/>`); lab.put(x + w / 2, y + h, 0, 3 * k, "Forest", 14, "var(--ok)", ["b"]); }
+  /* firing arcs. Their names wait until the units have their places */
+  const late = [];
+  if (FIELD.arcs !== "off") all.forEach(id => { const { u, at } = unitOf(id), on = picks.has(id); if (!u.r || (FIELD.arcs === "picked" && !on)) return;
+    [...new Set(u.shots.map(s => s[1]))].forEach(r => { g.push(`<path d="${arc(at[0], at[1], r, u.arc || 60, at[2] || 0)}" fill="var(--k-${u.k})" fill-opacity="${on ? .1 : .03}" stroke="var(--k-${u.k})" stroke-opacity="${on ? .9 : .3}" stroke-width="${n1((on ? 1.8 : 1) * k)}"/>`); const t = (at[2] || 0) * Math.PI / 180, lx = at[0] + r * Math.sin(t), ly = at[1] - r * Math.cos(t); if (on && !late.some(l => l[4] === r + " m" && Math.hypot(l[0] - lx, l[1] - ly) < 80 * k)) late.push([lx, ly, 0, 3 * k, r + " m", small ? 12 : 14, `var(--k-${u.k})`, ["b", "t"]]); }); });
+  /* auras: every passive one thin, those of selected units strong */
+  if (FIELD.auras) all.forEach(id => { const { u, at } = unitOf(id), au = auraOf(u.n), on = picks.has(id); if (!au || (!on && !au.now)) return; g.push(`<circle cx="${at[0]}" cy="${at[1]}" r="${au.r}" fill="var(--hot)" fill-opacity="${on ? .1 : .02}" stroke="var(--hot)" stroke-opacity="${on ? 1 : .35}" stroke-width="${n1((on ? 2 : 1) * k)}" stroke-dasharray="${n1(7 * k)} ${n1(5 * k)}" pointer-events="none"/>`); const name = `${au.n}, ${au.r} m`; if (on && !late.some(l => l[4] === name)) late.push([at[0], at[1] - au.r, 0, 3 * k, name, small ? 12 : 14, "var(--hot)", ["t", "b"], [at[0], at[1] + au.r]]); });
+  /* units */
+  const dot = (small ? 7 : 9) * k, people = u => u.k === "lord" || u.k === "hero";
+  all.forEach(id => { const { u, at: [x, y, r] } = unitOf(id), on = picks.has(id), st = `fill="var(--k-${u.k})" stroke="${on ? "var(--ink)" : "var(--deep)"}" stroke-width="${n1((on ? 3 : 1.2) * k)}"`;
+    if (people(u)) { g.push(`<g data-unit="${id}" class="tok"><title>${u.n}</title><circle cx="${x}" cy="${y}" r="${n1(dot * 1.7)}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${n1(Math.max(1.5, dot))}" ${st}/></g>`); lab.block(x - dot, y - dot, x + dot, y + dot); }
+    else { const w = Math.max(u.w, 10 * k), h = Math.max(u.d, 5 * k); g.push(`<g data-unit="${id}" class="tok" transform="translate(${x} ${y}) rotate(${r || 0})"><title>${u.n}</title><rect x="${n1(-w / 2 - 4 * k)}" y="${n1(-h / 2 - 4 * k)}" width="${n1(w + 8 * k)}" height="${n1(h + 8 * k)}" fill="transparent"/><rect x="${n1(-w / 2)}" y="${n1(-h / 2)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(2 * k)}" ${st}/>${u.k === "gun" && W < 420 ? [0, 1, 2, 3].map(i => `<circle cx="${n1(-w / 2 + w * (i + .5) / 4)}" r="${n1(h * .22)}" fill="var(--deep)" opacity=".55"/>`).join("") : ""}</g>`); const t = (r || 0) * Math.PI / 180, bw = Math.abs(Math.cos(t)) * w / 2 + Math.abs(Math.sin(t)) * h / 2, bh = Math.abs(Math.sin(t)) * w / 2 + Math.abs(Math.cos(t)) * h / 2; if (!r) lab.block(x - bw, y - bh, x + bw, y + bh); } });
+  late.forEach(l => lab.put(...l.slice(0, 8)) || (l[8] && lab.put(...l[8], ...l.slice(2, 7), ["b", "t"])));
+  [...all].sort((p, q) => picks.has(q) - picks.has(p) || people(unitOf(q).u) - people(unitOf(p).u)).forEach(id => { const { u, at } = unitOf(id), on = picks.has(id), big = !people(u), t = (at[2] || 0) * Math.PI / 180, hh = big ? Math.abs(Math.sin(t)) * u.w / 2 + Math.abs(Math.cos(t)) * u.d / 2 : dot; lab.put(at[0], at[1], (big ? u.w / 2 : dot) + 3 * k, Math.max(hh, 4 * k) + 2 * k, brief(u.n).replace("*", ""), small ? 11 : 13, on ? "var(--ink)" : "var(--soft)", big ? at[0] < 0 ? ["b", "t", "l", "r"] : ["b", "t", "r", "l"] : ["r", "l", "t", "b"]); });
+  lab.put(x0 + W / 2, y0 + 6 * k, 0, 0, "Enemy side", 15, "var(--bad)", ["b"]);
+  svg.innerHTML = g.join("") + lab.out.join("");
+  /* controls */
+  const press = (q, f) => $$(q, $("#p-battle")).forEach(e => e.setAttribute("aria-pressed", !!f(e.dataset)));
+  press("[data-unit].slot", d => picks.has(d.unit)); press("[data-fview]", d => cams.map.is(D.fviews[d.fview].slice(1))); press("[data-arcs]", d => FIELD.arcs === d.arcs); press("[data-tog]", d => FIELD[d.tog]); press("[data-bstep]", d => FIELD.step === +d.bstep);
+  const same = l => l.length === picks.size && l.every(i => picks.has(i)); press("[data-group]", d => same(groupIds(d.group)));
+  $("#foe").value = FIELD.foe;
+  inspector();
+}
+function groupIds(g) { const a = A(); return !g ? [] : g === "*" ? a.u.flatMap((u, i) => u.r ? idsOf(i) : []) : a.groups[g].flatMap(idsOf); }
+let shown = "";
+function inspector() {
+  const key = army + [...picks].join() + JSON.stringify(FIELD.aura); if (key === shown) return; shown = key;
+  const list = [...picks].map(unitOf), types = [...new Set(list.map(x => x.i))];
+  if (!list.length) { $("#insp").innerHTML = `<h3>Nothing selected</h3><p class="soft">Tap a unit, a group or a step. With "Several at once", or with Shift held, every tap adds a unit.</p>`; return; }
+  if (types.length > 1) {
+    const r = list.filter(x => x.u.r).map(x => x.u.r), hp = list.reduce((t, x) => t + (parseInt(x.u.hp) || 0), 0), up = list.reduce((t, x) => t + x.u.g[1], 0);
+    $("#insp").innerHTML = `<h3>${list.length} units selected</h3><dl class="kv"><dt>Can shoot</dt><dd>${r.length}${r.length ? `, ${Math.min(...r) === Math.max(...r) ? r[0] : Math.min(...r) + " to " + Math.max(...r)} m` : ""}</dd><dt>Health</dt><dd>${hp} together</dd><dt>Upkeep</dt><dd>${up} gold each turn, before discounts</dd></dl><ul class="lines plain">${types.map(i => { const u = A().u[i], c = list.filter(x => x.i === i).length; return `<li><h3><button class="plainlink" data-only="${i}">${c > 1 ? c + " x " : ""}${brief(u.n).replace("*", "")}</button></h3><p>${u.job}</p></li>`; }).join("")}</ul>`; return; }
+  const { u, at } = list[0], al = D.auras[u.n] || [], au = auraOf(u.n);
+  $("#insp").innerHTML = `<h3>${u.n}</h3><p class="soft">${u.c > 1 ? `${u.c} in this army. ` : ""}${KINDS[u.k]}</p><p class="job">${u.job}</p><p>${u.why}</p>
+  <dl class="kv"><dt>Health</dt><dd>${u.hp}</dd><dt>Armour</dt><dd>${u.ar}</dd><dt>Speed</dt><dd>${u.sp}</dd>${u.shots.length ? `<dt>Range</dt><dd>${u.shots.map(s => `${s[1]} m${s[0] ? ", " + s[0] : ""}`).join("<br>")}</dd>` : ""}${u.r && u.arc ? `<dt>Firing arc</dt><dd>${u.arc >= 360 ? "all around" : u.arc + " degrees"}</dd>` : ""}${u.room ? `<dt>Size</dt><dd>${u.room}</dd>` : ""}<dt>Resistance</dt><dd>${u.res}</dd><dt>Upkeep</dt><dd>${u.g[1]} gold each turn</dd>${u.g[2] && u.g[2] !== "-" ? `<dt>From</dt><dd>${u.g[2]}</dd>` : ""}</dl>`
+  + (al.length ? `<div class="auras"><h4>Auras and abilities on the map</h4><div class="pills">${al.map((x, i) => `<button data-aura="${i}" data-of="${u.n}" aria-pressed="${x === au}">${x.n}</button>`).join("")}</div><p class="sm">${cap(au.p).replace(/\. ([a-z])/g, (m, x) => ". " + x.toUpperCase())}</p><p class="sm soft">${cap(au.u)}</p>${list.length === 1 && !/enemies/.test(au.p) && u.k !== "air" ? `<p class="sm">Inside or touching the circle here: ${reached(au, u.n, at).join(", ") || "nobody"}.${/^only on/i.test(au.p) ? " Only those that fit the rule above get it." : ""}</p>` : ""}</div>` : "");
+}
+function battleStep(i) {
+  const s = A().steps[i]; if (FIELD.step === i) { FIELD.step = -1; FIELD.foe = ""; return drawField(); }
+  FIELD.step = i; FIELD.foe = s.f; FIELD.arcs = "picked"; FIELD.auras = true; picks = new Set(s.u.flatMap(idsOf));
+  s.a.forEach(n => { for (const o in D.auras) { const j = D.auras[o].findIndex(x => x.n === n); if (j >= 0) FIELD.aura[o] = j; } });
+  cams.map.to(D.fviews[s.v].slice(1));
 }
 
 /* ---------- page 3: the lord ---------- */
@@ -167,7 +268,8 @@ function drawGoals() {
 
 /* ---------- page 5: empire ---------- */
 const tc = t => D.tiers[t].c;
-let view = innerWidth < 760 ? 1 : 0, at = { place: 0 }, only = "";
+let at = { place: 0 }, only = "";
+const xs = D.land.map(r => r[1]), ys = D.land.map(r => r[2]);
 const ways = r => r[10].split(":")[0] * 1;
 const wall = r => r[4] === "yes" ? "Walls possible" : r[4].includes("minor") ? "No walls, minor settlement" : "No walls, " + r[4].slice(4);
 const values = p => `<ul class="vals">${p.v.map(([k, t]) => `<li class="v-${k}"><b>${D.kinds[k]}</b>${t}</li>`).join("")}</ul>`;
@@ -178,36 +280,37 @@ function facts(p) {
 }
 const placeBody = p => `${values(p)}${p.note ? `<p class="warn sm">${p.note}</p>` : ""}<dl class="dw"><div><dt>What to do</dt><dd>${p.do}</dd></div><div><dt>Build</dt><dd>${p.b}</dd></div><div class="y"><dt>Why</dt><dd>${p.w}</dd></div></dl>${facts(p)}`;
 function landMap() {
-  const svg = $("#land"); if (!svg) return;
-  const [, x0, y0, W, H] = D.views[view], px = svg.clientWidth || 700, k = W / px, out = [], small = px < 520;
-  svg.setAttribute("viewBox", `${x0} ${y0} ${W} ${H}`);
-  $("#views").innerHTML = D.views.map((v, i) => `<button data-view="${i}" aria-pressed="${i === view}">${v[0]}</button>`).join("");
+  const svg = $("#land"); if (!svg || !cams.land) return;
+  const [x0, y0, W, H] = cams.land.box, px = svg.clientWidth || 700, k = W / px, out = [], small = px < 520, lab = labeller(k, x0, y0, W, H);
+  svg.setAttribute("viewBox", [x0, y0, W, H].map(v => v.toFixed(2)).join(" "));
+  $("#views").innerHTML = D.views.map((v, i) => `<button data-view="${i}" aria-pressed="${cams.land.is(v.slice(1))}">${v[0]}</button>`).join("");
   $("#tierkey").innerHTML = Object.entries(D.tiers).filter(([t]) => D.places.some(p => p.t === t)).map(([t, v]) => `<button style="--c:${v.c}" data-tier="${t}" aria-pressed="${only === t}"><i>${mark(t)}</i>${v.n}</button>`).join("");
-  const inside = r => r[1] > x0 && r[1] < x0 + W && r[2] > y0 && r[2] < y0 + H, text = (x, y, t, size, fill, anchor = "middle", w = 600) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${(size * k).toFixed(2)}" font-weight="${w}" fill="${fill}" stroke="var(--deep)" stroke-width="${(3 * k).toFixed(2)}" paint-order="stroke" font-family="var(--cond)">${t}</text>`;
+  const inside = r => r[1] > x0 && r[1] < x0 + W && r[2] > y0 && r[2] < y0 + H;
   out.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="var(--deepsheet)"/><path d="${D.mesh.map(([a, b]) => `M${D.land[a][1]} ${D.land[a][2]}L${D.land[b][1]} ${D.land[b][2]}`).join("")}" stroke="var(--rule)" stroke-width="${k}" fill="none"/>`);
   D.land.forEach((r, i) => { if (inside(r)) out.push(`<circle cx="${r[1]}" cy="${r[2]}" r="${(small ? 2.6 : 3.4) * k}" fill="var(--fit${r[3]})" data-dot="${i}" style="cursor:pointer"><title>${r[0]}</title></circle>`); });
   if (at.dot >= 0) out.push(`<circle cx="${D.land[at.dot][1]}" cy="${D.land[at.dot][2]}" r="${8 * k}" fill="none" stroke="var(--hot)" stroke-width="${2.5 * k}"/>`);
   D.route.forEach(([a, b]) => { const [p, q] = [D.land[a], D.land[b]], dx = q[1] - p[1], dy = q[2] - p[2], l = Math.hypot(dx, dy), g = 15 * k, ux = dx / l, uy = dy / l; if (l < 2.6 * g) return;
     const x2 = q[1] - ux * g, y2 = q[2] - uy * g, s = 9 * k; out.push(`<path d="M${p[1] + ux * g} ${p[2] + uy * g}L${x2} ${y2}M${x2 - ux * s - uy * s * .6} ${y2 - uy * s + ux * s * .6}L${x2} ${y2}L${x2 - ux * s + uy * s * .6} ${y2 - uy * s - ux * s * .6}" stroke="var(--hot)" stroke-width="${3 * k}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`); });
   /* pins, then labels where they do not cover a pin or another label */
-  const R = (small ? 10 : 12.5) * k, boxes = [], hit = b => boxes.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]), order = Object.keys(D.tiers), labels = [];
+  const R = (small ? 10 : 12.5) * k, order = Object.keys(D.tiers), pinned = new Set(D.places.flatMap(p => p.pins.map(x => x[0])));
   D.places.map((p, i) => [p, i]).sort((a, b) => order.indexOf(b[0].t) - order.indexOf(a[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t]) => { const r = D.land[li]; if (!inside(r)) return; const dim = only && only !== t, on = at.place === i;
-    boxes.push([r[1] - R, r[2] - R, r[1] + R, r[2] + R]);
+    lab.block(r[1] - R, r[2] - R, r[1] + R, r[2] + R);
     out.push(`<g data-pin="${i}" tabindex="0" role="button" aria-label="${r[0]}, ${D.tiers[t].n}" style="cursor:pointer" opacity="${dim ? .2 : 1}"><title>${r[0]}</title><circle cx="${r[1]}" cy="${r[2]}" r="${R * 1.35}" fill="transparent"/><circle cx="${r[1]}" cy="${r[2]}" r="${R}" fill="${tc(t)}" stroke="${on ? "var(--hot)" : "var(--deep)"}" stroke-width="${(on ? 4 : 2) * k}"/><text x="${r[1]}" y="${r[2] + 5 * k}" text-anchor="middle" font-size="${15 * k}" font-weight="600" fill="var(--deep)" font-family="var(--cond)" pointer-events="none">${mark(t)}</text></g>`); }));
-  D.places.map((p, i) => [p, i]).sort((a, b) => (at.place === b[1]) - (at.place === a[1]) || order.indexOf(a[0].t) - order.indexOf(b[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t], n) => { const r = D.land[li]; if (!inside(r) || (only && only !== t) || (n && at.place !== i && W > 600)) return;
-    const size = small ? 13 : 15, w = r[0].length * size * .5 * k, h = size * 1.1 * k, g = R + 4 * k;
-    for (const s of [p.side, "r", "l", "t", "b", "tl", "tr", "bl", "br"]) { const cx = s[1] === "l" ? r[1] - w : s[1] === "r" ? r[1] : s === "r" ? r[1] + g : s === "l" ? r[1] - g - w : r[1] - w / 2, cy = s[0] === "t" ? r[2] - g - h : s[0] === "b" ? r[2] + g : r[2] - h / 2, b = [cx, cy, cx + w, cy + h];
-      if (hit(b) || b[0] < x0 || b[2] > x0 + W) continue; boxes.push(b); labels.push(text(cx + w / 2, cy + h * .82, r[0], size, "var(--ink)")); break; } }));
-  D.areas.forEach(([n, x, y]) => { const size = small ? 14 : 18, w = n.length * size * .5 * k, h = size * 1.1 * k;
-    for (const d of [0, -1.3, 1.3, -2.6, 2.6]) { const b = [x - w / 2, y + d * h - h * .8, x + w / 2, y + d * h + h * .3]; if (hit(b) || b[0] < x0 || b[2] > x0 + W || b[1] < y0 || b[3] > y0 + H) continue; boxes.push(b); labels.push(text(x, y + d * h, n, size, "var(--mute)")); break; } });
-  svg.innerHTML = out.join("") + labels.join("");
+  const g = R + 4 * k;
+  D.places.map((p, i) => [p, i]).sort((a, b) => (at.place === b[1]) - (at.place === a[1]) || order.indexOf(a[0].t) - order.indexOf(b[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t], n) => { const r = D.land[li]; if (!inside(r) || (only && only !== t) || (n && at.place !== i && k > .75)) return;
+    lab.put(r[1], r[2], g, g, r[0], small ? 13 : 15, "var(--ink)", [p.side, "r", "l", "t", "b", "tl", "tr", "bl", "br"]); }));
+  D.areas.forEach(([n, x, y]) => { for (const d of [0, -1.3, 1.3, -2.6, 2.6]) if (lab.put(x, y + d * 20 * k, 0, 0, n, small ? 14 : 18, "var(--mute)", ["b"])) break; });
+  if (at.dot >= 0) { const r = D.land[at.dot]; if (inside(r)) lab.put(r[1], r[2], 10 * k, 10 * k, r[0], 15, "var(--ink)", ["r", "l", "t", "b"]); }
+  /* close up there is room for the name of every settlement */
+  if (k < .62 && !only) D.land.forEach((r, i) => { if (inside(r) && !pinned.has(i) && i !== at.dot) lab.put(r[1], r[2], 6 * k, 6 * k, r[0], small ? 11 : 13, "var(--soft)", ["r", "l", "t", "b"]); });
+  svg.innerHTML = out.join("") + lab.out.join("");
   const p = D.places[at.place], r = D.land[at.dot];
   $("#landcard").innerHTML = p ? `<div class="tierhead" style="--c:${tc(p.t)}"><span class="no">${mark(p.t)}</span><div><h3>${p.n.replace(/ \(.*/, "")}</h3><b>${D.tiers[p.t].n}</b></div></div>${placeBody(p)}` : `<h3>${r[0]}</h3><p class="soft">Not in the plan of this playbook. These are the facts from the game.</p>${facts({ pins: [[at.dot]] })}<dl class="kv"><dt>Province</dt><dd>${r[9]}</dd></dl>`;
 }
 function empire() {
   $("#p-empire").innerHTML = title("empire", "Empire", "What to take, what to sell, what to build, and why.", [["empire-places", "Map of the land"], ["empire-airship", D.w.shiptab], ["empire-buildings", "Buildings"], ["empire-tech", "Technologies"], ["empire-mechanics", "Mechanics"], ["empire-defence", "Risks"]])
-  + `<section class="band" id="empire-places"><div class="wrap"><header class="head"><h2>Which land to hold, and which to leave</h2><p>Real positions from the campaign map. Every dot is a settlement, a line means the two regions touch. Few lines means few ways in. The orange line is the way through the three acts.</p></header>
-  <div class="seg views" id="views"></div><div class="field" id="empire-map"><div><div class="mapbox"><svg id="land" role="group" aria-label="Map of the settlements"></svg></div><div class="legend" id="tierkey"></div><div class="legend dots"><span style="--c:var(--fit0)">Good climate for you</span><span style="--c:var(--fit1)">Unsuitable</span><span style="--c:var(--fit2)">Uninhabitable</span></div><p class="soft sm" style="margin-top:12px">Climate, owners and walls: game files, patch ${D.meta.patch}. Positions, borders and resources: <a class="link" href="https://twdatabase.com/map" target="_blank" rel="noopener">TW Database</a>, patch 9.0.4. The tiers are a judgement, not a measurement.</p></div><aside class="insp" id="landcard" aria-live="polite"></aside></div>
+  + `<section class="band" id="empire-places"><div class="wrap"><header class="head"><h2>Which land to hold, and which to leave</h2><p>Real positions from the campaign map. Every dot is a settlement, a line means the two regions touch. Few lines means few ways in. The orange line is the way through the three acts. Drag to move the map. Zoom with the wheel, two fingers or the buttons.</p></header>
+  <div class="seg views" id="views"></div><div class="field" id="empire-map"><div><div class="mapbox"><svg id="land" class="cammap" tabindex="0" role="group" aria-label="Map of the settlements. Arrow keys move it, plus and minus zoom."></svg>${camButtons("land")}</div><div class="legend" id="tierkey"></div><div class="legend dots"><span style="--c:var(--fit0)">Good climate for you</span><span style="--c:var(--fit1)">Unsuitable</span><span style="--c:var(--fit2)">Uninhabitable</span></div><p class="soft sm" style="margin-top:12px">Climate, owners and walls: game files, patch ${D.meta.patch}. Positions, borders and resources: <a class="link" href="https://twdatabase.com/map" target="_blank" rel="noopener">TW Database</a>, patch 9.0.4. The tiers are a judgement, not a measurement.</p></div><aside class="insp" id="landcard" aria-live="polite"></aside></div>
   <h3 class="gap">All of them, by value</h3><div id="places"></div></div></section>`
   + band("empire-airship", D.w.ship, D.w.shiptext, `<div class="ladder">${D.ship.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`, 1)
   + band("empire-buildings", "Buildings on the ground", "", `<div class="ladder">${D.build.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.where}. ${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`)
@@ -215,6 +318,7 @@ function empire() {
   + band("empire-mechanics", "How the mechanics work", "", D.mech.map(m => fold("mech-" + slug(m.h), m.h, "", `<p>${m.p}</p>`)).join(""))
   + band("empire-defence", "Risks and how to answer them", "", D.risks.map(r => fold("risk-" + slug(r.h), r.h, r.sign, `<dl class="dw"><div><dt>Do</dt><dd>${r.p}</dd></div><div class="y"><dt>Why</dt><dd>${r.why}</dd></div></dl>`)).join("") + `<h3 class="gap">Who guards home</h3><p class="soft">${D.garrison}</p>`, 1);
   const row = p => { const i = D.places.indexOf(p); return `<details class="fold hold" id="place-${i}" style="--c:${tc(p.t)}"><summary><span class="no">${mark(p.t)}</span><div><h3>${p.n}</h3><small>${p.v[0][1]}</small></div></summary><div class="in">${placeBody(p)}<button class="btn" data-pin="${i}">Show on the map</button></div></details>`; };
+  camera("land", D.views[innerWidth < 760 ? 1 : 0].slice(1), [Math.min(...xs) - 15, Math.min(...ys) - 15, Math.max(...xs) + 15, Math.max(...ys) + 15], 130, landMap);
   $("#places").innerHTML = Object.entries(D.tiers).map(([k, t]) => { const ps = D.places.filter(p => p.t === k); return ps.length ? `<section class="tier" style="--c:${tc(k)}"><h4>${k === "-" ? "" : k + ": "}${t.n}</h4><div class="cols c2 tight">${half(ps).map(h => `<div>${h.map(row).join("")}</div>`).join("")}</div></section>` : ""; }).join("");
 }
 
@@ -256,6 +360,7 @@ function go(id, push = true) {
   try { if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id); } catch (e) { /* a preview inside another page has no address of its own */ }
   const el = id === page ? null : document.getElementById(id);
   if (page === "empire" && fresh) landMap();
+  if (page === "battle" && fresh) drawField();
   if (!el) { if (fresh) scrollTo(0, 0); return spy(); }
   for (let d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
   const y = el.getBoundingClientRect().top + scrollY - 118;
@@ -280,6 +385,8 @@ function ask(html) { $("#askin").innerHTML = html; $("#ask").showModal(); }
 function centre() { const b = $("#planbox"), s = $(".ship"); if (b && s && b.scrollWidth > b.clientWidth) b.scrollLeft = s.offsetLeft + 118 - b.clientWidth / 2; }
 function redraw() { status(); plan(); shelf(); drawArmy(); lord(); drawGoals(); lore(); }
 
+/* a drag on a map is not a tap on what lies under the pointer */
+document.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
 document.addEventListener("click", e => {
   const t = e.target, q = s => t.closest(s), tip = $("#tip");
   const u = q("[data-u]");
@@ -291,18 +398,25 @@ document.addEventListener("click", e => {
   const sky = q("#sky"); if (sky) { const r = sky.getBoundingClientRect(); S.turn = Math.max(1, Math.min(D.meta.maxTurn, Math.round((e.clientX - r.left) / r.width * (D.meta.maxTurn - 1)) + 1)); picked = -1; save(); status(); plan(); shelf(); return; }
   const g = q("[data-goal]"); if (g) return go("goal-" + g.dataset.goal);
   const b = q("[data-badge]"); if (b) return setBadge(b.dataset.badge, !has("badges", b.dataset.badge));
-  const go1 = q("[data-go]"); if (go1) { if (go1.dataset.army) { army = go1.dataset.army; sel = 0; save(); drawArmy(); } if (go1.dataset.build) { S.flexMode = go1.dataset.build; save(); drawSkills(); shelf(); } $("#find").close(); return go(go1.dataset.go); }
-  const ar = q("[data-army]"); if (ar) { army = ar.dataset.army; sel = 0; save(); drawArmy(); if (ar.hash) { e.preventDefault(); go(ar.hash.slice(1)); } return; }
-  const un = q("[data-u20]"); if (un) { sel = +un.dataset.u20; drawArmy(); return; }
+  const go1 = q("[data-go]"); if (go1) { if (go1.dataset.army) chooseArmy(go1.dataset.army); if (go1.dataset.build) { S.flexMode = go1.dataset.build; save(); drawSkills(); shelf(); } $("#find").close(); return go(go1.dataset.go); }
+  const ar = q("[data-army]"); if (ar) { chooseArmy(ar.dataset.army); if (ar.hash) { e.preventDefault(); go(ar.hash.slice(1)); } return; }
+  const cb = q("[data-cam]"); if (cb) { const c = cams[cb.dataset.cam], d = cb.dataset.do; d === "home" ? c.home() : c.zoom(d === "in" ? .65 : 1 / .65); return; }
+  const un = q("[data-unit]"); if (un) { const id = un.dataset.unit, add = FIELD.many || e.shiftKey || e.ctrlKey || e.metaKey, on = picks.has(id); if (add) on ? picks.delete(id) : picks.add(id); else picks = new Set(on && picks.size === 1 ? [] : [id]); FIELD.step = -1; drawField(); return; }
+  const only1 = q("[data-only]"); if (only1) { picks = new Set(idsOf(+only1.dataset.only)); FIELD.step = -1; drawField(); return; }
+  const gr = q("[data-group]"); if (gr) { const l = groupIds(gr.dataset.group); if (FIELD.many && l.length) { const full = l.every(i => picks.has(i)); l.forEach(i => full ? picks.delete(i) : picks.add(i)); } else picks = new Set(l); FIELD.step = -1; drawField(); return; }
+  const bs = q("[data-bstep]"); if (bs) return battleStep(+bs.dataset.bstep);
+  const fv = q("[data-fview]"); if (fv) return cams.map.to(D.fviews[fv.dataset.fview].slice(1));
+  const ac = q("[data-arcs]"); if (ac) { FIELD.arcs = ac.dataset.arcs; return drawField(); }
+  const tg = q("[data-tog]"); if (tg) { FIELD[tg.dataset.tog] = !FIELD[tg.dataset.tog]; return drawField(); }
+  const av = q("[data-aura]"); if (av) { FIELD.aura[av.dataset.of] = +av.dataset.aura; FIELD.auras = true; return drawField(); }
   const v = q("[data-var]"); if (v) { S.flexMode = v.dataset.var; save(); drawSkills(); shelf(); return; }
   const j = q("[data-jump]"); if (j) return go(j.dataset.jump);
-  const pin = q("[data-pin]"); if (pin) { at = { place: +pin.dataset.pin }; if (pin.tagName === "BUTTON") { const [li] = D.places[at.place].pins[0], r = D.land[li], v = D.views[view]; if (r[1] < v[1] || r[1] > v[1] + v[3] || r[2] < v[2] || r[2] > v[2] + v[4]) view = 0; } landMap(); if (pin.tagName !== "g") go("empire-map"); return; }
+  const pin = q("[data-pin]"); if (pin) { at = { place: +pin.dataset.pin }; const r = D.land[D.places[at.place].pins[0][0]]; if (pin.tagName === "BUTTON") cams.land.show(r[1], r[2]); landMap(); if (pin.tagName !== "g") go("empire-map"); return; }
   const dot = q("[data-dot]"); if (dot) { at = { dot: +dot.dataset.dot }; landMap(); return; }
-  const vw = q("[data-view]"); if (vw) { view = +vw.dataset.view; landMap(); return; }
+  const vw = q("[data-view]"); if (vw) { cams.land.to(D.views[vw.dataset.view].slice(1)); return; }
   const tr = q("[data-tier]"); if (tr) { only = only === tr.dataset.tier ? "" : tr.dataset.tier; landMap(); return; }
   const act = q("[data-act]");
   if (act) { const a = act.dataset.act;
-    if (a === "zoom") { zoom = !zoom; drawArmy(); }
     if (a === "hidetoast") $("#toast").hidden = true;
     if (a === "backup") { const text = JSON.stringify(S); ask(`<h2>Your progress</h2><p class="soft">Keep this text. On another device choose "Load progress" and paste it.</p><textarea readonly rows="5" style="width:100%;background:var(--deepsheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px">${text.replace(/</g, "&lt;")}</textarea><div class="seg"><button data-act="copy">Copy</button><button data-close>Close</button></div>`); }
     if (a === "copy") { const x = $("#askin textarea"); x.select(); (navigator.clipboard ? navigator.clipboard.writeText(x.value) : Promise.reject()).catch(() => document.execCommand("copy")).finally(() => act.textContent = "Copied"); }
@@ -317,6 +431,7 @@ document.addEventListener("click", e => {
   const a = q('a[href^="#"]'); if (a) { e.preventDefault(); go(a.hash.slice(1)); }
 });
 document.addEventListener("change", e => {
+  if (e.target.id === "foe") { FIELD.foe = e.target.value; if (FIELD.foe && D.reach.find(r => r.n === FIELD.foe).m > 200) return cams.map.to(D.fviews[2].slice(1)); return drawField(); }
   const c = e.target; if (!c.matches(".check")) return;
   if (c.dataset.sk) { const r = +c.dataset.sk; setRank(c.checked ? Math.max(rank(), r) : r - 1); save(); drawSkills(); status(); shelf(); return; }
   if (c.dataset.f === "badges") return setBadge(c.dataset.id, c.checked);
@@ -326,10 +441,10 @@ document.addEventListener("change", e => {
 });
 $("#q").addEventListener("input", search);
 document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#opensearch").click(); } if (e.key === "Escape") $("#tip").hidden = true; });
-addEventListener("resize", () => { if (cur === "empire") landMap(); });
+addEventListener("resize", () => { if (cur === "empire") landMap(); if (cur === "battle") drawField(); });
 document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-pin]")) { e.preventDefault(); const i = e.target.dataset.pin; at = { place: +i }; landMap(); const n = $(`g[data-pin="${i}"]`); if (n) n.focus(); } });
 addEventListener("popstate", () => go(location.hash.slice(1), false));
-addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
+addEventListener("scroll", () => { lastScroll = performance.now(); requestAnimationFrame(spy); }, { passive: true });
 
 /* an older save knows finished adventures but no single missions */
 D.adv.forEach(a => { if (has("advDone", a.id)) a.m.forEach((_, j) => flip("missions", a.id + "-" + j, true)); });

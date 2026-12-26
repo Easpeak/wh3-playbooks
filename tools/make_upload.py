@@ -17,7 +17,7 @@ LORDS = {  # lord: (race, legendary characters whose sections stay, data files h
 }
 PARTS = [
     ("2_skills", "Skills", ["skills_{r}_shared", "skills_{r}_lords", "skills_{r}_heroes", "skills_{r}_lookup", "skills_gotrek_felix_ulrika"]),
-    ("3_army", "Units, characters, items, abilities", ["units_{r}", "units_{r}_special", "characters_{r}", "characters_gotrek_felix_ulrika", "items_{r}", "items_common", "lookup_{r}_groups", "lookup_{r}_abilities"]),
+    ("3_army", "Units, characters, items, abilities", ["units_{r}", "units_{r}_special", "formation_{r}", "characters_{r}", "characters_gotrek_felix_ulrika", "items_{r}", "items_common", "lookup_{r}_groups", "lookup_{r}_abilities"]),
     ("4_empire", "Factions, mechanics, buildings, technologies, map", ["factions_{r}", "mechanics_{r}", "campaign_rules", "technologies_{r}", "buildings_{r}_airship", "buildings_{r}_core", "buildings_{r}_settlement",
                                                                       "buildings_{r}_deeps", "buildings_{r}_landmarks", "buildings_{r}_foreign", "map_settlements", "map_{lord}", "traits_defeated_lords"]),
     ("5_enemies", "Units of every other race", ["enemies"]),
