@@ -61,6 +61,7 @@ class Enemies:
         for r in T("land_units_to_unit_abilites_junctions"):
             abil[r["land_unit"]].append((r["ability"], r["culture"]))
         self.abil = abil
+        self.burn = num(-next(float(r["value"]) for r in T("special_ability_phase_stat_effects") if r["phase"] == "wh_main_unit_passive_regeneration" and r["stat"] == "stat_weakness_flame"))
 
     def slug(self, s):
         return "enemies_" + re.sub(r"^the_|^grand_", "", re.sub(r"[^a-z]+", "_", self.name[s].lower()).strip("_"))
@@ -94,7 +95,7 @@ class Enemies:
             many = lambda ns: ", ".join(sorted(ns)) if len(ns) <= 40 else f"{len(ns)} entries, see the tables"
             out.append(f"- {t}: " + "; ".join(f"{num(v)}% {many(by[v])}" for v in sorted(by, reverse=True)))
         reg = sorted({self.label(u) for u in us if "Regeneration" in self.U.abilities(u, False)})
-        return out + ["- Regeneration: " + (", ".join(reg) or "none")]
+        return out + ["- Regeneration: " + (", ".join(reg) or "none")] + ([f"  The ability also makes its owner {self.burn}% weaker to fire, on top of the values above."] if reg else [])
 
     def label(self, u):
         if u in self.mounts:
@@ -153,7 +154,8 @@ class Enemies:
         second = (f"Compared on {self.stats['read']} with twwstats.com ({self.stats['version']}): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site."
                   if self.same else "`[T]` for the whole file: only the game tables.")
         notes = ["Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.",
-                 second, "Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them."]
+                 second, "Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.",
+                 "Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate."]
         return bd.cut(self.slug(s), f"{self.name[s]} as an opponent", self.meta, notes, blocks)
 
 

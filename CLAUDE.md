@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. The units of every other race are in `data/enemies_*` since then. Next: the user gives Gemini `5_enemies_3`, the part that was cut off, and brings back the corrected sections. Update this line when the phase changes.
+**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is in `strategy/malakai.md`, with the corrected sections of its second answer. `reviews/malakai_brief.md` lists the five points that are left. Next: Gemini sends those rows, then the page. Update this line when the phase changes.
 
 ## Repo
 

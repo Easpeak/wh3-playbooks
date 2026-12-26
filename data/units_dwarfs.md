@@ -42,7 +42,7 @@ Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has t
 | Gyrobombers | warmachine | 1150 | 288 | Engineers' Guild Hall (settlement tier 4); Engineer's Compartment (airship, needs Reinforced Airship Frame) |
 | Thunderbarge | warmachine | 3200 | 800 | Guild Masters' Council (settlement tier 5); Assembly Line (airship, needs Rune-Etched Hull) |
 
-Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card.
+Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes.
 
 ### Numbers
 
@@ -72,8 +72,8 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Miners (Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 26 | 9 | 1 | flaming, minimum range 7 m |
-| Ironbreakers | standard | 60 | 1 + 0 | 27 + 11, radius 3 m | 43 | 9 | 2 | minimum range 7 m |
+| Miners (Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 26 | 9 | 1 | flaming, cannot aim at flying units, minimum range 7 m |
+| Ironbreakers | standard | 60 | 1 + 0 | 27 + 11, radius 3 m | 43 | 9 | 2 | cannot aim at flying units, minimum range 7 m |
 | Rangers | standard | 160 | 18 + 6 | - | 18 | 13 | 18 | - |
 | Quarrellers | standard | 160 | 18 + 6 | - | 18 | 13 | 22 | - |
 | Quarrellers (Great Weapons) | standard | 160 | 18 + 6 | - | 18 | 13 | 22 | - |

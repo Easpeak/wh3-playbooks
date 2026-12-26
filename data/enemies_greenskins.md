@@ -5,7 +5,8 @@ Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
 
@@ -17,6 +18,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: 40% Lava Arachnarok Spider, Lava Spider Rider Archers
 - ward: none
 - Regeneration: Da Swamp Fings (River Trolls), Deff Creepers (Forest Goblin Spider Rider Archers), Feral Hydra, Giant River Troll Hag, Grom the Paunch, River Trolls, Stone Trolls, Trolls
+  The ability also makes its owner 20% weaker to fire, on top of the values above.
 
 ## Units
 
@@ -59,10 +61,10 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Goblin Wolf Chariots | chariot | 36 | 6816 | 45 | 0% | 45 | 90 | 16 | 20 | 38 | 18 + 6 | +12 infantry | - | 115 m, 26 + 4, 50 per 10 s | Fire Whilst Moving, Hide (forest) |
-| Snotling Pump Wagons | chariot | 24 | 5088 | 50 | 0% | 50 | 60 | 20 | 22 | 30 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s | Expendable, Hide (forest), Pump Harder Ladz! |
-| Snotling Pump Wagons (Flappas) | chariot | 24 | 5088 | 50 | 0% | 55 | 70 | 26 | 24 | 45 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s | Expendable, Hide (forest), Strider, Pump Harder Ladz! |
+| Snotling Pump Wagons | chariot | 24 | 5088 | 50 | 0% | 50 | 60 | 20 | 22 | 30 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s, cannot aim at flying units | Expendable, Hide (forest), Pump Harder Ladz! |
+| Snotling Pump Wagons (Flappas) | chariot | 24 | 5088 | 50 | 0% | 55 | 70 | 26 | 24 | 45 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s, cannot aim at flying units | Expendable, Hide (forest), Strider, Pump Harder Ladz! |
 | Orc Boar Chariots | chariot | 8 | 5736 | 80 | 0% | 60 | 70 | 30 | 26 | 72 | 10 + 32 | +18 infantry | - | - | Hide (forest) |
-| Snotling Pump Wagons (Spiky Rollers) | chariot | 24 | 6288 | 60 | 0% | 60 | 60 | 30 | 22 | 35 | 12 + 23 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s | Causes Fear, Expendable, Hide (forest), Pump Harder Ladz! |
+| Snotling Pump Wagons (Spiky Rollers) | chariot | 24 | 6288 | 60 | 0% | 60 | 60 | 30 | 22 | 35 | 12 + 23 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 27 per 10 s, cannot aim at flying units | Causes Fear, Expendable, Hide (forest), Pump Harder Ladz! |
 | Spider Hatchlings | war beast | 60 | 4380 | 45 | 0% | 50 | 76 | 22 | 20 | 19 | 18 + 5 | - | - | - | Expendable, Hide (forest), Strider |
 | Squig Herd | war beast | 40 | 5520 | 50 | 0% | 36 | 58 | 26 | 20 | 40 | 9 + 24 | +11 infantry | - | - | Hide (forest), Immune to Psychology, Squig, Feral Rage I, Feral Rage II, Squigs Go Wild |
 | Soopa-Squig! | war beast | 1 | 668 | 50 | 0% | 36 | 58 | 26 | 20 | 40 | 9 + 24 | +11 infantry | - | - | Hide (forest), Squig, Unbreakable, Squigs Go Boom |
@@ -101,7 +103,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | Mogrubb's Mangy Marauders (Goblin Wolf Archers) | missile cavalry | 80 | 4560 | 25 | 0% | 48 | 92 | 20 | 19 | 18 | 21 + 3 | - | - | 100 m, 1 + 10, 17 per 10 s | Expendable, Fire Whilst Moving, Hide (forest), Immune to Psychology, Vanguard Deployment |
 | Deff Creepers (Forest Goblin Spider Rider Archers) | missile cavalry | 60 | 5100 | 45 | 0% | 54 | 78 | 20 | 29 | 14 | 20 + 6 | - | - | 100 m, 9 + 2, 17 per 10 s | Fire Whilst Moving, Hide (forest), Stalk, Strider, Vanguard Deployment, Regeneration |
 | Teef Robbers (Goblin Wolf Chariots) | chariot | 36 | 6816 | 45 | 0% | 55 | 110 | 22 | 27 | 38 | 18 + 6 | +12 infantry | - | 115 m, 26 + 4, 61 per 10 s | Fire Whilst Moving, Hide (forest), Strider, Vanguard Deployment |
-| Logey Bogey's Spore 'Splodaz (Snotling Pump Wagons) | chariot | 24 | 5088 | 50 | 0% | 60 | 60 | 27 | 29 | 30 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 33 per 10 s | Expendable, Hide (forest), Giant Explodin' Spores, Pump Harder Ladz! |
+| Logey Bogey's Spore 'Splodaz (Snotling Pump Wagons) | chariot | 24 | 5088 | 50 | 0% | 60 | 60 | 27 | 29 | 30 | 10 + 15 | +15 infantry | - | 55 m, 1 + 0, explosion 10 + 5, 33 per 10 s, cannot aim at flying units | Expendable, Hide (forest), Giant Explodin' Spores, Pump Harder Ladz! |
 | Da Swamp Fings (River Trolls) | monstrous infantry | 16 | 7904 | 40 | 0% | 55 | 54 | 43 | 50 | 30 | 35 + 70 | - | - | - | Causes Fear, Causes Terror, Hide (forest), Overwhelming Odour, Regeneration |
 | Da Acid Burpa (Colossal Squig) | monster | 1 | 8654 | 60 | 0% | 75 | 90 | 64 | 36 | 75 | 120 + 340 | +20 infantry | 15% missile | - | Causes Fear, Causes Terror, Squig, Acid Burps, Blow Apart, Feral Rage I, Feral Rage II |
 

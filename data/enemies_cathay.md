@@ -5,7 +5,8 @@ Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
 
@@ -30,7 +31,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | Iron Claw Tiger Warriors | melee infantry | 80 | 8800 | 60 | 0% | 75 | 44 | 40 | 46 | 35 | 12 + 38 | +20 large | - | - | Charge Defence vs. Large, Charge Reflection, Hide (forest), Tiger Warrior, Woodsman, Ferocious Ambush |
 | Peasant Archers | missile infantry | 120 | 6480 | 15 | 0% | 45 | 33 | 10 | 13 | 3 | 21 + 3 | - | - | 140 m, 14 + 1, 14 per 10 s | Expendable, Hide (forest), Yin, Battle Harmony: Yin |
 | Iron Hail Gunners | missile infantry | 90 | 6210 | 30 | 0% | 50 | 33 | 16 | 16 | 4 | 21 + 3 | - | - | 90 m, 3 + 11, 32 per 10 s | Hide (forest), Yin, Battle Harmony: Yin |
-| Nan-Gau Grenadiers | missile infantry | 90 | 6210 | 40 | 0% | 50 | 33 | 24 | 24 | 12 | 21 + 7 | - | - | 55 m, 1 + 0, explosion 12 + 3, 16 per 10 s, flaming | Hide (forest), Yin, Battle Harmony: Yin, Heaven's Flash |
+| Nan-Gau Grenadiers | missile infantry | 90 | 6210 | 40 | 0% | 50 | 33 | 24 | 24 | 12 | 21 + 7 | - | - | 55 m, 1 + 0, explosion 12 + 3, 16 per 10 s, flaming, cannot aim at flying units | Hide (forest), Yin, Battle Harmony: Yin, Heaven's Flash |
 | Jade Warrior Crossbows | missile infantry | 90 | 6210 | 70 | 0% | 54 | 30 | 16 | 16 | 6 | 21 + 3 | - | - | 160 m, 18 + 6, 18 per 10 s | Hide (forest), Yin, Battle Harmony: Yin, Defensive Stance |
 | Jade Warrior Crossbows (Shields) | missile infantry | 90 | 6210 | 70 | 35% | 54 | 30 | 16 | 24 | 6 | 21 + 3 | - | - | 160 m, 18 + 6, 18 per 10 s | Hide (forest), Yin, Battle Harmony: Yin, Defensive Stance |
 | Crane Gunners | missile infantry | 32 | 4320 | 30 | 65% | 50 | 30 | 12 | 18 | 2 | 21 + 3 | - | - | 275 m, 6 + 35, 34 per 10 s | Hide (forest), Yin, Battle Harmony: Yin |

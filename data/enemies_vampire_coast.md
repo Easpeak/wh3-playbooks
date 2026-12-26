@@ -5,7 +5,8 @@ Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
 
@@ -17,6 +18,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: none
 - ward: none
 - Regeneration: Death Shriek Terrorgheist, Luthor Harkon on terrorgheist, The Lamprey's Revenge (Rotting Promethean Gunnery Mob)
+  The ability also makes its owner 20% weaker to fire, on top of the values above.
 
 ## Units
 
@@ -30,7 +32,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | Depth Guard (Polearms) | melee infantry | 60 | 7800 | 90 | 0% | 60 | 36 | 42 | 44 | 20 | 14 + 30 | +28 large | - | - | Causes Fear, Charge Defence vs. Large, Charge Reflection, Hide (forest), Undead, Crumbling, Disintegrating, Frenzy, The Hunger |
 | Zombie Pirate Gunnery Mob | missile infantry | 120 | 7560 | 15 | 0% | 35 | 23 | 14 | 6 | 7 | 13 + 2 | - | - | 90 m, 12 + 2, 13 per 10 s | Causes Fear, Fire Whilst Moving, Hide (forest), Undead, Vanguard Deployment, Black Powder Aplenty, Crumbling, Disintegrating |
 | Sartosa Militia | missile infantry | 120 | 7320 | 25 | 0% | 55 | 36 | 28 | 25 | 14 | 21 + 7 | - | - | 90 m, 12 + 2, 16 per 10 s | Fire Whilst Moving, Hide (forest), Vanguard Deployment, Rowdy |
-| Zombie Pirate Gunnery Mob (Bombers) | missile infantry | 120 | 7560 | 15 | 0% | 35 | 23 | 14 | 6 | 7 | 13 + 2 | - | - | 55 m, 1 + 0, explosion 12 + 3, 16 per 10 s, flaming | Causes Fear, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
+| Zombie Pirate Gunnery Mob (Bombers) | missile infantry | 120 | 7560 | 15 | 0% | 35 | 23 | 14 | 6 | 7 | 13 + 2 | - | - | 55 m, 1 + 0, explosion 12 + 3, 16 per 10 s, flaming, cannot aim at flying units | Causes Fear, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Zombie Pirate Gunnery Mob (Handgunners) | missile infantry | 120 | 7560 | 15 | 0% | 35 | 23 | 8 | 6 | 2 | 13 + 2 | - | - | 145 m, 8 + 20, 22 per 10 s | Causes Fear, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Zombie Pirate Gunnery Mob (Hand Cannons) | missile infantry | 120 | 7560 | 15 | 0% | 35 | 23 | 8 | 6 | 2 | 13 + 2 | - | - | 90 m, 4 + 12, 34 per 10 s | Causes Fear, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Deck Gunners | missile infantry | 36 | 3888 | 15 | 0% | 45 | 23 | 5 | 10 | 1 | 16 + 2 | - | - | 245 m, 8 + 39, 43 per 10 s | Causes Fear, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
@@ -40,7 +42,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Deck Droppers (Bombers) | war beast | 24 | 4416 | 15 | 0% | 40 | 80 flying | 26 | 22 | 16 | 20 + 6 | - | - | 60 m, 1 + 0, explosion 28 + 9, 27 per 10 s, flaming | Can Fly, Causes Fear, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
+| Deck Droppers (Bombers) | war beast | 24 | 4416 | 15 | 0% | 40 | 80 flying | 26 | 22 | 16 | 20 + 6 | - | - | 60 m, 1 + 0, explosion 28 + 9, 27 per 10 s, flaming, cannot aim at flying units | Can Fly, Causes Fear, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Scurvy Dogs | war beast | 80 | 6080 | 0 | 0% | 35 | 95 | 26 | 14 | 28 | 19 + 3 | - | - | - | Causes Fear, Hide (forest), Strider, Undead, Vanguard Deployment, Crumbling, Disintegrating |
 | Deck Droppers (Handgunners) | war beast | 24 | 4416 | 15 | 0% | 40 | 80 flying | 26 | 22 | 16 | 20 + 6 | - | - | 130 m, 13 + 31, 34 per 10 s | Can Fly, Causes Fear, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Animated Hulks | monstrous infantry | 16 | 9632 | 30 | 0% | 35 | 42 | 28 | 24 | 12 | 28 + 62 | - | - | - | Causes Fear, Hide (forest), Undead, Crumbling, Disintegrating |
@@ -62,7 +64,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | The Bloody Reaver Deck Guard (Depth Guard) | melee infantry | 60 | 7800 | 90 | 0% | 70 | 36 | 52 | 54 | 20 | 14 + 30 | +28 large | - | - | Causes Fear, Charge Reflection, Expert Charge Defence, Hide (forest), Undead, Crumbling, Disintegrating, Enrage, Frenzy, The Hunger |
 | The Black Spot (Zombie Pirate Gunnery Mob, Handgunners) | missile infantry | 120 | 7560 | 15 | 0% | 45 | 23 | 20 | 14 | 2 | 8 + 19 | +13 large | - | 145 m, 8 + 20, 26 per 10 s | Causes Fear, Charge Defence vs. Large, Charge Reflection, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Shadewraith Gunners (Deck Gunners) | missile infantry | 36 | 3888 | 0 | 0% | 55 | 23 | 17 | 18 | 1 | 0 + 18 magical | - | 55% physical | 245 m, 6 + 30, 40 per 10 s, magical | Causes Fear, Causes Terror, Hide (forest), Strider, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
-| Salt Lord Scuttlers (Deck Droppers, Bombers) | war beast | 24 | 4416 | 15 | 0% | 50 | 80 flying | 34 | 29 | 16 | 20 + 6 | - | - | 60 m, 0 + 1, explosion 10 + 26, 32 per 10 s, flaming | Can Fly, Causes Fear, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
+| Salt Lord Scuttlers (Deck Droppers, Bombers) | war beast | 24 | 4416 | 15 | 0% | 50 | 80 flying | 34 | 29 | 16 | 20 + 6 | - | - | 60 m, 0 + 1, explosion 10 + 26, 32 per 10 s, flaming, cannot aim at flying units | Can Fly, Causes Fear, Undead, Black Powder Aplenty, Crumbling, Disintegrating |
 | Night Terrors (Mournguls) | monstrous infantry | 16 | 8960 | 30 | 0% | 72 | 54 | 52 | 33 | 34 | 36 + 84 | +20 infantry | 30% missile, 35% spell | - | Causes Fear, Causes Terror, Hide (forest), Stalk, Strider, Undead, Vanguard Deployment, Crumbling, Disintegrating, The Chilling Aura, The Hunger |
 | The Lamprey's Revenge (Rotting Promethean Gunnery Mob) | monstrous infantry | 24 | 8112 | 120 | 0% | 55 | 45 | 48 | 59 | 22 | 25 + 65 | - | - | 90 m, 4 + 12, 42 per 10 s | Causes Fear, Expert Charge Defence, Hide (forest), Undead, Black Powder Aplenty, Crumbling, Disintegrating, Regeneration |
 | Gallows Giant (Necrofex Colossus) | monster | 5 | 9507 | 75 | 0% | 60 | 45 | 52 | 43 | 20 | 125 + 350 flaming | +25 infantry | 15% missile | 110 m, 10 + 25, explosion 80 + 32, 896 per 10 s, flaming; 5 x rifle rider: 145 m, 8 + 20, 26 per 10 s | Causes Fear, Causes Terror, Undead, Abandon Ship!, Black Powder Aplenty, Crumbling, Disintegrating |
