@@ -217,7 +217,8 @@ say(not err, "items and prices", "; ".join(err))
 
 # ------------------------------------------------------------ 6. additions: tables that a brief can have, known by their first column
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
-         "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why")}
+         "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why"),
+         "Level path": ("ranks", "skill", "points", "why")}
 counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
 SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
 SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
@@ -287,6 +288,29 @@ if extra["Holding army"]:
     say(not err, "holding armies", f"{len(extra['Holding army'])} armies" + ("; " + "; ".join(err) if err else ""))
 if extra["What happens"]:
     say(all(r["do"] and r["why"] for r in extra["What happens"]), "what if", f"{len(extra['What happens'])} cases")
+
+TREE = lambda who: {"Gotrek": "Gotrek (Legendary Hero)"}.get(re.sub(r" \(.*", "", who), re.sub(r" \(.*", "", who))
+paths = collections.OrderedDict()                           # character -> [(first rank, last rank, skill, points after this row, line, why)]
+for r in extra["Level path"]:
+    m, p = re.fullmatch(r"(\d+)(?: to (\d+))?", r["ranks"]), re.fullmatch(r"(\d) of (\d)", r["points"])
+    if m and p:
+        paths.setdefault(r["name"], []).append([int(m[1]), int(m[2] or m[1]), r["skill"], int(p[1]), int(p[2]), r["why"]])
+    else:
+        say(False, f"level path of {r['name']}", f"cannot read '{r['ranks']}' or '{r['points']}'")
+for who, rs in paths.items():
+    s, g, l = tree(TREE(who))
+    order, err, have = [], [], collections.Counter()
+    for a, b, sk, after, most, _ in rs:
+        order += [(k, sk, None) for k in range(a, b + 1)]
+        have[sk] += b - a + 1
+        if sk in s and s[sk]["max"] != most:
+            err.append(f"{sk}: written as {most} points, has {s[sk]['max']}")
+        if have[sk] != after:
+            err.append(f"rank {b} {sk}: written as point {after}, is point {have[sk]}")
+    if [k for k, _, _ in order] != list(range(2, 51)):
+        err.append("ranks are not 2 to 50, one each")
+    more, pts, _ = walk(s, g, l, order, True)
+    say(not err + more, f"level path: {who}", f"{pts} points" + ("; " + "; ".join(err + more) if err + more else ""))
 
 if tiers:
     places = {re.sub(r" \(capital\)$", "", r[0]) for n, t in MINE.items() if n.startswith("map_") for r in rows(t)}

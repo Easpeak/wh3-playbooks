@@ -380,6 +380,10 @@ for name, sk, job, why in table(6, "Hero"):
         items.append([clean(n), f"{m[2]} of {m[3]}", S[n]["line"], S[n]["rank"][0]])
     extra = re.search(r"; (or .+? on the second .+?, as they lock each other)", sk)
     D["heroes"].append({"n": clean(name), "s": items, "job": T(job), "why": T(why), "alt": T(re.sub(r" \d of \d", "", extra[1])) if extra else ""})
+D["levels"] = []
+for who, rs in cb.paths.items():
+    S, _, _ = cb.tree(cb.TREE(who))
+    D["levels"].append({"n": clean(who), "who": re.sub(r" \(.*", "", who), "s": [{"a": a, "b": b, "n": clean(sk), "l": S[sk]["line"], "pt": f"{p} of {m}", "w": T(why)} for a, b, sk, p, m, why in rs]})
 gear = {}
 for who, slot, item, cost, why in table(6, "Character"):
     gear.setdefault(who, []).append({"slot": slot, "i": T(item), "c": T(cost), "w": T(why)})
@@ -445,7 +449,8 @@ for r in places[2] + [[n, "", "", later[n][1]] for n in fresh]:
     pins, side, value = L.LAND[k[0]]
     told = next((v for x, v in later.items() if n.startswith(x)), None)
     open_ = L.TIER_OPEN.get(k[0])                           # the letter and the reason of the answer do not fit together
-    tier = "-" if open_ else told[0] if told else own_tier or next((c[1] for c in tiers if n.startswith(c[0].split(" and ")[0]) or c[0].startswith(k[0])), None)
+    own = L.TIER_PLAYER.get(k[0])                           # the player has decided: (tier, his reason)
+    tier = own[0] if own else "-" if open_ else told[0] if told else own_tier or next((c[1] for c in tiers if n.startswith(c[0].split(" and ")[0]) or c[0].startswith(k[0])), None)
     if k[0] in L.PROVINCES:                                 # a row that stands for whole provinces
         need(told and all(p in told[1] for p in L.PROVINCES[k[0]]), "provinces of " + n)
         pins = [s for p in L.PROVINCES[k[0]] for s in area(p)]
@@ -456,13 +461,13 @@ for r in places[2] + [[n, "", "", later[n][1]] for n in fresh]:
         need(p in n or k[0] in L.PROVINCES, f"{p} in the row of {n}")
     for kind_, _, proof in value:
         need(kind_ in L.KIND_NAMES, "kind " + kind_)
-        need(any(proof[1:] in land[p][5] for p in pins) if proof[0] == "*" else proof in do + build + why, f"proof '{proof}' for {n}")
+        need(any(proof[1:] in land[p][5] for p in pins) if proof[0] == "*" else own and proof[1:] in own[1] if proof[0] == "!" else proof in do + build + why, f"proof '{proof}' for {n}")
     pt = []
     for p in pins:
         t, proof = L.PIN_TIER.get(p, (tier, ""))
         need(proof in do, f"proof '{proof}' for the pin {p}")
         pt.append([index[p], t])
-    D["places"].append({"n": clean(n), "do": T(do), "t": tier, "pins": pt, "side": side, "v": [[a, b] for a, b, _ in value], "b": T(build), "w": T(why), "r": T(told[1]) if told and n not in fresh else "", "note": open_ or L.LAND_NOTES.get(k[0], "")})
+    D["places"].append({"n": clean(n), "do": T(do), "t": tier, "pins": pt, "side": side, "v": [[a, b] for a, b, _ in value], "b": T(build), "w": T(why), "r": T(told[1]) if told and n not in fresh else "", "me": own[1] if own else "", "note": open_ or L.LAND_NOTES.get(k[0], "")})
 D["ship"], D["build"] = [], []
 for n, where, when, why in table(8, "Building"):
     (D["ship"] if where == "Spirit of Grungni" else D["build"]).append({"n": T(n), "where": T(where), "when": T(when), "w": T(why)})

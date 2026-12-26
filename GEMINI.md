@@ -60,15 +60,16 @@ The page shows a map with a tier for every settlement in section 8. The user val
 - Go through the 30 nearest settlements in `map_<lord>_1.md` first, then the landmarks further away. 15 to 25 rows are enough. Settlements that deserve the same answer can share a row, but only when they lie together.
 - Distances in `map_<lord>` are straight lines on the map, not turns.
 
-## The five newer parts
+## The six newer parts
 
-The user asked for them on 2026-12-26. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
+The user asked for them on 2026-12-26 and 2026-12-27. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
 
 1. **Control groups**, one row per group, for every army. Name every unit of the army once, so that each army adds up to 20. Write units with their count: `4 Ironbreakers, 1 Gotrek`. Guard mode, fire at will and skirmish are `on`, `off` or `none`. `none` means that the switch does nothing for this group. Skirmish can only be `on` if every unit of the group has a skirmish mode: the column "Skirmish" in `formation_<race>` says which ones do.
 2. **Abilities and Runes**: the 12 to 20 that matter most for this lord, his heroes and his units. Verdict is `core` (use it in every battle), `situational` or `ignore`. Say when to use it and when to leave it. Include the ones that look good and are not. Do not repeat the numbers, the page adds them from the data.
 3. **What if**: 5 to 8 campaign cases that upset the plan, such as a lost capital, a second war on another border, an empty treasury or an ally who breaks the treaty. Say what to do and what to give up. Write conditions, not turns.
 4. **Swaps for one enemy**: 1 or 2 units out and the same number in, for the enemies this lord meets most. Both sides with counts. Only units the player can have at that time.
 5. **Holding armies**: cheap armies that guard the land, before and after the conquest that changes the map. Give units with counts, the lord included, not more than 20. The page adds the price.
+6. **Level paths**: the way to rank 50 for every hero of your armies, for the lord of your second armies and for each generic lord you would use. Rank 2 to 50 without a gap, 49 points. Points in the same skill that follow each other share one row: `3 to 5`, `3 of 3`. The column Points gives the total after that row. Say why the skill comes now, and which skill is the first big goal. If two heroes of the same kind stand in one army and need different skills, write two paths, such as `Thane` and `Thane (second in the army)`. For a generic lord you would never use, write one sentence below the table that says why.
 
 ## Turn numbers
 
@@ -200,6 +201,12 @@ Abilities and Runes, 12 to 20 rows:
 
 | Hero | Skills in order (exact names, points) | Job | Why |
 |---|---|---|---|
+
+Level paths, rank 2 to 50 for each character, points of one skill in a row share a line:
+
+| Level path | Ranks | Skill | Points | Why now |
+|---|---|---|---|---|
+| <Thane> | <3 to 5> | <exact skill name> | <3 of 3> | <reason> |
 
 | Character | Slot | Item or rune | Cost | Why |
 |---|---|---|---|---|

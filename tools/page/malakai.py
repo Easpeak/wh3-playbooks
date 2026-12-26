@@ -130,6 +130,9 @@ TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway.")
 # the ids are those of the older page, so finished Adventures stay finished
 ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
 
+# characters who need a level path, in two answers, and what the player wants from them
+LEVELS = [["Thane", "Thane (second in the army)", "Master Engineer", "Runelord", "Lord", "Daemon Slayer"], ["Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist", "Dragon Slayer", "Runesmith"]]
+LEVEL_WISH = "What the user says: he builds his armies around Thanes rather than Runesmiths, and lowering corruption is not their main job."
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
 OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page
 CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill
@@ -151,7 +154,7 @@ LAND = {
     "Hell Pit": (["Hell Pit"], "b", [("army", "Beating Throt: +10% hit points for Malakai", "(+10% HP)"), ("hold", "Sheltered by Kislev", "Sheltered by Kislev"), ("goal", "Counts for the Grudge The Thaggoraki Menace", "The Thaggoraki Menace")]),
     "Kislev, Zavastra": (["Kislev", "Zavastra", "Praag", "Erengrad"], "b", [("ally", "Shields your south", "Kislev shields your south"), ("goal", "A Trade Agreement completes missions in two Adventures", "Trade Agreement completes")]),
     "Northern Chaos Wastes": (["The Forest of Decay", "Bilious Cliffs", "Dark Tower", "The Writhing Fortress"], "b", [("trap", "Uninhabitable for you", "Uninhabitable"), ("army", "Go there only for the traits of Daemon Prince and Archaon", "Conquer only to defeat Daemon Prince and Archaon"), ("ally", "Sold to Ursun Revivalists or The Ice Court it shields the north", "to build an Order northern shield")]),
-    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("trap", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "All 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
+    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("gold", "Take and sell, for example to Kislev", "!selling them pays"), ("hold", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "All 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
     "Silver Pinnacle": (["Silver Pinnacle"], "r", [("gold", "Reclaimed Hold: 800 gold", "Reclaimed Hold grants 800 gold"), ("army", "No Vampiric attrition, +25% hero action success", "+25% hero action success chance"), ("goal", "Completes the Grudge The Shame of Silver Pinnacle", "Completes The Shame of Silver Pinnacle")]),
     "The Volary": (["Granite Spikes", "The Volary"], "b", [("army", "Beating Zhatan: +15% Artillery range for that army", "+15% Artillery range own army"), ("trap", "The Volary is Uninhabitable, Granite Spikes is not", "The Volary is Chaotic (Uninhabitable)")]),
     "Uzkulak": (["Uzkulak"], "t", [("goal", "Step to the Grudge The Fallen Ones, which opens Underway travel", "unlocks Underway travel")]),
@@ -175,12 +178,13 @@ PIN_TIER = {"The Volary": ("D", "Sell or raze The Volary")}                   # 
 # rows that stand for whole provinces: every settlement of them gets a pin
 PROVINCES = {"Northern Chaos Wastes": ["The Noisome Tumour", "The Blood Marshes", "The Cold Mires"]}
 # answers whose letter and reason do not fit together. They show no tier until the strategist has decided
-TIER_OPEN = {"Norscan Mountain Holds": "Open: the strategist gave tier B, which means leave it to an ally, and wrote take them cheaply in mid-game, which would be tier C. No longer a trap, that much is decided."}
+TIER_OPEN = {}
+# decided by the player: tier and his reason
+TIER_PLAYER = {"Norscan Mountain Holds": ("C", "Take them and sell them, for example to Kislev. Holding this land costs too much, but selling them pays in the mid and late game.")}
 # facts from the game files, where a reason of the strategist is not exact
-LAND_NOTES = {"Karak Vlag": "From the game files: it lies 146 to the south-east and has no border with Kraka Drak.",
-              "Northern Chaos Wastes": "From the game files: only The Noisome Tumour lies north, 95 to 138 away. The Blood Marshes are 144 to 214 to the east, The Cold Mires 252 to 312 to the west."}
+LAND_NOTES = {}
 FACTS = {"Control drops below 50 in a Deeps Hold on Hard difficulty": "A Runesmith lowers corruption by 2 in his province. A Thane does not: he adds 1 Control.",
-         "An Age of Reckoning target spikes too high to reach Gorm tier safely": "A delayed age counts as level 0, and that raises the next target by 20%. After Tromm it changes by 0%, after Gorm it rises by 10%.",
+         "An Age of Reckoning target spikes too high to reach Gorm tier safely": "Delaying raises the target after it by 20%, but the delayed age ends without a penalty. Not delaying is the risk if you have many Grudge Settler units: an age that ends below 25% adds 100% to their upkeep for 15 turns, below 50% it adds 50%.",
          "Northern Cauldron Defender": "Dragonsbane gives 3 of these Cannons in all, and the Early Northern Crusher uses 2. Both armies together need 4."}
 KIND_NAMES = {"gold": "Economy", "army": "Military", "hold": "Defence", "ally": "Diplomacy", "goal": "Goal or Grudge", "trap": "Trap"}
 # the way of the three acts, and the words of the story that say so

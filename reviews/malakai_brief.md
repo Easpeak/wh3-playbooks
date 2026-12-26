@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page. One tier is open, see below.**
+- Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page.**
 
 ## Fourth answer: passed
 
@@ -16,16 +16,20 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 - Climate, owner on turn 1, province and walls of all ten settlements, the Grudges The Umgi of Chaos, The Fallen Ones and Retake the Realms, the trait of Sayl the Faithless, commandments, Repurposed Counting Room, airship buildings: all as in the data.
 - Not in the data, so not checked: guard mode, fire at will, and what the AI does.
 
-## Fourth answer: open or not exact
+## Fourth answer: open or not exact, all settled on 2026-12-27
 
-| Where | Answer says | Game files say | What the page does |
+| Where | Answer says | Game files say | Settled |
 |---|---|---|---|
-| Map, Norscan Mountain Holds | Tier B, and "take cheaply in mid-game" | No question of data: B means leave it to an ally, C means only if it is easy | Shows no tier. Gemini decides |
-| Map, Karak Vlag | "beside Kraka Drak" | 146 to the south-east, no common border | Text of Gemini, the fact beside it |
-| Map, Northern Chaos Wastes | Three provinces "directly north of Kraka Drak" | The Noisome Tumour 95 to 138 north, The Blood Marshes 144 to 214 east, The Cold Mires 252 to 312 west | The same |
-| What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control and does nothing against corruption | The same |
-| What if, Age of Reckoning | Delay the next age for recovery | A delayed age counts as level 0: the next target rises by 20% | The same |
-| Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2. Both armies need 4 | The same |
+| Map, Norscan Mountain Holds | Tier B, and "take cheaply in mid-game" | No question of data: B means leave it to an ally, C means only if it is easy | C, by the user: take and sell |
+| Map, Karak Vlag | "beside Kraka Drak" | The settlements do not touch, but their provinces do: Sjoktraken borders Frozen Landing | Gemini is right. The note was ours and is gone |
+| Map, Northern Chaos Wastes | Three provinces "directly north of Kraka Drak" | One north, one east, one west | North enough on the scale of the map, says the user. The note is gone |
+| What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control | The fact stands beside the text |
+| What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
+| Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
+
+## Gap found by the user on 2026-12-27
+
+The hero lists of section 6 spend 23 to 38 of 49 points and name no ranks. The generic Lord and the Daemon Slayer have no build. Gemini writes level paths, the task is in `malakai_8_level_paths.txt` (made by `tools/make_additions.py --part levels`, not in the repo).
 
 ## Third answer: passed
 

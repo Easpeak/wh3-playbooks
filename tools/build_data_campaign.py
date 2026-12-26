@@ -415,7 +415,8 @@ class Campaign:
              + ", ".join(f"{DIFF[k]} {'+' if x > 0 else ''}{num(x)}%" for k, x in sorted(dm.items(), key=lambda x: x[1])) + ") and effects that change the requirement.",
              f"- There is no target while all grudges in the world together are {num(c['minimum_world_grudges'])} or less, or while you have met nobody with grudges.",
              "- Grudges are settled by winning a battle against the army that carries them, or by taking the settlement. Several Dwarf factions in the battle share them.",
-             "- When an age ends with level 1 or more, a dilemma offers to delay the next one. A delayed age counts as level 0 for the next target.", ""]
+             "- When an age ends with level 1 or more, a dilemma offers to delay the next one. A delayed age counts as level 0 for the next target.",
+             "- A delayed age settles nothing. It ends at level 0, without the rewards and without the higher upkeep of levels 1 and 2. The effects of the level reached before it keep running for these 15 turns.", ""]
         b += table(["Level", "Name", "Share of the target", "Effects during the next age", "Grudge Settlers units added to the pool, one each"], rows)
         b += ["", f"At level 5 an army led by a Daemon Slayer appears next to the faction leader, or at the home settlement if he is wounded or at sea. It has {num(c['grudge_army_size']['base'])} units drawn at random from the Grudge Settlers units, more with effects such as The Way of the Clans. "
               + "It leaves when the next age ends. Effects on it: " + (self.bundle("wh3_dlc25_bundle_force_dwarf_grudge_settler_army")[1] or "-") + ".", ""]
