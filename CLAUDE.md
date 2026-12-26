@@ -33,7 +33,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user the five files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. Do not commit the packed files. After a change, pack again and start a new chat.
+2. Pack the lord for Gemini and send the user the five files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The five files need about 310 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, update the HTML page.
@@ -112,7 +112,6 @@ Remove a line when it is settled.
 
 - Malakai, Fire & Fury: does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
-- Sjoktraken: does it have a port? The tables do not say, and the brief wants a Dwarf Wharf there. Needs a look in the game.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
@@ -124,3 +123,4 @@ Confirmed by the user in the game on 2026-12-26, all as in `data/`:
 - Runelord at rank 8: one "Invoke Runes" skill locks the other two.
 - Thane at rank 8: Wanderer gives Snipe to all Ranger units.
 - Gotrek: the last skill of his combat line is Colossal Strike.
+- Sjoktraken has a port slot. The tables do not say which settlements have one.

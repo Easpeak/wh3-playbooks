@@ -31,4 +31,4 @@ Read by hand and correct: climates, settlement owners on turn 1, prices and miss
 | Sealed Tombs | Takes 10 turns, and the Undead try to stop it. The brief does not say so |
 | Enemy units: Bloodthirsters, Hell Pit Abominations, Hellcannons | Not in the data Gemini had. The `enemies_` files have them now. Trolls and Hell Pit Abominations do have Regeneration. Menace Below is an ability of an army, still not in `data/` |
 | Thunderbarge | Our file gave it 328744 health, a mistake of our script. It has 11560. The brief names no health for it, but its value may have been judged by that number |
-| Sjoktraken, Dwarf Wharf | The tables do not say which settlements have a port. Needs a look in the game |
+| Sjoktraken, Dwarf Wharf | Correct. The tables do not say which settlements have a port, the user confirmed the port slot in the game on 2026-12-26 |
