@@ -4,7 +4,7 @@ Uses its own small reader, not the generator, so a bug in the generator can show
 
   python3 tools/check_files.py --dump ../WH3-Dump --data data --race dwarfs --code dwf
 """
-import argparse, collections, csv, re, sys
+import argparse, collections, csv, glob, os, re, sys
 
 ap = argparse.ArgumentParser()
 for a in ("dump", "data", "race", "code"):
@@ -36,11 +36,12 @@ levels = collections.defaultdict(int)
 for e in T("character_skill_level_to_effects_junctions"):
     levels[e["character_skill_key"]] = max(levels[e["character_skill_key"]], int(e["level"]))
 auto = {r["character_skill"] for r in T("character_skills_to_level_reached_criterias")}
+hidden = {r["key"].replace("character_skills_localised_name_", "") for r in tsv("text/db/character_skills__.loc.tsv") if "[hidden]" in r["text"].lower()}
 raw = {}
 sets = {s["key"]: s["agent_subtype_key"] for s in T("character_skill_node_sets")}
 for i in T("character_skill_node_set_items"):
     sub, n = sets.get(i["set"], ""), nodes.get(i["item"])
-    if not n or i["mod_disabled"] == "true" or n["visible_in_ui"] != "true" or n["subculture"] or n["faction_key"]:
+    if not n or i["mod_disabled"] == "true" or n["visible_in_ui"] != "true" or n["subculture"] or n["faction_key"] or n["character_skill_key"] in hidden:
         continue
     if f"_{A.code}_" in sub or "_neu_" in sub:
         c = raw.setdefault(i["set"], [0, 0, 0])
@@ -51,7 +52,8 @@ for i in T("character_skill_node_set_items"):
 
 # file side
 names = [f"skills_{A.race}_{p}.md" for p in ("shared", "lords", "heroes", "lookup")] + ["skills_gotrek_felix_ulrika.md"]
-text = {f: open(f"{A.data}/{f}", encoding="utf-8").read() for f in names}
+on_disk = {f: sorted(glob.glob(f"{A.data}/{f[:-3]}_[0-9].md")) or [f"{A.data}/{f}"] for f in names}         # a big file is split into _1, _2 ...
+text = {f: "\n".join(open(p, encoding="utf-8").read() for p in on_disk[f]) for f in names}
 ITEM = re.compile(r"(.+?) (\d)(?: \((?:R|auto )[\d/]+\))?(?:, |$)")
 
 
@@ -107,15 +109,16 @@ defined = set(re.findall(r"^\| (U\d+) \|", lookup, re.M))
 used = set(re.findall(r"\[(U\d+)\]", "".join(text[f] for f in race_files[0:3])))
 test("every unit group used is defined", used - {"U6"} <= defined and defined <= used, f"{len(defined)} groups")
 for fs, src in ((race_files, lookup), (["skills_gotrek_felix_ulrika.md"], text["skills_gotrek_felix_ulrika.md"])):
-    have = {re.sub(r"[^a-z0-9]", "", n.lower()) for n in re.findall(r"^\| ([^|]+?)(?: \[T\])? \| [^|]+ \| (?:passive|lasts|recharge|reach)", src, re.M)}
+    have = {re.sub(r"[^a-z0-9]", "", n.lower()) for r in re.findall(r"^\| ([^|]+?)(?: \[T\])? \| [^|]+ \| (?:passive|lasts|recharge|reach)", src, re.M)
+            for n in (re.sub(r' \(in effects: ".*"\)$', "", r), *re.findall(r'\(in effects: "(.*)"\)$', r))}
     want = {n for f in fs for n in re.findall(r'(?:[Aa]bility|Magic|spell|Spell):? "([^"]+)"', text[f])}
     gone = sorted(n for n in want if re.sub(r"[^a-z0-9]", "", n.lower()) not in have)
     test("every ability named has numbers" + (" (shared heroes)" if len(fs) == 1 else ""), not gone, ", ".join(gone))
-junk = [(f, m) for f in names for m in re.findall(r"\{\{|\[\[|%\+?n|\\\\|[\u2013\u2014\u2019]", text[f])]
+junk = [(f, m) for f in names for m in re.findall(r"\{\{|\[\[|_onscreen_|_localised_|\[HIDDEN|%\+?n|\\\\|[\u2013\u2014\u2019]", text[f])]
 test("no leftover codes or long dashes", not junk, str(junk[:5]) if junk else "")
 marks = sum(t.count("[CHECK]") for t in text.values()) - 2
 test("no [CHECK] rows, tables and planner agree", marks == 0, f"{marks}")
-for f in names:
-    kb = len(text[f].encode()) / 1024
-    test(f"size of {f}", kb <= A.max_kb, f"{kb:.1f} KB")
+for p in (p for f in names for p in on_disk[f]):
+    kb = os.path.getsize(p) / 1024
+    test(f"size of {os.path.basename(p)}", kb <= A.max_kb, f"{kb:.1f} KB")
 sys.exit(1 if bad else 0)

@@ -167,6 +167,9 @@ class Data:
                 for key in (k, f"{loc}_localised_text_{k}", f"{loc}_localised_action_name_{k}"):
                     if key in d and depth < 5:
                         return self.resolve(d[key], depth + 1)
+            for loc in ("ancillaries",):                    # mounts take their name from the item
+                if k.startswith(loc + "_") and k in self.db.loc(loc) and depth < 5:
+                    return self.resolve(self.db.loc(loc)[k], depth + 1)
             return k
         return re.sub(r"\{\{tr:([^}]+)\}\}", sub, text)
 
@@ -217,9 +220,18 @@ class Data:
         return re.sub(r"^([^,]+), (.+)$", r"\1 (\2)", nm)
 
     def flag(self, k):
+        """A flag names a state that is not allowed, so the text must say the opposite. The game has such a text only for some flags."""
         l = self.db.loc("special_ability_invalid_usage_flags")
         p = "special_ability_invalid_usage_flags_"
-        return self.clean(self.resolve(l.get(p + "alt_description_" + k) or k.replace("_", " ")))
+        t = self.clean(self.resolve(l.get(p + "alt_description_" + k, "")))
+        if t:
+            return t
+        t = self.clean(self.resolve(l.get(p + "flag_description_" + k, ""))).rstrip(".") or k.replace("_", " ")
+        return t[4:].capitalize() if t.lower().startswith("not ") else "Not " + t[0].lower() + t[1:]
+
+    def flag_shown(self, k):
+        """True when the game has its own wording for the opposite."""
+        return bool(self.db.loc("special_ability_invalid_usage_flags").get("special_ability_invalid_usage_flags_alt_description_" + k, ""))
 
     def title(self, sub):
         l = self.db.loc("agent_subtypes")
@@ -232,7 +244,8 @@ class Data:
         out = []
         for i in self.items[s]:
             n = self.nodes[i]
-            if n["visible_in_ui"] == "true" and not (n["subculture"] or n["faction_key"] or n["campaign_key"]):
+            if n["visible_in_ui"] == "true" and not (n["subculture"] or n["faction_key"] or n["campaign_key"]) \
+                    and "[hidden]" not in self.skill_loc.get("character_skills_localised_name_" + n["character_skill_key"], "").lower():
                 out.append(n)
         return sorted(out, key=lambda n: (int(n["indent"]), int(n["tier"]), n["key"]))
 
@@ -305,12 +318,13 @@ class Writer:
         self.d, self.code, self.planner = d, code, planner or {}
         self.groups = {}        # frozenset(units), min rank -> id
         self.used_abilities = collections.OrderedDict()
+        self.alias = {}         # ability -> other names the effect texts use for it
         self.roster = {u for u in d.main if code and f"_{code}_" in u}
 
     # one effect across all levels -> "Melee defence: +4/+4/+6 for ..."
     def effect_line(self, key, scope, vals):
         t = self.d.effect_text(key)
-        if not t or "[hidden]" in t.lower():
+        if not t or "[hidden]" in t.lower() or t.startswith("HIDDEN"):
             return None
         m = re.search(r"%(\+?)n(%?%?)", t)
         if m:
@@ -324,6 +338,17 @@ class Writer:
             on = [str(i + 1) for i, v in enumerate(vals) if v is not None]
             t += f" (level {on[0]}{' only' if len(on) == 1 and int(on[0]) < len(vals) else ''})"
         return t.replace("%%", "%")
+
+    def note_alias(self, text, ab, over):
+        """Remember the name an effect text uses when it differs from the name of the ability."""
+        d = self.d
+        if over:
+            ab = d.ability_row.get(ab, {}).get("overpower_option") or ab
+        flat = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+        said = re.findall(r'"([^"]+)"', text)
+        if len(said) == 1 and said[0].endswith(" Upgraded") == over and flat(said[0]) != flat(d.ability_name(ab)) \
+                and flat(d.ability_name(ab))[:8] == flat(said[0])[:8]:
+            self.alias.setdefault(ab, said[0])
 
     def group_id(self, key, scope):
         """Id of the exact unit list an effect applies to. None = the text already says it all."""
@@ -361,6 +386,7 @@ class Writer:
             for bonus, ab in self.d.effect_ability.get(e, []):
                 if bonus.startswith("enable"):
                     self.used_abilities.setdefault(ab, set()).add("over" if bonus != "enable" else "base")
+                    self.note_alias(t, ab, bonus != "enable")
             g = self.group_id(e, sc)
             stat, target = t, ""
             if g and " for " in t:
@@ -459,7 +485,8 @@ class Writer:
         if ui:
             does.append("game notes: " + ", ".join(t.rstrip(".") for t in ui))
         one = "" if self.planner.get("abilities", {}).get(ab) == "same" or not self.planner else " [T]"
-        return f"| {d.ability_name(ab)}{one} | {kind} | {', '.join(use) or 'passive'} | {'. '.join(does) or 'no numbers in the tables'} |"
+        also = f" (in effects: \"{self.alias[ab]}\")" if ab in self.alias else ""
+        return f"| {d.ability_name(ab)}{also}{one} | {kind} | {', '.join(use) or 'passive'} | {'. '.join(does) or 'no numbers in the tables'} |"
 
     def phase_bits(self, phase, depth=0):
         d, bits = self.d, []
@@ -773,24 +800,57 @@ def legend(lookup):
             "- `[T]` means found in the game tables only. `[CHECK]` means the tables and the planner disagree. No mark means both agree.", ""]
 
 
-def readme(out, meta):
-    rows = []
-    for path in sorted(glob.glob(f"{out}/skills_*.md")):
-        t = open(path, encoding="utf-8").read()
-        who = re.search(r"^Characters: (.+)\.$", t, re.M)
-        what = who.group(1) if who else ("Gotrek (lord and hero), Felix, Ulrika" if "gotrek" in path else
-                                         "How to read, standard lines, shared skills" if "_shared" in path else "Exact unit lists, ability numbers")
-        rows.append(f"| `{os.path.basename(path)}` | {what} | {len(t.encode()) / 1024:.0f} KB |")
-    lines = ["# Skill data", "", f"Total War: WARHAMMER III, Vanilla, patch {meta['patch']}. Built {meta['date']} by `tools/build_skills.py`. Do not edit these files by hand.", "",
-             *table(["File", "Contents", "Size"], rows), "", "## Rules for an AI that uses these files", "",
-             "1. For one character, read the race's `_shared` file, then `_lords` or `_heroes`, then `_lookup` for unit lists and ability numbers.",
-             "2. Copy skill names exactly. If a skill is not in these files, that race cannot spend points on it. Say so, do not invent a replacement.",
-             "3. Check a build against the 49 point budget, the Rank and Needs columns, and the choices that lock each other.",
-             "4. Rows marked `[T]` have one source. Rows marked `[CHECK]` have two sources that disagree: mention that to the user.",
-             "5. Anything that is not here (quest items, faction effects, starting units, technologies, random starting traits of generic characters) needs its own source.", "",
-             "Raw link once a file is on the main branch: `https://raw.githubusercontent.com/Easpeak/wh3-playbooks/main/data/<file>`", ""]
-    with open(f"{out}/README.md", "w", encoding="utf-8") as fh:
-        fh.write("\n".join(lines))
+def split(files, limit):
+    """Files above the size limit become name_1.md, name_2.md and so on. A cut falls between sections or table rows, headings are repeated."""
+    out, parts = {}, {}
+    size = lambda ls: sum(len(x.encode()) + 1 for x in ls)
+    for f, lines in files.items():
+        if size(lines) <= limit:
+            out[f] = lines
+            continue
+        first = next(i for i, x in enumerate(lines) if x.startswith("## ") or x.startswith("### "))
+        top, body = lines[:first], lines[first:]
+        units, h2 = [], None                                # unit = (headings to repeat when it starts a new part, its lines)
+        cuts = [i for i, x in enumerate(body) if x.startswith(("## ", "### "))] + [len(body)]
+        for a, b in zip(cuts, cuts[1:]):
+            sec = body[a:b]
+            if sec[0].startswith("## "):
+                h2 = sec[0]
+            above = [h2, ""] if h2 and not sec[0].startswith("## ") else []
+            mark = next((i for i, x in enumerate(sec) if x.startswith("|---")), None)
+            if size(sec) <= limit / 2 or mark is None:      # a section, for example one character, stays in one piece
+                units.append((above, sec))
+                continue
+            end = next((i for i in range(mark + 1, len(sec)) if not sec[i].startswith("|")), len(sec))
+            again = above + [sec[0], "", sec[mark - 1], sec[mark]]
+            for n in range(mark + 1, end, 12):              # a long table can be cut every 12 rows
+                units.append((above, sec[:n + 12]) if n == mark + 1 else (again, sec[n:min(n + 12, end)]))
+            units[-1] = (units[-1][0], units[-1][1] + sec[end:])
+        total, most = size(body), limit - size(top) - 400
+        want = -(-total // most)
+        room = total / want
+        while True:                                         # the smallest part size that gives the wanted number of parts
+            chunks, cur = [], []
+            for n, (lead, ls) in enumerate(units):
+                ahead = size(ls) + (size(units[n + 1][1]) if ls[0].startswith("## ") and n + 1 < len(units) and len(ls) < 6 else 0)
+                if cur and size(cur) + ahead > room:        # a short heading section moves on with the section it introduces
+                    chunks.append(cur)
+                    cur = list(lead)
+                cur += ls
+            chunks.append(cur)
+            if len(chunks) <= want or room >= most:
+                break
+            room = min(room * 1.02, most)
+        names = [f"{f[:-3]}_{n}.md" for n in range(1, len(chunks) + 1)]
+        parts[f] = names
+        for n, (name, c) in enumerate(zip(names, chunks), 1):
+            heads = [y.lstrip("# ") for y in c if y.startswith("#")]
+            out[name] = [top[0] + f", part {n} of {len(names)}"] + top[1:-1] + [f"This part: {heads[0]}" + (f" to {heads[-1]}" if heads[-1] != heads[0] else "") + ".", ""] + c
+    for name, lines in out.items():
+        for f, names in parts.items():
+            lines = [x.replace(f"`{f}`", f"`{names[0]}` to `{names[-1]}`") for x in lines]
+        out[name] = lines
+    return out
 
 
 def main():
@@ -798,15 +858,18 @@ def main():
     ap.add_argument("--dump", required=True, help="folder with db/ and text/")
     ap.add_argument("--race", default="dwarfs", choices=sorted(RACES))
     ap.add_argument("--patch", required=True, help="patch number of the tables, for example 9.0.6")
-    ap.add_argument("--planner", help="JSON written by planner_check.js")
+    ap.add_argument("--planner", nargs="+", default=[], help="JSON files written by planner_check.js")
     ap.add_argument("--absent", default="", help="comma list of skill names to prove absent")
     ap.add_argument("--out", default="data")
     ap.add_argument("--list-sets", action="store_true", help="print the tree keys for planner_check.js and stop")
     a = ap.parse_args()
-    import fingerprint
+    import fingerprint, write_readme
     d = Data(Db(a.dump))
     race, code = RACES[a.race]
-    raw = json.load(open(a.planner)) if a.planner else {}
+    raw = {}
+    for p in a.planner:                                     # characters that several races share can stand in the file of another race
+        for k, v in json.load(open(p)).items():
+            raw[k] = {**raw.get(k, {}), **v} if isinstance(v, dict) else v
     everything = [s for s, x in d.sets.items() if f"_{code}_" in x["agent_subtype_key"] or SHARED in x["agent_subtype_key"]]
     if a.list_sets:
         print(json.dumps(everything))
@@ -817,7 +880,7 @@ def main():
         planner = fingerprint.compare(d, raw, ks, everything, list(d.special))
     try:
         sha, when = subprocess.run(["git", "-C", a.dump, "log", "-1", "--format=%h %cs"], capture_output=True, text=True, check=True).stdout.split()
-        source = f"github.com/Shazbot/WH3-Dump commit {sha} of {when}"
+        source = f"github.com/Shazbot/WH3-Dump commit {sha[:7]} of {when}"
     except Exception:
         source, when = "local export", ""
     import datetime
@@ -892,13 +955,16 @@ def main():
     t += ["## Abilities", ""] + table(["Ability", "Type", "Use", "What it does"], g.ability_rows()) + [""]
     files["skills_gotrek_felix_ulrika.md"] = t
 
-    for f, lines in files.items():
+    old = [p for n in files for p in glob.glob(f"{a.out}/{n[:-3]}_[0-9].md") + glob.glob(f"{a.out}/{n}")]
+    for p in old:
+        os.remove(p)
+    for f, lines in split(files, 27 * 1024).items():
         text = "\n".join(lines).rstrip() + "\n"
         text = text.replace("\u2013", "-").replace("\u2014", "-")
         with open(f"{a.out}/{f}", "w", encoding="utf-8") as fh:
             fh.write(text)
         print(f"{f:38} {len(text.encode()):6} bytes")
-    readme(a.out, meta)
+    write_readme.write(a.out, a.patch)
     shown = {r_k for bk in (b, g) for r_k in bk.row}
     if planner:
         print("skills  ", collections.Counter(planner["skills"][k] for k in shown))

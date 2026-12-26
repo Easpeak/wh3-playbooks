@@ -35,7 +35,7 @@ def skill(d, k):
             t = norm(raw_text(d, e, v))
             if t:
                 es.append(t + norm(d.scope_loc.get("campaign_effect_scopes_localised_text_" + sc, "")))
-        out.append(f"L{l}:" + (f"A{auto}" if auto else f"R{rank}" if rank else "") + ":" + ";".join(sorted(es)))
+        out.append(f"L{l}:" + (f"A{auto}" if auto and auto > 1 else f"R{rank or auto}" if rank or auto else "") + ":" + ";".join(sorted(es)))
     return "|".join(out)
 
 
@@ -64,7 +64,7 @@ def ability(d, ab):
         st = sorted(f"{x['stat']}{x['how']}{g(x['value'])}" for x in d.phase_stats.get(p["phase"], []))
         at = sorted(x["attribute"] for x in d.phase_attr.get(p["phase"], []))
         ph.append("/".join([f(q["duration"]), "+".join(st), "+".join(at), f(q["heal_amount"]), f(q["damage_amount"])]))
-    cond = [sorted(norm(d.flag(x)) for x in c.get(ab, [])) for c in (d.only_if, d.target_if)]
+    cond = [sorted(norm(d.flag(x)) for x in c.get(ab, []) if d.flag_shown(x)) for c in (d.only_if, d.target_if)]   # the planner leaves out the others
     cols = ("active_time", "recharge_time", "shared_recharge_time", "num_uses", "mana_cost", "effect_range", "target_intercept_range")
     return "|".join([f(a[c]) for c in cols] + ["+".join(c) for c in cond] + ph)
 
