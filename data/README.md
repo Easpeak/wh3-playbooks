@@ -58,6 +58,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `characters_gotrek_felix_ulrika.md` | Gotrek, Felix and Ulrika: numbers on foot and mounted | 3 KB |
 | `items_common.md` | Items every race can find | 7 KB |
 | `map_settlements_1.md` to `map_settlements_2.md` | Every settlement on turn 1: province, climate, owner | 38 KB |
+| `map_malakai_1.md` to `map_malakai_3.md` | The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours | 75 KB |
 | `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1 | 20 KB |
 | `campaign_rules.md` | Difficulty effects and supply lines | 9 KB |
 

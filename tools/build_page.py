@@ -325,10 +325,53 @@ if getattr(L, "ADV", None):
     D["advnote"] = [T(l[2:]) for l in re.search(r"### How an adventure starts\n(.*?)\n\|", mech, re.S)[1].split("\n") if l.startswith("- ")]
 
 # ------------------------------------------------------------ 7. empire
+land = {}                                                   # name -> row of data/map_<lord>.md: [name, province, distance, x y, climate, walls, resource, landmarks, owner, neighbours]
+for f, t in DATA.items():
+    if re.fullmatch(rf"map_{A.lord}(_\d)?", f):
+        for l in t.split("\n"):
+            c = cells(l) if l.startswith("|") else []
+            if len(c) == 10 and re.fullmatch(r"\d+ \d+", c[3]):
+                land[c[0].replace(" (capital)", "")] = c
+need(land, f"data/map_{A.lord}")
+index = {n: i for i, n in enumerate(land)}
+FIT = ["suitable", "unsuitable", "uninhabitable"]
+D["land"] = [[n, *map(int, c[3].split()), next((FIT.index(w) for w in FIT if c[4].endswith(", " + w)), 1), c[5], c[4], c[6], c[8], c[2], c[1], c[9]] for n, c in land.items()]
+D["mesh"] = sorted({tuple(sorted((index[n], index[q]))) for n, c in land.items() for q in c[9].partition(": ")[2].split(", ") if q in index})
+old = f"{ROOT}/strategy/{A.lord}_map.md"                     # tiers of an older map, only while the brief has none
+tiers = [cells(l) for l in (open(old, encoding="utf-8").read() if os.path.exists(old) else "").split("\n") if re.match(r"\| [^|]+ \| [SABCD-] \|", l)]
+D["tiers"] = {k: {"n": n, "c": c} for k, (n, c) in L.TIERS.items()}
+D["kinds"] = L.KIND_NAMES
+middle = lambda ns: [round(sum(int(land[n][3].split()[i]) for n in ns) / len(ns)) for i in (0, 1)]
+D["areas"] = [[n, *middle(ns)] for n, ns in L.AREAS]
+D["views"] = [[n, *box] for n, box in L.VIEWS]
+D["route"] = []
+for a, b, proof in L.ROUTE:
+    need(proof in "\n".join(SEC[9]), f"way from {a} to {b} in the story")
+    D["route"].append([index[a], index[b]])
+D["home"] = next(n for n, c in land.items() if c[2] == "start")
 D["places"] = []
-for n, do, build, why in table(8, "Settlement"):
-    act = "Ally" if do.startswith("Ally") else "Sell" if do.startswith("Sell") else "Take"
-    D["places"].append({"n": clean(n), "do": T(do), "a": act, "b": T(build), "w": T(why)})
+places = next(t for t in tables(SEC[8]) if t[1][0].startswith("Settlement"))
+for r in places[2]:
+    if "Tier" in places[1]:                                 # newer briefs carry the tier themselves
+        own_tier = r.pop(places[1].index("Tier"))
+    n, do, build, why = r
+    k = [p for p in L.LAND if n.startswith(p)]
+    need(len(k) == 1, "value of " + n)
+    pins, side, value = L.LAND[k[0]]
+    tier = own_tier if "Tier" in places[1] else next((c[1] for c in tiers if n.startswith(c[0].split(" and ")[0]) or c[0].startswith(k[0])), None)
+    need(tier in L.TIERS, "tier of " + n)
+    for p in pins:
+        need(p in land, "position of " + p)
+        need(p in n, f"{p} in the row of {n}")
+    for kind_, _, proof in value:
+        need(kind_ in L.KIND_NAMES, "kind " + kind_)
+        need(any(proof[1:] in land[p][5] for p in pins) if proof[0] == "*" else proof in do + build + why, f"proof '{proof}' for {n}")
+    pt = []
+    for p in pins:
+        t, proof = L.PIN_TIER.get(p, (tier, ""))
+        need(proof in do, f"proof '{proof}' for the pin {p}")
+        pt.append([index[p], t])
+    D["places"].append({"n": clean(n), "do": T(do), "t": tier, "pins": pt, "side": side, "v": [[a, b] for a, b, _ in value], "b": T(build), "w": T(why), "note": L.LAND_NOTES.get(k[0], "")})
 D["ship"], D["build"] = [], []
 for n, where, when, why in table(8, "Building"):
     (D["ship"] if where == "Spirit of Grungni" else D["build"]).append({"n": T(n), "where": T(where), "when": T(when), "w": T(why)})
@@ -375,7 +418,7 @@ json.dump(dict(sorted(have.items())), open(store, "w"), indent=0)
 symbols = "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24">{have[v]}</symbol>' for k, v in sorted(want.items()))
 font = lambda fam, w, f: f'@font-face{{font-family:"{fam}";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{base64.b64encode(open(f"{HERE}/page/fonts/{f}-latin-{w}-normal.woff2", "rb").read()).decode()}) format("woff2")}}'
 fonts = "\n".join([font("Barlow", 400, "barlow"), font("Barlow", 600, "barlow"), font("Barlow Semi Condensed", 600, "barlow-semi-condensed"), font("Big Shoulders Display", 800, "big-shoulders-display")])
-theme = ":root{color-scheme:dark;" + "".join(f"--{k}:{v};" for k, v in L.THEME.items()) + '--Blue:#3987e5;--Red:#d95926;--Yellow:#c98500;--Take:#199e70;--Ally:#5b9bd5;--Sell:#d95926;--k-lord:#ff8f52;--k-hero:#e9c46a;--k-line:#8fb3cf;--k-shot:#5b9bd5;--k-gun:#d55181;--k-air:#63d8a2;' \
+theme = ":root{color-scheme:dark;" + "".join(f"--{k}:{v};" for k, v in L.THEME.items()) + '--Blue:#3987e5;--Red:#d95926;--Yellow:#c98500;--fit0:#4aa581;--fit1:#b98f3c;--fit2:#a04a4a;--k-lord:#ff8f52;--k-hero:#e9c46a;--k-line:#8fb3cf;--k-shot:#5b9bd5;--k-gun:#d55181;--k-air:#63d8a2;' \
         '--disp:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Barlow",system-ui,"Segoe UI",Roboto,sans-serif;--cond:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--top:56px;--foot:0px}'
 css, js = (open(f"{HERE}/page/{n}", encoding="utf-8").read() for n in ("page.css", "page.js"))
 shell = open(f"{HERE}/page/shell.html", encoding="utf-8").read()

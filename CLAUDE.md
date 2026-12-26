@@ -28,6 +28,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `reviews/<lord>.md` | Mismatches between a playbook and the data. Format: `reviews/README.md` | Claude |
 | `reviews/<lord>_brief.md` | Result of the check of Gemini's brief | Claude |
 | `strategy/<lord>.md` | Gemini's brief, saved exactly as written | Gemini, saved by Claude |
+| `strategy/malakai_map.md` | Tiers from Gemini's older map. Used only while the brief has no Tier column | Gemini, saved by Claude |
 | `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` is generated, never edit it by hand | Claude, phase 3 only |
 | `tools/page/` | Style, logic, fonts and icons of the new pages, and one file per lord with theme, short lines and map positions | Claude |
 
@@ -62,7 +63,8 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - Every page has a theme from the lord's own lore, in the title, the headings, the badge names and the look. The user finds this immersive: keep the Eight Peaks theme of Belegar and the airship and engineering theme of Malakai. The theme is decoration. It never replaces an exact in-game name.
 - Plain English, no em or en dashes.
 - Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it. The same goes for the ids inside a save (`adv1`, `tr1`, `act1`, `oath1`, `gotrek_felix`): a new page keeps the ids of the old one.
-- No drawn map of settlements unless the user sends a screenshot of the campaign map: the game files hold no positions, and the source of the maps on the older pages is unknown. The list of settlements with take, ally or sell stays.
+- Every page has the map of the land: a tier S to D for each settlement, why it is worth holding or a trap, and the way of the campaign. The user values it highly (2026-12-26). Tiers and reasons come from Gemini. Positions, climate, walls, resources and neighbours come from `data/map_<lord>_*.md`.
+- The page must work in the preview of the Claude app, a frame without an address: wrap `history` and `localStorage` in try and catch. `check_page.py` tests it.
 
 ## Working rules
 
@@ -82,7 +84,7 @@ Source: `https://github.com/Shazbot/WH3-Dump` (public, about 600 MB, one commit 
 | `db/` with `text/db/` | Skills, units, buildings, technologies, items, traits, faction effects, difficulty, settlement owners at the start, climates |
 | `script/campaign/main_warhammer/victory_objectives_config.lua` | Victory conditions per faction |
 | `script/campaign/` | Faction mechanics, supply lines (`wh_campaign_setup.lua`), legendary hero unlocks, Malakai's Adventures, The Deeps, grudges |
-| Not in the dump | Starting armies, travel time on the map, what the AI does, auto-resolve results |
+| Not in the dump | Starting armies, positions of settlements, travel time on the map, what the AI does, auto-resolve results |
 
 Build everything, from the root of this repo. Needs `pip install lupa`, which reads the campaign scripts. High Elves first, because both races write the shared files:
 
@@ -94,6 +96,7 @@ python3 -B tools/build_skills.py --dump ../WH3-Dump --race dwarfs --patch 9.0.6 
 python3 -B tools/build_data.py --dump ../WH3-Dump --race high_elves --patch 9.0.6 --stats tools/stats_check.json --out data
 python3 -B tools/build_data.py --dump ../WH3-Dump --race dwarfs --patch 9.0.6 --stats tools/stats_check.json --out data
 python3 -B tools/build_enemies.py --dump ../WH3-Dump --patch 9.0.6 --stats tools/stats_check.json --out data
+python3 -B tools/build_map.py --dump ../WH3-Dump --lord malakai --patch 9.0.6 --out data      # last, once per lord. A new lord needs a line in LORDS
 ```
 
 Test, once per race (`--race dwarfs --code dwf` and `--race high_elves --code hef`). Every line must say PASS, and a second build must change nothing but the date:
@@ -109,6 +112,7 @@ Second sources, read in a browser. The steps are at the top of each file:
 | Script | Site | What it compares |
 |---|---|---|
 | `tools/planner_check.js` | totalwarhammerplanner.com, Vanilla 3 only | Skills, skill trees, abilities |
+| `tools/map_positions.json` | twdatabase.com/map, patch 9.0.4 | Not a comparison: the only source of positions, neighbours and resources, which the dump lacks. Read on 2026-12-26 for all 572 settlements, guarded by check sums. Its terms allow quoting with a link |
 | `tools/stats_check.js` | twwstats.com, the official patch only, no mod | Unit numbers of all races, traits for beaten lords, difficulty effects |
 
 Both sites read the same game files. They catch mistakes of our scripts, not mistakes of the game's own tables. Buildings, technologies, items, victory conditions and mechanics have no second source, so they are marked `[T]`.
@@ -121,6 +125,7 @@ Remove a line when it is settled.
 
 - Malakai, Fire & Fury (his build does not take it, so nothing depends on it now): does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
+- Malakai's map: Gemini still has to give tiers for Lair of the Troll King and Uzkulak, decide on the Norscan holds (brief: take, map: trap), and move Dark Tower out of the northern wastes. List in `strategy/malakai_map.md`.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.

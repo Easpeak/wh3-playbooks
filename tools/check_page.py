@@ -6,8 +6,9 @@
 1. The page in the repo is what build_page.py makes of the brief and the data of today.
 2. Every table row and list line of the brief is on the page, word for word after our marks and shorthand are written out.
 3. No marks ([a], [U17], [NO DATA], [CHECK]), no long dashes, nothing loaded from another site, the save key is unchanged.
+   Every settlement of the brief has a tier and a pin, and every pin stands where data/map_<lord>.md puts it.
 4. --browser (needs playwright and Chromium): every page opens without an error on a desktop and a phone, no sideways scrolling, every link has a target,
-   every control has a name, a save of the older page still loads, a badge and an Adventure can be ticked and are still there after a reload.
+   every control has a name, the map draws every pin in every view and shows the card of a pin, the page also works in a preview frame, a save of the older page still loads, a badge and an Adventure can be ticked and are still there after a reload.
 """
 import argparse, html, json, os, re, subprocess, sys, tempfile
 
@@ -83,11 +84,16 @@ visible = " ".join(texts) + re.sub(r"<style>.*?</style>|<script.*?</script>", ""
 marks = re.findall(r"\[(?:[a-d]|U\d+|NO DATA|CHECK|T)\]", visible)
 say(not marks, "no marks of ours in the text", str(marks[:5]) if marks else "")
 say(not re.search(r"[\u2013\u2014]", page), "no long dashes")
-say(not re.search(r"(?:src|href)=[\"']https?:|url\(https?:|@import", page), "nothing is loaded from another site")
+say(not re.search(r"src=[\"']https?:|<link|url\(https?:|@import", page), "nothing is loaded from another site")
 old = data["meta"]["storageKey"]
 say(old in open(f"{ROOT}/index.html", encoding="utf-8").read(), "the start page reads the same save", old)
 say(len(data["badges"]) == 16 and len({b["st"] for b in data["badges"]}) == 3, "16 badges in three stages")
 say(all(sum(u["c"] for u in a["u"]) == 20 for a in data["armies"]), "every army has 20 units")
+
+land = {r[0]: r for r in data["land"]}
+where = {m[0]: (int(m[1]), int(m[2])) for f, t in bp.DATA.items() if f.startswith(f"map_{A.lord}") for m in re.findall(r"^\| ([^|]+?)(?: \(capital\))? \| [^|]+ \| [^|]+ \| (\d+) (\d+) \|", t, re.M)}
+say(len(where) == len(land) and all(where[n] == (r[1], r[2]) for n, r in land.items()), f"{len(land)} settlements stand where the data puts them")
+say(all(p["t"] in data["tiers"] and p["pins"] and p["v"] for p in data["places"]), f"{len(data['places'])} rows of the brief have a tier, a pin and a value")
 
 # ------------------------------------------------------------ in a browser
 if A.browser:
@@ -138,8 +144,35 @@ if A.browser:
             pg.locator("#q").fill("wrath & ruin")
             hit = pg.locator("#res button").first.inner_text() if pg.locator("#res button").count() else ""
             say("Wrath & Ruin" in hit, f"{name}: the search finds a skill", hit.split("\n")[0])
+            pg.goto("about:blank")
+            pg.goto(f"{url}#empire-places")
+            seen = []
+            for v in range(len(data["views"])):
+                pg.locator(f'[data-view="{v}"]').click()
+                _, x, y, vw, vh = data["views"][v]
+                pins = sum(x < data["land"][i][1] < x + vw and y < data["land"][i][2] < y + vh for p in data["places"] for i, _ in p["pins"])
+                seen.append(pg.locator("#land g[data-pin]").count() == pins)
+            pg.locator('[data-view="0"]').click()
+            wrong = []
+            for i, p in enumerate(data["places"]):
+                pg.locator(f'button[data-pin="{i}"]').first.evaluate("b => b.click()")
+                if p["n"].split(" (")[0] not in html.unescape(pg.locator("#landcard h3").first.inner_text()):
+                    wrong.append(p["n"])
+            say(all(seen) and not wrong, f"{name}: the map shows every pin and its card", str(wrong[:3]) if wrong else "")
             say(not errs, f"{name}: no errors", str(errs[:3]) if errs else "")
             c.close()
+        for rights in ("allow-scripts", "allow-scripts allow-same-origin"):       # the preview of a chat app: a frame without an address, sometimes without storage
+            pg, errs = b.new_page(), []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.set_content(f'<iframe id="f" style="width:1200px;height:800px" sandbox="{rights}"></iframe>')
+            pg.evaluate("t => document.getElementById('f').srcdoc = t", page)
+            pg.wait_for_timeout(800)
+            fr = pg.frames[-1]
+            for x in ("battle", "lord", "goals", "empire", "lore", "overview"):
+                fr.locator(f'.nav a[href="#{x}"]').click()
+                say(fr.evaluate("document.querySelector('.page.on').id") == "p-" + x, f"preview frame ({rights}): {x} opens") if fr.evaluate("document.querySelector('.page.on').id") != "p-" + x else None
+            say(not errs, f"preview frame ({rights}): all tabs open, no errors", str(errs[:2]) if errs else "")
+            pg.close()
         b.close()
 print("\n" + ("no errors found" if not fail else f"{fail} FAILED"))
 sys.exit(bool(fail))

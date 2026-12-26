@@ -27,6 +27,7 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("lookup_*_groups", "Unit lists that the skill files do not use"),
     ("lookup_*_abilities", "Abilities of units, items and buildings"),
     ("map_settlements", "Every settlement on turn 1: province, climate, owner"),
+    ("map_malakai", "The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours"),
     ("traits_defeated_lords", "Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1"),
     ("campaign_rules", "Difficulty effects and supply lines"),
 ]

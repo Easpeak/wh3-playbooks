@@ -73,6 +73,8 @@ function status() {
 }
 
 /* ---------- page 1 ---------- */
+const mark = t => t === "-" ? "?" : t === "D" ? "✕" : t;
+const landList = t => D.places.map((p, i) => [p, i]).filter(([p]) => p.t === t).map(([p, i]) => `<li style="--c:${D.tiers[t].c}"><span class="no">${mark(t)}</span><div><button data-pin="${i}">${p.n.replace(/ \(.*/, "")}</button><p>${p.v[0][1]}${p.pins.length === 1 ? `. ${wall(D.land[p.pins[0][0]]).split(",")[0]}, ${ways(D.land[p.pins[0][0]])} ways in` : ""}</p></div></li>`).join("");
 function overview() {
   const st = (k, lab, min) => `<div class="step"><button data-step="${k}-1" aria-label="${lab} down">−</button><div><output id="${k}out"></output>${lab}</div><button data-step="${k}1" aria-label="${lab} up">+</button></div>`;
   $("#p-overview").innerHTML = `<section class="console" id="overview-plan"><div class="wrap"><div class="topline"><div><h1 id="h-overview">${D.meta.lord}</h1><p>${D.meta.lead}</p></div><div class="steppers">${st("turn", "Turn")}${st("rank", "Rank")}</div></div></div>
@@ -80,11 +82,12 @@ function overview() {
   <div class="wrap statusbar"><div class="shelfrow"><div class="standing" id="standing"></div><div class="shelf" id="shelf"></div></div><div class="where" id="where"></div></div></section>`
   + band("overview-how", "How this faction works", "", `<div class="cycle">${D.cycle.nodes.map((n, i) => `<a class="nd n${i + 1}" href="#${n.go}"><h3>${n.h}</h3><p>${n.p}</p></a><div class="so s${i + 1}">${i % 2 ? "" : ""}${ARROW}<span>${n.to}</span></div>`).join("")}<div class="mid"><span>${D.cycle.mid}</span></div></div><div class="where goalrow">${D.goal.map(g => `<div><span class="lab">${g.h}</span><span>${g.p}</span></div>`).join("")}</div>${more(D.win, "How the faction wins, in full")}`)
   + band("overview-never", "Never do this", "", `<div class="cols c2 tight">${half(D.never).map(h => lines(h, '<span class="xx" aria-hidden="true"></span>')).join("")}</div>`, 1)
-  + `<section class="band" id="overview-why"><div class="wrap cols c2"><div><header class="head"><h2>Why these choices</h2></header>${lines(D.why, ARROW)}</div><div><header class="head"><h2>Every battle in five beats</h2><p>Formation, ranges and what to do against each enemy are on the Battle page.</p></header><ol class="lines">${D.beats.map((b, i) => `<li><span class="no">${i + 1}</span><div><h3>${b.h}</h3><p>${b.p}</p></div></li>`).join("")}</ol>
+  + band("overview-land", "Land worth holding, and traps", "", `<div class="cols c2"><div><h3 class="lab">Hold at any price</h3><ul class="land">${landList("S")}</ul></div><div><h3 class="lab">Worth the trip</h3><ul class="land">${landList("A")}</ul><h3 class="lab" style="margin-top:20px">Traps, do not settle</h3><ul class="land">${landList("D")}</ul></div></div><p style="margin-top:18px"><a class="btn go" href="#empire-places">Open the map</a></p>`)
+  + `<section class="band dark" id="overview-why"><div class="wrap cols c2"><div><header class="head"><h2>Why these choices</h2></header>${lines(D.why, ARROW)}</div><div><header class="head"><h2>Every battle in five beats</h2><p>Formation, ranges and what to do against each enemy are on the Battle page.</p></header><ol class="lines">${D.beats.map((b, i) => `<li><span class="no">${i + 1}</span><div><h3>${b.h}</h3><p>${b.p}</p></div></li>`).join("")}</ol>
   <h2 class="gap">Every turn</h2>${lines(D.turn, "", "plain")}</div></div></section>`
-  + `<section class="band dark" id="overview-back"><div class="wrap cols c2"><div><header class="head"><h2>Back after a long break</h2><p>Read these eight lines, then set the turn and the rank at the top.</p></header><ol class="lines">${D.refresh.map((r, i) => `<li><span class="no">${i + 1}</span><div><h3>${r.h}</h3><p>${r.p}</p></div></li>`).join("")}</ol></div>
+  + `<section class="band" id="overview-back"><div class="wrap cols c2"><div><header class="head"><h2>Back after a long break</h2><p>Read these eight lines, then set the turn and the rank at the top.</p></header><ol class="lines">${D.refresh.map((r, i) => `<li><span class="no">${i + 1}</span><div><h3>${r.h}</h3><p>${r.p}</p></div></li>`).join("")}</ol></div>
   <div><header class="head"><h2>Pick the army by what you see</h2></header><ul class="lines plain">${D.armies.map(a => `<li><h3><a href="#battle-army" data-army="${a.id}">${a.n}</a></h3><p>${a.foe}. ${a.who}.</p></li>`).join("")}</ul><h2 class="gap">What ${D.meta.setting.split(" (")[0]} changes</h2><div class="facts">${D.hard.map(h => `<div><b>${h.n}</b>${h.p}</div>`).join("")}</div></div></div></section>`
-  + `<section class="band foot"><div class="wrap"><p class="soft sm">Turn, rank and badges are saved in this browser only.<span class="warn" data-savewarn hidden> This browser blocks saving, so they are lost when you close the page.</span><br>Patch ${D.meta.patch}. ${D.meta.setting}.</p><div class="seg"><a class="btn" href="./index.html">All playbooks</a><button data-act="backup">Copy my progress</button><button data-act="restore">Load progress</button><button data-act="reset">Clear all progress</button></div></div></section>`;
+  + `<section class="band dark foot"><div class="wrap"><p class="soft sm">Turn, rank and badges are saved in this browser only.<span class="warn" data-savewarn hidden> This browser blocks saving, so they are lost when you close the page.</span><br>Patch ${D.meta.patch}. ${D.meta.setting}.</p><div class="seg"><a class="btn" href="./index.html">All playbooks</a><button data-act="backup">Copy my progress</button><button data-act="restore">Load progress</button><button data-act="reset">Clear all progress</button></div></div></section>`;
 }
 
 /* ---------- page 2: battle ---------- */
@@ -163,15 +166,56 @@ function drawGoals() {
 }
 
 /* ---------- page 5: empire ---------- */
+const tc = t => D.tiers[t].c;
+let view = innerWidth < 760 ? 1 : 0, at = { place: 0 }, only = "";
+const ways = r => r[10].split(":")[0] * 1;
+const wall = r => r[4] === "yes" ? "Walls possible" : r[4].includes("minor") ? "No walls, minor settlement" : "No walls, " + r[4].slice(4);
+const values = p => `<ul class="vals">${p.v.map(([k, t]) => `<li class="v-${k}"><b>${D.kinds[k]}</b>${t}</li>`).join("")}</ul>`;
+function facts(p) {
+  const rows = p.pins.map(([i]) => D.land[i]);
+  if (rows.length === 1) { const r = rows[0]; return `<dl class="kv"><dt>Climate</dt><dd>${r[5]}</dd><dt>Defence</dt><dd>${wall(r)}, ${ways(r)} ways in</dd><dt>Borders</dt><dd>${r[10].split(": ")[1] || "none"}</dd>${r[6] !== "-" ? `<dt>Resource</dt><dd>${r[6]}</dd>` : ""}<dt>From ${D.home}</dt><dd>${r[8] === "start" ? "your capital" : r[8] + " on the map"}</dd><dt>Turn 1</dt><dd>${r[7]}</dd></dl>`; }
+  return `<ul class="lines plain">${rows.map(r => `<li><h3>${r[0]}</h3><p>${r[5]}. ${wall(r)}, ${ways(r)} ways in. ${r[8]}. Turn 1: ${r[7]}.</p></li>`).join("")}</ul>`;
+}
+const placeBody = p => `${values(p)}${p.note ? `<p class="warn sm">${p.note}</p>` : ""}<dl class="dw"><div><dt>What to do</dt><dd>${p.do}</dd></div><div><dt>Build</dt><dd>${p.b}</dd></div><div class="y"><dt>Why</dt><dd>${p.w}</dd></div></dl>${facts(p)}`;
+function landMap() {
+  const svg = $("#land"); if (!svg) return;
+  const [, x0, y0, W, H] = D.views[view], px = svg.clientWidth || 700, k = W / px, out = [], small = px < 520;
+  svg.setAttribute("viewBox", `${x0} ${y0} ${W} ${H}`);
+  $("#views").innerHTML = D.views.map((v, i) => `<button data-view="${i}" aria-pressed="${i === view}">${v[0]}</button>`).join("");
+  $("#tierkey").innerHTML = Object.entries(D.tiers).filter(([t]) => D.places.some(p => p.t === t)).map(([t, v]) => `<button style="--c:${v.c}" data-tier="${t}" aria-pressed="${only === t}"><i>${mark(t)}</i>${v.n}</button>`).join("");
+  const inside = r => r[1] > x0 && r[1] < x0 + W && r[2] > y0 && r[2] < y0 + H, text = (x, y, t, size, fill, anchor = "middle", w = 600) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" font-size="${(size * k).toFixed(2)}" font-weight="${w}" fill="${fill}" stroke="var(--deep)" stroke-width="${(3 * k).toFixed(2)}" paint-order="stroke" font-family="var(--cond)">${t}</text>`;
+  out.push(`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="var(--deepsheet)"/><path d="${D.mesh.map(([a, b]) => `M${D.land[a][1]} ${D.land[a][2]}L${D.land[b][1]} ${D.land[b][2]}`).join("")}" stroke="var(--rule)" stroke-width="${k}" fill="none"/>`);
+  D.land.forEach((r, i) => { if (inside(r)) out.push(`<circle cx="${r[1]}" cy="${r[2]}" r="${(small ? 2.6 : 3.4) * k}" fill="var(--fit${r[3]})" data-dot="${i}" style="cursor:pointer"><title>${r[0]}</title></circle>`); });
+  if (at.dot >= 0) out.push(`<circle cx="${D.land[at.dot][1]}" cy="${D.land[at.dot][2]}" r="${8 * k}" fill="none" stroke="var(--hot)" stroke-width="${2.5 * k}"/>`);
+  D.route.forEach(([a, b]) => { const [p, q] = [D.land[a], D.land[b]], dx = q[1] - p[1], dy = q[2] - p[2], l = Math.hypot(dx, dy), g = 15 * k, ux = dx / l, uy = dy / l; if (l < 2.6 * g) return;
+    const x2 = q[1] - ux * g, y2 = q[2] - uy * g, s = 9 * k; out.push(`<path d="M${p[1] + ux * g} ${p[2] + uy * g}L${x2} ${y2}M${x2 - ux * s - uy * s * .6} ${y2 - uy * s + ux * s * .6}L${x2} ${y2}L${x2 - ux * s + uy * s * .6} ${y2 - uy * s - ux * s * .6}" stroke="var(--hot)" stroke-width="${3 * k}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`); });
+  /* pins, then labels where they do not cover a pin or another label */
+  const R = (small ? 10 : 12.5) * k, boxes = [], hit = b => boxes.some(c => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]), order = Object.keys(D.tiers), labels = [];
+  D.places.map((p, i) => [p, i]).sort((a, b) => order.indexOf(b[0].t) - order.indexOf(a[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t]) => { const r = D.land[li]; if (!inside(r)) return; const dim = only && only !== t, on = at.place === i;
+    boxes.push([r[1] - R, r[2] - R, r[1] + R, r[2] + R]);
+    out.push(`<g data-pin="${i}" tabindex="0" role="button" aria-label="${r[0]}, ${D.tiers[t].n}" style="cursor:pointer" opacity="${dim ? .2 : 1}"><title>${r[0]}</title><circle cx="${r[1]}" cy="${r[2]}" r="${R * 1.35}" fill="transparent"/><circle cx="${r[1]}" cy="${r[2]}" r="${R}" fill="${tc(t)}" stroke="${on ? "var(--hot)" : "var(--deep)"}" stroke-width="${(on ? 4 : 2) * k}"/><text x="${r[1]}" y="${r[2] + 5 * k}" text-anchor="middle" font-size="${15 * k}" font-weight="600" fill="var(--deep)" font-family="var(--cond)" pointer-events="none">${mark(t)}</text></g>`); }));
+  D.places.map((p, i) => [p, i]).sort((a, b) => (at.place === b[1]) - (at.place === a[1]) || order.indexOf(a[0].t) - order.indexOf(b[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t], n) => { const r = D.land[li]; if (!inside(r) || (only && only !== t) || (n && at.place !== i && W > 600)) return;
+    const size = small ? 13 : 15, w = r[0].length * size * .5 * k, h = size * 1.1 * k, g = R + 4 * k;
+    for (const s of [p.side, "r", "l", "t", "b", "tl", "tr", "bl", "br"]) { const cx = s[1] === "l" ? r[1] - w : s[1] === "r" ? r[1] : s === "r" ? r[1] + g : s === "l" ? r[1] - g - w : r[1] - w / 2, cy = s[0] === "t" ? r[2] - g - h : s[0] === "b" ? r[2] + g : r[2] - h / 2, b = [cx, cy, cx + w, cy + h];
+      if (hit(b) || b[0] < x0 || b[2] > x0 + W) continue; boxes.push(b); labels.push(text(cx + w / 2, cy + h * .82, r[0], size, "var(--ink)")); break; } }));
+  D.areas.forEach(([n, x, y]) => { const size = small ? 14 : 18, w = n.length * size * .5 * k, h = size * 1.1 * k;
+    for (const d of [0, -1.3, 1.3, -2.6, 2.6]) { const b = [x - w / 2, y + d * h - h * .8, x + w / 2, y + d * h + h * .3]; if (hit(b) || b[0] < x0 || b[2] > x0 + W || b[1] < y0 || b[3] > y0 + H) continue; boxes.push(b); labels.push(text(x, y + d * h, n, size, "var(--mute)")); break; } });
+  svg.innerHTML = out.join("") + labels.join("");
+  const p = D.places[at.place], r = D.land[at.dot];
+  $("#landcard").innerHTML = p ? `<div class="tierhead" style="--c:${tc(p.t)}"><span class="no">${mark(p.t)}</span><div><h3>${p.n.replace(/ \(.*/, "")}</h3><b>${D.tiers[p.t].n}</b></div></div>${placeBody(p)}` : `<h3>${r[0]}</h3><p class="soft">Not in the plan of this playbook. These are the facts from the game.</p>${facts({ pins: [[at.dot]] })}<dl class="kv"><dt>Province</dt><dd>${r[9]}</dd></dl>`;
+}
 function empire() {
-  $("#p-empire").innerHTML = title("empire", "Empire", "What to take, what to sell, what to build, and why.", [["empire-places", "Settlements"], ["empire-airship", D.w.shiptab], ["empire-buildings", "Buildings"], ["empire-tech", "Technologies"], ["empire-mechanics", "Mechanics"], ["empire-defence", "Risks"]])
-  + `<section class="band" id="empire-places"><div class="wrap"><header class="head"><h2>${D.places.length} settlements and what to do with each</h2><div class="legend"><span style="--c:var(--Take)">Take and keep</span><span style="--c:var(--Ally)">Ally</span><span style="--c:var(--Sell)">Sell or raze</span></div></header><div class="cols c2 tight" id="places"></div></div></section>`
+  $("#p-empire").innerHTML = title("empire", "Empire", "What to take, what to sell, what to build, and why.", [["empire-places", "Map of the land"], ["empire-airship", D.w.shiptab], ["empire-buildings", "Buildings"], ["empire-tech", "Technologies"], ["empire-mechanics", "Mechanics"], ["empire-defence", "Risks"]])
+  + `<section class="band" id="empire-places"><div class="wrap"><header class="head"><h2>Which land to hold, and which to leave</h2><p>Real positions from the campaign map. Every dot is a settlement, a line means the two regions touch. Few lines means few ways in. The orange line is the way through the three acts.</p></header>
+  <div class="seg views" id="views"></div><div class="field" id="empire-map"><div><div class="mapbox"><svg id="land" role="group" aria-label="Map of the settlements"></svg></div><div class="legend" id="tierkey"></div><div class="legend dots"><span style="--c:var(--fit0)">Good climate for you</span><span style="--c:var(--fit1)">Unsuitable</span><span style="--c:var(--fit2)">Uninhabitable</span></div><p class="soft sm" style="margin-top:12px">Climate, owners and walls: game files, patch ${D.meta.patch}. Positions, borders and resources: <a class="link" href="https://twdatabase.com/map" target="_blank" rel="noopener">TW Database</a>, patch 9.0.4. The tiers are a judgement, not a measurement.</p></div><aside class="insp" id="landcard" aria-live="polite"></aside></div>
+  <h3 class="gap">All of them, by value</h3><div id="places"></div></div></section>`
   + band("empire-airship", D.w.ship, D.w.shiptext, `<div class="ladder">${D.ship.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`, 1)
   + band("empire-buildings", "Buildings on the ground", "", `<div class="ladder">${D.build.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.where}. ${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`)
   + band("empire-tech", "Technologies, in order", `${D.tech.length} technologies. After that, take what your enemies ask for.`, `<div class="cols c2 tech">${half(D.tech).map((h, k) => `<ol>${h.map((t, i) => `<li><b>${i + 1 + k * Math.ceil(D.tech.length / 2)}</b><div><h4>${t.n}</h4><p>${t.w}</p></div></li>`).join("")}</ol>`).join("")}</div>`, 1)
   + band("empire-mechanics", "How the mechanics work", "", D.mech.map(m => fold("mech-" + slug(m.h), m.h, "", `<p>${m.p}</p>`)).join(""))
   + band("empire-defence", "Risks and how to answer them", "", D.risks.map(r => fold("risk-" + slug(r.h), r.h, r.sign, `<dl class="dw"><div><dt>Do</dt><dd>${r.p}</dd></div><div class="y"><dt>Why</dt><dd>${r.why}</dd></div></dl>`)).join("") + `<h3 class="gap">Who guards home</h3><p class="soft">${D.garrison}</p>`, 1);
-  $("#places").innerHTML = half(D.places.map((p, i) => `<details class="fold hold" id="place-${i}" style="--c:var(--${p.a})"><summary><span class="no">${i + 1}</span><div><h3>${p.n}</h3><small>${p.do}</small></div></summary><div class="in"><dl class="dw"><div><dt>Build</dt><dd>${p.b}</dd></div><div class="y"><dt>Why</dt><dd>${p.w}</dd></div></dl></div></details>`)).map(h => `<div>${h.join("")}</div>`).join("");
+  const row = p => { const i = D.places.indexOf(p); return `<details class="fold hold" id="place-${i}" style="--c:${tc(p.t)}"><summary><span class="no">${mark(p.t)}</span><div><h3>${p.n}</h3><small>${p.v[0][1]}</small></div></summary><div class="in">${placeBody(p)}<button class="btn" data-pin="${i}">Show on the map</button></div></details>`; };
+  $("#places").innerHTML = Object.entries(D.tiers).map(([k, t]) => { const ps = D.places.filter(p => p.t === k); return ps.length ? `<section class="tier" style="--c:${tc(k)}"><h4>${k === "-" ? "" : k + ": "}${t.n}</h4><div class="cols c2 tight">${half(ps).map(h => `<div>${h.map(row).join("")}</div>`).join("")}</div></section>` : ""; }).join("");
 }
 
 /* ---------- page 6: lore ---------- */
@@ -189,7 +233,7 @@ const INDEX = [
   ...D.armies.flatMap(a => a.u.map(u => [u.n, `${a.n}: ${u.job}`, "battle-army", a.id])), ...D.skills.concat(...D.variants.map(v => v.rows.map(r => ({ ...r, v: v.id })))).map(s => [s.n, `Skill, ${s.l} line, rank ${s.r}${s.v ? ", variant " + s.v : ""}. ${s.why}`, "sk-" + s.r, , s.v]),
   ...D.heroes.flatMap(h => [[h.n, h.job, "hero-" + slug(h.n)], ...h.s.map(s => [s[0], `Skill of ${h.n}, ${s[1]}`, "hero-" + slug(h.n)])]), ...D.gear.flatMap(g => g.s.map(s => [s.i, `${g.n}, ${s.slot}. ${s.w}`, "lord-gear"])),
   ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
-  ...D.places.map((p, i) => [p.n, `${p.do}. ${p.w}`, "place-" + i]), ...D.ship.map(b => [b.n, `${D.w.shiptab}. ${b.w}`, "empire-airship"]), ...D.build.map(b => [b.n, `Building, ${b.where}. ${b.w}`, "empire-buildings"]), ...D.tech.map(t => [t.n, `Technology. ${t.w}`, "empire-tech"]),
+  ...D.places.map((p, i) => [p.n, `${D.tiers[p.t].n}. ${p.do}. ${p.w}`, "place-" + i]), ...D.ship.map(b => [b.n, `${D.w.shiptab}. ${b.w}`, "empire-airship"]), ...D.build.map(b => [b.n, `Building, ${b.where}. ${b.w}`, "empire-buildings"]), ...D.tech.map(t => [t.n, `Technology. ${t.w}`, "empire-tech"]),
   ...D.mech.map(m => [m.h, m.p, "mech-" + slug(m.h)]), ...D.risks.map(r => [r.h, r.p, "risk-" + slug(r.h)]), ...D.drills.map(d => [d.h, d.p, "drill-" + slug(d.h)]), ...D.never.map(n => [n.h, n.p, "overview-never"]), ...D.bars.map(b => [b.s, b.p, "overview-plan"])
 ].map(r => ({ n: strip(r[0]), t: strip(r[1]), go: r[2], a: r[3], v: r[4] }));
 function search() {
@@ -209,12 +253,14 @@ function go(id, push = true) {
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + page));
   $$(".nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   document.title = `${$("#h-" + page).textContent}: ${D.meta.lord} playbook`;
-  if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+  try { if (push && location.hash !== "#" + id) history.pushState(null, "", "#" + id); } catch (e) { /* a preview inside another page has no address of its own */ }
   const el = id === page ? null : document.getElementById(id);
+  if (page === "empire" && fresh) landMap();
   if (!el) { if (fresh) scrollTo(0, 0); return spy(); }
   for (let d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
   const y = el.getBoundingClientRect().top + scrollY - 118;
   scrollTo({ top: Math.max(0, y), behavior: fresh || calm.matches ? "auto" : "smooth" });
+  if (page === "empire") landMap();
   if (/^(sk|hero|goal|adv\d|place|mech|risk|drill)/.test(id)) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
   spy();
 }
@@ -250,6 +296,10 @@ document.addEventListener("click", e => {
   const un = q("[data-u20]"); if (un) { sel = +un.dataset.u20; drawArmy(); return; }
   const v = q("[data-var]"); if (v) { S.flexMode = v.dataset.var; save(); drawSkills(); shelf(); return; }
   const j = q("[data-jump]"); if (j) return go(j.dataset.jump);
+  const pin = q("[data-pin]"); if (pin) { at = { place: +pin.dataset.pin }; if (pin.tagName === "BUTTON") { const [li] = D.places[at.place].pins[0], r = D.land[li], v = D.views[view]; if (r[1] < v[1] || r[1] > v[1] + v[3] || r[2] < v[2] || r[2] > v[2] + v[4]) view = 0; } landMap(); if (pin.tagName !== "g") go("empire-map"); return; }
+  const dot = q("[data-dot]"); if (dot) { at = { dot: +dot.dataset.dot }; landMap(); return; }
+  const vw = q("[data-view]"); if (vw) { view = +vw.dataset.view; landMap(); return; }
+  const tr = q("[data-tier]"); if (tr) { only = only === tr.dataset.tier ? "" : tr.dataset.tier; landMap(); return; }
   const act = q("[data-act]");
   if (act) { const a = act.dataset.act;
     if (a === "zoom") { zoom = !zoom; drawArmy(); }
@@ -276,6 +326,8 @@ document.addEventListener("change", e => {
 });
 $("#q").addEventListener("input", search);
 document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#opensearch").click(); } if (e.key === "Escape") $("#tip").hidden = true; });
+addEventListener("resize", () => { if (cur === "empire") landMap(); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-pin]")) { e.preventDefault(); const i = e.target.dataset.pin; at = { place: +i }; landMap(); const n = $(`g[data-pin="${i}"]`); if (n) n.focus(); } });
 addEventListener("popstate", () => go(location.hash.slice(1), false));
 addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
 

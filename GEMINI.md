@@ -35,7 +35,7 @@ If a file is missing, if you cannot open it, or if you cannot see the END line o
 | Every claim about an enemy, in any section | `enemies_<race of the enemy>`. Dwarfs and High Elves as enemies: `units_` and `characters_` of that race |
 | 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika`, `characters_gotrek_felix_ulrika` |
 | 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |
-| 8. Empire | `map_settlements`, `factions_<race>` for climates, `buildings_<race>_core`, `_settlement`, `_landmarks`, `_foreign`, `technologies_<race>`, `traits_defeated_lords` |
+| 8. Empire | `map_<lord>` for the land around his start: distance, climate, walls, resources, landmarks, neighbours. `map_settlements` for the rest of the world, `factions_<race>` for climates, `buildings_<race>_core`, `_settlement`, `_landmarks`, `_foreign`, `technologies_<race>`, `traits_defeated_lords` |
 
 Only for one lord: `buildings_dwarfs_airship` (Malakai), `buildings_high_elves_dragonship` and `buildings_high_elves_colonies` (Sea Lord Aislinn). For all Dwarfs: `buildings_dwarfs_deeps` (The Deeps).
 
@@ -49,6 +49,16 @@ A unit list such as [U12] stands in `skills_<race>_lookup` or, for higher number
 4. If the data and the old playbook differ, the data wins. If you think the data is wrong, say why under "Questions for the user" and still use the data.
 5. Before you call an enemy weak or strong against something, look it up in his `enemies_` file: resistances, armour, attributes. His abilities stand there by name only, so give no numbers for them.
 6. A row marked `[T]` has one source. A row marked `[CHECK]` has two sources that disagree. Mention it if your build depends on it.
+
+## The map of the land
+
+The page shows a map with a tier for every settlement in section 8. The user values it highly, so think it through for this lord: where he starts, where he will expand, and what each place gives him.
+
+- S = hold it at any price. A = worth the trip. B = leave it to an ally. C = only if it is easy. D = trap: do not settle.
+- Give the reason by its kind: economy (income, trade goods, landmark), military (units, recruit rank, upkeep, a trait for beating a lord), defence (walls, few neighbours, a choke point, how far from home), diplomacy (who becomes a friend or an enemy), goal (victory condition, Grudge).
+- List the traps as carefully as the prizes, and say what goes wrong there. Look at the Climate, Walls and Neighbours columns: an Uninhabitable climate, a settlement that can never have walls, or many open borders are reasons.
+- Go through the 30 nearest settlements in `map_<lord>_1.md` first, then the landmarks further away. 15 to 25 rows are enough. Settlements that deserve the same answer can share a row, but only when they lie together.
+- Distances in `map_<lord>` are straight lines on the map, not turns.
 
 ## Turn numbers
 
@@ -175,8 +185,8 @@ Garrison or defence army, and why:
 
 ## 8. Empire
 
-| Settlement | Take, ally, sell, raze or avoid | Building | Why |
-|---|---|---|---|
+| Settlement | Tier (S, A, B, C or D) | Take, ally, sell, raze or avoid | Building | Why |
+|---|---|---|---|---|
 
 | Building | Where | When | Why |
 |---|---|---|---|
