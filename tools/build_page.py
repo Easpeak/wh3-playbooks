@@ -381,14 +381,27 @@ for name, sk, job, why in table(6, "Hero"):
     extra = re.search(r"; (or .+? on the second .+?, as they lock each other)", sk)
     D["heroes"].append({"n": clean(name), "s": items, "job": T(job), "why": T(why), "alt": T(re.sub(r" \d of \d", "", extra[1])) if extra else ""})
 D["levels"] = []
-for who, rs in cb.paths.items():
+IN = lambda t: ["*" if x == "*" else OWN(x)[0] or x for x in cb.armies_of(t)]      # ids of the armies, or the name of a new specialisation
+for (who, where), rs in cb.paths.items():
     S, _, _ = cb.tree(cb.TREE(who))
-    D["levels"].append({"n": clean(who), "who": re.sub(r" \(.*", "", who), "s": [{"a": a, "b": b, "n": clean(sk), "l": S[sk]["line"], "pt": f"{p} of {m}", "w": T(why)} for a, b, sk, p, m, why in rs]})
+    D["levels"].append({"n": clean(who), "who": re.sub(r" \(.*", "", who), "in": IN(where), "s": [{"a": a, "b": b, "n": clean(sk), "l": S[sk]["line"], "pt": f"{p} of {m}", "w": T(why)} for a, b, sk, p, m, why in rs]})
 gear = {}
 for who, slot, item, cost, why in table(6, "Character"):
     gear.setdefault(who, []).append({"slot": slot, "i": T(item), "c": T(cost), "w": T(why)})
 D["gear"] = [{"n": n, "s": s} for n, s in gear.items() if not (len(s) == 1 and s[0]["slot"] == "Banner")]
 D["gear"].append({"n": "Banners for units", "s": [{**s[0], "slot": n} for n, s in gear.items() if len(s) == 1 and s[0]["slot"] == "Banner"]})
+D["kit"] = [{"who": re.sub(r" \(.*", "", r["name"]), "n": clean(r["name"]), "in": IN(r["spec"]), "slot": r["slot"], "i": T(r["item"]), "c": T(r["cost"]), "w": T(r["why"])} for r in cb.extra["Gear of"]]
+# the armies seen from their leaders: one lord with one speciality, and the heroes who serve him
+legend = " ".join(re.findall(r"^ \* ([^:]+):", "\n".join(SEC[9]), re.M))
+lead = lambda n, c, job, why: {"n": n, "c": c, "k": chars[n], "leg": n in legend, "job": job, "why": why}
+D["teams"] = []
+for a in D["armies"]:
+    sp = next((r for x, r in cb.specs.items() if OWN(x)[0] == a["id"]), None)
+    D["teams"].append({"id": a["id"], "n": a["n"], "who": a["who"], "foe": a["foe"], "own": a["u"][0]["n"] == M["lord"], "f": T(sp["field"]) if sp else "", "t": T(sp["when"]) if sp else "", "w": T(sp["why"]) if sp else "",
+                       "l": [lead(u["n"], u["c"], u["job"], u["why"]) for u in a["u"] if u["k"] in ("lord", "hero")]})
+for n, r in cb.specs.items():                               # a specialisation without a battle map
+    if not OWN(n)[0]:
+        D["teams"].append({"id": n, "n": T(n), "who": T(r["lord"]), "foe": "", "own": False, "f": T(r["field"]), "t": T(r["when"]), "w": T(r["why"]), "u": listed(r["list"]), "g": bill(r["list"]), "l": [lead(u, c, "", "") for c, u in r["list"] if u in chars]})
 D["traits"] = []
 for tid, lord, why in L.TRAITS:
     r = next((cells(l) for l in DATA["traits_defeated_lords"].split("\n") if l.startswith(f"| {lord} |")), None)
@@ -501,7 +514,7 @@ for u in sorted(USED):
     D["groups"][u] = ("Rank 7 and above: " if rank == "from rank 7" else "") + units
 
 # ------------------------------------------------------------ icons, fonts, page
-FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "locate-fixed", "big": "maximize-2", "small": "minimize-2",
+FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "command": "users-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "locate-fixed", "big": "maximize-2", "small": "minimize-2",
          "k-lord": "crown", "k-hero": "star", "k-line": "shield", "k-shot": "crosshair", "k-gun": "bomb", "k-air": "plane"}
 want = {v: v for v in [b["ic"] for b in D["badges"]] + [a["ic"] for a in D["adv"]]} | FIXED
 store = f"{HERE}/page/icons.json"

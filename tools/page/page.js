@@ -194,7 +194,7 @@ function drawAbil() {
   $("#verdicts").innerHTML = Object.entries(V).map(([k, n]) => `<button data-verdict="${k}" aria-pressed="${verdict === k}">${n}, ${D.abil.filter(a => a.v === k).length}</button>`).join("");
   box.innerHTML = D.abil.filter(a => !verdict || a.v === verdict).map(a => `<article class="item v-${a.v}"><h4>${a.n}<span class="tag">${V[a.v]}</span></h4><span class="lab">${a.who}. ${a.k}</span><p><b>When:</b> ${a.p}</p><p><b>When not:</b> ${a.x}</p><p class="soft">${a.w}</p><p class="sm num">${upper(a.u + ". " + a.d)}</p></article>`).join("");
 }
-function chooseArmy(id) { army = id; picks = new Set(["0-0"]); FIELD.step = -1; FIELD.foe = ""; save(); drawArmy(); cams.map.home(); }
+function chooseArmy(id) { army = id; picks = new Set(["0-0"]); FIELD.step = -1; FIELD.foe = ""; save(); drawArmy(); cams.map.home(); team = id; drawTeam(); }
 function drawArmy() {
   const a = A();
   $("#armies").innerHTML = D.armies.map(x => `<button data-army="${x.id}" aria-pressed="${x.id === army}">${x.n}<small>${x.who}</small></button>`).join("");
@@ -271,17 +271,12 @@ function battleStep(i) {
 
 /* ---------- page 3: the lord ---------- */
 const LC = l => ({ Blue: "var(--Blue)", Red: "var(--Red)", Yellow: "var(--Yellow)" })[l] || "var(--soft)";
-/* the way of a hero or a second lord to rank 50 */
-const levelsOf = n => D.levels.filter(l => l.who === n.replace(/ \(.*/, ""));
-const levelPath = l => `<h4 style="margin-top:8px">${l.n}, rank 2 to 50</h4><ol class="path">${l.s.map(s => `<li style="--c:${LC(s.l)}"><b>${s.a === s.b ? s.a : s.a + " to " + s.b}</b><div><h4>${s.n}<span class="br">${s.l} line, ${s.pt}</span></h4><p>${s.w}</p></div></li>`).join("")}</ol>`;
 function lord() {
-  $("#p-lord").innerHTML = title("lord", D.meta.lord, "Skills, heroes, gear and the traits worth hunting.", [["lord-skills", "Skills"], ["lord-heroes", "Heroes"], ["lord-gear", "Gear"], ["lord-traits", "Traits"]])
+  $("#p-lord").innerHTML = title("lord", D.meta.lord, "His skills, his gear and the traits worth hunting. Other lords and all heroes are on the Lords page.", [["lord-skills", "Skills"], ["lord-gear", "Gear"], ["lord-traits", "Traits"]])
   + `<section class="band" id="lord-skills"><div class="wrap"><header class="head"><h2>49 skill points, in order</h2><p>Rank 1 gives no point, so rank 2 is point 1. Tick a rank and everything before it is ticked too.</p></header><h3 style="margin-bottom:10px">The last points, from rank 44</h3><div class="seg" id="variants"></div><p class="soft sm" id="varwhy" style="margin:10px 0 20px"></p><div class="ribbon" id="ribbon"></div><div class="legend" style="margin:10px 0 18px"><span style="--c:var(--Blue)">Blue line</span><span style="--c:var(--Red)">Red line</span><span style="--c:var(--Yellow)">Yellow line</span></div><div id="skills"></div>
   <div class="cols c2" style="margin-top:28px"><div><h3>Skills that come by themselves</h3><p class="soft sm" style="margin-top:6px">${D.skillnote}</p></div><div><h3>Skills to leave alone</h3><ul class="lines plain" style="margin-top:8px">${D.skip.map(s => `<li><p>${s}</p></li>`).join("")}</ul></div></div></div></section>`
-  + band("lord-heroes", "Heroes and second lords", D.levels.length ? "Open a name for the way to rank 50, point by point." : "Each skill with its line and the points to put in.", D.heroes.map(h => { const lv = levelsOf(h.n);
-    return fold("hero-" + slug(h.n), h.n, h.job, `${lv.length ? "" : `<div class="chips">${h.s.map(s => `<span class="chip" style="--c:${LC(s[2])}">${s[0]}<em>${s[1]}${s[2] ? ", " + s[2] : ""}</em></span>`).join("")}</div>`}${h.alt && !lv.length ? `<p class="soft sm">${h.alt[0].toUpperCase() + h.alt.slice(1)}.</p>` : ""}<p>${h.why}</p>${lv.map(levelPath).join("")}`); }).join("") + D.levels.filter(l => !D.heroes.some(h => levelsOf(h.n).includes(l))).map(l => fold("hero-" + slug(l.n), l.n, "", levelPath(l))).join(""), 1)
-  + band("lord-gear", "Gear and Runes", "The cost is what you pay at the forge.", D.gear.map(g => `<h3 class="gap">${g.n}</h3><div class="slotsg">${g.s.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span></div>`).join("")}</div>`).join(""))
-  + band("lord-traits", "Lords worth beating for their trait", `The trait goes to the lord who wins the battle. Tick it when you have it.`, `<div>${D.traits.map(t => `<label class="trait ${has("traitsDone", t.id) ? "dn" : ""}">${tick("traitsDone", t.id, t.n)}<div><h3>${t.n}: ${t.t}</h3><p>${t.e}</p><p class="soft sm">${t.w} ${t.where && t.where !== "-" ? "Turn 1: " + t.where + "." : ""}</p></div></label>`).join("")}</div>`, 1);
+  + band("lord-gear", "Gear and Runes", "The cost is what you pay at the forge.", gearOf(D.meta.lord), 1)
+  + band("lord-traits", "Lords worth beating for their trait", `The trait goes to the lord who wins the battle. Tick it when you have it.`, `<div>${D.traits.map(t => `<label class="trait ${has("traitsDone", t.id) ? "dn" : ""}">${tick("traitsDone", t.id, t.n)}<div><h3>${t.n}: ${t.t}</h3><p>${t.e}</p><p class="soft sm">${t.w} ${t.where && t.where !== "-" ? "Turn 1: " + t.where + "." : ""}</p></div></label>`).join("")}</div>`);
   drawSkills();
 }
 function drawSkills() {
@@ -296,7 +291,37 @@ function drawSkills() {
     return `<details class="fold" data-p="${a}" ${isOpen ? "open" : ""}><summary><div><h3>Rank ${a} to ${b}</h3><small>${n} of ${r.length} spent. ${names.slice(0, 4).join(", ")}${names.length > 4 ? " and " + (names.length - 4) + " more" : ""}</small></div></summary><div>${r.map(row).join("")}</div></details>`; }).join("");
 }
 
-/* ---------- page 4: goals ---------- */
+/* ---------- page 4: the other lords and all heroes, seen from their army ---------- */
+const baseName = n => n.replace(/ \(.*/, "");
+const slots = l => `<div class="slotsg">${l.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span></div>`).join("")}</div>`;
+const gearOf = n => slots(D.gear.filter(g => g.n.split(" or ").includes(n)).flatMap(g => g.s));
+const inArmy = (l, id) => l.in.includes("*") || l.in.includes(id);
+const levelPath = l => `<h4>${l.n}, rank 2 to 50</h4><ol class="path">${l.s.map(s => `<li style="--c:${LC(s.l)}"><b>${s.a === s.b ? s.a : s.a + " to " + s.b}</b><div><h4>${s.n}<span class="br">${s.l} line, ${s.pt}</span></h4><p>${s.w}</p></div></li>`).join("")}</ol>`;
+const skillChips = h => `<h4>Skills, in this order</h4><div class="chips">${h.s.map(s => `<span class="chip" style="--c:${LC(s[2])}">${s[0]}<em>${s[1]}${s[2] ? ", " + s[2] : ""}</em></span>`).join("")}</div>${h.alt ? `<p class="soft sm">${h.alt[0].toUpperCase() + h.alt.slice(1)}.</p>` : ""}<p class="soft">${h.why}</p>`;
+/* one lord or hero: his job in this army, his skills for it, his gear for it. What is not split by army yet holds for every army */
+function leader(l, id) {
+  const b = D.heroes.find(h => baseName(h.n) === l.n), lv = D.levels.filter(x => x.who === l.n && inArmy(x, id)), kits = D.kit.filter(x => x.who === l.n && inArmy(x, id)), names = [...new Set(kits.map(x => x.n))];
+  const body = l.n === D.meta.lord ? `<p><a class="link" href="#lord-skills">His skills, gear and traits</a></p>`
+    : `${lv.length ? lv.map(levelPath).join("") : b ? skillChips(b) : ""}${kits.length ? names.map(n => `<h4>Gear${names.length > 1 ? " of " + n : ""}</h4>${slots(kits.filter(x => x.n === n))}`).join("") : D.gear.some(g => g.n.split(" or ").includes(l.n)) ? `<h4>Gear and Runes</h4>${gearOf(l.n)}` : ""}`;
+  return `<article class="leader" id="hero-${slug(l.n)}"><header>${ic("k-" + l.k)}<div><h3>${l.c > 1 ? l.c + " x " : ""}${l.n}</h3><span class="lab">${l.k === "lord" ? "Lord" : l.leg ? "Legendary hero" : "Hero"}${l.job ? ". " + l.job : ""}</span></div></header>${l.why ? `<p>${l.why}</p>` : ""}${body}</article>`;
+}
+function command() {
+  const free = D.heroes.filter(h => !D.teams.some(t => t.l.some(l => l.n === baseName(h.n))));
+  $("#p-command").innerHTML = title("command", "Lords and heroes", "Each army has a lord with one speciality. It decides which heroes he gets, how they level and what they wear.", [["command-team", "By army"], ...(free.length ? [["command-reserve", "Not in an army"]] : []), ["command-banners", "Banners"]])
+  + `<section class="band" id="command-team"><div class="wrap"><header class="head"><h2>Choose the army</h2></header><div class="seg armies" id="teams"></div><div id="team"></div></div></section>`
+  + (free.length ? band("command-reserve", "Not in an army of this guide", "The guide has a build for them, but no army uses them yet.", free.map(h => leader({ n: baseName(h.n), c: 1, k: "hero", job: h.job, why: "" }, "")).join(""), 1) : "")
+  + band("command-banners", "Banners for units", "The cost is what you pay at the forge.", D.gear.filter(g => g.n === "Banners for units").map(g => slots(g.s)).join(""));
+  drawTeam();
+}
+let team = "";
+function drawTeam() {
+  if (!$("#team")) return; const t = D.teams.find(x => x.id === team) || D.teams.find(x => x.id === army);
+  $("#teams").innerHTML = D.teams.map(x => `<button data-team="${x.id}" aria-pressed="${x === t}">${x.n}<small>${x.l[0].n}</small></button>`).join("");
+  const split = D.levels.some(l => inArmy(l, t.id)), fact = (t.f ? [[t.f, "Speciality"], [t.t, "Raise it when"]] : [[t.foe, "Made for"], [t.who, "Role"]]).filter(x => x[0]);
+  $("#team").innerHTML = `<div class="teamhead"><dl class="dw">${fact.map(([v, n]) => `<div><dt>${n}</dt><dd>${v}</dd></div>`).join("")}${t.w ? `<div class="y"><dt>Why</dt><dd>${t.w}</dd></div>` : ""}</dl>${t.u ? `<p>${t.u}. ${t.g[0]} gold to recruit, ${t.g[1]} upkeep, before discounts.</p>` : `<a class="btn" href="#battle-army" data-army="${t.id}">Units and battle map</a>`}</div><div class="pills jump">${t.l.map(l => `<a href="#hero-${slug(l.n)}">${ic("k-" + l.k)}${l.c > 1 ? l.c + " x " : ""}${l.n}</a>`).join("")}</div>${split || t.own ? "" : `<p class="soft sm teamnote">So far the strategist gives one build and one set of gear per character, the same in every army.</p>`}${t.l.map(l => leader(l, t.id)).join("")}`;
+}
+
+/* ---------- page 5: goals ---------- */
 function goals() {
   $("#p-goals").innerHTML = title("goals", "Goals", "Tick a badge once it has happened in the game. The page then says what you gained and what comes next.", [["goals-badges", "Badges"], ...(D.adv.length ? [["goals-adventures", D.w.advtitle]] : [])])
   + `<section class="band" id="goals-badges"><div class="wrap"><div class="stages" id="stages"></div></div></section>`
@@ -312,7 +337,7 @@ function drawGoals() {
     return `<details class="adv ${w ? "won" : ""}" id="${a.id}" ${open.includes(a.id) || (!open.length && a === first && booted === 0) ? "open" : ""}><summary>${ic(a.ic)}<div><h3>${i + 1}. ${a.n}</h3><small>${a.price} for ${a.units}</small></div><span class="tag">${w ? "Finished" : n + " of " + a.m.length + " missions"}</span></summary><div class="body"><ul class="mis">${a.m.map((m, j) => `<li><label>${tick("missions", a.id + "-" + j, m[0])}<span><b><em>${m[0]}:</em> ${m[1]}</b><span>${m[2] === "-" ? "No reward in the script." : "Gives: " + m[2]}</span></span></label></li>`).join("")}</ul></div></details>`; }).join("");
 }
 
-/* ---------- page 5: empire ---------- */
+/* ---------- page 6: empire ---------- */
 const tc = t => D.tiers[t].c;
 let at = { place: 0 };
 /* filters of the settlements: tier, reason, climate, walls. They work on the map and on the list */
@@ -385,7 +410,7 @@ function empire() {
   drawFilters();
 }
 
-/* ---------- page 6: lore ---------- */
+/* ---------- page 7: lore ---------- */
 function lore() {
   const tickList = (f, rows) => `<div class="cols c3 tight">${rows.map(r => `<label class="trait ${has(f, r.id) ? "dn" : ""}">${tick(f, r.id, strip(r.h))}<div><h3>${r.h}</h3><p class="soft">${r.p}</p></div></label>`).join("")}</div>`;
   $("#p-lore").innerHTML = title("lore", "Lore", "The story around the campaign, rules of your own, and how sure this guide is.", [["lore-story", "Story"], ["lore-oaths", "Oaths"], ["lore-heroes", "Legendary heroes"], ["lore-sure", "How sure is this"]])
@@ -398,8 +423,9 @@ function lore() {
 /* ---------- search ---------- */
 const INDEX = [
   ...D.armies.flatMap(a => a.u.map(u => [u.n, `${a.n}: ${u.job}`, "battle-army", a.id])), ...D.skills.concat(...D.variants.map(v => v.rows.map(r => ({ ...r, v: v.id })))).map(s => [s.n, `Skill, ${s.l} line, rank ${s.r}${s.v ? ", variant " + s.v : ""}. ${s.why}`, "sk-" + s.r, , s.v]),
-  ...D.heroes.flatMap(h => [[h.n, h.job, "hero-" + slug(h.n)], ...h.s.map(s => [s[0], `Skill of ${h.n}, ${s[1]}`, "hero-" + slug(h.n)])]), ...D.gear.flatMap(g => g.s.map(s => [s.i, `${g.n}, ${s.slot}. ${s.w}`, "lord-gear"])),
-  ...D.levels.flatMap(l => l.s.map(s => [s.n, `Skill of ${l.n}, rank ${s.a}. ${s.w}`, "hero-" + slug((D.heroes.find(h => levelsOf(h.n).includes(l)) || l).n)])), ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
+  ...D.heroes.flatMap(h => [[h.n, h.job, "hero-" + slug(baseName(h.n))], ...h.s.map(s => [s[0], `Skill of ${h.n}, ${s[1]}`, "hero-" + slug(baseName(h.n))])]), ...D.gear.flatMap(g => g.s.map(s => [s.i, `${g.n}, ${s.slot}. ${s.w}`, g.n === D.meta.lord ? "lord-gear" : g.n === "Banners for units" ? "command-banners" : "hero-" + slug(g.n.split(" or ")[0])])),
+  ...D.kit.map(k => [k.i, `Gear of ${k.n}, ${k.slot}. ${k.w}`, "hero-" + slug(k.who)]),
+  ...D.levels.flatMap(l => l.s.map(s => [s.n, `Skill of ${l.n}, rank ${s.a}. ${s.w}`, "hero-" + slug(l.who)])), ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
   ...D.places.map((p, i) => [p.n, `${D.tiers[p.t].n}. ${p.do ? p.do + ". " : ""}${p.w}`, "place-" + i]), ...D.ship.map(b => [b.n, `${D.w.shiptab}. ${b.w}`, "empire-airship"]), ...D.build.map(b => [b.n, `Building, ${b.where}. ${b.w}`, "empire-buildings"]), ...D.tech.map(t => [t.n, `Technology. ${t.w}`, "empire-tech"]),
   ...D.mech.map(m => [m.h, m.p, "mech-" + slug(m.h)]), ...D.risks.map(r => [r.h, r.p, "risk-" + slug(r.h)]), ...D.drills.map(d => [d.h, d.p, "drill-" + slug(d.h)]), ...D.abil.map(a => [a.n, `Ability, ${a.who}. ${a.p}`, "battle-abilities"]), ...D.swap.map(x => ["Against " + x.n, `${x.a}: out ${x.o}, in ${x.i}`, "battle-swaps"]), ...D.holding.map(h => [h.n, `Holding army. ${h.p}`, "empire-defence"]), ...D.whatif.map(c => [c.h, c.p, "case-" + slug(c.h)]), ...D.never.map(n => [n.h, n.p, "overview-never"]), ...D.bars.map(b => [b.s, b.p, "overview-plan"])
 ].map(r => ({ n: strip(r[0]), t: strip(r[1]), go: r[2], a: r[3], v: r[4] }));
@@ -410,12 +436,14 @@ function search() {
 }
 
 /* ---------- moving around ---------- */
-const PAGES = ["overview", "battle", "lord", "goals", "empire", "lore"];
-const OWN = [["sk-", "lord"], ["hero-", "lord"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"]];
+const PAGES = ["overview", "battle", "lord", "command", "goals", "empire", "lore"];
+const OWN = [["sk-", "lord"], ["hero-", "command"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"]];
 let booted = 0, cur = "";
 function go(id, push = true) {
   id = id || "overview";
   const page = PAGES.find(p => id === p || id.startsWith(p + "-")) || (OWN.find(o => id.startsWith(o[0])) || [])[1] || "overview";
+  /* a hero stands with his army: open one that has him */
+  if (id.startsWith("hero-") && !document.getElementById(id)) { const t = D.teams.find(t => t.l.some(l => slug(l.n) === id.slice(5))); if (t) { team = t.id; drawTeam(); } }
   const fresh = page !== cur; cur = page; if (fresh || id !== "empire-map") small();
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + page));
   $$(".nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -447,7 +475,7 @@ function setBadge(id, on) {
 }
 function ask(html) { $("#askin").innerHTML = html; $("#ask").showModal(); }
 function centre() { const b = $("#planbox"), s = $(".ship"); if (b && s && b.scrollWidth > b.clientWidth) b.scrollLeft = s.offsetLeft + 118 - b.clientWidth / 2; }
-function redraw() { status(); plan(); shelf(); drawArmy(); lord(); drawGoals(); lore(); }
+function redraw() { status(); plan(); shelf(); drawArmy(); lord(); drawTeam(); drawGoals(); lore(); }
 
 /* a drag on a map is not a tap on what lies under the pointer */
 document.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
@@ -464,6 +492,7 @@ document.addEventListener("click", e => {
   const b = q("[data-badge]"); if (b) return setBadge(b.dataset.badge, !has("badges", b.dataset.badge));
   const go1 = q("[data-go]"); if (go1) { if (go1.dataset.army) chooseArmy(go1.dataset.army); if (go1.dataset.build) { S.flexMode = go1.dataset.build; save(); drawSkills(); shelf(); } $("#find").close(); return go(go1.dataset.go); }
   const ar = q("[data-army]"); if (ar) { chooseArmy(ar.dataset.army); if (ar.hash) { e.preventDefault(); go(ar.hash.slice(1)); } return; }
+  const te = q("[data-team]"); if (te) { if (D.armies.some(a => a.id === te.dataset.team)) return chooseArmy(te.dataset.team); team = te.dataset.team; return drawTeam(); }
   const cb = q("[data-cam]"); if (cb) { const c = cams[cb.dataset.cam], d = cb.dataset.do; d === "big" ? large(cb.dataset.cam) : d === "home" ? c.home() : c.zoom(d === "in" ? .65 : 1 / .65); return; }
   const un = q("[data-unit]"); if (un) { const id = un.dataset.unit, add = FIELD.many || e.shiftKey || e.ctrlKey || e.metaKey, on = picks.has(id); if (add) on ? picks.delete(id) : picks.add(id); else picks = new Set(on && picks.size === 1 ? [] : [id]); FIELD.step = -1; drawField(); return; }
   const only1 = q("[data-only]"); if (only1) { picks = new Set(idsOf(+only1.dataset.only)); FIELD.step = -1; drawField(); return; }
@@ -515,5 +544,5 @@ addEventListener("scroll", () => { lastScroll = performance.now(); requestAnimat
 
 /* an older save knows finished adventures but no single missions */
 D.adv.forEach(a => { if (has("advDone", a.id)) a.m.forEach((_, j) => flip("missions", a.id + "-" + j, true)); });
-overview(); battle(); lord(); goals(); empire(); lore(); status(); plan(); shelf(); booted = 1;
+overview(); battle(); lord(); command(); goals(); empire(); lore(); status(); plan(); shelf(); booted = 1;
 go(location.hash.slice(1), false); centre();

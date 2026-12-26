@@ -69,7 +69,11 @@ The user asked for them on 2026-12-26 and 2026-12-27. Every brief has them. The 
 3. **What if**: 5 to 8 campaign cases that upset the plan, such as a lost capital, a second war on another border, an empty treasury or an ally who breaks the treaty. Say what to do and what to give up. Write conditions, not turns.
 4. **Swaps for one enemy**: 1 or 2 units out and the same number in, for the enemies this lord meets most. Both sides with counts. Only units the player can have at that time.
 5. **Holding armies**: cheap armies that guard the land, before and after the conquest that changes the map. Give units with counts, the lord included, not more than 20. The page adds the price.
-6. **Level paths**: the way to rank 50 for every hero of your armies, for the lord of your second armies and for each generic lord you would use. Rank 2 to 50 without a gap, 49 points. Points in the same skill that follow each other share one row: `3 to 5`, `3 of 3`. The column Points gives the total after that row. Say why the skill comes now, and which skill is the first big goal. If two heroes of the same kind stand in one army and need different skills, write two paths, such as `Thane` and `Thane (second in the army)`. For a generic lord you would never use, write one sentence below the table that says why.
+6. **Lords and heroes by army**: every army with a lord other than the lord of the playbook has one speciality. The speciality decides which heroes he gets, how lord and heroes are levelled, and what they wear. The page has a tab of its own for this, chosen by army. Three tables:
+   - **Specialisation**: one row per second army. Name the lord (Runelord, Lord, Daemon Slayer or another generic lord of the race), all 20 units with counts, what the army is made for, and when to raise it. An army of section 4 keeps its name and its units. A new one needs a new name. One army for each job is enough, three to five in all.
+   - **Level path**: rank 2 to 50 without a gap, 49 points, for each lord and hero of these armies and for the heroes of the main lord. Points in the same skill that follow each other share one row: `3 to 5`, `3 of 3`. The column Points gives the total after that row. The column Army says where the path holds: the names of the armies with a comma between them, or `all`. If a Thane needs other skills in another army, write a second path. If two heroes of the same kind stand in one army and need different skills, name them `Thane` and `Thane (second in the army)`. Say why the skill comes now, and which one is the first big goal.
+   - **Gear of**: weapon, armour, talisman, enchanted item and Runes for the same characters, again with the army. One item per row, exact name and price.
+   For a generic lord you would never use, write one sentence below the tables that says why.
 
 ## Turn numbers
 
@@ -202,11 +206,21 @@ Abilities and Runes, 12 to 20 rows:
 | Hero | Skills in order (exact names, points) | Job | Why |
 |---|---|---|---|
 
-Level paths, rank 2 to 50 for each character, points of one skill in a row share a line:
+Lords and heroes by army:
 
-| Level path | Ranks | Skill | Points | Why now |
-|---|---|---|---|---|
-| <Thane> | <3 to 5> | <exact skill name> | <3 of 3> | <reason> |
+| Specialisation | Lord | Units | Made for | Raise it when | Why |
+|---|---|---|---|---|---|
+| <name of the army> | <Runelord> | <1 Runelord, 2 Thane, 1 Master Engineer, 4 Ironbreakers, and so on up to 20> | <its one job> | <condition> | <reason> |
+
+| Level path | Army | Ranks | Skill | Points | Why now |
+|---|---|---|---|---|---|
+| <Thane> | <names of armies, or all> | <3 to 5> | <exact skill name> | <3 of 3> | <reason> |
+
+| Gear of | Army | Slot | Item or Rune | Cost | Why |
+|---|---|---|---|---|---|
+| <Thane> | <names of armies, or all> | <Weapon> | <exact name> | <500 Oathgold, Iron> | <reason> |
+
+The gear of the main lord and the banners:
 
 | Character | Slot | Item or rune | Cost | Why |
 |---|---|---|---|---|

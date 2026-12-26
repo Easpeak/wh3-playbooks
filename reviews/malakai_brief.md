@@ -29,7 +29,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 ## Gap found by the user on 2026-12-27
 
-The hero lists of section 6 spend 23 to 38 of 49 points and name no ranks. The generic Lord and the Daemon Slayer have no build. Gemini writes level paths, the task is in `malakai_8_level_paths.txt` (made by `tools/make_additions.py --part levels`, not in the repo).
+The lists of section 6 spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build. The user wants second lords to specialise, and the speciality to decide on heroes, levels and gear. Gemini writes that, the task is in `malakai_8_lords_and_heroes.txt` (made by `tools/make_additions.py --part levels`, not in the repo). Until then the Lords page shows the lists of the brief under every army.
 
 ## Third answer: passed
 

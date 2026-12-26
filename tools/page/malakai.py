@@ -130,9 +130,13 @@ TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway.")
 # the ids are those of the older page, so finished Adventures stay finished
 ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
 
-# characters who need a level path, in two answers, and what the player wants from them
-LEVELS = [["Thane", "Thane (second in the army)", "Master Engineer", "Runelord", "Lord", "Daemon Slayer"], ["Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist", "Dragon Slayer", "Runesmith"]]
-LEVEL_WISH = "What the user says: he builds his armies around Thanes rather than Runesmiths, and lowering corruption is not their main job."
+# characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
+LEVELS = [["Runelord", "Lord", "Daemon Slayer"], ["Thane", "Master Engineer", "Runesmith", "Dragon Slayer"], ["Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]]
+LEVEL_PARTS = ["the table Specialisation, then level paths and gear of the lords of these armies (Runelord, Lord, Daemon Slayer)",
+               "level paths and gear of the regular heroes: Thane, Master Engineer, Runesmith, Dragon Slayer, for each army that has them",
+               "level paths and gear of the legendary heroes: Gotrek, Felix, Ulrika Magdova, Garagrim Ironfist"]
+LEVEL_WISH = ["Generic lords get an area of their own, in which each one specialises.", "The speciality of the lord decides which heroes he gets, how these heroes are levelled and which gear they wear. That includes legendary heroes and regular heroes.",
+              "He builds his armies around Thanes rather than Runesmiths. Lowering corruption is not their main job."]
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
 OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page
 CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill

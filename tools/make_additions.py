@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes one text file with which Gemini can add newer parts to a finished brief. --part five: control groups, abilities and Runes, what if,
-army swaps, holding armies. --part levels: the way of every hero and second lord to rank 50. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
+army swaps, holding armies. --part levels: the second armies with their lord, and level paths and gear of all lords and heroes by army. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
 The answer is saved unchanged as strategy/<lord>_additions.md. Then check_brief.py and build_page.py read it with the brief.
 
   python3 -B tools/make_additions.py --lord malakai --out ../upload --part levels
@@ -53,28 +53,41 @@ def levels():
             if m:
                 lists.append([c.strip() for c in m[0].strip("|").split("|")][:3])
                 break
-    text = f"""LEVEL PATHS FOR {bp.M['lord'].upper()}
+    now = "\n\n".join(f"### {next(x[1] for x in bp.L.ARMIES if x[0] == a['id'])}\n\nUnits: " + ", ".join(f"{u['c']} {u['n']}" for u in a["u"]) for a in D["armies"])
+    gear_now = [r for r in bp.table(6, "Character")]
+    items = "\n\n".join(re.sub(r"^(Game|Built|Source): [^\n]*\n", "", t, flags=re.M).replace("\n## ", "\n#### ").replace("# ", "### ", 1).strip() for f, t in sorted(bp.DATA.items()) if re.fullmatch(rf"items_({bp.M['race']}(_\d)?|common)", f))
+    pool = [[n, *bp.PRICE[n][:2]] for f, t in bp.DATA.items() if re.fullmatch(rf"units_{bp.M['race']}(_special)?(_\d)?", f) for n in bp.PRICE if re.search(rf"^\| {re.escape(n)} \|", t, re.M) and n != "The Spirit of Grungni"]
+    pool = list({p[0]: p for p in pool}.values())
+    text = f"""LORDS AND HEROES BY ARMY FOR {bp.M['lord'].upper()}
 
-The user found a gap in his guide: it does not say how to level heroes and generic lords. Your lists in section 6 spend 23 to 38 of 49 points and name no ranks. You decide the skills, because it is strategy. Your brief stays as it is: do not send it again.
+The user found a gap in his guide. You decide the content, because it is strategy. Your brief stays as it is: do not send it again.
 
-{bp.L.LEVEL_WISH}
+What is missing: your hero lists in section 6 spend 23 to 38 of 49 points and name no ranks. Skills and gear are the same in every army. The generic Lord and the Daemon Slayer have no build at all.
+
+What the user wants:
+{chr(10).join('- ' + w for w in bp.L.LEVEL_WISH)}
 
 Read this file up to its END line. If you cannot see that line, say so and stop.
 
 ===== THE TASK =====
 
-{part('6. **Level paths**', '## Turn numbers')}
+{part('6. **Lords and heroes by army**', '## Turn numbers')}
 
-Send the answer in two parts, so that nothing is cut off. Wait for the user between them:
+Send the answer in {len(bp.L.LEVEL_PARTS)} parts, so that nothing is cut off. Wait for the user between them:
 
-- Answer 1: {', '.join(bp.L.LEVELS[0])}
-- Answer 2: {', '.join(bp.L.LEVELS[1])}
+{chr(10).join(f'- Answer {i}: {x}' for i, x in enumerate(bp.L.LEVEL_PARTS, 1))}
 
-===== THE TABLE TO FILL IN =====
+===== THE TABLES TO FILL IN =====
 
-One table for all characters of the answer:
+{part('| Specialisation | Lord |', 'The gear of the main lord and the banners:')}
 
-{G[G.index('| Level path |'):].split(chr(10) + chr(10))[0]}
+===== YOUR ARMIES NOW =====
+
+{now}
+
+===== YOUR GEAR NOW, THE SAME IN EVERY ARMY =====
+
+{tab(['Character', 'Slot', 'Item or rune', 'Cost', 'Why'], gear_now)}
 
 ===== RULES OF THE SKILL TREES =====
 
@@ -93,13 +106,21 @@ One table for all characters of the answer:
 
 {tab(['List', 'Rank', 'Units'], lists)}
 
-===== END OF LEVEL PATHS =====
+===== FACTS: ITEMS AND RUNES =====
+
+{items}
+
+===== FACTS: UNITS FOR A NEW ARMY, PRICE AND UPKEEP =====
+
+{tab(['Unit', 'Recruitment', 'Upkeep'], pool)}
+
+===== END OF LORDS AND HEROES =====
 """
     assert not re.search("[\u2013\u2014]", text), "a long dash in the text"
     os.makedirs(A.out, exist_ok=True)
-    out = f"{A.out}/{A.lord}_8_level_paths.txt"
+    out = f"{A.out}/{A.lord}_8_lords_and_heroes.txt"
     open(out, "w", encoding="utf-8").write(text)
-    print(f"{os.path.basename(out)}: {len(text.encode()) / 1024:.0f} KB, {len(who)} paths, {len(trees)} trees, {len(lists)} unit lists")
+    print(f"{os.path.basename(out)}: {len(text.encode()) / 1024:.0f} KB, {len(trees)} skill trees, {len(lists)} unit lists")
 
 
 if A.part == "levels":
@@ -131,7 +152,8 @@ for n, (k, use, does) in sorted(cb.ABILITY.items()):
 other = [n for f, t in bp.DATA.items() if re.fullmatch(rf"units_{bp.M['race']}(_special)?(_\d)?", f) for n in bp.PRICE if re.search(rf"^\| {re.escape(n)} \|", t, re.M)]
 pool = [[n, *bp.PRICE[n][:2], max([r for s, r, _ in ((bp.NUM.get(n) or {}).get("shots") or bp.NUM.get(n.replace(" (Malakai's Adventures)", ""), {"shots": []})["shots"]) if not s.startswith("with ")] or [0]) or "-", "yes" if cb.SKIRMISH.get(n) else "no", re.sub(r"<[^>]+>|which\?", "", bp.PRICE[n][2]) or ("Malakai's Adventures" if "Adventures" in n else "see units_" + bp.M["race"] + "_special")] for n in dict.fromkeys(other) if n != "The Spirit of Grungni"]                   # that one is only summoned
 old = f"{ROOT}/strategy/{A.lord}_map.md"
-open_map = re.search(r"## Open for Gemini\n\n(.*?)(?=\n## |\Z)", open(old, encoding="utf-8").read(), re.S)[1].strip() if os.path.exists(old) else ""
+open_map = re.search(r"## Open for Gemini\n\n(.*?)(?=\n## |\Z)", open(old, encoding="utf-8").read() if os.path.exists(old) else "", re.S)
+open_map = open_map[1].strip() if open_map else ""
 
 text = f"""ADDITIONS TO THE BRIEF OF {bp.M['lord'].upper()}
 
@@ -144,7 +166,7 @@ For enemies, buildings and garrisons use the data files you already have in this
 
 ===== THE FIVE PARTS =====
 
-{part('## The six newer parts', '6. **Level paths**')}
+{part('## The six newer parts', '6. **Lords and heroes by army**')}
 
 ===== THE TABLES TO FILL IN =====
 

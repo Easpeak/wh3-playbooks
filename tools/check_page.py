@@ -146,7 +146,7 @@ if A.browser:
             pg.goto(url)
             pg.evaluate("s => localStorage.setItem(s[0], s[1])", [old, json.dumps(save)])
             wide = []
-            for x in ("overview", "battle", "lord", "goals", "empire", "lore"):
+            for x in ("overview", "battle", "lord", "command", "goals", "empire", "lore"):
                 pg.goto("about:blank")
                 pg.goto(f"{url}#{x}")
                 pg.evaluate("document.querySelectorAll('.page.on details').forEach(d => d.open = true)")
@@ -237,6 +237,19 @@ if A.browser:
                 r2, vb = pg.locator(f"#{svg}").bounding_box(), box()
                 pg.keyboard.press("Escape")
                 say(r2["width"] * r2["height"] > r["width"] * r["height"] and abs(vb[2] / vb[3] - r2["width"] / r2["height"]) < .02 and not pg.locator(".field.big").count() and abs(pg.locator(f"#{svg}").bounding_box()["width"] - r["width"]) < 1, f"{name}: {svg} opens large and closes with Escape", f"{r2['width']:.0f} x {r2['height']:.0f} px")
+            pg.goto("about:blank")
+            pg.goto(f"{url}#command")
+            wrong = []
+            for t in data["teams"]:
+                pg.locator(f'#teams [data-team="{t["id"]}"]').click()
+                shown = pg.evaluate("[...document.querySelectorAll('#team .leader h3')].map(e => e.textContent.replace(/^\\d+ x /, ''))")
+                text = pg.locator("#team").inner_text()
+                if shown != [x["n"] for x in t["l"]] or any(x["n"] != data["meta"]["lord"] and any(g["n"].split(" or ").count(x["n"]) for g in data["gear"]) and "Gear" not in text for x in t["l"]):
+                    wrong.append(t["id"])
+            pg.goto(f"{url}#hero-garagrim-ironfist")
+            say(not wrong and pg.locator("#hero-garagrim-ironfist").is_visible() if any(x["n"] == "Garagrim Ironfist" for t in data["teams"] for x in t["l"]) else not wrong, f"{name}: every army shows its lord and heroes, and a link to a hero opens his army", str(wrong[:3]) if wrong else "")
+            pg.goto("about:blank")
+            pg.goto(f"{url}#battle-map")
             bad = []
             for a in data["armies"]:
                 pg.locator(f'#armies [data-army="{a["id"]}"]').click()
@@ -257,7 +270,7 @@ if A.browser:
             pg.evaluate("t => document.getElementById('f').srcdoc = t", page)
             pg.wait_for_timeout(800)
             fr = pg.frames[-1]
-            for x in ("battle", "lord", "goals", "empire", "lore", "overview"):
+            for x in ("battle", "lord", "command", "goals", "empire", "lore", "overview"):
                 fr.locator(f'.nav a[href="#{x}"]').click()
                 say(fr.evaluate("document.querySelector('.page.on').id") == "p-" + x, f"preview frame ({rights}): {x} opens") if fr.evaluate("document.querySelector('.page.on').id") != "p-" + x else None
             say(not errs, f"preview frame ({rights}): all tabs open, no errors", str(errs[:2]) if errs else "")
