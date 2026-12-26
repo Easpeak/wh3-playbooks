@@ -16,7 +16,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `buildings_dwarfs_core.md` | Military, support and economy buildings | 10 KB |
 | `buildings_dwarfs_settlement.md` | Settlements, garrisons, ports, trade goods | 18 KB |
 | `buildings_dwarfs_landmarks_1.md` to `buildings_dwarfs_landmarks_2.md` | Landmarks and special settlements | 42 KB |
-| `buildings_dwarfs_airship.md` | Buildings of the Spirit of Grungni, only Malakai | 7 KB |
+| `buildings_dwarfs_airship.md` | Buildings of the Spirit of Grungni, only Malakai | 8 KB |
 | `buildings_dwarfs_deeps.md` | The Deeps: gate, buildings, finds | 18 KB |
 | `buildings_dwarfs_foreign.md` | Outposts and buildings in settlements of others | 4 KB |
 | `technologies_dwarfs.md` | Every technology: price, what it needs, effects | 12 KB |
@@ -40,7 +40,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `buildings_high_elves_core.md` | Military, support and economy buildings | 10 KB |
 | `buildings_high_elves_settlement.md` | Settlements, garrisons, ports, trade goods | 17 KB |
 | `buildings_high_elves_landmarks_1.md` to `buildings_high_elves_landmarks_3.md` | Landmarks and special settlements | 59 KB |
-| `buildings_high_elves_dragonship.md` | Buildings of the Dragonships, only Sea Lord Aislinn | 18 KB |
+| `buildings_high_elves_dragonship.md` | Buildings of the Dragonships, only Sea Lord Aislinn | 20 KB |
 | `buildings_high_elves_colonies.md` | Elven Colonies and Sea Patrol Outposts, only Sea Lord Aislinn | 21 KB |
 | `buildings_high_elves_foreign.md` | Outposts and buildings in settlements of others | 4 KB |
 | `technologies_high_elves_1.md` to `technologies_high_elves_2.md` | Every technology: price, what it needs, effects | 37 KB |

@@ -43,7 +43,7 @@ A unit list such as [U12] stands in `skills_<race>_lookup` or, for higher number
 ## Rules for facts
 
 1. Use only names and numbers that are in `data/`. Your own memory, wikis and other patches are not sources.
-2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate. Never in the data: starting armies, travel time on the map, what the AI does, auto-resolve results. The starting army comes from the user's screenshot. Match each unit card to an exact name in `units_<race>`: the models, the upkeep and the name on the card must fit. If a card is unclear, ask.
+2. If you need a fact that is not in `data/`, write `[NO DATA]` in that place and add a line under "Data requests". Do not estimate. Never in the data: the numbers and resistances of enemy units, starting armies, travel time on the map, what the AI does, auto-resolve results. The starting army comes from the user's screenshot. Match each unit card to an exact name in `units_<race>`: the models, the upkeep and the name on the card must fit. If a card is unclear, ask.
 3. Vanilla only. No mods, no Warhammer II rules.
 4. If the data and the old playbook differ, the data wins. If you think the data is wrong, say why under "Questions for the user" and still use the data.
 5. A row marked `[T]` has one source. A row marked `[CHECK]` has two sources that disagree. Mention it if your build depends on it.

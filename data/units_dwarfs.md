@@ -11,36 +11,36 @@ Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has t
 | Unit | Type | Cost | Upkeep | First building that gives it |
 |---|---|---|---|---|
 | Miners | melee infantry | 325 | 81 | any settlement building |
-| Dwarf Warriors | melee infantry | 450 | 113 | Sparring Chamber (settlement tier 1); Bunks (airship hull 1) |
+| Dwarf Warriors | melee infantry | 450 | 113 | Sparring Chamber (settlement tier 1); Bunks (airship, needs Basic Airship Frame) |
 | Miners (Blasting Charges) | melee infantry | 450 | 112 | Sparring Chamber (settlement tier 1); Basic Airship Frame (airship) |
-| Dwarf Warriors (Great Weapons) | melee infantry | 500 | 125 | Sparring Chamber (settlement tier 1); Bunks (airship hull 1) |
-| Longbeards | melee infantry | 700 | 175 | Runestones of the Upland Plateau (settlement tier 2) in Karak Zorn; Mustering Hall (settlement tier 3); Barracks (airship hull 2) |
-| Longbeards (Great Weapons) | melee infantry | 750 | 188 | Runestones of the Upland Plateau (settlement tier 2) in Karak Zorn; Mustering Hall (settlement tier 3); Barracks (airship hull 2) |
+| Dwarf Warriors (Great Weapons) | melee infantry | 500 | 125 | Sparring Chamber (settlement tier 1); Bunks (airship, needs Basic Airship Frame) |
+| Longbeards | melee infantry | 700 | 175 | Runestones of the Upland Plateau (settlement tier 2) in Karak Zorn; Mustering Hall (settlement tier 3); Barracks (airship, needs Rune Inscribed Frame) |
+| Longbeards (Great Weapons) | melee infantry | 750 | 188 | Runestones of the Upland Plateau (settlement tier 2) in Karak Zorn; Mustering Hall (settlement tier 3); Barracks (airship, needs Rune Inscribed Frame) |
 | Slayers | melee infantry | 900 | 225 | Slayer Shrine (settlement tier 3); Slayer Shrine of Karak Kadrin (settlement tier 2) in Karak Kadrin; Hardened Hull (airship) |
 | Giant Slayers | melee infantry | 1200 | 300 | Monument of Grimnir (settlement tier 4); Grimnir's Monument of Karak Kadrin (settlement tier 4) in Karak Kadrin; Rune Inscribed Frame (airship) |
 | Hammerers | melee infantry | 1200 | 300 | Gromril Forge (settlement tier 3) |
 | Ironbreakers | melee infantry | 1250 | 313 | Runeforge (settlement tier 4) |
 | Doomseekers | melee infantry | 1350 | 338 | Monument of Grimnir (settlement tier 4); Grimnir's Monument of Karak Kadrin (settlement tier 4) in Karak Kadrin; Rune Inscribed Frame (airship) |
 | Rangers | missile infantry | 525 | 131 | Bugman's Brewery (settlement tier 3) in Karag Dromar; Ranger Outpost (settlement tier 1), only Clan Angrund; Ranger Outpost (settlement tier 2) |
-| Quarrellers | missile infantry | 550 | 138 | Clan Barracks (settlement tier 2); Billets (airship hull 1) |
-| Quarrellers (Great Weapons) | missile infantry | 575 | 144 | Clan Barracks (settlement tier 2); Billets (airship hull 1) |
+| Quarrellers | missile infantry | 550 | 138 | Clan Barracks (settlement tier 2); Billets (airship, needs Hardened Hull) |
+| Quarrellers (Great Weapons) | missile infantry | 575 | 144 | Clan Barracks (settlement tier 2); Billets (airship, needs Hardened Hull) |
 | Rangers (Great Weapons) | missile infantry | 600 | 150 | Bugman's Brewery (settlement tier 3) in Karag Dromar; Ranger Outpost (settlement tier 1), only Clan Angrund; Ranger Outpost (settlement tier 2) |
-| Irondrakes | missile infantry | 700 | 175 | Arms Forge (settlement tier 2); Arms Store (airship hull 1) |
-| Thunderers | missile infantry | 700 | 175 | Arms Forge (settlement tier 2); Arms Store (airship hull 1) |
+| Irondrakes | missile infantry | 700 | 175 | Arms Forge (settlement tier 2); Arms Store (airship, needs Hardened Hull) |
+| Thunderers | missile infantry | 700 | 175 | Arms Forge (settlement tier 2); Arms Store (airship, needs Hardened Hull) |
 | Slayer Pirates | missile infantry | 750 | 188 | Slayer Shrine (settlement tier 3); Slayer Shrine of Karak Kadrin (settlement tier 2) in Karak Kadrin; Hardened Hull (airship) |
 | Bugman's Rangers | missile infantry | 800 | 200 | Bugman's Brewery (settlement tier 3) in Karag Dromar; Ranger Barracks (settlement tier 3), only Clan Angrund; Ranger Barracks (settlement tier 3) |
-| Thunderers (Grudge-Rakers) | missile infantry | 850 | 212 | Arms Foundry (settlement tier 3); Arms Locker (airship hull 2) |
-| Irondrakes (Trollhammer Torpedoes) | missile infantry | 900 | 225 | Arms Foundry (settlement tier 3); Arms Locker (airship hull 2) |
-| Bolt Throwers | warmachine | 700 | 175 | Siege Workshop (settlement tier 2); Compact Forge (airship hull 1) |
-| Grudge Throwers | warmachine | 700 | 175 | Siege Workshop (settlement tier 2); Compact Forge (airship hull 1) |
-| Cannons | warmachine | 800 | 200 | Gunsmith's Forge (settlement tier 3); Streamlined Smelters (airship hull 2) |
-| Gyrocopters | warmachine | 800 | 200 | Tinker's Den (settlement tier 2); Engineering Workbench (airship hull 2) |
-| Gyrocopters (Brimstone Guns) | warmachine | 850 | 212 | Engineer's Workshop (settlement tier 3); Engineering Workbench (airship hull 2) |
-| Goblin Hewers | warmachine | 950 | 237 | Gunsmith's Forge (settlement tier 3); Grimnir's Monument of Karak Kadrin (settlement tier 4) in Karak Kadrin; Streamlined Smelters (airship hull 2) |
-| Organ Guns | warmachine | 1000 | 250 | Foundry (settlement tier 4); Automated Foundry (airship hull 3) |
-| Flame Cannons | warmachine | 1100 | 275 | Foundry (settlement tier 4); Automated Foundry (airship hull 3) |
-| Gyrobombers | warmachine | 1150 | 288 | Engineers' Guild Hall (settlement tier 4); Engineer's Compartment (airship hull 3) |
-| Thunderbarge | warmachine | 3200 | 800 | Guild Masters' Council (settlement tier 5); Assembly Line (airship hull 4) |
+| Thunderers (Grudge-Rakers) | missile infantry | 850 | 212 | Arms Foundry (settlement tier 3); Arms Locker (airship, needs Rune Inscribed Frame) |
+| Irondrakes (Trollhammer Torpedoes) | missile infantry | 900 | 225 | Arms Foundry (settlement tier 3); Arms Locker (airship, needs Rune Inscribed Frame) |
+| Bolt Throwers | warmachine | 700 | 175 | Siege Workshop (settlement tier 2); Compact Forge (airship, needs Hardened Hull) |
+| Grudge Throwers | warmachine | 700 | 175 | Siege Workshop (settlement tier 2); Compact Forge (airship, needs Hardened Hull) |
+| Cannons | warmachine | 800 | 200 | Gunsmith's Forge (settlement tier 3); Streamlined Smelters (airship, needs Rune Inscribed Frame) |
+| Gyrocopters | warmachine | 800 | 200 | Tinker's Den (settlement tier 2); Engineering Workbench (airship, needs Rune Inscribed Frame) |
+| Gyrocopters (Brimstone Guns) | warmachine | 850 | 212 | Engineer's Workshop (settlement tier 3); Engineering Workbench (airship, needs Rune Inscribed Frame) |
+| Goblin Hewers | warmachine | 950 | 237 | Gunsmith's Forge (settlement tier 3); Grimnir's Monument of Karak Kadrin (settlement tier 4) in Karak Kadrin; Streamlined Smelters (airship, needs Rune Inscribed Frame) |
+| Organ Guns | warmachine | 1000 | 250 | Foundry (settlement tier 4); Automated Foundry (airship, needs Reinforced Airship Frame) |
+| Flame Cannons | warmachine | 1100 | 275 | Foundry (settlement tier 4); Automated Foundry (airship, needs Reinforced Airship Frame) |
+| Gyrobombers | warmachine | 1150 | 288 | Engineers' Guild Hall (settlement tier 4); Engineer's Compartment (airship, needs Reinforced Airship Frame) |
+| Thunderbarge | warmachine | 3200 | 800 | Guild Masters' Council (settlement tier 5); Assembly Line (airship, needs Rune-Etched Hull) |
 
 Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card.
 

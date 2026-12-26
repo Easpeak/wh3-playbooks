@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. `reviews/malakai.md` is written. Next: the user uploads the packed files into a new Gemini chat and brings back the brief. Update this line when the phase changes.
+**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. Next: the user pastes the message to Gemini and brings back the corrected sections. Update this line when the phase changes.
 
 ## Repo
 
@@ -26,6 +26,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `data/` | Generated game data. `data/README.md` lists every file | Only the scripts in `tools/` |
 | `tools/` | Scripts and tests. `skill_reference_plan.md` is the older plan, this file wins | Claude |
 | `reviews/<lord>.md` | Mismatches between a playbook and the data. Format: `reviews/README.md` | Claude |
+| `reviews/<lord>_brief.md` | Result of the check of Gemini's brief | Claude |
 | `strategy/<lord>.md` | Gemini's brief, saved exactly as written | Gemini, saved by Claude |
 | `*_playbook.html`, `index.html` | The pages | Claude, phase 3 only |
 
@@ -33,7 +34,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
 2. Pack the lord for Gemini and send the user the four files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. Do not commit the packed files. After a change, pack again and start a new chat.
-3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points.
+3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: enemies are not in `data/`, so look in the game tables. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, update the HTML page.
 
@@ -109,6 +110,7 @@ Remove a line when it is settled.
 
 - Malakai, Fire & Fury: does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
+- Sjoktraken: does it have a port? The tables do not say, and the brief wants a Dwarf Wharf there. Needs a look in the game.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
