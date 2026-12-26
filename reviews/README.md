@@ -14,3 +14,5 @@ A review lists where the playbook page and the data disagree. It does not fix an
 
 - **Unclear**: the name could mean several things. The row lists every possible match. No guess.
 - **Missing data**: nothing in `data/` can confirm it. The row says where the fact must come from.
+
+When Gemini's brief is back, `reviews/<lord>_brief.md` holds the result of its check: what passed, what is wrong and changes the build, and smaller points.

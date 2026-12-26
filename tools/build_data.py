@@ -546,6 +546,15 @@ class Files(Campaign):
                 "Health and strength per 10 seconds are worked out from those values with the formulas of the site.")
 
     # ------------------------------------------------------------ units
+    HULLS = {"spirit_of_grungni": "wh3_dlc25_dwf_spirit_of_grungni_main_chain", "dragonship": "wh3_dlc27_hef_dragonship_main_building_aislinn"}
+
+    def hull(self, chain, n):
+        """Name of the hull a building on the airship or on a Dragonship needs. Hull levels count from 0 there, so a number misleads."""
+        main = next((m for k, m in self.HULLS.items() if k in chain), None)
+        if not main or "main_" in chain:
+            return ""
+        return next((self.g.building(b["level_name"]) for b in self.g.chain_levels[main] if int(b["level"]) == n), "")
+
     def recruit(self, u):
         g, by = self.g, collections.OrderedDict()
         for b, xp, cond, fac in sorted(self.u.allowed.get(u, []), key=lambda x: (x[0].find("grungni") > 0, g.levels[x[0]]["chain"], int(g.levels[x[0]]["level"]))):
@@ -559,7 +568,7 @@ class Files(Campaign):
             n, name = level(g.levels[first]), g.building(first)
             main = (g.chain_row.get(c) or {}).get("building_superchain", "").endswith("main_settlement")
             if "grungni" in c:
-                t = f"{name} (airship)" if "main_chain" in c else f"{name} (airship hull {n or 1})"
+                t = f"{name} (airship)" if "main_chain" in c else f"{name} (airship, needs {self.hull(c, n)})"
             elif "dragonship" in c:
                 t = f"{name} (Dragonship)"
             elif main and not self.place.get(c):
@@ -788,7 +797,7 @@ class Files(Campaign):
                 eff = "; ".join(parts[k])
             cell = "; ".join(x for x in (eff, "Units: " + ", ".join(units) if units else "", "Garrison: " + self.garrison(k) if self.garrison(k) else "",
                                          "Conditions: " + ", ".join(extra) if extra else "") if x)
-            rows.append([g.building(k), str(level(b)) if level(b) else "-", num(b["create_cost"]), b["create_time"], cell or "-"])
+            rows.append([g.building(k), self.hull(c, level(b)) or (str(level(b)) if level(b) else "-"), num(b["create_cost"]), b["create_time"], cell or "-"])
         return [f"{size} {title}", ""] + (["Every level" + (" that has a cost" if len(live) < len(lv) else "") + ": " + "; ".join(common) + ".", ""] if common else []) + table(["Building", "Tier", "Cost", "Turns", "Effects"], rows) + [""]
 
     @staticmethod
@@ -853,9 +862,9 @@ class Files(Campaign):
         self.add(f"buildings_{self.race}_landmarks", T + "landmarks and special settlements", self.meta, note2,
                  block(sorted(kind["landmark"], key=lambda c: ((self.place.get(c) or ["~"])[0], c))))
         if kind["airship"]:
-            self.add(f"buildings_{self.race}_airship", T + "the Spirit of Grungni (Malakai)", self.meta, ["Tier = level of the airship frame."] + notes[1:], block(kind["airship"]))
+            self.add(f"buildings_{self.race}_airship", T + "the Spirit of Grungni (Malakai)", self.meta, ["Tier = the airship frame a building needs, by name. Order: " + ", ".join(self.hull("x_spirit_of_grungni", i) for i in range(5)) + "."] + notes[1:], block(kind["airship"]))
         if kind["dragonship"]:
-            self.add(f"buildings_{self.race}_dragonship", T + "Dragonships (only High Elf Sea Patrol, Sea Lord Aislinn)", self.meta, ["Tier = level of the bridge."] + notes[1:], block(kind["dragonship"]))
+            self.add(f"buildings_{self.race}_dragonship", T + "Dragonships (only High Elf Sea Patrol, Sea Lord Aislinn)", self.meta, ["Tier = the bridge a building needs, by name. Order: " + ", ".join(self.hull("x_dragonship", i) for i in range(5)) + "."] + notes[1:], block(kind["dragonship"]))
         if kind["deeps"]:
             self.add(f"buildings_{self.race}_deeps", T + "the Deeps", self.meta, notes, block(kind["deeps"]))
         for fac, cs in g.own_chains.items():
