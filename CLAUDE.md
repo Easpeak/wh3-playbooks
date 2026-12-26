@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. `reviews/malakai.md` is written. Next: the user imports the repo into a new Gemini chat once the review is on `main`. Update this line when the phase changes.
+**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. `reviews/malakai.md` is written. Next: the user uploads the packed files into a new Gemini chat and brings back the brief. Update this line when the phase changes.
 
 ## Repo
 
@@ -32,7 +32,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. The user imports the repo into a new Gemini chat. Gemini writes a revised brief with the reason for each change. The Gemini app keeps the copy it imported, so changes must be on `main` first and each round needs a new import.
+2. Pack the lord for Gemini and send the user the four files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, update the HTML page.
