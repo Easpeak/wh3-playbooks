@@ -113,3 +113,5 @@ Read from `wh3_main_legendary_characters.lua`.
 | Hero | Who | Starts at | Missions |
 |---|---|---|---|
 | Caradryan | Eataine, Order of Loremasters, Avelorn, Nagarythe, Yvresse, Knights of Caledor | faction leader at rank 10 | Build 1 "Shrine of Asuryan". Then: Recruit n units from 5 units of: Arcane Phoenix, Flamespyre Phoenix, Frostheart Phoenix, Keepers of the Flame (Phoenix Guard), Omen of Asuryan (Arcane Phoenix), Phoenix Guard |
+
+Do not use Hero capacity: Caradryan.

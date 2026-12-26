@@ -566,7 +566,7 @@ class Campaign:
         self.missions_prepare()
         g, code = self.g, self.g.code
         D = self.lua("wh3_main_legendary_characters.lua", "character_unlocking")["character_data"]
-        rows = []
+        rows, types = [], {}
         facs = [f for _, f, _ in g.r["lords"]]
         combi = lambda x: x.get("main_warhammer") if isinstance(x, dict) else x
         lst = lambda x: x if isinstance(x, list) else [x] if x else []
@@ -580,6 +580,7 @@ class Campaign:
                 continue
             sub = c.get("subtype")
             names = ", ".join(g.d.char_name(x) or x for x in (lst(sub) if not isinstance(sub, dict) else list(sub.values()))) or k.replace("_", " ").title()
+            types.update({x: g.d.char_name(x) or x for x in (lst(sub) if not isinstance(sub, dict) else list(sub.values()))})
             sm = c.get("starting_mission_keys")
             for f in ([None] if not isinstance(sm, dict) or (culture and g.r["culture"] in sm) else mine):
                 first = lst(sm) if not isinstance(sm, dict) else lst(combi(sm.get(f) or sm.get(g.r["culture"])))
@@ -593,7 +594,24 @@ class Campaign:
         if not rows:
             return []
         return [["## Legendary heroes and how to get them", "", "Read from `wh3_main_legendary_characters.lua`.", ""]
-                + table(["Hero", "Who", "Starts at", "Missions"], rows) + [""]]
+                + table(["Hero", "Who", "Starts at", "Missions"], rows) + [""] + self.slots(types)]
+
+    def slots(self, types):
+        """Hero capacity and Rune slots, from the tables."""
+        g, T = self.g, self.g.T
+        cap = {r["key"]: r["contributes_to_agent_cap"] == "true" for r in T("agent_subtypes")}
+        if any("gotrek" in k for k in types):                # Felix comes with him and has no entry of his own in the script
+            types["wh2_pro08_neu_felix"] = g.d.char_name("wh2_pro08_neu_felix")
+        out = [f"{word} Hero capacity: {', '.join(dict.fromkeys(n for k, n in types.items() if cap.get(k) == use))}." for use, word in ((False, "Do not use"), (True, "Use"))
+               if any(cap.get(k) == use for k in types)]
+        if g.code == "dwf":                                 # the tables file character Runes under arcane items
+            n = {r["faction"]: r["allowed_per_character"] for r in T("ancillaries_categories_faction_junctions") if r["ancillary_category"] == "arcane_item"}
+            own = {n.get(f) for _, f, _ in g.r["lords"]}
+            extra = [f"{types.get(r['agent_subtype'], r['agent_subtype'])} {r['allowed_per_character']}" for r in T("ancillaries_categories_agent_subtype_override_junctions")
+                     if r["ancillary_category"] == "arcane_item" and r["agent_subtype"] in types]
+            assert len(own) == 1, own
+            out.append(f"Rune slots of a lord or hero: {own.pop()}." + (f" Exception: {', '.join(extra)}." if extra else ""))
+        return [x for o in out for x in (o, "")]
 
     # ------------------------------------------------------------ High Elves
     def ritual_effect(self, r):

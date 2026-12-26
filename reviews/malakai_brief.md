@@ -1,8 +1,35 @@
 # Check of the Malakai brief
 
-Gemini's brief `strategy/malakai.md`, saved unchanged on 2026-12-26, against patch 9.0.6. Facts only, no judgement of the strategy.
+Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgement of the strategy.
 
-## Passed
+- First answer, 2026-12-26: the whole brief. Its text is in the git history of the file.
+- Second answer, 2026-12-26: sections 1, 4, 5, 6, 7 and 10 anew. They replace the old ones word for word. The "Reasons for changes" stand at the end of section 2.
+
+## Second answer: passed
+
+- `tools/check_brief.py`: no fault. All five armies have 20 units, also the rebuilt "Sky Fleet Supreme" and "Runic Steel and Grapeshot".
+- Read by hand: about 60 enemy units with health, armour, speed, resistances and ranges. All numbers are right.
+- Settled: airship frames in sections 1 and 4, Guild Foundries, Khorne, Chaos Dwarfs, health of the Thunderbarge.
+- "Fire counters Regeneration" is right. In the words of the game a burning unit heals at half the usual rate, and the ability makes its owner 20% weaker to fire.
+
+## Second answer: still wrong
+
+| Where in the brief | Brief says | Game files say | Changes the build? |
+|---|---|---|---|
+| Section 4 (Sky Fleet Supreme, Thunderbarge), section 5 (Fighting Chaos Dwarfs), section 7 (Thunderbarge losses) | Hold the Thunderbarges at 300 m, outside the Demolition Rockets, until the enemy missiles are gone | The Demolition Rocket of the Deathshrieker Rocket Launcher reaches 420 m and can aim at flying units. Warp Lightning Cannons reach 430 m, Dreadquake Mortars 450 m. 300 m is inside all three | Yes, the position |
+| Section 5 (Fighting Khorne Daemons) | Trollhammers and Fire Bombs hit at full strength | No loss from fire resistance, but both are non-magical. The 20% to 25% Physical Resistance of Daemons still cuts them, as section 4 says itself | Yes, the reason |
+| Sections 1, 2, 5 and 7 | Infernal Guard (Fireglaives), Infernal Castellan and Warplock Jezzails are anti-large missiles | +5 and +15 vs large belong to the melee attack. Their shots have no such bonus. Of the units named, only Demolition Rockets (+500) and Warp Lightning Cannons (+70) have it. Our file did not say that the column is for melee, it does now | Small |
+| Section 8, building table | Reinforced Airship Frame unlocks tier 4 compartments, and tier numbers for all compartments | The section was not sent again. The numbers count from 0: 1 Hardened Hull, 2 Rune Inscribed Frame, 3 Reinforced Airship Frame, 4 Rune-Etched Hull | Yes, it contradicts section 1 |
+| Sections 4 and 5 | Solid Shot | The ammunition is called Cannonball | No, name only |
+
+## Data requests that the files answer
+
+| Question | Answer |
+|---|---|
+| Rune slots of Malakai | 3, so his three Runes fit. Ulrika Magdova has 1 |
+| Do Gotrek, Felix and Ulrika use Hero capacity? | No, and neither does Garagrim Ironfist |
+
+## First answer: passed
 
 `tools/check_brief.py` finds no fault in these parts:
 
@@ -12,7 +39,7 @@ Gemini's brief `strategy/malakai.md`, saved unchanged on 2026-12-26, against pat
 
 Read by hand and correct: climates, settlement owners on turn 1, prices and mission counts of Malakai's Adventures, garrisons, Legendary Grudges, Age of Reckoning, confederation price, upkeep of the starting army, numbers of the abilities.
 
-## Wrong, and it changes the build or its reasons
+## First answer: wrong, and it changes the build or its reasons
 
 | Where in the brief | Brief says | Game files say | Source |
 |---|---|---|---|
@@ -21,7 +48,7 @@ Read by hand and correct: climates, settlement owners on turn 1, prices and miss
 | Army "Cold Steel and Grapeshot", counter "Khorne fire resistance cutting DPS" | Khorne Daemons resist fire, so non-flaming units do full damage | None of the 58 Khorne unit entries has fire resistance. Bloodletters, Bloodcrushers and Skullcannons have 20% Physical Resistance and Bloodthirsters 25%, which lowers all non-magical damage, flaming or not | `enemies_khorne.md` |
 | Army "Sky Fleet Supreme" against Chaos Dwarfs | Flaming units are used, fire resistance is not mentioned | Chaos Dwarfs are the race that has it: Dreadquake Mortar, Iron Daemon and Chaos Dwarf Warriors 15%, Infernal Guard 25%, Bale Taurus, Great Taurus and K'daai 35%. Hobgoblins and labourers have none | `enemies_chaos_dwarfs.md` |
 
-## Smaller points
+## First answer: smaller points
 
 | Where in the brief | Point |
 |---|---|
@@ -31,4 +58,4 @@ Read by hand and correct: climates, settlement owners on turn 1, prices and miss
 | Sealed Tombs | Takes 10 turns, and the Undead try to stop it. The brief does not say so |
 | Enemy units: Bloodthirsters, Hell Pit Abominations, Hellcannons | Not in the data Gemini had. The `enemies_` files have them now. Trolls and Hell Pit Abominations do have Regeneration. Menace Below is an ability of an army, still not in `data/` |
 | Thunderbarge | Our file gave it 328744 health, a mistake of our script. It has 11560. The brief names no health for it, but its value may have been judged by that number |
-| Sjoktraken, Dwarf Wharf | The tables do not say which settlements have a port. Needs a look in the game |
+| Sjoktraken, Dwarf Wharf | Correct. The tables do not say which settlements have a port, the user confirmed the port slot in the game on 2026-12-26 |

@@ -5,7 +5,8 @@ Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 Part 2 of 2: `enemies_empire_1.md`, `enemies_empire_2.md`.
 
 
@@ -48,10 +49,10 @@ Without skills and items. Mount: - is the version without a mount to choose.
 | General of the Empire | imperial griffon | lord | 6384 | 90 | 0% | 70 | 90 flying | 47 | 30 | 70 | 160 + 290 | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Encourage, Bloodroar |
 | Huntsman General | - | lord | 3908 | 45 | 0% | 70 | 36 | 43 | 40 | 30 | 270 + 90 | - | 15% missile | 180 m, 240 + 160, 500 per 10 s, +100 vs large | Encourage, Fire Whilst Moving, Stalk, Vanguard Deployment, Oil Flask |
 | Markus Wulfhart | - | lord | 4268 | 50 | 0% | 75 | 36 | 58 | 45 | 30 | 270 + 90 | - | 15% missile | 180 m, 100 + 230, 412 per 10 s, +120 vs large | Encourage, Fire Whilst Moving, Immune to Psychology, Stalk, Vanguard Deployment, Fleet-Footed |
-| Master Engineer | - | lord | 3854 | 50 | 0% | 75 | 34 | 34 | 32 | 15 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s | Encourage, Fire Whilst Moving, Hide (forest) |
-| Master Engineer | mechanical steed | lord | 4862 | 90 | 0% | 75 | 72 | 38 | 36 | 70 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s | Encourage, Fire Whilst Moving, Hide (forest) |
-| Master Engineer | steam tank | lord | 9102 | 160 | 70% | 100 | 40 | 36 | 20 | 80 | 70 + 180 | +15 infantry | 15% missile | 380 m, 95 + 370, 465 per 10 s; 1 x grenade launcher master engineer steam tank: 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s; 1 x steam tank steam gun: 70 m, 20 + 5, explosion 44 + 12, 135 per 10 s | Causes Fear, Causes Terror, Directional Shield, Encourage, Fire Whilst Moving, Unbreakable |
-| Master Engineer | barded warhorse | lord | 4300 | 70 | 0% | 75 | 78 | 34 | 32 | 50 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s | Encourage, Fire Whilst Moving, Hide (forest) |
+| Master Engineer | - | lord | 3854 | 50 | 0% | 75 | 34 | 34 | 32 | 15 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s, cannot aim at flying units | Encourage, Fire Whilst Moving, Hide (forest) |
+| Master Engineer | mechanical steed | lord | 4862 | 90 | 0% | 75 | 72 | 38 | 36 | 70 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s, cannot aim at flying units | Encourage, Fire Whilst Moving, Hide (forest) |
+| Master Engineer | steam tank | lord | 9102 | 160 | 70% | 100 | 40 | 36 | 20 | 80 | 70 + 180 | +15 infantry | 15% missile | 380 m, 95 + 370, 465 per 10 s; 1 x grenade launcher master engineer steam tank: 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s, cannot aim at flying units; 1 x steam tank steam gun: 70 m, 20 + 5, explosion 44 + 12, 135 per 10 s | Causes Fear, Causes Terror, Directional Shield, Encourage, Fire Whilst Moving, Unbreakable |
+| Master Engineer | barded warhorse | lord | 4300 | 70 | 0% | 75 | 78 | 34 | 32 | 50 | 220 + 100 | - | 15% missile | 115 m, 40 + 40, explosion 200 + 60, 340 per 10 s, cannot aim at flying units | Encourage, Fire Whilst Moving, Hide (forest) |
 | Seneschal of the White Wolf | - | lord | 4288 | 95 | 0% | 72 | 34 | 50 | 44 | 50 | 140 + 330 | - | 15% missile | - | Encourage, Hide (forest), Commanding Presence, Crush the Weak |
 | Seneschal of the White Wolf | deathclaw | lord | 4906 | 115 | 0% | 72 | 78 | 50 | 44 | 75 | 140 + 330 | - | 15% missile | - | Encourage, Hide (forest), Commanding Presence, Crush the Weak |
 

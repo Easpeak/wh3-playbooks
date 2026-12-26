@@ -5,7 +5,8 @@ Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Shots: range, damage of one projectile, explosion, strength of one model per 10 s. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
 
@@ -30,7 +31,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 | Chaos Dwarf Warriors (Great Weapons) | melee infantry | 100 | 8200 | 85 | 0% | 70 | 28 | 32 | 34 | 18 | 10 + 28 | - | 15% fire | - | Contempt, Hide (forest) |
 | Infernal Guard | melee infantry | 100 | 9000 | 100 | 55% | 80 | 26 | 35 | 56 | 12 | 31 + 11 | - | 25% fire | - | Charge Defence vs. Large, Contempt, Hide (forest) |
 | Infernal Guard (Great Weapons) | melee infantry | 100 | 9000 | 100 | 0% | 80 | 26 | 38 | 46 | 22 | 13 + 35 | - | 25% fire | - | Charge Defence vs. Large, Contempt, Hide (forest) |
-| Infernal Ironsworn | melee infantry | 100 | 10600 | 125 | 55% | 85 | 26 | 42 | 64 | 12 | 32 + 10 magical flaming | - | 25% fire | 70 m, 1 + 0, explosion 27 + 11, 43 per 10 s, flaming | Contempt, Expert Charge Defence, Hide (forest) |
+| Infernal Ironsworn | melee infantry | 100 | 10600 | 125 | 55% | 85 | 26 | 42 | 64 | 12 | 32 + 10 magical flaming | - | 25% fire | 70 m, 1 + 0, explosion 27 + 11, 43 per 10 s, flaming, cannot aim at flying units | Contempt, Expert Charge Defence, Hide (forest) |
 | Hobgoblin Archers | missile infantry | 120 | 6960 | 25 | 0% | 40 | 35 | 18 | 24 | 10 | 21 + 7 | - | - | 140 m, 11 + 2, 13 per 10 s, flaming | Hide (forest), Backstabbers, Malign Authority |
 | Chaos Dwarf Blunderbusses | missile infantry | 80 | 6160 | 85 | 55% | 65 | 28 | 28 | 32 | 6 | 25 + 9 | - | 15% fire | 90 m, 5 + 13, 49 per 10 s; with Double Shot: 90 m, 5 + 13, 90 per 10 s | Contempt, Hide (forest) |
 | Infernal Guard (Fireglaives) | missile infantry | 80 | 6800 | 100 | 0% | 75 | 26 | 30 | 42 | 8 | 9 + 25 flaming | +5 large | 25% fire | 145 m, 6 + 24, 33 per 10 s, flaming | Charge Defence vs. Large, Contempt, Hide (forest) |
@@ -58,7 +59,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Deathshrieker Rocket Launcher | warmachine | 1 | 4510 | 70 | 0% | 55 | 20 | 20 | 10 | 5 | 130 + 40 | - | 15% fire | 420 m, 36 + 96, explosion 35 + 55, 185 per 10 s, +25 vs infantry, magical, flaming; Demolition Rocket: 420 m, 75 + 300, explosion 30 + 90, 412 per 10 s, +500 vs large, magical, flaming | Contempt, Hell-Forged |
+| Deathshrieker Rocket Launcher | warmachine | 1 | 4510 | 70 | 0% | 55 | 20 | 20 | 10 | 5 | 130 + 40 | - | 15% fire | 420 m, 36 + 96, explosion 35 + 55, 185 per 10 s, +25 vs infantry, magical, flaming, cannot aim at flying units; Demolition Rocket: 420 m, 75 + 300, explosion 30 + 90, 412 per 10 s, +500 vs large, magical, flaming | Contempt, Hell-Forged |
 | Dreadquake Mortar | warmachine | 2 | 5540 | 70 | 0% | 55 | 20 | 20 | 10 | 5 | 130 + 40 | - | 15% fire | 450 m, 72 + 262, explosion 10 + 80, 177 per 10 s | Contempt, Hell-Forged |
 | Iron Daemon, Dreadquake Mortar | warmachine | 8 | 7600 | 120 | 0% | 100 | 55 | 30 | 25 | 50 | 70 + 180 | +20 infantry | 15% fire | 450 m, 72 + 262, explosion 10 + 80, 177 per 10 s; 120 m, 20 + 52, 393 per 10 s | Causes Fear, Causes Terror, Contempt, Fire Whilst Moving, Hell-Forged, Unbreakable, More Power! |
 | Skullcracker, Dreadquake Mortar | warmachine | 4 | 7560 | 120 | 0% | 100 | 55 | 40 | 25 | 50 | 110 + 240 | +20 infantry | 15% fire | 450 m, 72 + 262, explosion 10 + 80, 177 per 10 s | Causes Fear, Causes Terror, Contempt, Fire Whilst Moving, Hell-Forged, Unbreakable, Wallbreaker, More Power! |
@@ -67,7 +68,7 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| The Blazing Beards of Bazherak (Chaos Dwarf Warriors) | melee infantry | 100 | 8200 | 85 | 55% | 80 | 28 | 40 | 54 | 12 | 25 + 9 flaming | - | 35% fire | 70 m, 1 + 0, explosion 27 + 11, 53 per 10 s, flaming | Contempt, Expert Charge Defence, Hide (forest), Frenzy |
+| The Blazing Beards of Bazherak (Chaos Dwarf Warriors) | melee infantry | 100 | 8200 | 85 | 55% | 80 | 28 | 40 | 54 | 12 | 25 + 9 flaming | - | 35% fire | 70 m, 1 + 0, explosion 27 + 11, 53 per 10 s, flaming, cannot aim at flying units | Contempt, Expert Charge Defence, Hide (forest), Frenzy |
 | The Immortals (Infernal Ironsworn) | melee infantry | 100 | 10600 | 125 | 0% | 95 | 26 | 52 | 60 | 26 | 36 + 18 magical flaming | +14 infantry | 25% fire | - | Contempt, Expert Charge Defence, Hide (forest), Unyielding Assault, Undying Will |
 | The Granite Guard (Chaos Dwarf Blunderbusses) | missile infantry | 80 | 6800 | 100 | 0% | 75 | 26 | 38 | 46 | 18 | 13 + 35 | - | 25% fire | 90 m, 5 + 13, 73 per 10 s | Charge Defence vs. Large, Contempt, Hide (forest), Dig in! |
 | Oglah Khan's Wolfboyz | melee cavalry | 60 | 4260 | 60 | 35% | 65 | 92 | 34 | 34 | 40 | 21 + 7 | - | - | 140 m, 14 + 3, 21 per 10 s, flaming | Fire Whilst Moving, Hide (forest), Vanguard Deployment, Cowardly Despoilers, Pelt of Wulfag |

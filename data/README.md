@@ -46,7 +46,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `technologies_high_elves_1.md` to `technologies_high_elves_2.md` | Every technology: price, what it needs, effects | 37 KB |
 | `items_high_elves.md` | Quest items with rank, forge or rare items, followers, banners | 18 KB |
 | `factions_high_elves.md` | Start position, lord effect, victory conditions with rewards, climates | 4 KB |
-| `mechanics_high_elves.md` | Faction mechanics with their numbers, legendary heroes | 18 KB |
+| `mechanics_high_elves.md` | Faction mechanics with their numbers, legendary heroes | 19 KB |
 | `lookup_high_elves_groups.md` | Unit lists that the skill files do not use | 9 KB |
 | `lookup_high_elves_abilities.md` | Abilities of units, items and buildings | 25 KB |
 
@@ -71,14 +71,14 @@ Numbers, resistances, shots, attributes and ability names of all units, lords an
 | `enemies_bretonnia.md` | Bretonnia | 14 KB |
 | `enemies_cathay.md` | Grand Cathay | 17 KB |
 | `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 22 KB |
-| `enemies_daemons_of_chaos.md` | Daemons of Chaos | 6 KB |
+| `enemies_daemons_of_chaos.md` | Daemons of Chaos | 7 KB |
 | `enemies_dark_elves.md` | Dark Elves | 23 KB |
-| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 33 KB |
+| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 34 KB |
 | `enemies_greenskins.md` | Greenskins | 25 KB |
-| `enemies_khorne.md` | Khorne | 16 KB |
-| `enemies_kislev.md` | Kislev | 17 KB |
+| `enemies_khorne.md` | Khorne | 17 KB |
+| `enemies_kislev.md` | Kislev | 18 KB |
 | `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 35 KB |
-| `enemies_norsca.md` | Norsca | 19 KB |
+| `enemies_norsca.md` | Norsca | 20 KB |
 | `enemies_nurgle.md` | Nurgle | 21 KB |
 | `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 12 KB |
 | `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 29 KB |
@@ -87,9 +87,9 @@ Numbers, resistances, shots, attributes and ability names of all units, lords an
 | `enemies_tzeentch.md` | Tzeentch | 15 KB |
 | `enemies_undead_legions.md` | Undead Legions | 12 KB |
 | `enemies_vampire_coast.md` | Vampire Coast | 19 KB |
-| `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 30 KB |
-| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 48 KB |
-| `enemies_wood_elves.md` | Wood Elves | 21 KB |
+| `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 31 KB |
+| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 49 KB |
+| `enemies_wood_elves.md` | Wood Elves | 22 KB |
 
 ## Rules for an AI that uses these files
 

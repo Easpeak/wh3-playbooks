@@ -10,7 +10,7 @@ The user plays, tests, decides, and carries text between you and Claude.
 
 Revise one existing playbook. The user names the lord. Your old playbooks were a test and contain wrong data, so treat them as unverified drafts.
 
-The user uploads five text files: `1_start_here`, `2_skills`, `3_army`, `4_empire` and `5_enemies`. They hold the files of the repo that you need. Each one starts with a line `===== FILE: data/... =====`, and each upload ends with a line `===== END OF ... =====`. When these instructions name a file, look for its FILE line.
+The user uploads text files in five parts: `1_start_here`, `2_skills`, `3_army`, `4_empire` and `5_enemies`. A big part comes as several files, such as `5_enemies_1`, `5_enemies_2` and `5_enemies_3`. They hold the files of the repo that you need. Each one starts with a line `===== FILE: data/... =====`, and each upload ends with a line `===== END OF ... =====`. When these instructions name a file, look for its FILE line.
 
 Your answer is one brief in the template below. The user passes it to Claude.
 

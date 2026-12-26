@@ -433,6 +433,8 @@ class Units:
                 notes += [t for t, ok in (("magical", s["is_magical"] == "true"), ("flaming", self.f(s, "ignition_amount") > 0)) if ok]
                 if shots > 1:
                     notes.append(f"{num(shots)} projectiles per volley")
+                if s["can_target_airborne"] == "false":
+                    notes.append("cannot aim at flying units")
                 if self.f(s, "minimum_range"):
                     notes.append(f"minimum range {num(s['minimum_range'])} m")
                 nm = self.g.get("projectile_shot_type_displays", "projectile_shot_type_displays_onscreen_name_" + s["projectile_shot_type_display"]).replace("placeholder", "")
@@ -596,7 +598,7 @@ class Files(Campaign):
         shot = ["Unit", "Shot", "Range", "Damage", "Explosion", "Strength per 10 s", "Reload s", "Ammo", "Notes"]
         notes = [f"All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.",
                  self.second("units", "unit")]
-        legend = ["Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card.", ""]
+        legend = ["Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes.", ""]
 
         def stats_of(us):
             b = ["### Numbers", ""] + table(stat, [[U.name(u) + self.mark("units", u)] + U.stat_row(u) for u in us])

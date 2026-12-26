@@ -225,3 +225,7 @@ Read from `wh3_main_legendary_characters.lua`.
 | Gotrek | Clan Angrund | faction leader at rank 15 | Win the quest battle "The Adventures of Gotrek & Felix" |
 | Gotrek | Masters of Innovation | turn 1 | starts with the faction |
 | Ulrika Magdova | Masters of Innovation | faction leader at rank 11 | Build 1 "Shooting Gallery". Then: Have 15000 gold in the treasury |
+
+Do not use Hero capacity: Garagrim Ironfist, Gotrek, Ulrika Magdova, Felix.
+
+Rune slots of a lord or hero: 3. Exception: Ulrika Magdova 1.

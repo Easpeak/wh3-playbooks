@@ -48,8 +48,8 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Ekrund Miners (Miners, Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 31 | 7.4 | 3 | flaming, minimum range 7 m |
-| Norgrimlings Ironbreakers (Ironbreakers) | standard | 60 | 1 + 0 | 27 + 11, radius 3 m | 53 | 7.4 | 2 | minimum range 7 m |
+| Ekrund Miners (Miners, Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 31 | 7.4 | 3 | flaming, cannot aim at flying units, minimum range 7 m |
+| Norgrimlings Ironbreakers (Ironbreakers) | standard | 60 | 1 + 0 | 27 + 11, radius 3 m | 53 | 7.4 | 2 | cannot aim at flying units, minimum range 7 m |
 | Ulthar's Raiders (Rangers, Great Weapons) | standard | 80 | 6 + 26 | - | 49 | 6.6 | 12 | - |
 | Long Drong's Slayer Pirates | standard | 90 | 10 + 12 | - | 54 | 4.1 | 8 | - |
 | The Grimdelvers (Thunderers) | standard | 90 | 4 + 11 | - | 46 | 9.8 | 22 | 3 projectiles per volley |
@@ -157,7 +157,7 @@ No Dwarf building recruits these: summoned units, units from landmarks, quests o
 
 | Unit | Shot | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Miners (Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 26 | 9 | 1 | flaming, minimum range 7 m |
+| Miners (Blasting Charges) | standard | 55 | 1 + 0 | 18 + 4, radius 3 m | 26 | 9 | 1 | flaming, cannot aim at flying units, minimum range 7 m |
 | Gyrocopters | standard | 100 | 8 + 18 | 2 + 4, radius 3 m | 40 | 8 | 25 | - |
 
 ### Attributes and abilities
