@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Packs everything Gemini needs for one lord into five text files for upload. The GitHub import of the Gemini app shows
-only the file names, so the text itself has to be uploaded. Nothing is rewritten: data files go in as they are, and the
+"""Packs everything Gemini needs for one lord into a few text files for upload. The GitHub import of the Gemini app shows
+only the file names, so the text itself has to be uploaded. The app also cuts a
+long text file without a warning (seen on 2026-12-26: a file of 544 KB ended at 384 KB), so a big part is split. Nothing is rewritten: data files go in as they are, and the
 sections of other legendary lords are left out and named at the top of their file. Needs node, which reads the data blocks of the old page.
 
   python3 -B tools/make_upload.py --lord malakai --out ../upload
@@ -21,6 +22,7 @@ PARTS = [
                                                                       "buildings_{r}_deeps", "buildings_{r}_landmarks", "buildings_{r}_foreign", "map_settlements", "traits_defeated_lords"]),
     ("5_enemies", "Units of every other race", ["enemies"]),
 ]
+MAX_KB = 240            # well below the 384 KB where the Gemini app cut a file; 205 KB arrived complete
 READ_PAGE = r"""
 const fs = require("fs"), vm = require("vm");
 const code = fs.readFileSync(0, "utf8");
@@ -97,6 +99,8 @@ def main():
     race, keep, drop = LORDS[a.lord]
     os.makedirs(a.out, exist_ok=True)
     used, total = [], 0
+    for p in glob.glob(f"{a.out}/{a.lord}_[0-9]_*.txt"):       # files of an earlier run
+        os.remove(p)
 
     def write(part, title, sections):
         nonlocal total
@@ -108,7 +112,22 @@ def main():
         p = f"{a.out}/{a.lord}_{part}.txt"
         open(p, "w", encoding="utf-8").write(t)
         total += len(t)
-        print(f"{os.path.basename(p):34} {len(t.encode()) / 1024:6.0f} KB  {len(sections)} files")
+        kb = len(t.encode()) / 1024
+        assert kb <= MAX_KB, f"{p} has {kb:.0f} KB, more than {MAX_KB}"
+        print(f"{os.path.basename(p):34} {kb:6.0f} KB  {len(sections)} files")
+
+    def split(part, title, sections):
+        """Even parts below the limit. A data file is never torn apart."""
+        size = [len(x.encode()) + 60 for _, x in sections]
+        n = -(-sum(size) // int((MAX_KB - 30) * 1024))
+        if n < 2:
+            return write(part, title, sections)
+        groups, done = [[] for _ in range(n)], 0
+        for s, z in zip(sections, size):
+            groups[min(n - 1, int((done + z / 2) * n / sum(size)))].append(s)
+            done += z
+        for i, g in enumerate(groups, 1):
+            write(f"{part}_{i}", f"{title}, part {i} of {n}", g)
 
     parts = []
     for part, title, stems in PARTS:
@@ -130,7 +149,7 @@ def main():
     write("1_start_here", "Instructions, review, old playbook", [("GEMINI.md", read("GEMINI.md")), ("data/README.md", read("data/README.md")), (f"reviews/{a.lord}.md", read(f"reviews/{a.lord}.md")),
           (f"{a.lord}_playbook.html, text only", "This is the old playbook. It is an unverified draft with known mistakes. Never take a name or a number from here.\n\n" + old_page(f"{root}/{a.lord}_playbook.html"))])
     for p in parts:
-        write(*p)
+        split(*p)
     want = {os.path.basename(p) for p in glob.glob(f"{root}/data/*.md") if race in p or not re.search(r"dwarfs|high_elves", os.path.basename(p))} - {"README.md"}
     left = sorted(n for n in want - set(used) if not any(n.startswith(d) for d in drop))
     print(f"together {total / 1024:.0f} thousand characters, about {total / 3500:.0f} thousand tokens. Data files left out: {left or 'none'}")

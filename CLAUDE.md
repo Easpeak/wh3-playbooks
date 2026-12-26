@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. The units of every other race are in `data/enemies_*` since then. Next: the user gives Gemini the message and `5_enemies`, and brings back the corrected sections. Update this line when the phase changes.
+**Status, 2026-12-26:** phase 2, Malakai. Dwarf and High Elf data are on `main`. Gemini's brief is saved in `strategy/malakai.md` and checked in `reviews/malakai_brief.md`: four errors change the build or its reasons. The units of every other race are in `data/enemies_*` since then. Next: the user gives Gemini `5_enemies_3`, the part that was cut off, and brings back the corrected sections. Update this line when the phase changes.
 
 ## Repo
 
@@ -33,7 +33,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user the five files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The five files need about 310 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
+2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 310 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, update the HTML page.
