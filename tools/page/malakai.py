@@ -151,7 +151,7 @@ LAND = {
     "Hell Pit": (["Hell Pit"], "b", [("army", "Beating Throt: +10% hit points for Malakai", "(+10% HP)"), ("hold", "Sheltered by Kislev", "Sheltered by Kislev"), ("goal", "Counts for the Grudge The Thaggoraki Menace", "The Thaggoraki Menace")]),
     "Kislev, Zavastra": (["Kislev", "Zavastra", "Praag", "Erengrad"], "b", [("ally", "Shields your south", "Kislev shields your south"), ("goal", "A Trade Agreement completes missions in two Adventures", "Trade Agreement completes")]),
     "Northern Chaos Wastes": (["The Forest of Decay", "Bilious Cliffs", "Dark Tower", "The Writhing Fortress"], "b", [("trap", "Uninhabitable for you", "Uninhabitable"), ("army", "Go there only for the traits of Daemon Prince and Archaon", "Conquer only to defeat Daemon Prince and Archaon"), ("ally", "Sold to Ursun Revivalists or The Ice Court it shields the north", "to build an Order northern shield")]),
-    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("trap", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "What you give up: all 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
+    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("trap", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "All 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
     "Silver Pinnacle": (["Silver Pinnacle"], "r", [("gold", "Reclaimed Hold: 800 gold", "Reclaimed Hold grants 800 gold"), ("army", "No Vampiric attrition, +25% hero action success", "+25% hero action success chance"), ("goal", "Completes the Grudge The Shame of Silver Pinnacle", "Completes The Shame of Silver Pinnacle")]),
     "The Volary": (["Granite Spikes", "The Volary"], "b", [("army", "Beating Zhatan: +15% Artillery range for that army", "+15% Artillery range own army"), ("trap", "The Volary is Uninhabitable, Granite Spikes is not", "The Volary is Chaotic (Uninhabitable)")]),
     "Uzkulak": (["Uzkulak"], "t", [("goal", "Step to the Grudge The Fallen Ones, which opens Underway travel", "unlocks Underway travel")]),
@@ -163,10 +163,25 @@ LAND = {
     "Karag Dromar": (["Karag Dromar"], "l", [("gold", "Bugman's Brewery: 100 Dwarf Beer, Hostelry and Ranger Barracks 25% cheaper", "-25% cost and -1 turn"), ("hold", "+10 Control", "+10 Control")]),
     "Karak Eight Peaks": (["Karak Eight Peaks"], "r", [("gold", "Unique Deeps without Blocked Tunnels, +10% trade tariffs", "+10% trade tariffs"), ("army", "+20% movement for armies that start here", "+20% movement starting here")]),
     "Karak Izor": (["Karak Izor"], "l", [("army", "+1 Global recruitment capacity", "+1 Global recruitment capacity factionwide"), ("gold", "Copper Mountain: 500 gold at tier 2", "500 gold at tier 2")]),
+    "Dark Tower": (["Dark Tower"], "r", [("trap", "Uninhabitable for you, and far in the east", "Uninhabitable Chaotic province capital far to the east"), ("army", "Beating Sayl the Faithless: +20% spell resistance for Infantry", "+20% spell resistance for Infantry")]),
+    "Fort Straghov": (["Fort Straghov"], "l", [("ally", "Kislev guards your western border there", "Kislev guards your western border")]),
+    "Fort Ostrosk": (["Fort Ostrosk"], "l", [("ally", "Buffer of friends south of Norsca", "strong Order buffer south of Norsca")]),
+    "Winter Pyre": (["Winter Pyre"], "l", [("hold", "Unites Mountains of Hel with The Forbidden Citadel", "unify Mountains of Hel"), ("trap", "Never gets walls", "unwalled Norscan homeland town")]),
+    "Karak Vlag": (["Karak Vlag"], "r", [("goal", "Hold of the old Dwarf realm: settles grudges", "settles old-realm grudges"), ("army", "Underway travel, once Retake the Realms is done", "Underway Network hub after Retake the Realms")]),
+    "Karak Ungor": (["Karak Ungor"], "r", [("goal", "Its province counts for the Grudge Retake the Realms", "required province for Retake the Realms"), ("hold", "Links the north with Karak Kadrin", "connects your northern realm south toward Karak Kadrin")]),
     "Galbaraz": (["Galbaraz"], "l", [("gold", "Oathgold Mine: 800 gold and 20 Oathgold", "800 gold, 20 Oathgold"), ("army", "+1 Runesmith capacity and recruit rank", "+1 Runesmith cap")]),
 }
 PIN_TIER = {"The Volary": ("D", "Sell or raze The Volary")}                   # one pin that differs from its row
-LAND_NOTES = {"Norscan Mountain Holds": "Open: the brief says take them for the Grudge, the map calls them a trap. The trap stands until the strategist has decided."}
+# rows that stand for whole provinces: every settlement of them gets a pin
+PROVINCES = {"Northern Chaos Wastes": ["The Noisome Tumour", "The Blood Marshes", "The Cold Mires"]}
+# answers whose letter and reason do not fit together. They show no tier until the strategist has decided
+TIER_OPEN = {"Norscan Mountain Holds": "Open: the strategist gave tier B, which means leave it to an ally, and wrote take them cheaply in mid-game, which would be tier C. No longer a trap, that much is decided."}
+# facts from the game files, where a reason of the strategist is not exact
+LAND_NOTES = {"Karak Vlag": "From the game files: it lies 146 to the south-east and has no border with Kraka Drak.",
+              "Northern Chaos Wastes": "From the game files: only The Noisome Tumour lies north, 95 to 138 away. The Blood Marshes are 144 to 214 to the east, The Cold Mires 252 to 312 to the west."}
+FACTS = {"Control drops below 50 in a Deeps Hold on Hard difficulty": "A Runesmith lowers corruption by 2 in his province. A Thane does not: he adds 1 Control.",
+         "An Age of Reckoning target spikes too high to reach Gorm tier safely": "A delayed age counts as level 0, and that raises the next target by 20%. After Tromm it changes by 0%, after Gorm it rises by 10%.",
+         "Northern Cauldron Defender": "Dragonsbane gives 3 of these Cannons in all, and the Early Northern Crusher uses 2. Both armies together need 4."}
 KIND_NAMES = {"gold": "Economy", "army": "Military", "hold": "Defence", "ally": "Diplomacy", "goal": "Goal or Grudge", "trap": "Trap"}
 # the way of the three acts, and the words of the story that say so
 ROUTE = [("Kraka Drak", "Hell Pit", "drive south to purge Clan Moulder from Hell Pit"), ("Hell Pit", "Silver Pinnacle", "The Shame of Silver Pinnacle"), ("Silver Pinnacle", "Zharr-Naggrund", "Push southeast past Silver Pinnacle into the Dark Lands"), ("Zharr-Naggrund", "Black Fortress", "De-Towered from Drazhoath the Ashen")]
