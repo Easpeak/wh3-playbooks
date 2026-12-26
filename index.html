@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WH3 Immortal Empires — Tactical Playbook Command Hub</title>
+  <title>WH3 Immortal Empires: Playbook Command Hub</title>
   <!-- Load Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,10 +46,10 @@
           </div>
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-slate-50">
-              WH3 IMMORTAL EMPIRES &mdash; PLAYBOOK COMMAND HUB
+              WH3 IMMORTAL EMPIRES: PLAYBOOK COMMAND HUB
             </h1>
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">Vanilla Patch 9.0.5</span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/35">Vanilla, no mods</span>
               <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-400/35">Hard / Hard (+2% SL)</span>
               <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/35">Live localStorage Sync</span>
             </div>
@@ -172,7 +172,7 @@
       </div>
 
       <div class="rounded-xl bg-[#111827] border border-slate-800 p-4 shadow-md">
-        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Story Acts &amp; Traits</div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Acts, Traits &amp; Badges</div>
         <div class="mt-1 flex items-baseline gap-2">
           <span id="kpi-acts" class="text-2xl font-extrabold text-purple-400 font-mono">0</span>
           <span class="text-xs text-slate-400">Milestones cleared</span>
@@ -255,7 +255,7 @@
   </main>
 
   <footer class="border-t border-slate-800/80 py-4 text-center text-[11px] text-slate-500">
-    Total War: WARHAMMER III (Vanilla Patch 9.0.5) &bull; Self-Contained GitHub Pages Repository Hub &bull; All Saves Stored Locally in Your Browser
+    Total War: WARHAMMER III (Vanilla) &bull; Self-Contained GitHub Pages Repository Hub &bull; All Saves Stored Locally in Your Browser
   </footer>
 
   <script>
@@ -318,18 +318,39 @@
         accentBg: "from-orange-500/15 via-sky-500/10 to-[#111827]",
         accentBadge: "bg-orange-500/15 text-orange-300 border-orange-400/35",
         accentBar: "from-orange-500 to-sky-400",
-        identity: "Spirit of Grungni Semi-Horde • 7 Adventures • Gotrek, Felix & Ulrika Shadows",
-        highlights: ["Grapeshot Cannons & Sky Fleet", "Airship Camp (0% Move)", "18-Node Northern Cauldron Map"],
+        identity: "Airship field trials • 7 Adventures • Gotrek, Felix and Ulrika Magdova",
+        highlights: ["Timeline with 16 badges", "5 armies and their formation", "All 49 Adventure missions"],
+        checkedPatch: "9.0.6",
+        maxBadges: 16,
         maxOpener: 5,
-        maxTraits: 5,
+        maxTraits: 6,
         maxActs: 3,
         maxLHs: 3,
         extraMetric: { field: "advDone", label: "Adventures", max: 7 }
       },
+      {
+        id: "belegar",
+        name: "Belegar Ironhammer",
+        faction: "Clan Angrund",
+        race: "Dwarfs",
+        status: "READY",
+        file: "belegar_playbook.html",
+        storageKey: "belegar_wh3_905_v1",
+        accentBorder: "border-teal-500/45 hover:border-amber-400/75",
+        accentBg: "from-teal-500/15 via-slate-900 to-[#111827]",
+        accentBadge: "bg-teal-500/15 text-teal-300 border-teal-400/35",
+        accentBar: "from-teal-500 to-amber-400",
+        identity: "4 Ethereal Ancestors & Eight Peaks Reclamation Rush",
+        highlights: ["Eight Peaks theme"],
+        maxOpener: 5,
+        maxTraits: 5,
+        maxActs: 3,
+        maxLHs: 3,
+        extraMetric: null
+      },
 
       // --- PLANNED CAMPAIGN SLOTS (FUTURE LORDS) ---
       { id: "thorek", name: "Thorek Ironbrow", faction: "Ironbrow's Expedition", race: "Dwarfs", status: "PLANNED", file: "thorek_playbook.html", storageKey: "thorek_wh3_905_v1", identity: "Runic Quarrellers, Artifact Vault & Yoked Carnosaur" },
-      { id: "belegar", name: "Belegar Ironhammer", faction: "Clan Angrund", race: "Dwarfs", status: "PLANNED", file: "belegar_playbook.html", storageKey: "belegar_wh3_905_v1", identity: "4 Ethereal Ancestors & Eight Peaks Reclamation Rush" },
       { id: "ungrim", name: "Ungrim Ironfist", faction: "Karak Kadrin", race: "Dwarfs", status: "PLANNED", file: "ungrim_playbook.html", storageKey: "ungrim_wh3_905_v1", identity: "Unbreakable Slayer Throng, Garagrim & Doomseekers" },
       { id: "elspeth", name: "Elspeth von Draken", faction: "Wissenland & Nuln", race: "The Empire", status: "PLANNED", file: "elspeth_playbook.html", storageKey: "elspeth_wh3_905_v1", identity: "Amethyst Gunnery School, Gardens of Morr & Death Magic" },
       { id: "karl", name: "Karl Franz", faction: "Reikland", race: "The Empire", status: "PLANNED", file: "karl_playbook.html", storageKey: "karl_wh3_905_v1", identity: "Elector Counts Imperial Authority & Combined-Arms Gunline" },
@@ -375,8 +396,9 @@
       const extra = (pb.extraMetric && save && Array.isArray(save[pb.extraMetric.field]))
         ? save[pb.extraMetric.field].length
         : 0;
-      const hasProgress = (sp + opener + traits + acts + lhs + extra) > 0;
-      return { save, sp, rank, opener, traits, acts, lhs, extra, hasProgress };
+      const badges = save && Array.isArray(save.badges) ? save.badges.length : 0;
+      const hasProgress = (badges + sp + opener + traits + acts + lhs + extra) > 0;
+      return { save, sp, rank, badges, opener, traits, acts, lhs, extra, hasProgress };
     }
 
     // =========================================================================
@@ -494,7 +516,7 @@
         if (st.save) savedKeysCount++;
         if (st.hasProgress) activeCount++;
         totalSP += st.sp;
-        totalMilestones += st.acts + st.traits + st.extra;
+        totalMilestones += st.acts + st.traits + st.extra + st.badges;
       });
 
       document.getElementById("kpi-ready").textContent = ready.length;
@@ -562,6 +584,7 @@
               </div>
 
               <p class="text-xs text-slate-300 leading-relaxed">${pb.identity}</p>
+              <p class="text-[11px] font-semibold ${pb.checkedPatch ? "text-emerald-300" : "text-amber-300"}">${pb.checkedPatch ? "Checked against the game files of patch " + pb.checkedPatch : "Older version for patch 9.0.5, not checked yet"}</p>
 
               <!-- Live Skill Progress Bar -->
               <div class="rounded-lg bg-[#090d16]/80 border border-slate-800 p-3 space-y-2">
@@ -576,8 +599,8 @@
                 <!-- Live Module Readouts -->
                 <div class="grid ${pb.extraMetric ? "grid-cols-4" : "grid-cols-3"} gap-1.5 pt-1 text-center">
                   <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
-                    <div class="text-[10px] text-slate-400">Opener</div>
-                    <div class="text-[11px] font-bold font-mono ${st.opener === pb.maxOpener ? "text-emerald-400" : "text-slate-200"}">${st.opener}/${pb.maxOpener}</div>
+                    <div class="text-[10px] text-slate-400">${pb.maxBadges ? "Badges" : "Opener"}</div>
+                    <div class="text-[11px] font-bold font-mono ${(pb.maxBadges ? st.badges === pb.maxBadges : st.opener === pb.maxOpener) ? "text-emerald-400" : "text-slate-200"}">${pb.maxBadges ? st.badges + "/" + pb.maxBadges : st.opener + "/" + pb.maxOpener}</div>
                   </div>
                   <div class="rounded bg-slate-900/90 border border-slate-800/90 py-1 px-1">
                     <div class="text-[10px] text-slate-400">Traits</div>

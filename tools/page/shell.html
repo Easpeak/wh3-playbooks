@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title><!--TITLE--></title>
+<meta name="description" content="<!--DESC-->">
+<style>
+<!--CSS-->
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ship" viewBox="-4 0 110 56"><g fill="none" stroke="#f4f8fb" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><!--SHIP--></g></symbol>
+<!--SYMBOLS-->
+</defs></svg>
+<header class="top"><div class="wrap">
+<a class="brand" href="#overview"><svg aria-hidden="true"><use href="#ship"/></svg><!--BRAND--></a>
+<nav class="nav" aria-label="Pages">
+<a href="#overview"><svg class="ic" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a>
+<a href="#battle"><svg class="ic" aria-hidden="true"><use href="#i-battle"/></svg>Battle</a>
+<a href="#lord"><svg class="ic" aria-hidden="true"><use href="#i-lord"/></svg><!--BRAND--></a>
+<a href="#goals"><svg class="ic" aria-hidden="true"><use href="#i-goals"/></svg>Goals</a>
+<a href="#empire"><svg class="ic" aria-hidden="true"><use href="#i-empire"/></svg>Empire</a>
+<a href="#lore"><svg class="ic" aria-hidden="true"><use href="#i-lore"/></svg>Lore</a>
+</nav>
+<a class="stat" href="#overview-plan">Turn<b data-turn></b></a><a class="stat" href="#lord-skills">Rank<b data-rank></b></a>
+<button class="icon" id="opensearch" aria-label="Search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+</div></header>
+<main>
+<section class="page" id="p-overview" aria-labelledby="h-overview"></section>
+<section class="page" id="p-battle" aria-labelledby="h-battle"></section>
+<section class="page" id="p-lord" aria-labelledby="h-lord"></section>
+<section class="page" id="p-goals" aria-labelledby="h-goals"></section>
+<section class="page" id="p-empire" aria-labelledby="h-empire"></section>
+<section class="page" id="p-lore" aria-labelledby="h-lore"></section>
+</main>
+<dialog id="find" class="find" aria-label="Search"><div class="q"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Skill, unit, building, settlement" autocomplete="off"><button class="btn" data-close>Close</button></div><div class="res" id="res"></div></dialog>
+<dialog id="ask" aria-label="Question"><div class="ask" id="askin"></div></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<div id="toast" role="status" hidden></div>
+<noscript><p class="wrap">This page needs JavaScript.</p></noscript>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+<!--JS-->
+</script>
+</body>
+</html>

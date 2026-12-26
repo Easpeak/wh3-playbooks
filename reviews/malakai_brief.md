@@ -5,6 +5,15 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 - First answer, 2026-12-26: the whole brief. Its text is in the git history of the file.
 - Second answer, 2026-12-26: sections 1, 4, 5, 6, 7 and 10 anew. They replace the old ones word for word. The "Reasons for changes" stand at the end of section 2.
 
+- Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
+
+## Third answer: passed
+
+- Thunderbarges now wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there.
+- Physical Resistance, anti-large shots, Cannonball: corrected in every section.
+- The ten airship rows of section 8: every frame, price, unit and effect is as in `buildings_dwarfs_airship.md`.
+- One thing for a look in the game: the brief gives Ulrika Magdova a Rune of Luck. The tables give her one slot of the kind that Runes use and do not shut her out, but only the game can show that she takes a Rune.
+
 ## Second answer: passed
 
 - `tools/check_brief.py`: no fault. All five armies have 20 units, also the rebuilt "Sky Fleet Supreme" and "Runic Steel and Grapeshot".

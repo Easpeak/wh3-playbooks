@@ -17,9 +17,9 @@ LORDS = {  # lord: (race, legendary characters whose sections stay, data files h
 }
 PARTS = [
     ("2_skills", "Skills", ["skills_{r}_shared", "skills_{r}_lords", "skills_{r}_heroes", "skills_{r}_lookup", "skills_gotrek_felix_ulrika"]),
-    ("3_army", "Units, characters, items, abilities", ["units_{r}", "units_{r}_special", "characters_{r}", "characters_gotrek_felix_ulrika", "items_{r}", "items_common", "lookup_{r}_groups", "lookup_{r}_abilities"]),
+    ("3_army", "Units, characters, items, abilities", ["units_{r}", "units_{r}_special", "formation_{r}", "characters_{r}", "characters_gotrek_felix_ulrika", "items_{r}", "items_common", "lookup_{r}_groups", "lookup_{r}_abilities"]),
     ("4_empire", "Factions, mechanics, buildings, technologies, map", ["factions_{r}", "mechanics_{r}", "campaign_rules", "technologies_{r}", "buildings_{r}_airship", "buildings_{r}_core", "buildings_{r}_settlement",
-                                                                      "buildings_{r}_deeps", "buildings_{r}_landmarks", "buildings_{r}_foreign", "map_settlements", "traits_defeated_lords"]),
+                                                                      "buildings_{r}_deeps", "buildings_{r}_landmarks", "buildings_{r}_foreign", "map_settlements", "map_{lord}", "traits_defeated_lords"]),
     ("5_enemies", "Units of every other race", ["enemies"]),
 ]
 MAX_KB = 240            # well below the 384 KB where the Gemini app cut a file; 205 KB arrived complete
@@ -133,7 +133,7 @@ def main():
     for part, title, stems in PARTS:
         sec = []
         for s in stems:
-            s = s.format(r=race)
+            s = s.format(r=race, lord=a.lord)
             fs = sorted(p for p in glob.glob(f"{root}/data/*.md") if re.fullmatch(re.escape(s) + r"(_\d)?\.md", os.path.basename(p)))
             if s == "enemies":                                              # the other race with a playbook, then all the rest
                 own = [f"{k}_{r}" for r in ("dwarfs", "high_elves") if r != race for k in ("units", "characters")]
@@ -146,11 +146,16 @@ def main():
                 sec.append((f"data/{os.path.basename(p)}", (f"Left out here: sections of {', '.join(gone)}. They exist in the repo.\n\n" if gone else "") + t))
         parts.append((part, title, sec))
     read = lambda p: open(f"{root}/{p}", encoding="utf-8").read()
+    page = read(f"{a.lord}_playbook.html")
+    if '<script type="application/json" id="data">' in page:   # built by build_page.py: its source is the last brief
+        old = ("the last brief", "This is your last brief. The page of the user is built from it.\n\n" + read(f"strategy/{a.lord}.md"))
+    else:
+        old = (f"{a.lord}_playbook.html, text only", "This is the old playbook. It is an unverified draft with known mistakes. Never take a name or a number from here.\n\n" + old_page(f"{root}/{a.lord}_playbook.html"))
     write("1_start_here", "Instructions, review, old playbook", [("GEMINI.md", read("GEMINI.md")), ("data/README.md", read("data/README.md")), (f"reviews/{a.lord}.md", read(f"reviews/{a.lord}.md")),
-          (f"{a.lord}_playbook.html, text only", "This is the old playbook. It is an unverified draft with known mistakes. Never take a name or a number from here.\n\n" + old_page(f"{root}/{a.lord}_playbook.html"))])
+          old])
     for p in parts:
         split(*p)
-    want = {os.path.basename(p) for p in glob.glob(f"{root}/data/*.md") if race in p or not re.search(r"dwarfs|high_elves", os.path.basename(p))} - {"README.md"}
+    want = {os.path.basename(p) for p in glob.glob(f"{root}/data/*.md") if race in p or not re.search(r"dwarfs|high_elves|map_(?!settlements|" + a.lord + ")", os.path.basename(p))} - {"README.md"}
     left = sorted(n for n in want - set(used) if not any(n.startswith(d) for d in drop))
     print(f"together {total / 1024:.0f} thousand characters, about {total / 3500:.0f} thousand tokens. Data files left out: {left or 'none'}")
 
