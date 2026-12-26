@@ -66,7 +66,7 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
                 if re.fullmatch(r"[\d ,to]*", c) or h.startswith(("Track", "Skills in order", "Stage", "Order", "Count", "Points in this")) or h in ("Line", "Rank"):
                     continue                                # numbers and columns that the page splits up. check_brief.py tests them
                 cells += 1
-                if word(bp.T(c)) not in have:
+                if word(bp.T(c)) not in have and not any(c.startswith(p) for p in bp.L.PROVINCES):       # that row has a newer name
                     missing.append((sec, c[:80]))
     for l in bp.SEC[sec]:
         if l.startswith(" * "):
@@ -74,6 +74,17 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
             t = l[3:]
             parts = [t] if word(bp.T(t)) in have else t.split(":", 1)
             missing += [(sec, p[:80]) for p in parts if word(bp.T(p)) not in have]
+for k, rs in bp.cb.extra.items():                            # the additions
+    for r in rs:
+        for col, c in r.items():
+            if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in"):
+                cells += 1
+                if word(bp.T(c)) not in have:
+                    missing.append((k, c[:80]))
+for n, _, why in bp.cb.tiers:
+    cells += 1
+    if word(bp.T(why)) not in have:
+        missing.append((n, why[:80]))
 say(not missing, f"{cells} cells and lines of the brief are on the page", str(missing[:4]) if missing else "")
 heroes = sum(len(h["s"]) for h in data["heroes"])
 want = sum(len(re.findall(r"\(\d of \d", r[1])) for r in bp.table(6, "Hero"))

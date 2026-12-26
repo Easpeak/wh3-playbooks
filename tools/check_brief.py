@@ -226,9 +226,11 @@ for n, t in MINE.items():
     for m in re.finditer(r"^\| Ability \| Type \| Use \| What it does \|\n\|[-|]+\n((?:\|[^\n]*\n?)+)", t, re.M):
         for r in rows(m[1]):
             ABILITY.setdefault(r[0], r[1:])
-extra = {k: [] for k in EXTRA}
+extra, tiers = {k: [] for k in EXTRA}, []                  # tiers = later answers about the map: (settlement, tier, reason)
 for m in re.finditer(r"^\|([^\n]*)\|[ ]*\n\|[-:| ]+\|[ ]*\n((?:\|[^\n]*\n?)+)", B, re.M):
     first = m[1].split("|")[0].strip()
+    if [c.strip() for c in m[1].split("|")] == ["Settlement", "Tier", "Reason"]:
+        tiers += [(r[0], r[1].replace("Tier ", ""), r[2]) for r in rows(m[2])]
     if first in EXTRA:
         for r in rows(m[2]):
             if len(r) == len(EXTRA[first]) + 1:
@@ -285,6 +287,12 @@ if extra["Holding army"]:
     say(not err, "holding armies", f"{len(extra['Holding army'])} armies" + ("; " + "; ".join(err) if err else ""))
 if extra["What happens"]:
     say(all(r["do"] and r["why"] for r in extra["What happens"]), "what if", f"{len(extra['What happens'])} cases")
+
+if tiers:
+    places = {re.sub(r" \(capital\)$", "", r[0]) for n, t in MINE.items() if n.startswith("map_") for r in rows(t)}
+    named = [r[0] for r in rows(sec[8]) if len(r) in (4, 5)]
+    err = [f"{n}: not a settlement" for n, _, _ in tiers if n not in places and not any(x.startswith(n) for x in named)] + [f"{n}: tier '{t}'" for n, t, _ in tiers if t not in ("S", "A", "B", "C", "D")]
+    say(not err, "tiers of the map", f"{len(tiers)} answers" + ("; " + "; ".join(err) if err else ""))
 
 # ------------------------------------------------------------ 7. unit lists such as [U17]
 ids = set(re.findall(r"^\| (U\d+) \|", ALL, re.M))

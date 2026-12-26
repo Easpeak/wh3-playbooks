@@ -341,8 +341,9 @@ D["swap"] = []
 for r in cb.extra["Enemy race"]:
     o, i = cb.counted(r["out"]), cb.counted(r["in"])
     D["swap"].append({"n": T(r["name"]), "a": next(a["n"] for a in D["armies"] if a["id"] == OWN(r["army"])[0]), "o": listed(o), "i": listed(i), "w": T(r["why"]), "up": bill(i)[1] - bill(o)[1]})
-D["holding"] = [{"n": T(r["name"]), "t": T(r["when"]), "at": T(r["where"]), "u": listed(cb.counted(r["units"])), "c": sum(c for c, _ in cb.counted(r["units"])), "p": T(r["job"]), "w": T(r["why"]), "g": bill(cb.counted(r["units"]))} for r in cb.extra["Holding army"]]
-D["whatif"] = [{"h": T(r["name"]), "sign": T(r["sign"]), "p": T(r["do"]), "x": T(r["give"]), "w": T(r["why"])} for r in cb.extra["What happens"]]
+D["holding"] = [{"n": T(r["name"]), "t": T(r["when"]), "at": T(r["where"]), "u": listed(cb.counted(r["units"])), "c": sum(c for c, _ in cb.counted(r["units"])), "p": T(r["job"]), "w": T(r["why"]), "g": bill(cb.counted(r["units"])), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["Holding army"]]
+D["whatif"] = [{"h": T(r["name"]), "sign": T(r["sign"]), "p": T(r["do"]), "x": T(r["give"]), "w": T(r["why"]), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["What happens"]]
+need(all(any(r["name"] == n for k in ("Holding army", "What happens") for r in cb.extra[k]) for n in L.FACTS), "the row behind every fact")
 
 # ------------------------------------------------------------ 5. skills, heroes, gear
 S, groups, locks = cb.tree(M["lord"])
@@ -431,18 +432,28 @@ for a, b, proof in L.ROUTE:
 D["home"] = next(n for n, c in land.items() if c[2] == "start")
 D["places"] = []
 places = next(t for t in tables(SEC[8]) if t[1][0].startswith("Settlement"))
-for r in places[2]:
-    if "Tier" in places[1]:                                 # newer briefs carry the tier themselves
+later = {n: (t, why) for n, t, why in cb.tiers}              # answers that came after the brief: a new tier, or a settlement the brief does not have
+fresh = [n for n in later if not any(r[0].startswith(n) for r in places[2])]
+area = lambda p: [n for n, c in land.items() if c[1] == p]
+for r in places[2] + [[n, "", "", later[n][1]] for n in fresh]:
+    own_tier = None
+    if "Tier" in places[1] and r[0] not in later:           # newer briefs carry the tier themselves
         own_tier = r.pop(places[1].index("Tier"))
     n, do, build, why = r
     k = [p for p in L.LAND if n.startswith(p)]
     need(len(k) == 1, "value of " + n)
     pins, side, value = L.LAND[k[0]]
-    tier = own_tier if "Tier" in places[1] else next((c[1] for c in tiers if n.startswith(c[0].split(" and ")[0]) or c[0].startswith(k[0])), None)
+    told = next((v for x, v in later.items() if n.startswith(x)), None)
+    open_ = L.TIER_OPEN.get(k[0])                           # the letter and the reason of the answer do not fit together
+    tier = "-" if open_ else told[0] if told else own_tier or next((c[1] for c in tiers if n.startswith(c[0].split(" and ")[0]) or c[0].startswith(k[0])), None)
+    if k[0] in L.PROVINCES:                                 # a row that stands for whole provinces
+        need(told and all(p in told[1] for p in L.PROVINCES[k[0]]), "provinces of " + n)
+        pins = [s for p in L.PROVINCES[k[0]] for s in area(p)]
+        n = f"{k[0]} ({', '.join(L.PROVINCES[k[0]])})"
     need(tier in L.TIERS, "tier of " + n)
     for p in pins:
         need(p in land, "position of " + p)
-        need(p in n, f"{p} in the row of {n}")
+        need(p in n or k[0] in L.PROVINCES, f"{p} in the row of {n}")
     for kind_, _, proof in value:
         need(kind_ in L.KIND_NAMES, "kind " + kind_)
         need(any(proof[1:] in land[p][5] for p in pins) if proof[0] == "*" else proof in do + build + why, f"proof '{proof}' for {n}")
@@ -451,7 +462,7 @@ for r in places[2]:
         t, proof = L.PIN_TIER.get(p, (tier, ""))
         need(proof in do, f"proof '{proof}' for the pin {p}")
         pt.append([index[p], t])
-    D["places"].append({"n": clean(n), "do": T(do), "t": tier, "pins": pt, "side": side, "v": [[a, b] for a, b, _ in value], "b": T(build), "w": T(why), "note": L.LAND_NOTES.get(k[0], "")})
+    D["places"].append({"n": clean(n), "do": T(do), "t": tier, "pins": pt, "side": side, "v": [[a, b] for a, b, _ in value], "b": T(build), "w": T(why), "r": T(told[1]) if told and n not in fresh else "", "note": open_ or L.LAND_NOTES.get(k[0], "")})
 D["ship"], D["build"] = [], []
 for n, where, when, why in table(8, "Building"):
     (D["ship"] if where == "Spirit of Grungni" else D["build"]).append({"n": T(n), "where": T(where), "when": T(when), "w": T(why)})

@@ -30,7 +30,6 @@ S = hold it at any price. A = worth the trip. B = leave it to an ally. C = only 
 
 ## Open for Gemini
 
-1. A tier for Lair of the Troll King and Uzkulak.
-2. Norscan Mountain Holds: Take as in the new brief, or a trap as on the old map.
-3. The group Northern Chaos Wastes holds Dark Tower, which is far in the east.
-4. The nearest settlements that the brief does not name: Fort Straghov, Fort Ostrosk, Winter Pyre, Karak Vlag, Karak Ungor.
+1. Norscan Mountain Holds. The answer of 2026-12-26 (`malakai_additions.md`) says tier B, which means leave it to an ally, and "take cheaply in mid-game", which is tier C. It is no trap any more. The page shows no tier until this is decided.
+
+Settled by the same answer: Lair of the Troll King A, Uzkulak A, Dark Tower D as a row of its own, Northern Chaos Wastes D for three whole provinces, Fort Straghov B, Fort Ostrosk B, Winter Pyre C, Karak Vlag A, Karak Ungor A. These tiers win over the table above.

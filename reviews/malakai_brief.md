@@ -7,6 +7,26 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
+- Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page. One tier is open, see below.**
+
+## Fourth answer: passed
+
+- `tools/check_brief.py`: no fault. 24 control groups, every army adds up to 20, skirmish is on nowhere it does not exist. 20 abilities, 11 swaps, 4 holding armies, 7 cases, 10 tiers: every name exists.
+- Read by hand: about 35 enemy units with armour, health, resistances and Regeneration, all right. Fire Bombs burn, Spear of Grungni does not. Improved Engine Output does stop the Spirit of Grungni from leaving the battle.
+- Climate, owner on turn 1, province and walls of all ten settlements, the Grudges The Umgi of Chaos, The Fallen Ones and Retake the Realms, the trait of Sayl the Faithless, commandments, Repurposed Counting Room, airship buildings: all as in the data.
+- Not in the data, so not checked: guard mode, fire at will, and what the AI does.
+
+## Fourth answer: open or not exact
+
+| Where | Answer says | Game files say | What the page does |
+|---|---|---|---|
+| Map, Norscan Mountain Holds | Tier B, and "take cheaply in mid-game" | No question of data: B means leave it to an ally, C means only if it is easy | Shows no tier. Gemini decides |
+| Map, Karak Vlag | "beside Kraka Drak" | 146 to the south-east, no common border | Text of Gemini, the fact beside it |
+| Map, Northern Chaos Wastes | Three provinces "directly north of Kraka Drak" | The Noisome Tumour 95 to 138 north, The Blood Marshes 144 to 214 east, The Cold Mires 252 to 312 west | The same |
+| What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control and does nothing against corruption | The same |
+| What if, Age of Reckoning | Delay the next age for recovery | A delayed age counts as level 0: the next target rises by 20% | The same |
+| Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2. Both armies need 4 | The same |
+
 ## Third answer: passed
 
 - Thunderbarges now wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there.
