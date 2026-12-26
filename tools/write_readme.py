@@ -9,6 +9,7 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("skills_*_lookup", "Exact unit lists and ability numbers for the skill files"),
     ("units_*_special", "Regiments of Renown, reward units, summoned units"),
     ("units_", "Every recruitable unit: price, building, numbers, shots, attributes, abilities"),
+    ("characters_gotrek_felix_ulrika", "Gotrek, Felix and Ulrika: numbers on foot and mounted"),
     ("characters_", "Lords and heroes: numbers on foot and on every mount"),
     ("buildings_*_core", "Military, support and economy buildings"),
     ("buildings_*_settlement", "Settlements, garrisons, ports, trade goods"),
@@ -26,7 +27,7 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("lookup_*_groups", "Unit lists that the skill files do not use"),
     ("lookup_*_abilities", "Abilities of units, items and buildings"),
     ("map_settlements", "Every settlement on turn 1: province, climate, owner"),
-    ("traits_defeated_lords", "Trait and effect for each beaten legendary lord"),
+    ("traits_defeated_lords", "Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1"),
     ("campaign_rules", "Difficulty effects and supply lines"),
 ]
 RACES = (("dwarfs", "Dwarfs"), ("high_elves", "High Elves"))

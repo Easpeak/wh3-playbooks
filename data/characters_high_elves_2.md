@@ -24,6 +24,7 @@ Recruitment 850, upkeep 213. Attributes: Encourage, Fire Whilst Moving, Hide (fo
 | Mount | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|
 | on foot | 180 | 190 + 80 | - | 338 | 8 | 40 | - |
+| on foot, with Reaver Arrows | 180 | 190 + 80 | 90 + 40, radius 5 m | 500 | 8 | 40 | magical |
 | hef griffon | 180 | 190 + 80 | - | 338 | 8 | 40 | - |
 | barded ithilmar steed | 180 | 190 + 80 | - | 338 | 8 | 40 | - |
 | great eagle | 180 | 190 + 80 | - | 338 | 8 | 40 | - |

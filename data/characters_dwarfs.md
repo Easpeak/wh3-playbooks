@@ -112,6 +112,8 @@ Recruitment 1000, upkeep 0. Attributes: Causes Fear, Causes Terror, Encourage, H
 | Mount | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|
 | on foot | 180 | 60 + 180 | - | 300 | 8 | 45 | magical |
+| on foot, with Grudge Raker | 90 | 5 + 70 | - | 341 | 11 | 45 | magical, 5 projectiles per volley |
+| on foot, with Sharpshooter | 230 | 60 + 180 | - | 300 | 8 | 45 | +150 vs infantry, magical |
 
 ### Garagrim Ironfist (hero)
 
@@ -156,6 +158,8 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | Mount | Range | Damage | Explosion | Strength per 10 s | Reload s | Ammo | Notes |
 |---|---|---|---|---|---|---|---|
 | on foot | 180 | 60 + 180 | - | 300 | 8 | 45 | - |
+| on foot, with Grudge Raker | 90 | 5 + 70 | - | 341 | 11 | 45 | 5 projectiles per volley |
+| on foot, with Sharpshooter | 230 | 60 + 180 | - | 300 | 8 | 45 | +150 vs infantry |
 
 ### Runesmith (hero)
 

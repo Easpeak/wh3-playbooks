@@ -21,10 +21,12 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Channelling Staff | Augment (Area) | lasts 29 s, recharge 60 s, max 1 ally unit | self: ability recharge -15 s |
 | Charmed Shield | Ward Save | lasts 17 s, recharge 60 s | self: Missile Block Chance +25, Damage Resistance +20% |
 | Crown of Command | Augment | lasts 30 s, recharge 90 s, reach 100 m, max 1 ally unit | self, allies: Unbreakable |
+| Crumbling | Direct Damage | passive | only while: Leadership is broken. self: 28 damage every 1 s to up to 1 models. game notes: Causes damage to self |
 | Dark Protection | Augment | lasts 30 s, recharge 90 s | self: Melee Defence +24, Damage Resistance +20% |
 | Dig in! | Augment | passive, recharge 25 s | only while: Not climbing or manning equipment or on a platform and Not moving. self: Range x1.4, Missile Resistance +15%, Expert Charge Defence |
 | Disengage! | Direct Damage | passive, lasts 155 s | self: 16000 damage every 1 s |
 | Disengage! (in effects: "Spirit of Grungni") | Direct Damage | passive, lasts 245 s | self: 16000 damage every 1 s |
+| Disintegrating | Direct Damage | passive | only while: Leadership is shattered. self: 133 damage every 0.2 s to up to 5 models. game notes: Causes severe damage to self |
 | Dragon Slayer's Axe | Augment | passive | only while: Hit Points less than 50% base. self: Melee Attack +5, Armour-Piercing Weapon Damage x1.1, Base Weapon Damage x1.1 |
 | Dragon Slayer's Fang | Augment | passive | only while: Hit Points less than 50% base. self: Melee Defence +10, Damage Resistance +10% |
 | Dwarf Rum | Hex (Area) | passive, radius 35 m | enemies: Melee Attack -5 |
@@ -35,11 +37,11 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Entrenchment | Augment | lasts 44 s, recharge 90 s, reach 150 m, max 1 ally unit | only on: Grounded and Not climbing and Not manning equipment. self, allies: Armour-Piercing Missile Damage x1.4, Physical Resistance +20% |
 | Featherfoe Torc | Hex (Area) | passive, radius 55 m | only on: Flying unit. enemies: Armour -15, Melee Defence -10 |
 | Fiery Ring of Thori | Breath | lasts 7 s, recharge 90 s, 3 uses, reach 100 m | only on: Grounded and Not on or below a platform. damage area: 36 + 0 armour-piercing per hit, radius 6 m, 3 s, also hurts allies. game notes: Causes major magical & fire damage, Strong vs multiple units, Long, thin, expanding, tear-shaped attack |
-| Fire Bombs | Bombardment | lasts 1 s, recharge 3 s, 3 uses, reach 10 m | game notes: Leaves a pool of fire on strike zone, Strong vs multiple combatants, Weak vs a single combatant, Powerful explosion |
-| Fireball | Magic Missile | recharge 60 s, 4 uses, reach 300 m | projectile: 350 + 150 armour-piercing. explosion: 144 + 0 armour-piercing, radius 5 m. game notes: Causes moderate magical & fire damage, Requires line of sight to the target, Strong vs multiple combatants, Effective at long range, Powerful explosion |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Fire Bombs | Bombardment | lasts 1 s, recharge 3 s, 3 uses, reach 10 m | game notes: Leaves a pool of fire on strike zone, Strong vs multiple combatants, Weak vs a single combatant, Powerful explosion |
+| Fireball | Magic Missile | recharge 60 s, 4 uses, reach 300 m | projectile: 350 + 150 armour-piercing. explosion: 144 + 0 armour-piercing, radius 5 m. game notes: Causes moderate magical & fire damage, Requires line of sight to the target, Strong vs multiple combatants, Effective at long range, Powerful explosion |
 | Forbidden Rod | Augment of the Winds | lasts 23 s, recharge 90 s, 3 uses | self: 33 damage every 1 s to up to 1 models, Winds of Magic recharge +1.6. game notes: Causes damage to self |
 | Gatekeeper's Belt | Ward Save | passive, max 1 ally unit | only while: Hit Points less than 25%. self: Damage Resistance +40% |
 | Gatekeeper's Helm | Ward Save (Area) | passive, radius 35 m | self, allies: Spell Resistance +20%, Missile Resistance +10% |
@@ -50,6 +52,7 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Gyrocopter Bomb (Trollhammer) | Bombardment | lasts 0.1 s, recharge 0.1 s, 2 uses, reach 10 m | game notes: Good against large combatants, Strong vs multiple combatants, Small strike area, Powerful explosion |
 | Hammer of Angrund | Augment | passive | only while: Leadership is higher than 50% of base. self: Charge Bonus x1.15, Melee Attack +8, Armour-Piercing Weapon Damage x1.18, Base Weapon Damage x1.18 |
 | Helm of Discord | Hex (Area) | lasts 25 s, recharge 90 s, radius 35 m | enemies: Melee Attack -24, Melee Defence -24 |
+| Heroic Fortitude | Regeneration | passive, 1 use, miscast 50% | only while: Hit Points less than 10%. self: heals 12% health every 1 s, for 2 s. game notes: Chance of unit gaining hit points |
 | Horn of the Ancestors | Summon Unit | lasts 1 s, recharge 120 s, 1 use, reach 50 m | only on: Not climbing or manning equipment or on a platform. game notes: Summons an Ancestral spirit, Summoned units degrade over time |
 | Ironbeard's Bracers | Ward Save | passive, max 1 ally unit | only while: Losing melee combat. self: Speed x1.1, Physical Resistance +20% |
 | Ironbeard's Ring | Ward Save Hex (Area) | passive, reach 100 m, radius 35 m | enemies: Weakness to Fire Damage -20 |
@@ -67,12 +70,12 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Oath of Vengeance | Hex | lasts 44 s, recharge 60 s, reach 200 m, max 1 enemy unit | enemies: Melee Defence -24 |
 | Old Guard's Tankard | Regeneration | passive | only while: Out of melee. self: heals 0.1% health every 1 s. game notes: Replenishes hit points of combatants |
 | Opal Amulet | Ward Save | lasts 22 s, recharge 60 s | self: Damage Resistance +20% |
-| Pigeon Plucker Pendant | Hex (Area) | passive, radius 55 m | only on: Flying unit. enemies: Speed x0.9, Melee Attack -5 |
-| Potion of Farsight | Augment | lasts 36 s, recharge 60 s, 1 use | self: Range x1.3, Forest Spotting x2, stat_spotting_scrub x2, on hit Sundered Armour (Armour -30, 30 s) |
-| Potion of Foolhardiness | Augment | lasts 31 s, recharge 60 s, 1 use | self: Charge Bonus x1.4, Unbreakable |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Pigeon Plucker Pendant | Hex (Area) | passive, radius 55 m | only on: Flying unit. enemies: Speed x0.9, Melee Attack -5 |
+| Potion of Farsight | Augment | lasts 36 s, recharge 60 s, 1 use | self: Range x1.3, Forest Spotting x2, stat_spotting_scrub x2, on hit Sundered Armour (Armour -30, 30 s) |
+| Potion of Foolhardiness | Augment | lasts 31 s, recharge 60 s, 1 use | self: Charge Bonus x1.4, Unbreakable |
 | Potion of Healing | Regeneration | lasts 33 s, recharge 60 s, 1 use | self: heals 0.8% health every 1 s. game notes: Replenishes hit points of combatants |
 | Potion of Speed | Augment | lasts 36 s, recharge 60 s, 1 use | self: Charge Speed x1.25, Acceleration x1.18, Speed x1.25, fatigue rate -0.01 |
 | Potion of Strength | Augment | lasts 33 s, recharge 60 s, 1 use | self: Armour-Piercing Weapon Damage x1.5, Base Weapon Damage x1.5 |
@@ -100,12 +103,12 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Scroll of Power | Augment | lasts 57 s, 1 use | self, allies: ability recharge -60 s |
 | Scroll of Shielding | Ward Save | lasts 57 s, recharge 60 s, 1 use, reach 100 m, max 1 ally unit | self, allies: Damage Resistance +20% |
 | Seed of Rebirth | Regeneration | passive | only while: In melee and Leadership is higher than broken. self: heals 0.1% health every 1 s. game notes: Replenishes hit points of combatants |
-| Shieldwall | Formation | passive | self: Mass x2, Missile Block Chance +20, Missile Resistance +10%, Cannot Run |
-| Shieldwall of Gromril | Formation | passive | self: Mass x2, Missile Block Chance +20, Missile Resistance +10%, Ballistic Plating, Cannot Run |
-| Silver Horn of Vengeance | Augment (Area) | lasts 22 s, recharge 60 s, radius 35 m | self, allies: Charge Bonus +12 |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Shieldwall | Formation | passive | self: Mass x2, Missile Block Chance +20, Missile Resistance +10%, Cannot Run |
+| Shieldwall of Gromril | Formation | passive | self: Mass x2, Missile Block Chance +20, Missile Resistance +10%, Ballistic Plating, Cannot Run |
+| Silver Horn of Vengeance | Augment (Area) | lasts 22 s, recharge 60 s, radius 35 m | self, allies: Charge Bonus +12 |
 | Skyhammer Bomb | Bombardment | lasts 1 s, recharge 0.1 s, 5 uses, reach 10 m | game notes: Strong vs multiple combatants, Weak vs a single combatant, Large strike area, Powerful explosion |
 | Skyhammer Fire Bomb (in effects: "Skyhammer Fire Bombs") | Bombardment | lasts 1 s, recharge 0.1 s, 5 uses, reach 10 m | game notes: Leaves a pool of fire on strike zone, Strong vs multiple combatants, Large strike area, Powerful explosion |
 | Spear of Grungni | Magic Missile | recharge 120 s, 1 use, reach 300 m | projectile: 250 + 1500 armour-piercing, +500 vs large. explosion: 15 + 75 armour-piercing, radius 8 m. game notes: Requires line of sight to the target, Causes armour-piercing damage, Good against large combatants |
@@ -133,6 +136,9 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Warrior Bane | Hex (Area) | passive, radius 35 m | enemies: Base Weapon Damage x0.88 |
 | Warrior Familiar | Augment | lasts 57 s, recharge 90 s, 1 use | self: Melee Attack +24, Melee Defence +24 |
 | Wayfarer | Augment | passive | self: Acceleration x3, Deceleration x3, Strider |
+
+| Ability | Type | Use | What it does |
+|---|---|---|---|
 | Whirlwind of Death | Vortex | lasts 6 s, recharge 90 s, first use after 90 s, 1 use | damage area: 0 + 4 armour-piercing per hit, radius 4 m, 4 s |
 | Whirlwind of Death Upgraded | Vortex | lasts 6 s, recharge 90 s, first use after 90 s, 1 use | damage area: 0 + 6 armour-piercing per hit, radius 4 m, 4 s |
 | Wounds | Hex | passive | self: Speed x0.9, Armour-Piercing Weapon Damage x0.8, Base Weapon Damage x0.8 |

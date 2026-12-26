@@ -58,6 +58,13 @@ Multiplied by culture: x1.3 for Beastmen, Chaos Dwarfs, Daemons of Chaos, Greens
 
 Grudges on turn 1: Clan Moulder 180, Clan Skryre 180, Naggarond 150, Servants of the Conclave 125, Clan Septik 110, Exiles of Khorne 100, Maggoth Kin 100, Sylvania 100, Slaughterhorn Tribe 75, Legion of the Gorequeen 75, Disciples of Hashut 75, The Legion of Azgorh 75, The Warhost of Zharr 75, Goromadny Tribe 75, Aesling 75, The Drakenhof Conclave 75, Templehof 60, Arachnos 50, Disciples of the Maw 50, The Silver Host 25, Overlords of Zharrduk 25.
 
+## Confederating Dwarf legendary lords
+
+- Book of Grudges, tab Legendary Lords. Price per lord: 7500 Settled Grudges, plus 10% of that for each settlement his faction owns at the time. 5 turns pause between two of them.
+- Factions: Clan Angrund, Ironbrow's Expedition, Karak Kadrin, Karaz-a-Karak, Masters of Innovation, The Ancestral Throng. The lord you play is not on the list.
+- The book opens once the faction has 400 settled grudges.
+- This is separate from the Age of Reckoning, which has its own rewards.
+
 ## Legendary Grudges
 
 Every faction with the Dwarf culture counts as Dwarfs for the settlements.
@@ -79,6 +86,7 @@ Every faction with the Dwarf culture counts as Dwarfs for the settlements.
 
 - Every Great Gate costs 1 of the High King Decrees. On turn 1: Karaz-a-Karak 2, Clan Angrund 2, other Dwarf factions 1. The second and the third level of the Entrance Halls give 1 back each.
 - Drinking Halls stays locked until the technologies Construction Guilds, Toolmakers' Guild, Warrior's Guild are researched.
+- Building slots, the Entrance Halls included: province capital 6, minor settlement 4, Karak Eight Peaks 8, Skavenblight 8, Zharr-Naggrund 8.
 - Slots counted from the Entrance Halls as 0. In a province capital slots 1, 2, 4 and 5 start with Blocked Tunnels and slot 3 rolls for a special find. In a minor settlement 1 and 3 are blocked and 2 rolls. In a mountain climate the second level of the Entrance Halls clears slots 1 and 4 (capital) or 3 (minor), the third level clears all. Construction Guilds removes and prevents Blocked Tunnels everywhere.
 - Karak Eight Peaks, Skavenblight and Zharr-Naggrund have their own, larger Deeps without Blocked Tunnels.
 - The special find, only for a human player: always a Gold Vein in a settlement with a gold resource, otherwise nothing 90.28%, Gold Vein 2.08%, Dwarf Beer Stash 1.39%, Old Doomsphere 1.39%, Abandoned Laboratory 2.08%, Broken War Machines 1.39%, Warpstone Cache 1.39%.
@@ -86,9 +94,37 @@ Every faction with the Dwarf culture counts as Dwarfs for the settlements.
 - Hall of Remembering (Sealed) stops the Age of Reckoning: target and rewards are set to zero until the building is removed.
 - If the gate or the Entrance Halls are gone at the start of a turn, the whole Deeps of that settlement is removed.
 
+## Airship stances
+
+Only the army of Malakai Makaisson.
+
+| Stance | Text of the game | Effects |
+|---|---|---|
+| Airship Camp | Sets up a defensive camp, allowing for building construction, recruitment and replenishment, regardless of territory. | Immune to most attrition; Ambush defence chance: +75%; Campaign movement disabled when recruiting & Enables replenishment and access to the Global recruitment pool (own army*) |
+| Airship Traversal | Fly across the world, bypassing impassable terrain with the opportunity to attack unsuspecting enemy armies. | Battle initiation: Enabled; Immune to most attrition; Travel over terrain that would normally be impassable; Minimum requirement to assume: Not moved this turn |
+
+Whether an enemy can intercept Airship Traversal is not in the tables.
+
 ## Malakai's Adventures
 
 Only the faction of Malakai Makaisson. The final battle opens when the given number of missions of the adventure is done.
+
+### How an adventure starts
+
+- The panel opens on turn 5. After one adventure is started, the next can be started 5 turns later. Several can run at the same time.
+- Starting one costs gold and puts the units below into the Hire Mercenaries panel. They cost nothing to hire. Their upkeep is in `units_dwarfs_special.md`.
+- The script never cancels a mission when the final battle of its adventure is won.
+- Some adventures are locked until a number of final battles is won. That number is not in the tables. The panel shows it in red on a locked adventure.
+
+| Adventure | Price | Units for hire |
+|---|---|---|
+| Dragonsbane | 2000 gold | 3 Cannons (Malakai's Adventures) |
+| Dreadquake Destruction | 2500 gold | 1 Gyrocopters (Brimstone Guns) (Malakai's Adventures), 2 Gyrocopters (Malakai's Adventures) |
+| Goblin's Monstrosity | 3000 gold | 3 Goblin Hewers (Malakai's Adventures) |
+| Vampireslayer | 3500 gold | 3 Gyrobombers (Malakai's Adventures) |
+| Anger of the Forest | 4000 gold | 3 Flame Cannons (Malakai's Adventures) |
+| Bloodletting | 4500 gold | 3 Organ Guns (Malakai's Adventures) |
+| The Skaven Scheme | 5000 gold | 3 Thunderbarge (Malakai's Adventures) |
 
 ### Dragonsbane
 
