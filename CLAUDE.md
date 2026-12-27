@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-27:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. The five newer parts are in `strategy/malakai_additions.md` and on his page. Waiting for Gemini: lords and heroes by army (file `malakai_8_lords_and_heroes.txt`, answer in three parts). Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
+**Status, 2026-12-27:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. The five newer parts are in `strategy/malakai_additions.md` and on his page. Waiting for Gemini: builds of Malakai and of the generic lords (file `malakai_8_builds.txt`, answer in seven parts). The page has the places for them ready. Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
 
 ## Repo
 
@@ -47,7 +47,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
    ```
 
    Look at the page yourself, on a desktop and a phone size. In `index.html` set `checkedPatch`, `maxBadges` and the highlights of the lord. After a change of the brief or the data, build again.
-6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The same file can hold a table Settlement, Tier, Reason with later answers about the map: they win over older tiers and add settlements. Where a reason of Gemini is not exact, do not rewrite it: put the fact beside it with `FACTS` or `LAND_NOTES` in the lord file. A sixth part are the lords and heroes by army: `--part levels` writes that file for Gemini, with three tables: Specialisation, Level path, Gear of. `check_brief.py` tests the 20 units, every rank, need and lock, item names and prices. A new army without a battle map still shows on the Lords page. To put it on the Battle page, add it to `ARMIES` and `MAPS` in the lord file. The user does not want movable units on the battle map, nor battle scenarios by the second.
+6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The same file can hold a table Settlement, Tier, Reason with later answers about the map: they win over older tiers and add settlements. Where a reason of Gemini is not exact, do not rewrite it: put the fact beside it with `FACTS` or `LAND_NOTES` in the lord file. A sixth part are the builds: `--part builds` writes that file for Gemini, with the tables Build, Stage of, New army, Level path, Gear of, Trait of and swaps for the new armies. `check_brief.py` tests units and counts, every rank, need and lock, items, prices and traits. The answer can come in pieces: what is missing shows as "Not written yet". Until the table Build is there, `BUILDS` in the lord file says which army belongs to which build. A new army gets its places on the battle map from `positions()` in `build_page.py`, a swapped unit from `place()`. To set them by hand, add the army to `MAPS` in the lord file. The user does not want movable units on the battle map, nor battle scenarios by the second.
 
 ## Naming rule
 
@@ -57,7 +57,9 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 
 - First tab: a condensed overview. How to play the faction, a memory refresh after a break, what never to do.
 - Always show cause and effect: the why behind each action and choice.
-- Seven pages: Overview, Battle, the main lord, Lords (second lords and all heroes, chosen by army), Goals, Empire, Lore.
+- Seven pages: Overview, Battle, Legendary lord, Generic lords, Goals, Empire, Lore.
+- A build ties lord, army, levels, gear, traits and heroes together. The two lord pages have the same parts in the same order: build and army, levels, gear, traits, heroes. Everything on them follows the chosen build. The main lord never stands on the page of the generic lords, and the other way round.
+- The Battle page has one place to choose: build, then stage (early, mid, late), then enemy. An enemy swaps up to 2 units out and 2 in, in the army itself. Everything about one army follows that choice: units, costs, map, steps, control groups, abilities, banners. No extra section for swaps, and nothing the reader does not expect in a place (user, 2026-12-27).
 - Strong core structure, not turn-by-turn orders. Events are too random to script.
 - Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
   - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
@@ -132,7 +134,7 @@ Remove a line when it is settled.
 
 - Malakai, Fire & Fury (his build does not take it, so nothing depends on it now): does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
-- Lords and heroes of Malakai's playbook: the lists of the brief spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build at all (gap found by the user on 2026-12-27). Gemini writes them.
+- Builds of Malakai's playbook: his four builds share the same two armies, gear and traits, and there is no mid army. The Runelord has no early or mid army, and the brief names no stage for his three (they stand under Late because of the settlement tier they need). The hero lists spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build at all (gap found by the user on 2026-12-27). Gemini writes them.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
@@ -143,7 +145,7 @@ Remove a line when it is settled.
 Decided by the user on 2026-12-27:
 
 - Norscan Mountain Holds are tier C: take them and sell them, for example to Kislev. Holding the land costs too much, selling pays in the mid and late game. In `TIER_PLAYER` in `tools/page/malakai.py`, it beats Gemini's letter.
-- Generic lords have an area of their own, the Lords page, in which each one specialises. The speciality decides which heroes he gets, how lord and heroes are levelled and which gear they wear, legendary heroes included. The page of the main lord holds only the main lord.
+- Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds, labelled as most efficient, best option or lore friendly. All builds can be chosen on the Battle page as early, mid and late army.
 - His armies are built around Thanes, not Runesmiths. Lowering corruption is not their main job.
 - Neighbours: compare provinces, not single settlements. Gianthome Mountains and Goromadny Mountains touch, so Karak Vlag does count as next to Kraka Drak. Directions on the map are meant roughly.
 

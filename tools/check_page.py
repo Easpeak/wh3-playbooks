@@ -61,6 +61,8 @@ SKIP = {"Track", "Hero", "Risk", "Unit"}                     # read below cell b
 missing, cells = [], 0
 for sec in (1, 3, 4, 5, 6, 7, 8, 9):
     for above, head, rows in bp.tables(bp.SEC[sec]):
+        if sec == 3 and above.startswith("Variant ") and not any(v["n"] in above for v in data["variants"] if len(v["rows"]) < 49):
+            continue                                        # new builds have taken the place of the old variants
         for r in rows:
             for h, c in zip(head, r):
                 if re.fullmatch(r"[\d ,to]*", c) or h.startswith(("Track", "Skills in order", "Stage", "Order", "Count", "Points in this")) or h in ("Line", "Rank"):
@@ -77,7 +79,7 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
 for k, rs in bp.cb.extra.items():                            # the additions
     for r in rs:
         for col, c in r.items():
-            if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in"):
+            if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count") and c:
                 cells += 1
                 if word(bp.T(c)) not in have:
                     missing.append((k, c[:80]))
@@ -99,7 +101,27 @@ say(not re.search(r"src=[\"']https?:|<link|url\(https?:|@import", page), "nothin
 old = data["meta"]["storageKey"]
 say(old in open(f"{ROOT}/index.html", encoding="utf-8").read(), "the start page reads the same save", old)
 say(len(data["badges"]) == 16 and len({b["st"] for b in data["badges"]}) == 3, "16 badges in three stages")
-say(all(sum(u["c"] for u in a["u"]) == 20 for a in data["armies"]), "every army has 20 units")
+say(all(sum(u["c"] for u in a["u"]) == 20 for a in data["armies"] if a["id"] not in bp.NEWARMY.values()), "every army of the brief has 20 units")
+
+
+def after(a, s):
+    """The units of an army after the swap s, as the page puts them together."""
+    return [{**u, "at": s["at"].get(str(i), u["at"]), "c": len(s["at"].get(str(i), u["at"]))} for i, u in enumerate(a["u"])] + s["add"]
+
+
+wrong = []
+for a in data["armies"]:
+    for s in a["swaps"]:
+        have, want = {u["n"]: u["c"] for u in after(a, s) if u["c"]}, {u["n"]: u["c"] for u in a["u"]}
+        for n, c in s["o"]:
+            want[n] -= c
+        for n, c in s["i"]:
+            want[n] = want.get(n, 0) + c
+        if have != {n: c for n, c in want.items() if c} or sum(have.values()) != sum(u["c"] for u in a["u"]) or not all(st["u"] for st in s["steps"]):
+            wrong.append(f"{a['id']} against {s['r']}")
+rows = len(bp.cb.extra["Enemy race"])
+say(not wrong and sum(len(a["swaps"]) for a in data["armies"]) == rows, f"{rows} swaps give the army of the table", str(wrong[:3]) if wrong else "")
+say({s["a"] for b in data["builds"] for s in b["st"].values()} == {a["id"] for a in data["armies"]} and all(any(u["n"] == b["lord"] for a in data["armies"] if a["id"] == s["a"] for u in a["u"]) for b in data["builds"] for s in b["st"].values()), f"{len(data['builds'])} builds, each with its lord in every army")
 
 land = {r[0]: r for r in data["land"]}
 where = {m[0]: (int(m[1]), int(m[2])) for f, t in bp.DATA.items() if f.startswith(f"map_{A.lord}") for m in re.findall(r"^\| ([^|]+?)(?: \(capital\))? \| [^|]+ \| [^|]+ \| (\d+) (\d+) \|", t, re.M)}
@@ -124,10 +146,10 @@ def overlap(p, q):
 
 
 clash = []
-for a in data["armies"]:
-    bl = [(u["n"], corners(u, at)) for u in a["u"] if u["w"] and u["k"] != "air" for at in u["at"]]
-    clash += [f"{a['id']}: {m} and {n}" for i, (m, p) in enumerate(bl) for n, q in bl[i + 1:] if overlap(p, q)]
-say(not clash, "no ground unit stands on another in its true size", str(clash[:3]) if clash else "")
+for name, us in [(a["id"], a["u"]) for a in data["armies"]] + [(f"{a['id']} against {s['r']}", after(a, s)) for a in data["armies"] for s in a["swaps"]]:
+    bl = [(u["n"], corners(u, at)) for u in us if u["w"] and u["k"] != "air" for at in u["at"]]
+    clash += [f"{name}: {m} and {n}" for i, (m, p) in enumerate(bl) for n, q in bl[i + 1:] if overlap(p, q)]
+say(not clash, "no ground unit stands on another in its true size, swaps included", str(clash[:3]) if clash else "")
 say(all(u["w"] or u["k"] in ("lord", "hero") for a in data["armies"] for u in a["u"]) and all(u["arc"] for a in data["armies"] for u in a["u"] if u["r"] and u["k"] != "hero"), "every unit has its size, every shooter its firing arc")
 
 # ------------------------------------------------------------ in a browser
@@ -159,8 +181,8 @@ if A.browser:
             say(not mute, f"{name}: every control has a name", str(mute) if mute else "")
             pg.goto("about:blank")
             pg.goto(url)
-            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').textContent, v: document.querySelector('#variants [aria-pressed=true]').dataset.var, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
-            say(got["rank"] == "4" and got["v"] == "A" and got["m"] == "Finished" and got["t"] == 11, f"{name}: a save of the older page loads", str(got))
+            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').textContent, v: document.querySelector('#lord-pick [aria-pressed=true]').dataset.pick, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
+            say(got["rank"] == "4" and got["v"] == ("A||" if any(b["id"] == "A" for b in data["builds"]) else "main||") and got["m"] == "Finished" and got["t"] == 11, f"{name}: a save of the older page loads", str(got))
             pg.locator("#where input.check").first.click()
             toast = pg.locator("#toast").inner_text()
             pg.locator('[data-step="turn1"]').click()
@@ -238,29 +260,65 @@ if A.browser:
                 pg.keyboard.press("Escape")
                 say(r2["width"] * r2["height"] > r["width"] * r["height"] and abs(vb[2] / vb[3] - r2["width"] / r2["height"]) < .02 and not pg.locator(".field.big").count() and abs(pg.locator(f"#{svg}").bounding_box()["width"] - r["width"]) < 1, f"{name}: {svg} opens large and closes with Escape", f"{r2['width']:.0f} x {r2['height']:.0f} px")
             pg.goto("about:blank")
-            pg.goto(f"{url}#command")
             wrong = []
-            for t in data["teams"]:
-                pg.locator(f'#teams [data-team="{t["id"]}"]').click()
-                shown = pg.evaluate("[...document.querySelectorAll('#team .leader h3')].map(e => e.textContent.replace(/^\\d+ x /, ''))")
-                text = pg.locator("#team").inner_text()
-                if shown != [x["n"] for x in t["l"]] or any(x["n"] != data["meta"]["lord"] and any(g["n"].split(" or ").count(x["n"]) for g in data["gear"]) and "Gear" not in text for x in t["l"]):
-                    wrong.append(t["id"])
+            for page_id, leg in (("lord", True), ("command", False)):
+                pg.goto("about:blank")
+                pg.goto(f"{url}#{page_id}")
+                for x in (x for x in data["builds"] if x["leg"] == leg):
+                    pg.locator(f'#{page_id}-pick [data-pick="{x["id"]}||"]').click()
+                    want = list(dict.fromkeys(u["n"] for s in x["st"].values() for u in next(a for a in data["armies"] if a["id"] == s["a"])["u"] if u["k"] == "hero"))
+                    shown = pg.evaluate(f"[...document.querySelectorAll('#{page_id}-with .hero h3')].map(e => e.textContent.replace(/^\\d+ x /, ''))")
+                    cards = pg.locator(f"#{page_id}-head a[data-pick]").count()
+                    empty = [k for k in ("lv", "kit", "with") if len(pg.locator(f"#{page_id}-{k}").inner_text()) < 40]
+                    bare = [h for h in shown if any(h in g["n"].split(" or ") for g in data["gear"]) and "Gear and Runes" not in pg.evaluate("s => document.getElementById(s).textContent", f"{page_id}-hero-" + re.sub(r"[^a-z0-9]+", "-", h.lower()))]
+                    if shown != want or cards != len(x["st"]) or empty or bare or (x["lord"] == data["meta"]["lord"]) != (pg.locator(f"#{page_id} #skills, #p-{page_id} #skills").count() == 1):
+                        wrong.append((x["id"], shown, empty, bare))
+            say(not wrong and not any(u["n"] == data["meta"]["lord"] for x in data["builds"] if not x["leg"] for s in x["st"].values() for a in data["armies"] if a["id"] == s["a"] for u in a["u"]), f"{name}: every build shows its levels, gear, heroes and armies", str(wrong[:2]) if wrong else "")
             pg.goto(f"{url}#hero-garagrim-ironfist")
-            say(not wrong and pg.locator("#hero-garagrim-ironfist").is_visible() if any(x["n"] == "Garagrim Ironfist" for t in data["teams"] for x in t["l"]) else not wrong, f"{name}: every army shows its lord and heroes, and a link to a hero opens his army", str(wrong[:3]) if wrong else "")
+            one = pg.locator("#command-hero-garagrim-ironfist")
+            say(one.is_visible() and "Gear" in one.inner_text() if any(u["n"] == "Garagrim Ironfist" for a in data["armies"] for u in a["u"]) else True, f"{name}: a link to a hero opens the build that has him")
             pg.goto("about:blank")
             pg.goto(f"{url}#battle-map")
             bad = []
-            for a in data["armies"]:
-                pg.locator(f'#armies [data-army="{a["id"]}"]').click()
-                for i, st in enumerate(a["steps"]):
-                    pg.locator(f'[data-bstep="{i}"]').evaluate("b => b.click()")
-                    if pg.locator('.slot[aria-pressed="true"]').count() != sum(a["u"][j]["c"] for j in st["u"]):
-                        bad.append(f"{a['id']} step {i + 1}")
-                pg.locator('[data-group="*"]').evaluate("b => b.click()")
-                if pg.locator('.slot[aria-pressed="true"]').count() != sum(u["c"] for u in a["u"] if u["r"]):
-                    bad.append(a["id"] + " all who shoot")
-            say(not bad, f"{name}: the steps and groups of every army select the right units", str(bad[:3]) if bad else "")
+            slots = lambda: pg.evaluate("[...document.querySelectorAll('#slots .slot')].map(e => e.title).sort()")
+            for x in data["builds"]:
+                pg.locator(f'#choose [data-pick="{x["id"]}||"]').click()
+                for k, s in x["st"].items():
+                    pg.locator(f'#choose [data-pick="{x["id"]}|{k}|"]').click()
+                    a = next(a for a in data["armies"] if a["id"] == s["a"])
+                    for foe in [None] + a["swaps"]:
+                        pg.locator(f'#choose [data-pick="||{foe["r"] if foe else "-"}"]').click()
+                        us, what = after(a, foe) if foe else a["u"], f"{x['id']} {k} {foe['r'] if foe else ''}"
+                        if slots() != sorted(u["n"] for u in us for _ in range(u["c"])) or pg.locator("#slots .new").count() != (sum(c for _, c in foe["i"]) if foe else 0) or pg.locator("#swapbox .swapin").count() != bool(foe):
+                            bad.append(what + ": wrong units")
+                        up = int(pg.locator("#armyfacts b").first.inner_text())
+                        if up != sum(u["g"][1] * u["c"] for u in us):
+                            bad.append(what + ": wrong upkeep")
+                        steps = foe["steps"] if foe else a["steps"]
+                        for i, st in enumerate(steps):
+                            pg.locator(f'[data-bstep="{i}"]').evaluate("b => b.click()")
+                            if pg.locator('#slots .slot[aria-pressed="true"]').count() != sum(us[j]["c"] for j in st["u"]):
+                                bad.append(f"{what} step {i + 1}")
+                        pg.locator('[data-group="*"]').evaluate("b => b.click()")
+                        if pg.locator('#slots .slot[aria-pressed="true"]').count() != sum(u["c"] for u in us if u["r"]):
+                            bad.append(what + " all who shoot")
+                        if pg.locator("#ctrl [data-ctrl]").count():
+                            n = 0
+                            for i in range(pg.locator("#ctrl [data-ctrl]").count()):
+                                pg.locator(f'#ctrl [data-ctrl="{i}"]').evaluate("b => b.click()")
+                                n += pg.locator('#slots .slot[aria-pressed="true"]').count()
+                            if n != sum(u["c"] for u in us) - (sum(c for _, c in foe["i"]) if foe else 0):
+                                bad.append(what + f" control groups hold {n}")
+            pg.reload()
+            kept = pg.locator("#choose [aria-pressed=true]").first.get_attribute("data-pick")
+            say(kept == data["builds"][-1]["id"] + "||", f"{name}: the chosen build is still there after a reload", str(kept))
+            pg.locator("#opensearch").click()
+            foe = next(((a, s) for a in data["armies"] for s in a["swaps"]), None)
+            if foe:
+                pg.locator("#q").fill("against " + foe[1]["r"])
+                pg.locator("#res button").first.click()
+                say(pg.locator("#swapbox .swapin").count() == 1 and foe[1]["r"] in pg.locator("#swapbox").inner_text(), f"{name}: the search opens a swap in its army")
+            say(not bad, f"{name}: every build, stage and enemy shows the right 20 units, upkeep, steps and groups", str(bad[:3]) if bad else "")
             say(not errs, f"{name}: no errors", str(errs[:3]) if errs else "")
             c.close()
         for rights in ("allow-scripts", "allow-scripts allow-same-origin"):       # the preview of a chat app: a frame without an address, sometimes without storage

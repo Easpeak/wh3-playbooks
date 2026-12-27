@@ -29,7 +29,9 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 ## Gap found by the user on 2026-12-27
 
-The lists of section 6 spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build. The user wants second lords to specialise, and the speciality to decide on heroes, levels and gear. Gemini writes that, the task is in `malakai_8_lords_and_heroes.txt` (made by `tools/make_additions.py --part levels`, not in the repo). Until then the Lords page shows the lists of the brief under every army.
+The lists of section 6 spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build. Malakai has a main build and three variants, but they share two armies, one set of gear and one list of traits. No build has a mid army, and the brief names no stage for the three armies of the Runelord.
+
+The user wants builds: the army decides the levels, the gear, the traits and the heroes, for Malakai and for the generic lords, each on a page of its own. Gemini writes them, the task is in `malakai_8_builds.txt` (made by `tools/make_additions.py --part builds`, not in the repo). Until then the page shows the lists of the brief under every build and says so.
 
 ## Third answer: passed
 

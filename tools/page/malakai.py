@@ -97,7 +97,7 @@ FOREST = {"sky": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
              "sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
 # groups for the quick selection, by the places of the formation table
-GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors"], "Second row": ["Malakai Makaisson", "Ulrika Magdova", "Runelord", "Thunderers", "Irondrakes (Trollhammer Torpedoes)"],
+GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors"], "Second row": ["Malakai Makaisson", "Ulrika Magdova", "Runelord", "Thunderers", "Irondrakes (Trollhammer Torpedoes)", "Irondrakes"],
           "Rear": ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Master Engineer"], "Flanks": ["Longbeards", "Giant Slayers", "Miners (Blasting Charges)", "Doomseekers"],
           "Air": ["Gyrocopters", "Gyrocopters (Malakai's Adventures)", "Gyrocopters (Brimstone Guns)", "Gyrobombers", "Thunderbarge"]}
 GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers", "Runelord", "Master Engineer", "Thane"]}}
@@ -130,12 +130,26 @@ TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway.")
 # the ids are those of the older page, so finished Adventures stay finished
 ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
 
-# characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
-LEVELS = [["Runelord", "Lord", "Daemon Slayer"], ["Thane", "Master Engineer", "Runesmith", "Dragon Slayer"], ["Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]]
-LEVEL_PARTS = ["the table Specialisation, then level paths and gear of the lords of these armies (Runelord, Lord, Daemon Slayer)",
-               "level paths and gear of the regular heroes: Thane, Master Engineer, Runesmith, Dragon Slayer, for each army that has them",
-               "level paths and gear of the legendary heroes: Gotrek, Felix, Ulrika Magdova, Garagrim Ironfist"]
-LEVEL_WISH = ["Generic lords get an area of their own, in which each one specialises.", "The speciality of the lord decides which heroes he gets, how these heroes are levelled and which gear they wear. That includes legendary heroes and regular heroes.",
+# builds: a kind of army and the lord who leads it. Levels, gear and heroes follow the build. id -> army and time for each stage of the campaign.
+# The builds of the main lord are the main build and the variants of the brief, by letter. The other builds have the id of their army. New tables of the strategist (Build, Stage of) win over this list
+OWN_STAGES = {"early": ("early", "Turns 1 to 25"), "late": ("flagship", "")}    # the brief gives all his builds the same two armies
+BUILDS = {"main": OWN_STAGES, "A": OWN_STAGES, "B": OWN_STAGES, "C": OWN_STAGES, "gunline": {"late": ("gunline", "")}, "sky": {"late": ("sky", "")}, "steel": {"late": ("steel", "")}}
+START_ARMY = "early"                                                           # the first army grows out of the one of turn 1
+GENERIC = ["Runelord", "Lord", "Daemon Slayer"]                               # every other lord is legendary and stands on the page of the main lord
+
+# for make_additions.py: characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
+LEVELS = ["Malakai Makaisson", "Runelord", "Lord", "Daemon Slayer", "Thane", "Master Engineer", "Runesmith", "Dragon Slayer", "Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]
+LEVEL_PARTS = ["Malakai's builds: the tables Build, Stage of and New army",
+               "Malakai's builds: Level path of Malakai for each build, Gear of and Trait of Malakai",
+               "generic lords: the tables Build, Stage of and New army",
+               "generic lords: Level path, Gear of and Trait of the Runelord, the Lord and the Daemon Slayer",
+               "regular heroes: Level path and Gear of Thane, Master Engineer, Runesmith and Dragon Slayer, for each build that has them",
+               "legendary heroes: Level path and Gear of Gotrek, Felix, Ulrika Magdova and Garagrim Ironfist, for each build that has them",
+               "swaps for the new armies"]
+LEVEL_WISH = ["Malakai and the generic lords are kept completely apart.",
+              "Malakai gets options: a main build, one for the front line with Ironbreakers, one for the gunline. How he is levelled, what he wears, which traits he hunts and which heroes go with him depend on the army he leads.",
+              "The generic lords get optional builds too. Say which are the most efficient, which are the best options and which are lore friendly.",
+              "Every build can be chosen in the Battle tab as an early, a mid and a late army. For one enemy he swaps up to 2 units out and 2 in.",
               "He builds his armies around Thanes rather than Runesmiths. Lowering corruption is not their main job."]
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
 OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page

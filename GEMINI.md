@@ -69,10 +69,14 @@ The user asked for them on 2026-12-26 and 2026-12-27. Every brief has them. The 
 3. **What if**: 5 to 8 campaign cases that upset the plan, such as a lost capital, a second war on another border, an empty treasury or an ally who breaks the treaty. Say what to do and what to give up. Write conditions, not turns.
 4. **Swaps for one enemy**: 1 or 2 units out and the same number in, for the enemies this lord meets most. Both sides with counts. Only units the player can have at that time.
 5. **Holding armies**: cheap armies that guard the land, before and after the conquest that changes the map. Give units with counts, the lord included, not more than 20. The page adds the price.
-6. **Lords and heroes by army**: every army with a lord other than the lord of the playbook has one speciality. The speciality decides which heroes he gets, how lord and heroes are levelled, and what they wear. The page has a tab of its own for this, chosen by army. Three tables:
-   - **Specialisation**: one row per second army. Name the lord (Runelord, Lord, Daemon Slayer or another generic lord of the race), all 20 units with counts, what the army is made for, and when to raise it. An army of section 4 keeps its name and its units. A new one needs a new name. One army for each job is enough, three to five in all.
-   - **Level path**: rank 2 to 50 without a gap, 49 points, for each lord and hero of these armies and for the heroes of the main lord. Points in the same skill that follow each other share one row: `3 to 5`, `3 of 3`. The column Points gives the total after that row. The column Army says where the path holds: the names of the armies with a comma between them, or `all`. If a Thane needs other skills in another army, write a second path. If two heroes of the same kind stand in one army and need different skills, name them `Thane` and `Thane (second in the army)`. Say why the skill comes now, and which one is the first big goal.
-   - **Gear of**: weapon, armour, talisman, enchanted item and Runes for the same characters, again with the army. One item per row, exact name and price.
+6. **Builds**: a build ties four things together: a lord, the army he leads, how he and his heroes are levelled, and what they wear. Change the army, and the other three change with it. The page has a tab for the legendary lord and a tab for the generic lords. The Battle tab lets the user choose a build, then early, mid or late, then the enemy. The tables:
+   - **Build**: one row per build. For the lord of the playbook a main build first, then the others, such as one for a strong front line and one for a gunline: three or four in all, only those that play differently. For the generic lords (Runelord, Lord, Daemon Slayer or others of the race) three to five in all. Each has one speciality. The label says what kind of choice it is: `Most efficient`, `Best option`, `Lore friendly`, or two words of your own. At least one build is lore friendly. No comma in the name of a build.
+   - **Stage of**: which army the build has early, mid and late. Early is what the player can really recruit then: look at the settlement tier of each unit. An army can serve two builds, and an army of section 4 can be used again by its name. A stage that makes no sense for a build is left out, with one sentence below the table that says why.
+   - **New army**: the units of every army that section 4 does not have, one row per kind of unit. Lord and heroes count. Late armies have 20 units, early and mid armies 10 to 20.
+   - **Level path**: rank 2 to 50 without a gap, 49 points, for each lord and hero of the builds, the main lord included. Points in the same skill that follow each other share one row: `3 to 5`, `3 of 3`. The column Points gives the total after that row. The column Build says where the path holds: names of builds with a comma between them, or `all`. Write a second path only where a build needs other skills. If two heroes of the same kind stand in one army and need different skills, name them `Thane` and `Thane (second in the army)`. Say why the skill comes now, and which one is the first big goal.
+   - **Gear of**: weapon, armour, talisman, enchanted item and Runes for the same characters, again with the build. One item per row, exact name and price. If the gear is the same in two builds, write it once with both names.
+   - **Trait of**: which beaten lords give the trait this build needs most, with the reason. Only for lords whose build gains from it. The data has the traits for beaten lords, no others.
+   - **Swaps**: for each new army 2 to 4 enemies it really meets at that stage, 1 or 2 units out and the same number in. Same table as part 4, one row for each enemy and army.
    For a generic lord you would never use, write one sentence below the tables that says why.
 
 ## Turn numbers
@@ -206,19 +210,31 @@ Abilities and Runes, 12 to 20 rows:
 | Hero | Skills in order (exact names, points) | Job | Why |
 |---|---|---|---|
 
-Lords and heroes by army:
+Builds:
 
-| Specialisation | Lord | Units | Made for | Raise it when | Why |
+| Build | Lord | Label | Made for | Raise it when | Why |
 |---|---|---|---|---|---|
-| <name of the army> | <Runelord> | <1 Runelord, 2 Thane, 1 Master Engineer, 4 Ironbreakers, and so on up to 20> | <its one job> | <condition> | <reason> |
+| <name of the build> | <Runelord> | <Most efficient, Best option or Lore friendly> | <its one job> | <condition> | <reason> |
 
-| Level path | Army | Ranks | Skill | Points | Why now |
-|---|---|---|---|---|---|
-| <Thane> | <names of armies, or all> | <3 to 5> | <exact skill name> | <3 of 3> | <reason> |
+| Stage of | Stage | Army | Turns | What changes and why |
+|---|---|---|---|---|
+| <name of the build> | <early, mid or late> | <name of an army of section 4, or of a new army> | <usual window> | <what is new against the stage before, and why> |
 
-| Gear of | Army | Slot | Item or Rune | Cost | Why |
+| New army | Unit | Count | Job | Why this unit |
+|---|---|---|---|---|
+| <name of the army> | <exact unit name> | <4> | <its job> | <reason> |
+
+| Level path | Build | Ranks | Skill | Points | Why now |
 |---|---|---|---|---|---|
-| <Thane> | <names of armies, or all> | <Weapon> | <exact name> | <500 Oathgold, Iron> | <reason> |
+| <Thane> | <names of builds, or all> | <3 to 5> | <exact skill name> | <3 of 3> | <reason> |
+
+| Gear of | Build | Slot | Item or Rune | Cost | Why |
+|---|---|---|---|---|---|
+| <Thane> | <names of builds, or all> | <Weapon> | <exact name> | <500 Oathgold, Iron> | <reason> |
+
+| Trait of | Build | Trait | Beaten lord | Why |
+|---|---|---|---|---|
+| <Runelord> | <names of builds, or all> | <exact name> | <exact name> | <reason> |
 
 The gear of the main lord and the banners:
 

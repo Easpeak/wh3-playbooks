@@ -225,7 +225,8 @@ say(not err, "items and prices", "; ".join(err))
 # ------------------------------------------------------------ 6. additions: tables that a brief can have, known by their first column
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
          "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why"),
-         "Specialisation": ("lord", "units", "field", "when", "why"), "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why")}
+         "Specialisation": ("lord", "units", "field", "when", "why"), "Build": ("lord", "label", "field", "when", "why"), "Stage of": ("stage", "army", "turns", "why"), "New army": ("unit", "count", "job", "why"),
+         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why")}
 counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
 SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
 SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
@@ -245,7 +246,22 @@ for m in re.finditer(r"^\|([^\n]*)\|[ ]*\n\|[-:| ]+\|[ ]*\n((?:\|[^\n]*\n?)+)", 
                 extra[first].append(dict(zip(("name",) + EXTRA[first], r)))
             else:
                 say(False, f"{first}: {r[0]}", f"{len(r)} columns instead of {len(EXTRA[first]) + 1}")
-short_army = lambda a: next((k for k in armies if "Starting" not in k and k.startswith(a)), None) if a else None
+for r in extra["Specialisation"]:                           # the form of an older task: one army per lord, no stages. Read as a build with a late army
+    a = next((k for k in armies if "Starting" not in k and k.startswith(r["name"])), None)
+    extra["Build"].append({k: r.get(k, "") for k in ("name", "lord", "label", "field", "when", "why")})
+    extra["Stage of"].append({"name": r["name"], "stage": "late", "army": r["name"], "turns": "", "why": ""})
+    if a and collections.Counter({u: c for c, u in counted(r["units"])}) != collections.Counter({u: c for u, c in armies[a]}):
+        say(False, f"specialisation: {r['name']}", "differs from the army of the brief")
+    extra["New army"] += [] if a else [{"name": r["name"], "unit": u, "count": str(c), "job": "", "why": ""} for c, u in counted(r["units"])]
+fresh = collections.OrderedDict()                          # new armies of the additions: name -> [(unit, count)]. They count as armies of the brief from here on
+for r in extra["New army"]:
+    fresh.setdefault(r["name"], []).append((r["unit"], int(r["count"]) if r["count"].isdigit() else 0))
+for a, us in fresh.items():
+    n, twice = sum(c for _, c in us), [u for u, k in collections.Counter(u for u, _ in us).items() if k > 1]
+    err = [f"{u}: not in the data" for u, _ in us if u not in units] + ([f"{n} units, must be 10 to 20"] if not 10 <= n <= 20 else []) + [f"{u}: written twice" for u in twice] + ([f"the brief has an army with this name"] if a in armies else [])
+    say(not err, f"new army: {a}", f"{n} units" + ("; " + "; ".join(err) if err else ""))
+armies.update(fresh)
+short_army = lambda a: a if a in armies else next((k for k in armies if "Starting" not in k and k.startswith(a)), None) if a else None
 base_unit = lambda u: u if u in SKIRMISH else u.replace(" (Malakai's Adventures)", "")
 if extra["Control group"]:
     err, seen = [], collections.defaultdict(collections.Counter)
@@ -286,6 +302,8 @@ if extra["Enemy race"]:
         err += [f"{r['name']}: {c} {u} are not in {a[:30]}" for c, u in o if left[u] < c] + [f"{r['name']}: {u} not in the data" for _, u in i if u not in units]
         if sum(c for c, _ in o) != sum(c for c, _ in i) or not o:
             err.append(f"{r['name']}: takes out {sum(c for c, _ in o)}, puts in {sum(c for c, _ in i)}")
+        if sum(short_army(x["army"]) == a and x["name"] == r["name"] for x in extra["Enemy race"]) > 1:
+            err.append(f"{r['name']}: two rows for {a[:30]}")
     say(not err, "army swaps", f"{len(extra['Enemy race'])} rows" + ("; " + "; ".join(err) if err else ""))
 if extra["Holding army"]:
     err = []
@@ -297,20 +315,22 @@ if extra["What happens"]:
     say(all(r["do"] and r["why"] for r in extra["What happens"]), "what if", f"{len(extra['What happens'])} cases")
 
 TREE = lambda who: {"Gotrek": "Gotrek (Legendary Hero)"}.get(re.sub(r" \(.*", "", who), re.sub(r" \(.*", "", who))
-armies_of = lambda t: ["*"] if t.strip().lower() == "all" else [x.strip() for x in t.split(",")]      # "all" or names of armies and specialisations
-specs = collections.OrderedDict()                           # specialisation -> row. One with the name of an army must have its units
-for r in extra["Specialisation"]:
-    us, a = counted(r["units"]), short_army(r["name"])
-    have, want = collections.Counter(), collections.Counter()
-    for c, u in us:
-        have[u] += c
-    for u, c in armies[a] if a else []:
-        want[u] += c
-    err = [f"{u}: not in the data" for u in have if u not in units] + ([f"{sum(have.values())} units"] if sum(have.values()) != 20 else []) + ([f"differs from the army: {dict((want - have) + (have - want))}"] if a and have != want else []) \
-        + ([f"{r['lord']} is not among the units"] if r["lord"] not in have else [])
-    say(not err, f"specialisation: {r['name']}", "; ".join(err))
-    specs[r["name"]] = dict(r, list=us)
-known = lambda x: x == "*" or x in specs or short_army(x)
+armies_of = lambda t: ["*"] if t.strip().lower() == "all" else [x.strip() for x in t.split(",")]      # "all" or names of builds or armies
+builds = collections.OrderedDict((r["name"], r) for r in extra["Build"])
+if builds:
+    err = [f"{n}: written twice" for n in builds if sum(r["name"] == n for r in extra["Build"]) > 1] + [f"{r['name']}: no lord '{r['lord']}' in the data" for r in builds.values() if r["lord"] not in units] + [f"{n}: a comma in the name" for n in builds if "," in n] + [f"{n}: no stage" for n in builds if not any(x["name"] == n for x in extra["Stage of"])]
+    for r in extra["Stage of"]:
+        a, b, s1 = short_army(r["army"]), builds.get(r["name"]), r["stage"].lower()
+        err += ([f"stage of '{r['name']}': no build with this name"] if not b else []) + ([f"{r['name']}: stage '{r['stage']}', must be early, mid or late"] if s1 not in ("early", "mid", "late") else []) + ([f"{r['name']}, {s1}: no army '{r['army']}'"] if not a else [])
+        if a and b and b["lord"] not in [u for u, _ in armies[a]]:
+            err.append(f"{r['name']}, {s1}: {b['lord']} is not in {a[:40]}")
+        if a and s1 == "late" and sum(c for _, c in armies[a]) != 20:
+            err.append(f"{r['name']}, late: {sum(c for _, c in armies[a])} units, must be 20")
+        if sum(x["name"] == r["name"] and x["stage"].lower() == s1 for x in extra["Stage of"]) > 1:
+            err.append(f"{r['name']}: {s1} written twice")
+    err += [f"army '{a}' has no build" for a in fresh if not any(short_army(x["army"]) == a for x in extra["Stage of"])]
+    say(not err, "builds and their stages", f"{len(builds)} builds, {len(extra['Stage of'])} stages" + ("; " + "; ".join(dict.fromkeys(err)) if err else ""))
+known = lambda x: x == "*" or x in builds or short_army(x)
 paths = collections.OrderedDict()                           # (character, armies) -> [(first rank, last rank, skill, points after this row, line, why)]
 for r in extra["Level path"]:
     m, p = re.fullmatch(r"(\d+)(?: to (\d+))?", r["ranks"]), re.fullmatch(r"(\d) of (\d)", r["points"])
@@ -320,7 +340,7 @@ for r in extra["Level path"]:
         say(False, f"level path of {r['name']}", f"cannot read '{r['ranks']}' or '{r['points']}'")
 for (who, where), rs in paths.items():
     if not all(known(x) for x in armies_of(where)):
-        say(False, f"level path of {who}", f"no army or specialisation '{where}'")
+        say(False, f"level path of {who}", f"no build or army '{where}'")
     s, g, l = tree(TREE(who))
     order, err, have = [], [], collections.Counter()
     for a, b, sk, after, most, _ in rs:
@@ -336,8 +356,14 @@ for (who, where), rs in paths.items():
     say(not err + more, f"level path: {who}, {where}", f"{pts} points" + ("; " + "; ".join(err + more) if err + more else ""))
 
 if extra["Gear of"]:
-    err = gear_errors([[r[k] for k in ("name", "slot", "item", "cost", "why")] for r in extra["Gear of"]]) + [f"no army or specialisation '{r['spec']}'" for r in extra["Gear of"] if not all(known(x) for x in armies_of(r["spec"]))]
+    err = gear_errors([[r[k] for k in ("name", "slot", "item", "cost", "why")] for r in extra["Gear of"]]) + [f"no build or army '{r['spec']}'" for r in extra["Gear of"] if not all(known(x) for x in armies_of(r["spec"]))]
     say(not err, "gear for each army", f"{len(extra['Gear of'])} rows" + ("; " + "; ".join(err) if err else ""))
+
+if extra["Trait of"]:
+    prize = {r[0]: r for n, t in MINE.items() if n.startswith("traits_defeated_lords") for r in rows(t) if len(r) >= 4}
+    err = [f"no build or army '{r['spec']}'" for r in extra["Trait of"] if not all(known(x) for x in armies_of(r["spec"]))] + [f"{r['name']}: no trait for beating '{r['beat']}'" for r in extra["Trait of"] if r["beat"] not in prize] \
+        + [f"{r['beat']}: written {r['trait']}, data {prize[r['beat']][2]}" for r in extra["Trait of"] if r["beat"] in prize and prize[r["beat"]][2] != r["trait"]]
+    say(not err, "traits for each build", f"{len(extra['Trait of'])} rows" + ("; " + "; ".join(err) if err else ""))
 
 if tiers:
     places = {re.sub(r" \(capital\)$", "", r[0]) for n, t in MINE.items() if n.startswith("map_") for r in rows(t)}

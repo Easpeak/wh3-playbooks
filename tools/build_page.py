@@ -10,7 +10,7 @@
 - tools/page/page.css, page.js, fonts/, icons.json: the same for every lord
 It runs check_brief.py first and stops when the brief has an error. --icons is only needed when a new icon is used.
 """
-import argparse, base64, contextlib, glob, html, importlib.util, io, json, os, re, sys
+import argparse, base64, contextlib, glob, html, importlib.util, io, itertools, json, math, os, re, sys
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--lord", required=True)
@@ -274,33 +274,119 @@ def blocks(n, k):
 
 
 # ------------------------------------------------------------ 3. armies
-D["armies"] = []
-sec4 = tables(SEC[4])
-for aid, start, name, who, foe in L.ARMIES:
-    i = next((k for k, l in enumerate(SEC[4]) if l.startswith(start + " (")), None)
-    need(i is not None, "army " + start)
-    text = SEC[4][i + 1]
-    rows = next(t for t in sec4 if t[0] == text)[2]
-    units, pos = [], L.MAPS[aid]
-    for n, count, job, why in rows:
-        need(base(n) in NUM, f"numbers of {n}")
-        need(n in pos and len(pos[n]) == int(count), f"{count} map positions for {n} in {aid}")
-        b = NUM[base(n)]
-        units.append({"n": n, "c": int(count), "job": T(job), "why": T(why), "k": kind(n), "hp": b["hp"], "ar": b["ar"], "sp": b["sp"], "res": b["res"],
-                      "r": max([r for s, r, _ in b["shots"] if not s.startswith("with ")] or [0]), "shots": reach_of(b["shots"]), "at": pos[n], **blocks(n, kind(n)), "g": PRICE[n if n in PRICE else base(n)]})
-    need(not set(pos) - {u["n"] for u in units}, f"a map position without a unit in {aid}: {set(pos) - {u['n'] for u in units}}")
-    D["armies"].append({"id": aid, "n": name, "who": who, "foe": foe, "p": T(text), "u": units, "note": L.MAP_NOTES.get(aid, L.MAP_NOTES[""] if len(pos.get("Cannons", [])) + len(pos.get("Organ Guns", [])) > 3 else "")})
-    groups = L.GROUPS_OF.get(aid, L.GROUPS)
-    need(all(sum(u["n"] in g for g in groups.values()) == 1 for u in units), "one group for every unit of " + aid)
-    index_of = {u["n"]: i for i, u in enumerate(units)}
+# Places on the map for units without a place by hand: a swapped unit, or an army that came after the lord file. Every kind has its band and the places it likes best
+BAND = {"line": (0, 60), "shot": (34, 74), "gun": (70, 150), "air": (-70, 60), "lord": (30, 60), "hero": (-14, 120)}
+LIKES = {"line": [*L.ARMS, (-108, 34, -20), (108, 34, 20)], "shot": [(-44, 44, 0), (44, 44, 0), (0, 60, 0), (0, 36, 0), (-65, 46, 0), (65, 46, 0)], "gun": [(-21, 76, 0), (21, 76, 0), (-21, 90, 0), (21, 90, 0), (-64, 82, 0), (64, 82, 0)],
+         "air": [(-84, -18, 0), (84, -18, 0), (-116, -4, 0), (116, -4, 0), (0, -40, 0)], "lord": [(0, 40, 0)], "hero": [(14, 40, 0), (-14, 40, 0), (0, 102, 0)]}
+WIDE = [*L.ARMS, (-112.5, 16, -45), (-85.5, 16, 45), (85.5, 16, -45), (112.5, 16, 45), (-145, 36, -20), (145, 36, 20)]      # more than six units of infantry: two more tips
+AHEAD = [(-6, -10, 0), (6, -8, 0), (-45, -10, 0), (45, -10, 0)]   # heroes of the group Front
+
+
+def quad(at, w, d, room=-.4):
+    r = math.radians(at[2])
+    w, d = max(w, 8) + room, max(d, 8 if not w else 0) + room
+    return [(at[0] + x * math.cos(r) - y * math.sin(r), at[1] + x * math.sin(r) + y * math.cos(r)) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+
+
+def apart(p, q):
+    for poly in (p, q):
+        for i in range(4):
+            nx, ny = poly[(i + 1) % 4][1] - poly[i][1], poly[i][0] - poly[(i + 1) % 4][0]
+            a, b = ([x * nx + y * ny for x, y in z] for z in (p, q))
+            if max(a) <= min(b) or max(b) <= min(a):
+                return True
+    return False
+
+
+def place(taken, k, w, d, likes):
+    """The first liked place that is free, or the free place nearest to one of them. taken = blocks that stand already"""
+    lo, hi = BAND[k]
+    free = lambda at, room=-.4: all(apart(quad(at, w, d, room), q) for q in taken)
+    for at in likes + LIKES[k]:
+        if free(at):
+            break
+    else:
+        x0, y0, _ = (likes or LIKES[k])[0]
+        spots = sorted(((x, y, 0) for x in range(-170, 171, 5) for y in range(lo, hi + 1, 4)), key=lambda p: (math.hypot(p[0] - x0, 1.5 * (p[1] - y0)), p))
+        at = next((p for p in spots if free(p, 3)), None)
+        need(at, f"a free place on the battle map for a {k}")
+    taken.append(quad(at, w, d))
+    return at
+
+
+def unit(n, count, job, why, at):
+    need(base(n) in NUM, f"numbers of {n}")
+    b, k = NUM[base(n)], kind(n)
+    return {"n": n, "c": count, "job": job, "why": why, "k": k, "hp": b["hp"], "ar": b["ar"], "sp": b["sp"], "res": b["res"],
+            "r": max([r for s, r, _ in b["shots"] if not s.startswith("with ")] or [0]), "shots": reach_of(b["shots"]), "at": at, **blocks(n, k), "g": PRICE[n if n in PRICE else base(n)]}
+
+
+def positions(rows_):
+    """Places for a whole army without a map by hand: front line first, then the rest from front to rear."""
+    taken, out = [], {}
+    order = ["line", "gun", "shot", "lord", "hero", "air"]
+    many = sum(c for n, c in rows_ if kind(n) == "line") > 6
+    for n, count in sorted(rows_, key=lambda r: order.index(kind(r[0]))):
+        b = blocks(n, kind(n))
+        likes = AHEAD if n in L.GROUPS["Front"] and kind(n) == "hero" else [(0, 102, 0)] if n in L.GROUPS["Rear"] and kind(n) == "hero" else WIDE if many and kind(n) == "line" else []
+        out[n] = []
+        for i in range(count):                               # units of one kind stand in pairs, left and right
+            twin = [(-x, y, -r) for x, y, r in out[n][-1:] if x and i % 2]
+            out[n].append(place(taken, kind(n), b["w"], b["d"], twin + list(likes)))
+    return out
+
+
+def wiring(aid, us):
+    """Groups for the quick choice and the steps of a battle, by the numbers of the units in the list us. A unit with count 0 is out."""
+    index_of = {u["n"]: i for i, u in enumerate(us) if u["c"]}
     pick = lambda ns: [index_of[n] for n in ns if n in index_of]
-    D["armies"][-1]["groups"] = {g: pick(ns) for g, ns in groups.items() if pick(ns)}
+    rest = {"line": "Flanks", "shot": "Second row", "gun": "Rear", "air": "Air", "lord": "Second row", "hero": "Second row"}
+    groups = {g: list(ns) for g, ns in L.GROUPS_OF.get(aid, L.GROUPS).items()}
+    for n in index_of:                                      # a unit the lord file does not know stands with its kind
+        if not any(n in ns for ns in groups.values()):
+            groups.setdefault(rest[kind(n)] if rest[kind(n)] in groups else next(iter(groups)), []).append(n)
+    need(all(sum(n in ns for ns in groups.values()) == 1 for n in index_of), "one group for every unit of " + aid)
     if aid in L.STEPS_OF:
-        steps = [(h, p, v, us, ab, foe) for ref, h, p, v, us, ab, foe in short(L.STEPS_OF[aid])]
+        steps = [(h, p, v, ns, ab, foe) for ref, h, p, v, ns, ab, foe in short(L.STEPS_OF[aid])]
     else:
         steps = [(h, p if L.STEP_NEEDS[3] in index_of else L.STEP_ALT.get(i, p), *st) for i, ((_, h, p), st) in enumerate(zip(L.BEATS, L.STEPS)) if i not in L.STEP_NEEDS or L.STEP_NEEDS[i] in index_of]
-    D["armies"][-1]["steps"] = [{"h": h, "p": p, "v": v, "u": pick(us), "a": ab, "f": foe} for h, p, v, us, ab, foe in steps]
-    D["armies"][-1]["forest"] = L.FOREST.get(aid)
+    known = {n.split(" (")[0] for ns in L.GROUPS.values() for n in ns}
+    here = {n.split(" (")[0] for n in index_of}
+    fits = lambda p: " ".join(x for x in re.split(r"(?<=\.) ", p) if not any(re.match(rf"(Switch )?{re.escape(n)} ", x) for n in known - here))      # no sentence about a unit that this army does not have
+    return {g: pick(ns) for g, ns in groups.items() if pick(ns)}, [{"h": h, "p": fits(p), "v": v, "u": pick(ns), "a": ab, "f": foe} for h, p, v, ns, ab, foe in steps if pick(ns) and fits(p)]
+
+
+def tier(us):
+    """The highest settlement tier the units need, and which units need it. Buildings of one single settlement do not count."""
+    t = {}
+    for u in us:
+        ns = [int(x) for part in html.unescape(u["g"][2]).split("; ") if ") in " not in part and "only" not in part for x in re.findall(r"settlement tier (\d)", part)]
+        if ns:
+            t.setdefault(min(ns), []).append(u["n"])
+    return [max(t), " and ".join([", ".join(t[max(t)][:-1]), t[max(t)][-1]] if len(t[max(t)]) > 1 else t[max(t)])] if t else []
+
+
+D["armies"] = []
+sec4 = tables(SEC[4])
+NEWARMY = {n: slug(n) for n in cb.fresh}                       # armies that came after the brief
+ARMIES = L.ARMIES + [(i, n, n, "", "") for n, i in NEWARMY.items()]
+for aid, start, name, who, foe in ARMIES:
+    if aid in NEWARMY.values():
+        rows, text = [[r["unit"], r["count"], r["job"], r["why"]] for r in cb.extra["New army"] if r["name"] == name], next((r["why"] for r in cb.extra["Stage of"] if cb.short_army(r["army"]) == name), "")
+    else:
+        i = next((k for k, l in enumerate(SEC[4]) if l.startswith(start + " (")), None)
+        need(i is not None, "army " + start)
+        text = SEC[4][i + 1]
+        rows = next(t for t in sec4 if t[0] == text)[2]
+    pos = L.MAPS.get(aid) or positions([(r[0], int(r[1])) for r in rows])
+    units = []
+    for n, count, job, why in rows:
+        need(n in pos and len(pos[n]) == int(count), f"{count} map positions for {n} in {aid}")
+        units.append(unit(n, int(count), T(job), T(why), pos[n]))
+    need(not set(pos) - {u["n"] for u in units}, f"a map position without a unit in {aid}: {set(pos) - {u['n'] for u in units}}")
+    groups, steps = wiring(aid, units)
+    D["armies"].append({"id": aid, "n": name, "who": who, "foe": foe, "p": T(text), "u": units, "note": L.MAP_NOTES.get(aid, L.MAP_NOTES[""] if len(pos.get("Cannons", [])) + len(pos.get("Organ Guns", [])) > 3 else ""),
+                        "groups": groups, "steps": steps, "forest": L.FOREST.get(aid), "tier": tier(units), "swaps": [], "auto": aid not in L.MAPS})
 start_rows = next(t for t in sec4 if t[1] == ["Unit", "Count"])[2]
 D["fviews"] = [[n, *box] for n, box in L.FIELD_VIEWS]
 D["start"] = [[n, int(c)] for n, c in start_rows]
@@ -327,7 +413,7 @@ for race, n in L.REACH_FOE:
 D["reach"] = sorted(reach, key=lambda r: (-r["m"], r["f"]))
 
 # ------------------------------------------------------------ additions
-OWN = lambda t: [(next((a[0] for a in L.ARMIES if a[1].startswith(t) or t.startswith(a[1])), None)), t]
+OWN = lambda t: [(next((a[0] for a in ARMIES if a[1].startswith(t) or t.startswith(a[1])), None)), t]
 bill = lambda us: [sum(c * PRICE[u if u in PRICE else base(u)][i] for c, u in us) for i in (0, 1)]      # recruitment, upkeep
 listed = lambda us: ", ".join(f"{c} {clean(u)}" for c, u in us)
 D["ctrl"] = {}
@@ -337,10 +423,40 @@ for g in cb.extra["Control group"]:
     us = next(a for a in D["armies"] if a["id"] == aid)["u"]
     D["ctrl"].setdefault(aid, []).append({"n": T(g["name"]), "u": [[next(i for i, u in enumerate(us) if u["n"] == n), c] for c, n in cb.counted(g["units"])], "s": [g[k].lower() for k in ("guard", "fire", "skirmish")], "p": T(g["use"]), "w": T(g["why"])})
 D["abil"] = [{"n": clean(r["name"]), "who": T(r["who"]), "v": r["verdict"].lower(), "p": T(r["when"]), "x": T(r["leave"]), "w": T(r["why"]), "k": cb.ABILITY[r["name"]][0], "u": T(cb.ABILITY[r["name"]][1]), "d": T(re.sub(r" ?game notes:.*", "", cb.ABILITY[r["name"]][2]))} for r in cb.extra["Ability or Rune"]]
-D["swap"] = []
-for r in cb.extra["Enemy race"]:
+D["races"] = []
+for r in cb.extra["Enemy race"]:                             # a swap changes the army itself: places, groups and steps are worked out here, the page only shows them
+    a = next(a for a in D["armies"] if a["id"] == OWN(r["army"])[0])
     o, i = cb.counted(r["out"]), cb.counted(r["in"])
-    D["swap"].append({"n": T(r["name"]), "a": next(a["n"] for a in D["armies"] if a["id"] == OWN(r["army"])[0]), "o": listed(o), "i": listed(i), "w": T(r["why"]), "up": bill(i)[1] - bill(o)[1]})
+    us, at, gone = [dict(u) for u in a["u"]], {}, []
+    for c, n in o:
+        k = next(k for k, u in enumerate(us) if u["n"] == n)
+        old = us[k]["at"]
+        cut = min(itertools.combinations(range(len(old)), c), key=lambda q: (abs(sum(old[x][0] for x in q)) * (-1 if us[k]["k"] == "line" and c % 2 else 1), -max(old[x][0] for x in q)))      # both sides stay the same. A single unit of the front line leaves at the end of the line
+        gone += [(us[k]["k"], old[x]) for x in cut]
+        us[k].update(at=[p for x, p in enumerate(old) if x not in cut], c=len(old) - c)
+        at[k] = us[k]["at"]
+    taken, new = [quad(p, u["w"], u["d"]) for u in us for p in u["at"]], []
+    for c, n in i:
+        b, k = blocks(n, kind(n)), next((k for k, u in enumerate(us) if u["n"] == n), None)
+        ground = kind(n) != "air"
+        likes = sorted((p for g, p in gone if g == kind(n) or ground and g in ("line", "shot", "gun") and BAND[kind(n)][0] <= p[1] <= BAND[kind(n)][1]), key=lambda p: p[0])
+        ps = [place(taken, kind(n), b["w"], b["d"], likes) for _ in range(c)]
+        if k is None:
+            us.append(unit(n, c, f"In for this enemy: {r['name']}", T(r["why"]), ps))
+            new.append(us[-1])
+        else:
+            us[k].update(at=us[k]["at"] + ps, c=us[k]["c"] + c)
+            at[k] = us[k]["at"]
+    groups, steps = wiring(a["id"], us)
+    kin = {k: [x for x, u in enumerate(us) if u["n"] in [n for _, n in i] and u["k"] == k] for k in BAND}
+    before = {st["h"]: st for st in a["steps"]}
+    for st in steps:                                         # a new unit takes part in the steps of the unit of its kind that it stands in for
+        lost = {us[x]["k"] for x in before.get(st["h"], {"u": []})["u"] if us[x]["n"] in [n for _, n in o]}
+        st["u"] = sorted({*st["u"], *(x for k in lost for x in kin[k])})
+    if T(r["name"]) not in D["races"]:
+        D["races"].append(T(r["name"]))
+    a["swaps"].append({"r": T(r["name"]), "o": [[clean(n), c] for c, n in o], "i": [[clean(n), c] for c, n in i], "w": T(r["why"]), "up": bill(i)[1] - bill(o)[1], "buy": bill(i)[0] - bill(o)[0],
+                       "at": at, "add": new, "groups": groups, "steps": steps})
 D["holding"] = [{"n": T(r["name"]), "t": T(r["when"]), "at": T(r["where"]), "u": listed(cb.counted(r["units"])), "c": sum(c for c, _ in cb.counted(r["units"])), "p": T(r["job"]), "w": T(r["why"]), "g": bill(cb.counted(r["units"])), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["Holding army"]]
 D["whatif"] = [{"h": T(r["name"]), "sign": T(r["sign"]), "p": T(r["do"]), "x": T(r["give"]), "w": T(r["why"]), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["What happens"]]
 need(all(any(r["name"] == n for k in ("Holding army", "What happens") for r in cb.extra[k]) for n in L.FACTS), "the row behind every fact")
@@ -381,7 +497,7 @@ for name, sk, job, why in table(6, "Hero"):
     extra = re.search(r"; (or .+? on the second .+?, as they lock each other)", sk)
     D["heroes"].append({"n": clean(name), "s": items, "job": T(job), "why": T(why), "alt": T(re.sub(r" \d of \d", "", extra[1])) if extra else ""})
 D["levels"] = []
-IN = lambda t: ["*" if x == "*" else OWN(x)[0] or x for x in cb.armies_of(t)]      # ids of the armies, or the name of a new specialisation
+IN = lambda t: [x if x == "*" or x in cb.builds else OWN(x)[0] for x in cb.armies_of(t)]      # ids of armies, or names of builds
 for (who, where), rs in cb.paths.items():
     S, _, _ = cb.tree(cb.TREE(who))
     D["levels"].append({"n": clean(who), "who": re.sub(r" \(.*", "", who), "in": IN(where), "s": [{"a": a, "b": b, "n": clean(sk), "l": S[sk]["line"], "pt": f"{p} of {m}", "w": T(why)} for a, b, sk, p, m, why in rs]})
@@ -391,22 +507,60 @@ for who, slot, item, cost, why in table(6, "Character"):
 D["gear"] = [{"n": n, "s": s} for n, s in gear.items() if not (len(s) == 1 and s[0]["slot"] == "Banner")]
 D["gear"].append({"n": "Banners for units", "s": [{**s[0], "slot": n} for n, s in gear.items() if len(s) == 1 and s[0]["slot"] == "Banner"]})
 D["kit"] = [{"who": re.sub(r" \(.*", "", r["name"]), "n": clean(r["name"]), "in": IN(r["spec"]), "slot": r["slot"], "i": T(r["item"]), "c": T(r["cost"]), "w": T(r["why"])} for r in cb.extra["Gear of"]]
-# the armies seen from their leaders: one lord with one speciality, and the heroes who serve him
-legend = " ".join(re.findall(r"^ \* ([^:]+):", "\n".join(SEC[9]), re.M))
-lead = lambda n, c, job, why: {"n": n, "c": c, "k": chars[n], "leg": n in legend, "job": job, "why": why}
-D["teams"] = []
-for a in D["armies"]:
-    sp = next((r for x, r in cb.specs.items() if OWN(x)[0] == a["id"]), None)
-    D["teams"].append({"id": a["id"], "n": a["n"], "who": a["who"], "foe": a["foe"], "own": a["u"][0]["n"] == M["lord"], "f": T(sp["field"]) if sp else "", "t": T(sp["when"]) if sp else "", "w": T(sp["why"]) if sp else "",
-                       "l": [lead(u["n"], u["c"], u["job"], u["why"]) for u in a["u"] if u["k"] in ("lord", "hero")]})
-for n, r in cb.specs.items():                               # a specialisation without a battle map
-    if not OWN(n)[0]:
-        D["teams"].append({"id": n, "n": T(n), "who": T(r["lord"]), "foe": "", "own": False, "f": T(r["field"]), "t": T(r["when"]), "w": T(r["why"]), "u": listed(r["list"]), "g": bill(r["list"]), "l": [lead(u, c, "", "") for c, u in r["list"] if u in chars]})
+D["legendary"] = [n for n in chars if n in " ".join(re.findall(r"^ \* ([^:]+):", "\n".join(SEC[9]), re.M)) or n == M["lord"]]
 D["traits"] = []
 for tid, lord, why in L.TRAITS:
     r = next((cells(l) for l in DATA["traits_defeated_lords"].split("\n") if l.startswith(f"| {lord} |")), None)
     need(r, "trait of " + lord)
     D["traits"].append({"id": tid, "n": lord, "where": T(re.sub(r": no settlement in the tables", "", r[1])), "t": r[2], "e": T(r[3]), "w": why})
+
+prize = lambda n: next((cells(l) for l in DATA["traits_defeated_lords"].split("\n") if l.startswith(f"| {n} |")), None)
+ticked = {n: t for t, n, _ in L.TRAITS}
+D["wish"] = [{"who": re.sub(r" \(.*", "", r["name"]), "in": IN(r["spec"]), "id": ticked.get(r["beat"], "tr-" + slug(r["beat"])), "n": r["beat"], "where": T(re.sub(r": no settlement in the tables", "", prize(r["beat"])[1])), "t": r["trait"], "e": T(prize(r["beat"])[3]), "w": T(r["why"])} for r in cb.extra["Trait of"]]
+
+# builds: a lord, his kind of army in each stage, and what follows from it
+D["builds"] = []
+for bid, stages in L.BUILDS.items():
+    v = next((v for v in D["variants"] if v["id"] == bid), None)
+    a = next(a for a in D["armies"] if a["id"] == list(stages.values())[-1][0])
+    lord_ = M["lord"] if v else next(u["n"] for u in a["u"] if u["k"] == "lord")
+    D["builds"].append({"id": bid, "lord": lord_, "n": v["n"] if v else a["n"], "label": "" if not v else "Recommended" if bid == "main" else f"Variant {bid}", "f": "" if v else a["foe"], "t": "", "w": v["w"] if v else "", "st": {k: {"a": x, "t": t, "w": ""} for k, (x, t) in stages.items()}})
+by_name = {}
+if cb.builds:
+    told = {r["lord"] for r in cb.builds.values()}
+    used = {OWN(r["army"])[0] for r in cb.extra["Stage of"]}
+    keep, D["builds"] = [b for b in D["builds"] if b["lord"] not in told or b["lord"] != M["lord"] and not used & {st["a"] for st in b["st"].values()}], []      # an older army that no new build uses stays a build of its own
+    first = True
+    for n, r in cb.builds.items():
+        mine = r["lord"] == M["lord"]
+        v = next((v for v in D["variants"] if mine and (v["n"].startswith(n) or n.startswith(v["n"]))), None)
+        bid = by_name[n] = "main" if mine and first else v["id"] if v else slug(n)      # the ids of the brief stay, because old saves name them
+        first = first and not mine
+        st = {x["stage"].lower(): {"a": OWN(x["army"])[0], "t": T(x["turns"]), "w": T(x["why"])} for x in cb.extra["Stage of"] if x["name"] == n}
+        D["builds"].append({"id": bid, "lord": r["lord"], "n": T(n), "label": T(r["label"]), "f": T(r["field"]), "t": T(r["when"]), "w": T(r["why"]), "st": {k: st[k] for k in ("early", "mid", "late") if k in st}})
+    D["builds"] += keep
+order = list(D["builds"])
+D["builds"].sort(key=lambda b: (b["lord"] != M["lord"], b["lord"] in L.GENERIC, [x["lord"] for x in order].index(b["lord"])))
+for b in D["builds"]:
+    b["leg"] = b["lord"] not in L.GENERIC
+    need(b["st"], "an army for the build " + b["n"])
+need(len({b["id"] for b in D["builds"]}) == len(D["builds"]) and D["builds"][0]["id"] == "main", "one id for every build, the main build first")
+need({st["a"] for b in D["builds"] for st in b["st"].values()} == {a["id"] for a in D["armies"]}, "a build for every army")
+for l in D["levels"] + D["kit"] + D["wish"]:                 # names of builds become ids
+    l["in"] = [by_name.get(x, x) for x in l["in"]]
+for b in D["builds"]:                                        # a full path of the main lord for one build takes the place of the rows of the brief
+    l = next((l for l in D["levels"] if b["lord"] == l["who"] == M["lord"] and ("*" in l["in"] or b["id"] in l["in"])), None)
+    if b["lord"] == M["lord"]:
+        v = next((v for v in D["variants"] if v["id"] == b["id"]), None)
+        if not v:
+            v = {"id": b["id"], "rows": []}
+            D["variants"].append(v)
+        v.update(n=b["n"], w=b["w"])
+        if l:
+            v["rows"] = [{"r": r, "n": s_["n"], "l": s_["l"], "pt": f"{int(s_['pt'][0]) - s_['b'] + r} of {s_['pt'][-1]}", "why": s_["w"]} for s_ in l["s"] for r in range(s_["a"], s_["b"] + 1)]
+D["variants"] = [v for v in D["variants"] if any(b["id"] == v["id"] for b in D["builds"])]
+D["levels"] = [l for l in D["levels"] if l["who"] != M["lord"]]
+D["startarmy"] = L.START_ARMY
 
 # ------------------------------------------------------------ 6. adventures
 mech = DATA[f"mechanics_{M['race']}"]
