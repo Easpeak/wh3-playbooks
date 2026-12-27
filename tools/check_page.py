@@ -271,6 +271,11 @@ if A.browser:
                     cards = pg.locator(f"#{page_id}-head a[data-pick]").count()
                     empty = [k for k in ("lv", "kit", "with") if len(pg.locator(f"#{page_id}-{k}").inner_text()) < 40]
                     bare = [h for h in shown if any(h in g["n"].split(" or ") for g in data["gear"]) and "Gear and Runes" not in pg.evaluate("s => document.getElementById(s).textContent", f"{page_id}-hero-" + re.sub(r"[^a-z0-9]+", "-", h.lower()))]
+                    people = [x["lord"]] + want
+                    runes = [r["n"] for r in data["prio"] if any(g["i"] == r["n"] and g["who"] in people and ("*" in g["in"] or x["id"] in g["in"]) for g in data["kit"])]
+                    order = pg.evaluate(f"[...document.querySelectorAll('#{page_id}-runes tbody th')].map(e => e.textContent)")
+                    if order != runes:
+                        wrong.append((x["id"], "Rune order", order, runes))
                     if shown != want or cards != len(x["st"]) or empty or bare or (x["lord"] == data["meta"]["lord"]) != (pg.locator(f"#{page_id} #skills, #p-{page_id} #skills").count() == 1):
                         wrong.append((x["id"], shown, empty, bare))
             say(not wrong and not any(u["n"] == data["meta"]["lord"] for x in data["builds"] if not x["leg"] for s in x["st"].values() for a in data["armies"] if a["id"] == s["a"] for u in a["u"]), f"{name}: every build shows its levels, gear, heroes and armies", str(wrong[:2]) if wrong else "")

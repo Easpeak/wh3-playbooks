@@ -472,7 +472,7 @@ for r in cb.extra["Enemy race"]:                             # a swap changes th
         st["u"] = sorted({*st["u"], *(x for k in lost for x in kin[k])})
     if T(r["name"]) not in D["races"]:
         D["races"].append(T(r["name"]))
-    a["swaps"].append({"r": T(r["name"]), "o": [[clean(n), c] for c, n in o], "i": [[clean(n), c] for c, n in i], "w": T(r["why"]), "up": bill(i)[1] - bill(o)[1], "buy": bill(i)[0] - bill(o)[0],
+    a["swaps"].append({"r": T(r["name"]), "o": [[clean(n), c] for c, n in o], "i": [[clean(n), c] for c, n in i], "w": T(r["why"]), "f": getattr(L, "SWAP_FACTS", {}).get((r["army"], r["name"]), ""), "up": bill(i)[1] - bill(o)[1], "buy": bill(i)[0] - bill(o)[0],
                        "at": at, "add": new, "groups": groups, "steps": steps})
 D["holding"] = [{"n": T(r["name"]), "t": T(r["when"]), "at": T(r["where"]), "u": listed(cb.counted(r["units"])), "c": sum(c for c, _ in cb.counted(r["units"])), "p": T(r["job"]), "w": T(r["why"]), "g": bill(cb.counted(r["units"])), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["Holding army"]]
 D["whatif"] = [{"h": T(r["name"]), "sign": T(r["sign"]), "p": T(r["do"]), "x": T(r["give"]), "w": T(r["why"]), "f": L.FACTS.get(r["name"], "")} for r in cb.extra["What happens"]]
@@ -585,8 +585,12 @@ D["variants"] = [v for v in D["variants"] if any(b["id"] == v["id"] for b in D["
 D["levels"] = [l for l in D["levels"] if l["who"] != M["lord"]]
 D["startarmy"] = L.START_ARMY
 D["once"] = {T(i): n for i, n in cb.rare.items() if i in cb.B}      # items that the forge makes only once, and how many copies that gives
+D["prio"] = [{"n": T(r["name"]), "c": r["copies"], "a": T(r["first"]), "b": T(r["then"]), "w": T(r["why"])} for r in cb.extra["Rune"]]      # who gets the copies first
 D["askrunes"] = OPEN.get("one army does not need more Runes than the forge makes", "")
 D["reserve"] = {n: T(t[0]) for n in cb.builds and {k[0] for k in cb.paths} for t in [re.findall(rf"(?:^|(?<=\. )){re.escape(n)} is not a permanent slot .+?\.(?= [A-Z]|$)", said_)] if t}
+for n, t in getattr(L, "HERO_FACTS", {}).items():
+    need(n in D["reserve"], "the hero behind the fact: " + n)
+    D["reserve"][n] += f' <span class="warn">From the game files:</span> {t}'
 if cb.builds:                                                # the army of the moment on the first page follows the turns of the main build
     D["byturn"] = [[int(re.search(r"\d+", st["t"])[0]), st["a"]] for st in D["builds"][0]["st"].values()]
 

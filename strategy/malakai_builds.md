@@ -1,13 +1,13 @@
 # Builds of Malakai and of the generic lords, by Gemini, 2026-12-27
 
-Seven answers, saved as written. Left out: only the last line of each answer, which announces the next one.
+Eight answers, saved as written. Left out: only the last line of each answer, which announces the next one. Answer 8 corrects the first seven: its rows stand in the place of the old ones.
 
 ## Answer 1
 
 | Build | Lord | Label | Made for | Raise it when | Why |
 | --- | --- | --- | --- | --- | --- |
 | Sky Artillery Flagship | Malakai Makaisson | Most efficient | Balanced artillery and escorted airship firepower | Turn 1 default build | Uses Malakai's +20% missile strength on [U17], all seven Adventure upgrades, Gotrek and Felix at the Chevron tip, and Ulrika Magdova's Lore of Shadows. |
-| Ironbreaker Anvil | Malakai Makaisson | Best option | Unbreakable heavy infantry frontline with Trollhammer and artillery support | Fighting melee-heavy Chaos, Norsca, or Khorne waves | Pairs 6 Ironbreakers with an Ironbeard Thane (+50% Blasting Charges and Trollhammer ammo), Gotrek and Felix, and Malakai's Grimnir's Heirs and Stand Your Ground! buffs. |
+| Ironbreaker Anvil | Malakai Makaisson | Best option | Heavy-armour infantry frontline with Trollhammer and artillery support | Fighting melee-heavy Chaos, Norsca, or Khorne waves | Pairs 6 Ironbreakers with an Ironbeard Thane (+50% Blasting Charges and Trollhammer ammo), Gotrek and Felix, and Malakai's Grimnir's Heirs and Stand Your Ground! buffs. |
 | Blackpowder Gunline | Malakai Makaisson | Best option | Maximum direct-fire Thunderer and Organ Gun crossfire | After building The Silver Hall in Kraka Drak (+5 global Thane rank) | Frees Gotrek and Felix for a second front while two Silver Hall Thanes (Ironbeard and Keeper of the Gate), Ulrika's The Withering, and Malakai's Thunderer and Tactician skills maximize gunline damage. |
 | Slayer Airship Expedition | Malakai Makaisson | Lore friendly | Pure airship-recruited Slayer and Goblin Hewer assault army | Once Hardened Hull and Rune Inscribed Frame are built on the Spirit of Grungni | Recruits every unit directly from the Spirit of Grungni without surface military buildings, stacking Malakai's Slayer skills with Garagrim Ironfist's The War-Mourner aura and Goblin's Monstrosity Goblin Hewers.
 
@@ -20,7 +20,7 @@ Seven answers, saved as written. Left out: only the last line of each answer, wh
 | Sky Artillery Flagship | late | Spirit of Grungni Flagship | Turns 46+ | Upgrades Longbeards to 4 Ironbreakers (via Runeforge tier 4 or Global recruitment in Airship Camp) and adds 2 Thunderbarge (Assembly Line on Rune-Etched Hull, Guild Masters' Council tier 5, or The Skaven Scheme). |
 | Ironbreaker Anvil | early | Early Northern Crusher | Turns 1 to 20 | Uses early Dwarf Warriors, Miners (Blasting Charges), and Dragonsbane Cannons until Longbeards, Thanes, and Trollhammers unlock. |
 | Ironbreaker Anvil | mid | Mid Shieldwall Hold | Turns 21 to 45 | Brings in an Ironbeard Thane (Mustering Hall or The Silver Hall), 6 Longbeards, 2 Irondrakes (Trollhammer Torpedoes) from Arms Locker, and Organ Guns from Automated Foundry to form a heavy holding line. |
-| Ironbreaker Anvil | late | Late Ironbreaker Anvil | Turns 46+ | Replaces 6 Longbeards with 6 Ironbreakers (Runeforge tier 4) and adds a third Irondrakes (Trollhammer Torpedoes), maximizing Ironbeard's +50% ammo bonus and Malakai's Grimnir's Heirs. |
+| Ironbreaker Anvil | late | Late Ironbreaker Anvil | Turns 46+ | Replaces 6 Longbeards with 6 Ironbreakers (Runeforge tier 4) and swaps 1 Thunderers for a third Irondrakes (Trollhammer Torpedoes), maximizing Ironbeard's +50% ammo bonus and Malakai's Grimnir's Heirs. |
 | Blackpowder Gunline | early | Early Northern Crusher | Turns 1 to 20 | Keeps starting Gotrek and Felix and early Thunderers until Ulrika Magdova and high-rank Thanes from The Silver Hall are ready. |
 | Blackpowder Gunline | mid | Mid Blackpowder Battery | Turns 21 to 45 | Swaps Gotrek and Felix to a second front and deploys 2 Thanes (Ironbeard and Keeper of the Gate), Ulrika Magdova, 4 Longbeards, 5 Thunderers, 2 Trollhammers, 2 Organ Guns, and 2 Cannons. |
 | Blackpowder Gunline | late | Late Blackpowder Gunline | Turns 46+ | Upgrades 4 Longbeards to 4 Ironbreakers (Runeforge tier 4) and swaps 1 Thunderers for a third Organ Guns to maximize Dig In! and Deranged Munitions Upgraded output. |
@@ -49,11 +49,10 @@ Seven answers, saved as written. Left out: only the last line of each answer, wh
 | Mid Shieldwall Hold | Thane | 1 | Secondary anchor and ammo buffer | Ironbeard adds +50% ammo to Irondrakes (Trollhammer Torpedoes) and future Ironbreakers, plus Flammable contact attacks. |
 | Mid Shieldwall Hold | Master Engineer | 1 | Artillery support and Restock | Keeps all four batteries topped up on ammo and protected inside Gatekeeper's Helm and Prospector's Spyglass auras. |
 | Mid Shieldwall Hold | Longbeards | 6 | Heavy mid-game shieldwall | Recruited from airship Barracks or Mustering Hall; 6 shielded units create a deep front wall with Immune to Psychology. |
-| Mid Shieldwall Hold | Irondrakes (Trollhammer Torpedoes) | 2 | Anti-large monster deletion | 170 m flaming AP (+20 vs large) from Arms Locker; +50% ammo from Ironbeard Thane punishes regenerating Trolls and Mammoths. |
+| Mid Shieldwall Hold | Irondrakes (Trollhammer Torpedoes) | 2 | Anti-large monster deletion | 170 m flaming AP (+20 vs large) from Arms Locker; +50% ammo from Ironbeard Thane burns regenerating Trolls and deletes War Mammoths. |
 | Mid Shieldwall Hold | Thunderers | 3 | Direct-fire AP support | Non-flaming 145 m AP crossfire through gaps and over flanks. |
 | Mid Shieldwall Hold | Cannons | 2 | Long-range sniper and Grapeshot | Deletes enemy counter-battery artillery at 440 m and melts infantry with 200 m Grapeshot. |
 | Mid Shieldwall Hold | Organ Guns | 2 | Rapid-fire AP killbox | 300 m Dig In! shreds armoured infantry pressing into the Longbeard wall. |
-| Mid Shieldwall Hold | Gyrocopters | 1 | Artillery hunter and spotter | 100 m AP flyer hunts enemy siege weapons that threaten the slow shieldwall. |
 | Late Ironbreaker Anvil | Malakai Makaisson | 1 | Ranged sniper and frontline buffer | Combines Artillery Master, Deranged Munitions Upgraded (magical attacks), Grimnir's Heirs, Honoured by Grimnir, and Stand Your Ground!. |
 | Late Ironbreaker Anvil | Gotrek | 1 | Chevron tip duellist | Unbreakable anti-large executioner with magical attacks. |
 | Late Ironbreaker Anvil | Felix | 1 | Melee partner and hero healer | Sustains Gotrek with Committed Blood Oath and protects him with Guardian. |
@@ -267,10 +266,6 @@ Seven answers, saved as written. Left out: only the last line of each answer, wh
 | Malakai Makaisson | Ironbreaker Anvil | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | Adds +10% ward save plus +10 MD and +10% damage resistance below 50% HP when Malakai stands closer to the melee wall (Master Engineer holds Old Guard's Tankard). |
 | Malakai Makaisson | Slayer Airship Expedition | Talisman | Ironwarden's Wardstone | 200 Oathgold, Golden Idols, Pottery | Adds +15% ward save and +10% weapon strength against Chaos, Norsca, Chaos Dwarfs, and Beastmen plus -5 corruption during northern crusades (Master Engineer holds Old Guard's Tankard). |
 | Malakai Makaisson | all | Enchanted item | The Eyes of Grungni | Quest battle (rank 12) | 55 m passive missile aura (+10% AP/base missile damage, +10% range), +10% reload, +15% ambush defence, and set bonus (+10% missile strength, -5% upkeep [U17], +10 research). |
-| Malakai Makaisson | all | Rune | Rune of Luck | 300 Oathgold | Fills 1 of Malakai's 3 Rune slots with +10% ward save against every damage type. |
-| Malakai Makaisson | all | Rune | Rune of Thungni | Reward (The Skaven Scheme) | Fills 1 of Malakai's 3 Rune slots with 20% physical resistance plus an active 40 s +25% weapon damage and Sundered Armour buff for Gotrek, Garagrim, or a tip Thane. |
-| Malakai Makaisson | Sky Artillery Flagship, Blackpowder Gunline, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | Fills Malakai's 3rd Rune slot with +15% missile resistance (total 40% with base 15% and Rune of Grimnir) for ranged duels. |
-| Malakai Makaisson | Ironbreaker Anvil | Rune | Master Rune of Gromril | 500 Oathgold | Fills Malakai's 3rd Rune slot with +50 armour and 10% physical resistance for standing closer behind the 6 Ironbreakers to cast Stand Your Ground!.
 
  |
 
@@ -303,14 +298,14 @@ Seven answers, saved as written. Left out: only the last line of each answer, wh
 
 | Stage of | Stage | Army | Turns | What changes and why |
 | --- | --- | --- | --- | --- |
-| Karaz Ankor Gunline | early | Early Runic Frontier | Turns 5 to 20 | Uses settlement tier 1 to 2 infantry, a tier 2 Thane, and 2 turn 5 Dragonsbane Cannons to guard Kraka Drak cheaply while Malakai takes Hell Pit. |
+| Karaz Ankor Gunline | early | Early Runic Frontier | Turns 5 to 20 | Uses settlement tier 1 to 2 infantry, a tier 2 Thane, and the 3rd turn 5 Dragonsbane Cannon (leaving the other 2 copies for Malakai) to guard Kraka Drak cheaply while Malakai takes Hell Pit. |
 | Karaz Ankor Gunline | mid | Mid Runic Gunline | Turns 21 to 45 | Upgrades to 2 Thanes, Master Engineer, 6 Longbeards, 2 Trollhammers, 2 standard Cannons, and 2 Gyrocopters at settlement tier 3. |
 | Karaz Ankor Gunline | late | Standard Karaz Ankor Gunline | Turns 46+ | Replaces 4 Longbeards with 4 Ironbreakers (Runeforge tier 4) and 2 Gyrocopters with 2 Organ Guns (Foundry tier 4) for maximum Chevron firepower. |
 | Sky Fleet Armada | mid | Mid Sky Squadron | Turns 25 to 45 | Fields 10 non-flaming AP Gyrocopters and 4 standard Gyrobombers (Engineers' Guild Hall tier 4) over a hidden forest anchor of Bugman's Rangers, Thanes, Master Engineer, and Runelord. |
 | Sky Fleet Armada | late | Sky Fleet Supreme | Turns 46+ | Swaps 2 Gyrocopters for 2 Thunderbarge (Guild Masters' Council tier 5 or The Skaven Scheme) as escorted aerial finishers. |
 | Runic Daemon Breaker | mid | Mid Runic Daemon Guard | Turns 25 to 45 | Pairs Garagrim Ironfist and 2 Vampireslayer Gyrobombers with Longbeards, Slayers, Thunderers, Trollhammers, and Cannons before tier 4 melee and Organ Guns arrive. |
 | Runic Daemon Breaker | late | Runic Steel and Grapeshot | Turns 46+ | Upgrades Longbeards to 4 Ironbreakers, Slayers to 2 Giant Slayers, and 2 Thunderers to 2 Organ Guns for peak anti-Khorne and anti-Ethereal DPS. |
-| Hold Warden Throng | early | Early Hold Levy | Turns 5 to 20 | Cheap 14-unit tier 1 to 2 garrison force using Dwarf Warriors, Miners (Blasting Charges), Quarrellers, 1 Thane, and 1 Dragonsbane Cannon to hold walled capitals. |
+| Hold Warden Throng | early | Early Hold Levy | Turns 5 to 20 | Cheap 14-unit tier 1 to 2 garrison force using Dwarf Warriors, Miners (Blasting Charges), Quarrellers, 1 Thane, and the 3rd Dragonsbane Cannon if raised as your first defensive stack instead of Early Runic Frontier. |
 | Hold Warden Throng | mid | Mid Hold Phalanx | Turns 21 to 45 | Scales to 18 units at tier 3 with 6 Longbeards (buffed by Lords-in-Waiting), 2 Silver Hall Thanes, Master Engineer, Quarrellers, Thunderers, and 2 Cannons. |
 | Hold Warden Throng | late | Late Hold Bulwark | Turns 46+ | Upgrades to 6 Ironbreakers and 2 Hammerers (buffed by Hack & Slash and Keeper of the Gate), backed by Trollhammers, Thunderers, Organ Guns, and Cannons. |
 | Grimnir Slayer Throng | mid | Mid Slayer Hunt | Turns 25 to 45 | Launches at tier 3 with 2 Dragon Slayers, Master Engineer, 6 Slayers, 4 Slayer Pirates, 2 Goblin Hewers, and 2 Cannons. |
@@ -324,14 +319,14 @@ Sky Fleet Armada has no early stage because Tinker's Den at settlement tier 2 on
 | Early Runic Frontier | Thane | 1 | Early Chevron tip | Recruited at tier 2 Clan Barracks; small hitbox pins Norscan and Skaven waves cleanly in front of Quarrellers and Thunderers. |
 | Early Runic Frontier | Dwarf Warriors | 5 | Early frontline wall | Tier 1 Sparring Chamber infantry with 85 armour, 55% shield block, and Charge Defence vs. Large. |
 | Early Runic Frontier | Quarrellers | 5 | High-arc early missile line | Tier 2 Clan Barracks crossbows with 160 m range and 80 armour fire easily over walls and frontline blocks. |
-| Early Runic Frontier | Thunderers | 2 | Early AP direct fire | Tier 2 Arms Forge gunners delete armoured Chaos Warriors and large monsters through gatehouses and gaps. |
-| Early Runic Frontier | Cannons (Malakai's Adventures) | 2 | Turn 5 Grapeshot battery | Zero hire cost from Dragonsbane with -15% faction upkeep; 440 m Cannonball and 200 m Grapeshot shred attacking stacks. |
+| Early Runic Frontier | Thunderers | 3 | Early AP direct fire | Tier 2 Arms Forge gunners delete armoured Chaos Warriors and large monsters through gatehouses and gaps, compensating for moving the second Adventure Cannon to Malakai. |
+| Early Runic Frontier | Cannons (Malakai's Adventures) | 1 | Turn 5 Grapeshot battery | Uses the 3rd Dragonsbane copy (0 hire cost, -15% faction upkeep) while Malakai holds the other 2 copies; 440 m Cannonball and 200 m Grapeshot shred attacking stacks. |
 | Mid Runic Gunline | Runelord | 1 | 0-WoM rune caster and anchor | Reaches auto Anvil of Doom at rank 14 and casts Master Rune of Slowness and Rune of Negation. |
 | Mid Runic Gunline | Thane | 2 | Dual Chevron tips | Spawn at rank 6+ globally once The Silver Hall stands; one takes Ironbeard and the other Keeper of the Gate. |
 | Mid Runic Gunline | Master Engineer | 1 | Artillery buffer and mobility | Recruited via Tinker's Den or Malakai's Inventor; brings Restock!, Increase Mobility, and 35 m item auras. |
 | Mid Runic Gunline | Longbeards | 6 | Mid-game Chevron arms and flanks | Tier 3 Mustering Hall holders with 100 armour, 55% shield block, Immune to Psychology, and Charge Defence vs. Large. |
 | Mid Runic Gunline | Thunderers | 4 | Core AP gunline | 145 m non-flaming AP crossfire (+20% range with Clans techs) melts armoured infantry through Chevron gaps. |
-| Mid Runic Gunline | Irondrakes (Trollhammer Torpedoes) | 2 | Anti-large monster deletion | Tier 3 Arms Foundry flaming AP (+20 vs large) burns regenerating Trolls and Mammoths, boosted +50% ammo by Ironbeard. |
+| Mid Runic Gunline | Irondrakes (Trollhammer Torpedoes) | 2 | Anti-large monster deletion | Tier 3 Arms Foundry flaming AP (+20 vs large) burns regenerating Trolls and deletes War Mammoths, boosted +50% ammo by Ironbeard. |
 | Mid Runic Gunline | Cannons | 2 | Long-range sniper and Grapeshot | Tier 3 Gunsmith's Forge batteries inheriting -15% upkeep, +3 recruit rank, and Dragonsbane Grapeshot. |
 | Mid Runic Gunline | Gyrocopters | 2 | Air skirmishers and artillery hunters | Tier 2 Tinker's Den flyers with Dreadquake 360 Missile Block and Vanguard clear enemy siege engines before Organ Guns unlock. |
 | Mid Sky Squadron | Runelord | 1 | Hidden forest commander | Stays hidden in trees to avoid Dreadquake Mortar fire while offering Rune of Negation if discovered. |
@@ -581,25 +576,14 @@ Sky Fleet Armada has no early stage because Tinker's Den at settlement tier 2 on
 | Runelord | Sky Fleet Armada | Talisman | Old Guard's Tankard | 500 Oathgold, Dwarf Beer | Cuts vigour loss by 33% across all 14 flying machines while giving out-of-melee healing to the hidden Runelord. |
 | Runelord | Karaz Ankor Gunline, Runic Daemon Breaker | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration and Immune to Psychology sustain the frontline Anvil of Doom. |
 | Runelord | Sky Fleet Armada | Enchanted item | Gatekeeper's Belt | 500 Oathgold, Furs | Unbreakable, +20 armour, and +40% damage resist below 25% HP keep the hidden ground anchor from ever routing if found. |
-| Runelord | all | Rune | Rune of Luck | 300 Oathgold | +10% ward save across all damage types. |
-| Runelord | Karaz Ankor Gunline, Runic Daemon Breaker | Rune | Master Rune of Spite | 500 Oathgold | Passive 35 m direct damage aura melts wrapped infantry while the Anvil of Doom sits in melee. |
-| Runelord | Karaz Ankor Gunline, Runic Daemon Breaker | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding frontline clashes. |
-| Runelord | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if enemy flyers or shooters spot the ground detachment. |
-| Runelord | Sky Fleet Armada | Rune | Master Rune of Passage | 500 Oathgold | Strider and +25% speed let the Anvil of Doom reposition cleanly inside forest cover. |
 | Lord | Hold Warden Throng | Weapon | Gatekeeper's Hammer | 500 Oathgold, Marble | +10 MD, Frostbite, and 35 m Chilling Aura slow attackers pushing into your 6 Ironbreakers and 2 Hammerers. |
 | Lord | Hold Warden Throng | Armour | Gatekeeper's Helm | 500 Oathgold, Iron | +20 armour, +4 aura leadership, +30% aura size, and 35 m +20% spell and +10% missile resist aura over your Ironbreaker wall. |
 | Lord | Hold Warden Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save plus +10 MD and +10% damage resist below 50% HP. |
 | Lord | Hold Warden Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration and Immune to Psychology to hold chokepoints indefinitely. |
-| Lord | Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Lord | Hold Warden Throng | Rune | Master Rune of Adamant | 500 Oathgold | +12 melee defence on top of Lord's 60 base MD and 55% shield block. |
-| Lord | Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance to maximize hold-defence durability. |
 | Daemon Slayer | Grimnir Slayer Throng | Weapon | Starbreaker | 1000 Oathgold, Gemstones, Carved Obsidian | +6 MA, +20% WS, Discouraged contact effect, and Heroic Killing Blow delete enemy lords and giant monsters. |
 | Daemon Slayer | Grimnir Slayer Throng | Armour | Dragon Slayer's Scales | 500 Oathgold, Dyes | 15% physical resistance, +10% speed, and Causes Terror beat flat armour on a 0 armour frame. |
 | Daemon Slayer | Grimnir Slayer Throng | Talisman | Ring of Grimnir | 1000 Oathgold, Dyes, Gemstones | +10 MA, +10% WS, and 35 m passive +5 MA and +12 leadership aura with 100% uptime on an Unbreakable Daemon Slayer. |
 | Daemon Slayer | Grimnir Slayer Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration heals through 0 armour duels alongside Wards of Grimnir. |
-| Daemon Slayer | Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Daemon Slayer | Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +40 vs large with base +25) executes Bloodthirsters, Bale Taurus, and War Mammoths. |
-| Daemon Slayer | Grimnir Slayer Throng | Rune | Master Rune of Skalf Blackhammer | 500 Oathgold | +30% weapon strength and +10 AP weapon damage for maximum monster-killing burst.
 
  |
 
@@ -877,50 +861,30 @@ Sky Fleet Armada has no early stage because Tinker's Den at settlement tier 2 on
 | Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Armour | Ironwarden's Shield | 500 Oathgold, Wine | +10 MD, +20% missile block, and +10% damage resist below 50% HP (Sky Fleet Thane already gets Stalk from Wanderer). |
 | Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save plus +10 MD and +10% damage resist below 50% HP. |
 | Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration and Immune to Psychology for permanent frontline sustain. |
-| Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save against all damage types. |
-| Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding Chevron tips. |
-| Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance for sustained frontline tanking. |
-| Thane | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if enemy flyers or shooters spot the hidden ground anchor. |
 | Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Hold Warden Throng | Weapon | Gatekeeper's Hammer | 500 Oathgold, Marble | Pairs Frostbite and 35 m Chilling Aura alongside the first Thane's Sundering Pickaxe (or extends the slow aura across the Hold Warden shieldwall). |
 | Thane (second in the army) | Sky Fleet Armada | Weapon | Prospector's Pickaxe | 200 Oathgold | Cheap Sundering backup weapon if stalkers or flyers find the forest anchor. |
 | Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Hold Warden Throng | Armour | Ironwarden's Shield | 500 Oathgold, Wine | +10 MD, +20% missile block, and +10% damage resist below 50% HP. |
 | Thane (second in the army) | Sky Fleet Armada | Armour | Prospector's Mail | 200 Oathgold | Grants Stalk, Snipe, Strider, and +5% speed so the Keeper of the Gate bodyguard stays hidden even on maps with sparse cover. |
 | Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save and low-HP defensive spike. |
 | Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration and Immune to Psychology. |
-| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence. |
-| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance. |
-| Thane (second in the army) | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if spotted while guarding the Runelord. |
 | Master Engineer | Sky Artillery Flagship | Weapon | Glaive Gun | Reward (Dreadquake Destruction) | +50% AP missile damage, +15 BvL, and +10% range; fits only Malakai, Dramar Hammerfist, or Master Engineer, and Malakai keeps Makaisson's Persuader. |
 | Master Engineer | Ironbreaker Anvil, Blackpowder Gunline, Slayer Airship Expedition, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng, Grimnir Slayer Throng | Weapon | Ranger's Crossbow | 200 Oathgold | Zero trade goods; +50 base missile damage, +10% range, and +15% reload (move Glaive Gun here whenever this Engineer serves in Malakai's active build). |
 | Master Engineer | all | Armour | Gatekeeper's Helm | 500 Oathgold, Iron | 35 m passive +20% spell resistance and +10% missile resistance aura over rear batteries (Sky Fleet Engineer already gets Stalk from Bare Essentials). |
 | Master Engineer | Sky Artillery Flagship, Blackpowder Gunline, Sky Fleet Armada | Talisman | Ranger's Pouch | 200 Oathgold | +15% ammo, 10% physical resist, and +15% replenishment with zero trade goods (Lord already carries Old Guard's Tankard). |
 | Master Engineer | Ironbreaker Anvil, Slayer Airship Expedition, Karaz Ankor Gunline, Runic Daemon Breaker, Hold Warden Throng, Grimnir Slayer Throng | Talisman | Old Guard's Tankard | 500 Oathgold, Dwarf Beer | Cuts vigour loss by 33% across the whole army while giving passive out-of-melee healing to the Engineer. |
 | Master Engineer | all | Enchanted item | Prospector's Spyglass | 200 Oathgold | Zero trade goods; +20% missile strength and 35 m passive +15 accuracy aura over all rear artillery. |
-| Master Engineer | all | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Master Engineer | all | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance against enemy counter-battery fire. |
-| Master Engineer | all | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance. |
 | Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Weapon | Dragon Slayer's Axe | 500 Oathgold, Carved Obsidian | +15 Bonus vs Large, +15% weapon strength, and low-HP melee burst for killing giant monsters. |
 | Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Armour | Dragon Slayer's Scales | 500 Oathgold, Dyes | 15% physical resistance, +10% speed, and Causes Terror on a 0 armour frame. |
 | Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save plus +10 MD and +10% damage resist below 50% HP. |
 | Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration heals through 0 armour monster duels. |
-| Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +50 vs large with base +35) executes Bloodthirsters, Bale Taurus, and War Mammoths. |
-| Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance protects a 0 armour Slayer closing through enemy fire. |
 | Dragon Slayer (second in the army) | Grimnir Slayer Throng | Weapon | Dragon Slayer's Axe | 500 Oathgold, Carved Obsidian | +15 Bonus vs Large and +15% weapon strength for hunting fast monsters and cavalry. |
 | Dragon Slayer (second in the army) | Grimnir Slayer Throng | Armour | Dragon Slayer's Scales | 500 Oathgold, Dyes | 15% physical resistance, +10% speed, and Causes Terror stack with Experienced Wanderer. |
 | Dragon Slayer (second in the army) | Grimnir Slayer Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save and low-HP defensive spike. |
 | Dragon Slayer (second in the army) | Grimnir Slayer Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration sustains extended flanking hunts. |
-| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large for monster execution. |
-| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Fury | 300 Oathgold | Grants Frenzy and +5 melee attack permanently on an Unbreakable hunter. |
 | Runesmith | Sky Artillery Flagship, Hold Warden Throng | Weapon | Gatekeeper's Hammer | 500 Oathgold, Marble | +10 MD, Frostbite, and 35 m Chilling Aura slow frontline blobs. |
 | Runesmith | Sky Artillery Flagship, Hold Warden Throng | Armour | Gatekeeper's Helm | 500 Oathgold, Iron | Projects a 35 m +20% spell and +10% missile resistance aura over frontline Ironbreakers. |
 | Runesmith | Sky Artillery Flagship, Hold Warden Throng | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save and low-HP defence spike. |
 | Runesmith | Sky Artillery Flagship, Hold Warden Throng | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration and Immune to Psychology (swap to Horn of the Ancestors, 1000 Oathgold, Carved Obsidian, Timber if you want an Ancestor Spirit summon). |
-| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence. |
-| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance.
 
  |
 
@@ -1119,17 +1083,11 @@ Runesmith is not a permanent slot in the late 20-unit rosters because these buil
 | Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save plus +10 MD and +10% damage resistance below 50% HP while tanking the Chevron tip. |
 | Gotrek | Sky Artillery Flagship, Ironbreaker Anvil | Enchanted item | Gatekeeper's Belt | 500 Oathgold, Furs | Felix already heals Gotrek via Committed Blood Oath in melee, so +40% damage resist below 25% HP and +20 armour make Gotrek nearly unkillable at low health. |
 | Gotrek | Slayer Airship Expedition | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification guarantees constant regeneration even when Felix is healing Garagrim on the opposite flank. |
-| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Luck | 300 Oathgold | +10% ward save against all damage types. |
-| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +50 vs large with base +35) deletes Bloodthirsters, War Mammoths, and Hell Pit Abominations. |
-| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance protects 0 armour Gotrek standing ahead of the Chevron. |
 | Felix | Sky Artillery Flagship, Ironbreaker Anvil | Weapon | Gatekeeper's Hammer | 500 Oathgold, Marble | +10 MD, Frostbite, and 35 m Chilling Aura slow blobs wrapping around Gotrek and Felix. |
 | Felix | Slayer Airship Expedition | Weapon | Prospector's Pickaxe | 200 Oathgold | Zero trade goods; applies Sundering (-30 armour) so Giant Slayers, Doomseekers, and Goblin Hewers shred armoured elites. |
 | Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Armour | Ironwarden's Shield | 500 Oathgold, Wine | +10 MD, +20% missile block, and +10% damage resist below 50% HP keep Felix alive on his 70 armour frame. |
 | Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save plus +10 MD and +10% damage resist below 50% HP. |
 | Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Enchanted item | Gatekeeper's Belt | 500 Oathgold, Furs | Committed Blood Oath already heals Felix in melee, so +40% damage resist below 25% HP and +20 armour prevent him from ever falling beside Gotrek. |
-| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding the Chevron tip. |
-| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance to reinforce Felix's 70 base armour. |
 | Ulrika Magdova | Sky Artillery Flagship, Blackpowder Gunline | Weapon | Ranger's Crossbow | 200 Oathgold | Zero trade goods; +50 base missile damage, +10% range, and +15% reload supercharge Ulrika's 180 m Heavy Arrow (Glaive Gun cannot be equipped by Ulrika). |
 | Ulrika Magdova | Sky Artillery Flagship | Armour | Dragon Slayer's Scales | 500 Oathgold, Dyes | 15% physical resistance and +10% speed protect Ulrika on her Barded Warhorse while riding forward to cast Pit of Shades and Okkam's Mindrazor. |
 | Ulrika Magdova | Blackpowder Gunline | Armour | Prospector's Mail | 200 Oathgold | Grants Stalk, Snipe, Strider, and +5% speed early so she casts The Withering and snipes unseen long before rank 28 Uncanny Range. |
@@ -1137,17 +1095,12 @@ Runesmith is not a permanent slot in the late 20-unit rosters because these buil
 | Ulrika Magdova | Blackpowder Gunline | Talisman | Ranger's Pouch | 200 Oathgold | +15% ammo, 10% physical resist, and +15% self replenishment fuel sustained 234 m Heavy Arrow sniping. |
 | Ulrika Magdova | Sky Artillery Flagship | Enchanted item | Heart of Malevolence | Reward (Anger of the Forest) | +8 MD, 15% missile resist, and Muster of Malevolents direct damage for deleting enemy lords and single entities (use Prospector's Spyglass until Anger of the Forest is complete). |
 | Ulrika Magdova | Blackpowder Gunline | Enchanted item | Prospector's Spyglass | 200 Oathgold | +20% missile strength on Heavy Arrow plus a 35 m +15 accuracy aura over nearby Thunderers. |
-| Ulrika Magdova | Sky Artillery Flagship, Blackpowder Gunline | Rune | Rune of Luck | 300 Oathgold | Fills Ulrika's 1 confirmed Rune slot with +10% ward save. |
 | Garagrim Ironfist | Runic Daemon Breaker, Slayer Airship Expedition | Weapon | Dragon Slayer's Axe | 500 Oathgold, Carved Obsidian | +15 Bonus vs Large and +15% weapon strength complement Garagrim's innate +15 vs infantry (equip Axes of Kadrin instead if unlocked in-game; its source is not in the tables). |
 | Garagrim Ironfist | Runic Daemon Breaker, Slayer Airship Expedition | Armour | Dragon Slayer's Scales | 500 Oathgold, Dyes | 15% physical resistance, +10% speed, and Causes Terror on a 0 armour frame. |
 | Garagrim Ironfist | Runic Daemon Breaker | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | +10% ward save and low-HP +10 MD and +10% damage resistance protect against magical-attack Khorne Daemons where physical resistance fails. |
-| Garagrim Ironfist | Slayer Airship Expedition | Talisman | Ring of Grimnir | 1000 Oathgold, Dyes, Gemstones | +10 MA, +10% WS, and 35 m passive +5 MA and +12 leadership aura with 100% uptime on an Unbreakable Slayer leading 9 Slayer units. |
+| Garagrim Ironfist | Slayer Airship Expedition | Talisman | Dragon Slayer's Fang | 500 Oathgold, Iron | Repeatable +10% ward save plus +10 MD and +10% damage resist below 50% HP, leaving the single copy of Ring of Grimnir for Daemon Slayer in Grimnir Slayer Throng. |
 | Garagrim Ironfist | Runic Daemon Breaker | Enchanted item | Ironwarden's Tankard | 500 Oathgold, Dwarf Beer | Liquid Fortification regeneration sustains Garagrim at the Chevron tip without Felix. |
 | Garagrim Ironfist | Slayer Airship Expedition | Enchanted item | Gatekeeper's Belt | 500 Oathgold, Furs | +40% damage resist below 25% HP and +20 armour pair with Felix's Committed Blood Oath healing in melee. |
-| Garagrim Ironfist | Runic Daemon Breaker, Slayer Airship Expedition | Rune | Rune of Luck | 300 Oathgold | +10% ward save. |
-| Garagrim Ironfist | Runic Daemon Breaker, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance on a 0 armour frontline hero. |
-| Garagrim Ironfist | Runic Daemon Breaker | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large helps Garagrim finish diving Bloodthirsters and Bloodcrushers of Khorne. |
-| Garagrim Ironfist | Slayer Airship Expedition | Rune | Rune of Striking | 300 Oathgold | +20% weapon strength multiplies Garagrim's anti-infantry melee output. |
 Ulrika Magdova has 1 confirmed Rune slot; exact Rune slot counts for Gotrek, Felix, and Garagrim Ironfist are [NO DATA], so equip their listed Runes in order from top to bottom up to their available slots (and equip Axes of Kadrin on Garagrim Ironfist if obtained in-game, as its source is not in the data tables).
 
 ## Answer 7
@@ -1205,3 +1158,93 @@ Ulrika Magdova has 1 confirmed Rune slot; exact Rune slot counts for Gotrek, Fel
 | Chaos Dwarfs | Late Slayer Throng | 2 Goblin Hewers | 2 Gyrobombers | Pairs 2 standard Vampireslayer Gyrobombers (130 m non-flaming magical guns bypassing K'daai 10% physical resistance and 35% fire resistance) with 2 Gyrocopters to clear Fireglaives, Blunderbusses, and 450 m Dreadquake Mortars before Slayers close. |
 | Khorne | Late Slayer Throng | 2 Goblin Hewers | 2 Gyrobombers | Replaces non-magical 80 m Goblin Hewers (cut by 20% to 25% Daemonic physical resistance) with 99-speed magical-attack Gyrobombers to kite 95-speed Bloodthirsters while 4 magical-attack Doomseekers shred Bloodletters. |
 | Norsca | Late Slayer Throng | 2 Doomseekers | 2 Irondrakes (Trollhammer Torpedoes) | Exploits -45% total fire weakness on regenerating Norscan Ice Trolls, -25% on Chaos Frost Dragon, and -20% plus halved healing on Throgg and Trolls while softening 14144 HP War Mammoths for your 5 Giant Slayers. |
+
+## Answer 8
+
+The corrections of 2026-12-27, after `malakai_9_corrections.txt`. The changed rows of Build, Stage of, New army and the Talisman of Garagrim Ironfist stand in the tables above, in the place of the old ones. All old Rune rows are out, the ones below replace them.
+
+Reasons for changes
+ * Mid Shieldwall Hold unit count (21 to 20): Removed 1 Gyrocopters from Mid Shieldwall Hold so the army totals 20 units and matches the Ironbreaker Anvil skill build (which skips Tradition & Innovation). Updated the Ironbreaker Anvil late Stage of row to show 1 Thunderers upgrading into the third Irondrakes (Trollhammer Torpedoes). All three swaps for Mid Shieldwall Hold (Chaos Dwarfs, Khorne, Skaven) still fit unchanged.
+ * Once-per-campaign Runes and Ring of Grimnir: Rebuilt all Gear of rows with slot Rune so every character stays within 3 slots (1 for Ulrika Magdova), no single army exceeds 3 copies of any normal Rune or 1 copy of any Master Rune or Rune of Thungni, and backline Master Engineer leaves unused slots empty instead of competing for frontline Runes. Replaced Ring of Grimnir on Garagrim Ironfist in Slayer Airship Expedition with repeatable Dragon Slayer's Fang so the single copy of Ring of Grimnir stays exclusively on Daemon Slayer in Grimnir Slayer Throng. Added the factionwide Rune priority table for multi-army campaigns.
+ * Dragonsbane Cannons (3 copies total): Reduced Cannons (Malakai's Adventures) in Early Runic Frontier from 2 to 1 and added 1 Thunderers (2 to 3) so Malakai (Early Northern Crusher or Early Slayer Trial, 2 copies) and your first northern defender (Early Runic Frontier or Early Hold Levy, 1 copy) share the 3 Dragonsbane copies cleanly.
+ * Word fixes: Replaced "Unbreakable" in Ironbreaker Anvil with "Heavy-armour" (since Ironbreakers and Longbeards do not have the Unbreakable attribute), and separated regenerating Trolls from non-regenerating War Mammoths in Mid Shieldwall Hold and Mid Runic Gunline.
+ * First army turn window: Turns 1 to 20 is right (update Section 4 of the brief from "turns 1 to 25" to "turns 1 to 20" so it matches the Stage of table, Ulrika's unlock window, and Rune Inscribed Frame timing).
+
+Complete Gear of rows for slot Rune (replaces all previous Rune rows)
+
+| Gear of | Build | Slot | Item or Rune | Cost | Why |
+|---|---|---|---|---|---|
+| Malakai Makaisson | all | Rune | Rune of Luck | 300 Oathgold | +10% ward save protects 0 armour Malakai against every damage type. |
+| Malakai Makaisson | all | Rune | Rune of Thungni | Reward (The Skaven Scheme) | 20% physical resistance plus active 40 s +25% weapon damage and Sundered Armour for Gotrek, Garagrim, or a tip Thane. |
+| Malakai Makaisson | Sky Artillery Flagship, Blackpowder Gunline, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance (40% total with base 15% and Rune of Grimnir) for ranged sniper duels. |
+| Malakai Makaisson | Ironbreaker Anvil | Rune | Master Rune of Gromril | 500 Oathgold | +50 armour and 10% physical resistance for standing closer behind 6 Ironbreakers to cast Stand Your Ground!. |
+| Runelord | all | Rune | Rune of Luck | 300 Oathgold | +10% ward save across all damage types. |
+| Runelord | Karaz Ankor Gunline, Runic Daemon Breaker | Rune | Master Rune of Spite | 500 Oathgold | Passive 35 m direct damage aura melts wrapped infantry while the Anvil of Doom sits in melee. |
+| Runelord | Karaz Ankor Gunline, Runic Daemon Breaker | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding frontline clashes. |
+| Runelord | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if enemy flyers or shooters spot the hidden ground anchor. |
+| Runelord | Sky Fleet Armada | Rune | Master Rune of Passage | 500 Oathgold | Strider and +25% speed let the Anvil of Doom reposition cleanly inside forest cover. |
+| Lord | Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save for holding mountain chokepoints. |
+| Lord | Hold Warden Throng | Rune | Master Rune of Adamant | 500 Oathgold | +12 melee defence on top of Lord's 60 base MD and 55% shield block. |
+| Lord | Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance to maximize hold-defence durability. |
+| Daemon Slayer | Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save on a 0 armour duelist. |
+| Daemon Slayer | Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +40 vs large with base +25) executes Bloodthirsters, Bale Taurus, and War Mammoths. |
+| Daemon Slayer | Grimnir Slayer Throng | Rune | Master Rune of Skalf Blackhammer | 500 Oathgold | +30% weapon strength and +10 AP weapon damage for maximum monster-killing burst. |
+| Thane | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save for anchoring the primary Chevron tip or forest bodyguard slot. |
+| Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for sustained frontline tanking. |
+| Thane | Ironbreaker Anvil, Blackpowder Gunline, Karaz Ankor Gunline, Runic Daemon Breaker, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance for holding Chevron tips. |
+| Thane | Ironbreaker Anvil | Rune | Rune of Impact | 300 Oathgold | Applies Dazed (reduced Speed and Melee Defence) to attackers while Malakai, Gotrek, and Felix hold the 3 copies of Rune of Luck. |
+| Thane | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if enemy flyers or shooters discover the hidden ground anchor. |
+| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save on the Keeper of the Gate tip or bodyguard Thane. |
+| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Sky Fleet Armada, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding the second Chevron tip. |
+| Thane (second in the army) | Blackpowder Gunline, Karaz Ankor Gunline, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance to reinforce the frontline. |
+| Thane (second in the army) | Sky Fleet Armada | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance if spotted while guarding the hidden Runelord. |
+| Master Engineer | all | Rune | Rune of Fear | 300 Oathgold | Passive -3 enemy leadership in the local region from behind the artillery line without taking frontline Runes (leave remaining slots empty outside Sky Artillery Flagship). |
+| Master Engineer | Sky Artillery Flagship | Rune | Master Rune of Flight | 500 Oathgold | Adds a 100 m 150 + 350 AP magical missile to snipe diving monsters or lords (leave 3rd slot empty). |
+| Dragon Slayer | Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save on a 0 armour monster hunter. |
+| Dragon Slayer | Slayer Airship Expedition, Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +50 vs large with base +35) deletes Bloodthirsters, Bale Taurus, and War Mammoths. |
+| Dragon Slayer | Grimnir Slayer Throng | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance protects a 0 armour Slayer closing through enemy fire. |
+| Dragon Slayer | Slayer Airship Expedition | Rune | Rune of Fury | 300 Oathgold | Permanent Frenzy and +5 melee attack on an Unbreakable early Slayer hero while Malakai, Gotrek, and Felix hold the 3 copies of Rune of Luck. |
+| Dragon Slayer | Slayer Airship Expedition | Rune | Rune of Cleaving | 300 Oathgold | +50 AP weapon damage adds early monster-killing punch without taking Rune of Shielding from Malakai, Gotrek, or Garagrim. |
+| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Luck | 300 Oathgold | +10% ward save for flanking monster hunts. |
+| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large for rapid monster execution. |
+| Dragon Slayer (second in the army) | Grimnir Slayer Throng | Rune | Rune of Fury | 300 Oathgold | Permanent Frenzy and +5 melee attack on an Unbreakable Slayer. |
+| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence while supporting the frontline without consuming Rune of Luck. |
+| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance for survival behind the shieldwall. |
+| Runesmith | Sky Artillery Flagship, Hold Warden Throng | Rune | Rune of Impact | 300 Oathgold | Applies Dazed (reduced Speed and Melee Defence) to attackers while keeping shared Rune counts legal in both builds. |
+| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Luck | 300 Oathgold | +10% ward save for tanking the primary Chevron tip on 0 armour. |
+| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large (total +50 vs large with base +35) executes Bloodthirsters, War Mammoths, and Hell Pit Abominations. |
+| Gotrek | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance shields 0 armour Gotrek standing ahead of the Chevron. |
+| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Luck | 300 Oathgold | +10% ward save keeps Gotrek's melee healer alive on 70 base armour. |
+| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Parrying | 300 Oathgold | +8 melee defence for holding beside Gotrek. |
+| Felix | Sky Artillery Flagship, Ironbreaker Anvil, Slayer Airship Expedition | Rune | Rune of Iron | 300 Oathgold | +20 armour and 5% physical resistance to reinforce Felix's 70 base armour. |
+| Ulrika Magdova | Sky Artillery Flagship, Blackpowder Gunline | Rune | Rune of Shielding | 300 Oathgold | Fills Ulrika's 1 Rune slot with +15% missile resistance (30% total with Lightning Fast) while leaving the 3 copies of Rune of Luck for Malakai and frontline tips. |
+| Garagrim Ironfist | Runic Daemon Breaker | Rune | Rune of Luck | 300 Oathgold | +10% ward save protects 0 armour Garagrim against magical-attack Khorne Daemons. |
+| Garagrim Ironfist | Runic Daemon Breaker, Slayer Airship Expedition | Rune | Rune of Shielding | 300 Oathgold | +15% missile resistance protects a 0 armour frontline hero closing under missile fire. |
+| Garagrim Ironfist | Runic Daemon Breaker | Rune | Rune of Might | 300 Oathgold | +15 Bonus vs Large helps Garagrim finish diving Bloodthirsters and Bloodcrushers of Khorne. |
+| Garagrim Ironfist | Slayer Airship Expedition | Rune | Rune of Striking | 300 Oathgold | +20% weapon strength multiplies Garagrim's anti-infantry melee output. |
+| Garagrim Ironfist | Slayer Airship Expedition | Rune | Rune of Fury | 300 Oathgold | Permanent Frenzy and +5 melee attack on an Unbreakable Slayer while Malakai, Gotrek, and Felix hold Rune of Luck. |
+
+Factionwide Rune priority across multiple armies
+
+| Rune | Copies | First | Then | Why |
+|---|---|---|---|---|
+| Rune of Luck | 3 | Malakai Makaisson (active build), Gotrek (Malakai builds), Runelord (Karaz Ankor Gunline or Runic Daemon Breaker) | Felix (Malakai builds), Daemon Slayer (Grimnir Slayer Throng), Garagrim Ironfist (Runic Daemon Breaker), Lord (Hold Warden Throng), Chevron Thanes | 0 armour Lords and frontline anchors get far more value from +10% ward save than heavily armoured Thanes who already wear Ironwarden's Shield and Dragon Slayer's Fang. |
+| Rune of Shielding | 3 | Malakai Makaisson (Sky Artillery Flagship, Blackpowder Gunline, or Slayer Airship Expedition), Gotrek (Malakai builds), Garagrim Ironfist (Runic Daemon Breaker or Slayer Airship Expedition) | Ulrika Magdova (Sky Artillery Flagship or Blackpowder Gunline), Dragon Slayer (Grimnir Slayer Throng), Runelord and Thanes (Sky Fleet Armada) | 0 armour characters standing near the front or sniping take the heaviest missile damage; pass spare copies to Ulrika or hidden Sky Fleet anchors next. |
+| Rune of Parrying | 3 | Runelord (Karaz Ankor Gunline or Runic Daemon Breaker), Thane (frontline Chevron tip in your busiest secondary army), Felix (Malakai builds) | Thane (second in the army), Thane (Ironbreaker Anvil), Runesmith | Flat +8 melee defence pays off most on frontline characters tanking multi-unit blobs every battle. |
+| Rune of Iron | 3 | Felix (Malakai builds), Lord (Hold Warden Throng), Thane (primary Chevron tip in Karaz Ankor Gunline or Blackpowder Gunline) | Thane (second in the army), Thane (Runic Daemon Breaker or Ironbreaker Anvil), Runesmith | Felix (70 armour) gains the largest survivability jump from +20 armour and 5% physical resistance, followed by primary hold defenders. |
+| Rune of Might | 3 | Gotrek (Malakai builds), Daemon Slayer (Grimnir Slayer Throng), Garagrim Ironfist (Runic Daemon Breaker) | Dragon Slayer and Dragon Slayer (second in the army) (Grimnir Slayer Throng), Dragon Slayer (Slayer Airship Expedition) | Stacks +15 Bonus vs Large onto your top anti-large duelists fighting Bloodthirsters, Bale Taurus, War Mammoths, and Hell Pit Abominations. |
+| Rune of Fear | 3 | Master Engineer (Malakai's active build), Master Engineer (Karaz Ankor Gunline), Master Engineer (Runic Daemon Breaker) | Master Engineer (Hold Warden Throng, Sky Fleet Armada, or Grimnir Slayer Throng) | Projects passive -3 enemy leadership in the local region across your three most active fronts without taking slots from frontline heroes. |
+| Rune of Fury | 3 | Garagrim Ironfist (Slayer Airship Expedition), Dragon Slayer (second in the army) (Grimnir Slayer Throng), Dragon Slayer (Slayer Airship Expedition) | Any Unbreakable Slayer hero in an active army | Unbreakable Slayers keep Frenzy active 100% of the battle regardless of health or leadership drops. |
+| Rune of Impact | 3 | Thane (Ironbreaker Anvil), Runesmith (Sky Artillery Flagship or Hold Warden Throng) | Any frontline Thane in a secondary stack that lacks Rune of Luck | Dazed slows enemy speed and melee defence on contact around your shieldwall. |
+| Rune of Striking | 3 | Garagrim Ironfist (Slayer Airship Expedition) | Any secondary melee hero with an open Rune slot | Multiplies Garagrim's high base weapon strength against elite infantry. |
+| Rune of Cleaving | 3 | Dragon Slayer (Slayer Airship Expedition) | Any secondary melee hero fighting armoured monsters | +50 AP weapon damage adds early monster-killing punch before late gear arrives. |
+| Rune of Thungni | 1 | Malakai Makaisson (all builds) | Move only if Malakai is wounded | Reward from The Skaven Scheme; gives 0 armour Malakai 20% physical resistance plus an active 100 m buff for Gotrek, Garagrim, or a tip Thane. |
+| Master Rune of Spite | 1 | Runelord (Runic Daemon Breaker or Karaz Ankor Gunline, whichever faces the heaviest melee blobs) | Swap to the other Runelord before major battles | 35 m passive melee damage aura shines on whichever Anvil of Doom Runelord is fighting the densest infantry front. |
+| Master Rune of Gromril | 1 | Malakai Makaisson (Ironbreaker Anvil) | Any frontline Thane or Runesmith if Malakai runs another build | +50 armour and 10% physical resistance cover Malakai when he stands closer behind 6 Ironbreakers. |
+| Master Rune of Passage | 1 | Runelord (Sky Fleet Armada) | Any Runelord fighting in heavy forest or mountain maps | Strider and +25% speed keep the hidden Anvil of Doom mobile inside forest cover. |
+| Master Rune of Adamant | 1 | Lord (Hold Warden Throng) | Primary Chevron tip Thane if Hold Warden Throng is not fielded | Pushes the hold-defending Lord's melee defence to unmatched chokepoint durability. |
+| Master Rune of Skalf Blackhammer | 1 | Daemon Slayer (Grimnir Slayer Throng) | Gotrek if Grimnir Slayer Throng is not fielded | +30% weapon strength and +10 AP weapon damage maximize single-entity monster execution. |
+| Master Rune of Flight | 1 | Master Engineer (Sky Artillery Flagship) | Master Engineer (Karaz Ankor Gunline) | Gives your flagship Engineer a 100 m 150 + 350 AP magical missile against diving monsters and lords. |
+
+First army turn window
+Turns 1 to 20 is right (update the line in Section 4 of the brief from "turns 1 to 25" to "turns 1 to 20").

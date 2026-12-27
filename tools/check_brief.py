@@ -234,7 +234,7 @@ say(not err, "items and prices", "; ".join(err))
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
          "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why"),
          "Specialisation": ("lord", "units", "field", "when", "why"), "Build": ("lord", "label", "field", "when", "why"), "Stage of": ("stage", "army", "turns", "why"), "New army": ("unit", "count", "job", "why"),
-         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why")}
+         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why")}
 counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
 SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
 SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
@@ -384,6 +384,20 @@ for b in builds:
                 scarce.setdefault(b, {})[i] = max(c, scarce.get(b, {}).get(i, 0))
 if builds and extra["Gear of"]:
     say(not scarce, "one army does not need more Runes than the forge makes", "; ".join(f"{b}: " + ", ".join(f"{i} {c} times, {rare[i]} exist" for i, c in x.items()) for b, x in scarce.items()))
+
+if builds and extra["Gear of"]:                              # 3 Runes each, Ulrika Magdova 1
+    many = collections.Counter((r["name"], b) for r in extra["Gear of"] if r["slot"] == "Rune" for b in builds if b in armies_of(r["spec"]) or "*" in armies_of(r["spec"]))
+    err = [f"{n} in {b}: {c}" for (n, b), c in many.items() if c > (1 if n == "Ulrika Magdova" else 3)]
+    say(not err, "Runes for each character", "; ".join(err))
+if extra["Rune"]:                                           # who gets the copies first, when several armies want them
+    worn = collections.defaultdict(set)
+    for r in extra["Gear of"]:
+        for b in builds:
+            if r["item"] in rare and r["slot"] == "Rune" and (b in armies_of(r["spec"]) or "*" in armies_of(r["spec"])):
+                worn[r["item"]].add(b)
+    told = {r["name"]: r["copies"] for r in extra["Rune"]}
+    err = [f"{n}: written {c}, data {rare[n]}" for n, c in told.items() if n in rare and str(rare[n]) != c] + [f"unknown: {n}" for n in told if n not in items] + [f"no row for {n}" for n in worn if n not in told]
+    say(not err, "who gets a Rune first", f"{len(told)} rows" + ("; " + "; ".join(err) if err else ""))
 
 if extra["Trait of"]:
     prize = {r[0]: r for n, t in MINE.items() if n.startswith("traits_defeated_lords") for r in rows(t) if len(r) >= 4}

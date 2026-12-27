@@ -37,17 +37,22 @@ Checked against the data, and right:
 - 123 gear rows: names, prices, effects, who may wear the item. 29 traits: names, beaten lords, effects.
 - 24 stages, 17 new armies, 51 new swaps: unit names, counts, first buildings, ranges, health, armour. All enemy units in the swaps: resistances, regeneration, ranges, speed.
 
-Open, sent to Gemini in `malakai_9_corrections.txt` (not in the repo):
+Sent to Gemini in `malakai_9_corrections.txt` (not in the repo), answered on the same day, saved as Answer 8. **All seven points are settled:**
 
-| Point | Gemini says | Data says | On the page |
+| Point | Before | Gemini's correction | Checked |
 |---|---|---|---|
-| Mid Shieldwall Hold | 20 units | They add up to 21 | The army is left out, "Being corrected" |
-| Runes | Rune of Luck for nearly everyone, 4 or 5 in one army | Each Rune can be forged once: 3 copies, Master Runes 1. This was missing in our data until 2026-12-27, so it is our gap | Every such item says how many exist, and the build says what is open |
-| Ring of Grimnir | Daemon Slayer and Garagrim Ironfist | 1 copy | Same |
-| Cannons (Malakai's Adventures) | 2 in Early Northern Crusher, Early Slayer Trial and Early Runic Frontier, 1 in Early Hold Levy | Dragonsbane gives 3 in all | The fact stands above each of the four armies |
-| Ironbreaker Anvil | "Unbreakable heavy infantry frontline" | Ironbreakers and Longbeards are not Unbreakable | As written, until the answer comes |
-| Two reasons for Trollhammer Torpedoes | "regenerating Trolls and Mammoths" | War Mammoth has no Regeneration | As written |
-| Early Northern Crusher | New table: turns 1 to 20 | His own brief: turns 1 to 25 | Both texts are there |
+| Mid Shieldwall Hold | 21 units | 1 Gyrocopters out | 20 units, its three swaps fit |
+| Runes | Rune of Luck 4 or 5 times in one army. Each Rune can be forged once: 3 copies, Master Runes 1. This was missing in our data until 2026-12-27, so it was our gap | 49 new Rune rows for all characters, and a table with 17 rows that says who gets the copies first | No army needs more than there are, nobody has more than 3 Runes (Ulrika Magdova 1), copies as in the data |
+| Ring of Grimnir | Daemon Slayer and Garagrim Ironfist, 1 copy | Garagrim Ironfist wears Dragon Slayer's Fang | Name, price and effect right, the forge makes any number |
+| Cannons (Malakai's Adventures) | Malakai's early army and Early Runic Frontier need 4, there are 3 | Early Runic Frontier has 1 and a third Thunderers | 2 + 1 = 3. The page names the limit at each of the four early armies |
+| Ironbreaker Anvil | "Unbreakable heavy infantry frontline" | "Heavy-armour infantry frontline" | Right |
+| Trollhammer Torpedoes, two reasons | "regenerating Trolls and Mammoths" | Trolls regenerate, War Mammoths do not | Right |
+| Early Northern Crusher | Turns 1 to 25 in the brief, 1 to 20 in the table | Turns 1 to 20 | Changed in section 4 of the brief |
+
+Two small things follow from the corrections. The page puts the fact beside the text, nothing goes back to Gemini:
+
+- Early Runic Frontier against Warriors of Chaos: "doubles direct-fire AP gunline volume" was right with 2 Thunderers. Now the swap takes them from 3 to 5.
+- Runesmith in Hold Warden Throng: his Rune of Iron is only free if he takes the place of a Thane, because the Lord and two Thanes wear all 3 copies.
 
 Rune slots, which Gemini marked as missing: 3 for every lord and hero, Ulrika Magdova 1 (`mechanics_dwarfs.md`). His lists fit.
 

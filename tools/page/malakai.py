@@ -142,7 +142,9 @@ STEPS_OF = {"sky": [
     ("move Thunderbarges into 300 m for Spear of Grungni", "Barges move in", "Now the Thunderbarges come to 300 m for Spear of Grungni, then to 100 m for the broadsides.", 1, ["Thunderbarge"], ["Spear of Grungni"], "")]}
 STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
 MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
-ARMY_FACTS = {a: "Dragonsbane gives 3 Cannons (Malakai's Adventures) in all. The early armies of Malakai and of the generic lords share them." for a in ("early", "early-slayer-trial", "early-runic-frontier", "early-hold-levy")}
+ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
+SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
+HERO_FACTS = {"Runesmith": "Hold Warden Throng already uses all 3 copies of Rune of Iron. In the place of a Thane the Runesmith can wear that one, as an extra hero he goes without."}
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
 # reach chart: name in the data, shot (None = longest), label, extra range with its reason
@@ -182,8 +184,7 @@ LEVEL_WISH = ["Malakai and the generic lords are kept completely apart.",
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
 OLD_BUILDS = {"anvil": "ironbreaker-anvil", "A": "ironbreaker-anvil", "B": "blackpowder-gunline", "C": "slayer-airship-expedition"}      # names of older pages, for a saved choice
 # tests of the strategist's answer that still fail, by the name of the test. The page is built all the same, leaves the army out and says what is open
-OPEN = {"new army: Mid Shieldwall Hold": "The strategist gave this army 21 units, and an army holds 20. He decides which unit leaves.",
-        "one army does not need more Runes than the forge makes": "The strategist has to decide who wears them."}
+OPEN = {}                                                                   # failed tests of check_brief.py that wait for the strategist: name of the test -> what the page says
 CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill
 CHECKS_EXTRA = ["Does Ulrika Magdova's one slot take a Rune? The tables give her a slot of that kind and do not shut her out.",
                 "Is Malakai immortal from the start? His skill tree has no such skill."]
