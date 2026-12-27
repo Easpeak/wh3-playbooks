@@ -182,7 +182,7 @@ Starting army, read from the screenshot:
 | Cannons | 1 |
 (Total 9 units on turn 1; screenshot upkeep is 1387 gold, matching exact base upkeep with Malakai's -15% upkeep discount on Gyrocopters (Brimstone Guns) and Cannons.)
 Early Northern Crusher (Malakai Early Game):
-Use from turns 1 to 25 to clear Gianthome Mountains, take Hell Pit, and complete Dragonsbane and Dreadquake Destruction kill missions. Recruited from Kraka Drak, the Spirit of Grungni, and the Adventure Hire Mercenaries pool.
+Use from turns 1 to 20 to clear Gianthome Mountains, take Hell Pit, and complete Dragonsbane and Dreadquake Destruction kill missions. Recruited from Kraka Drak, the Spirit of Grungni, and the Adventure Hire Mercenaries pool.
 | Unit | Count | Job | Why this unit |
 |---|---|---|---|
 | Malakai Makaisson | 1 | Ranged sniper and artillery buffer | 180 m AP repeater, Deranged Munitions (magical attacks bypass Nurgle's 20% physical resistance and Throt the Unclean's 10% physical resistance), and +20% missile strength to [U17]. |

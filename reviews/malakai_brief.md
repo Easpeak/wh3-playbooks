@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page. One tier is open, see below.**
+- Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page.**
 
 ## Fourth answer: passed
 
@@ -16,16 +16,45 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 - Climate, owner on turn 1, province and walls of all ten settlements, the Grudges The Umgi of Chaos, The Fallen Ones and Retake the Realms, the trait of Sayl the Faithless, commandments, Repurposed Counting Room, airship buildings: all as in the data.
 - Not in the data, so not checked: guard mode, fire at will, and what the AI does.
 
-## Fourth answer: open or not exact
+## Fourth answer: open or not exact, all settled on 2026-12-27
 
-| Where | Answer says | Game files say | What the page does |
+| Where | Answer says | Game files say | Settled |
 |---|---|---|---|
-| Map, Norscan Mountain Holds | Tier B, and "take cheaply in mid-game" | No question of data: B means leave it to an ally, C means only if it is easy | Shows no tier. Gemini decides |
-| Map, Karak Vlag | "beside Kraka Drak" | 146 to the south-east, no common border | Text of Gemini, the fact beside it |
-| Map, Northern Chaos Wastes | Three provinces "directly north of Kraka Drak" | The Noisome Tumour 95 to 138 north, The Blood Marshes 144 to 214 east, The Cold Mires 252 to 312 west | The same |
-| What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control and does nothing against corruption | The same |
-| What if, Age of Reckoning | Delay the next age for recovery | A delayed age counts as level 0: the next target rises by 20% | The same |
-| Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2. Both armies need 4 | The same |
+| Map, Norscan Mountain Holds | Tier B, and "take cheaply in mid-game" | No question of data: B means leave it to an ally, C means only if it is easy | C, by the user: take and sell |
+| Map, Karak Vlag | "beside Kraka Drak" | The settlements do not touch, but their provinces do: Sjoktraken borders Frozen Landing | Gemini is right. The note was ours and is gone |
+| Map, Northern Chaos Wastes | Three provinces "directly north of Kraka Drak" | One north, one east, one west | North enough on the scale of the map, says the user. The note is gone |
+| What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control | The fact stands beside the text |
+| What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
+| Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
+
+## Fifth answer, 2026-12-27: nine builds
+
+Seven parts, saved as `strategy/malakai_builds.md` (left out: only the last line of each part, which announces the next one). They close the gap the user found: one skill list and one set of gear for every army, no build for the generic Lord and the Daemon Slayer.
+
+Checked against the data, and right:
+
+- 23 level paths with 49 points each: ranks, needs, locks, and every number in the reasons.
+- 123 gear rows: names, prices, effects, who may wear the item. 29 traits: names, beaten lords, effects.
+- 24 stages, 17 new armies, 51 new swaps: unit names, counts, first buildings, ranges, health, armour. All enemy units in the swaps: resistances, regeneration, ranges, speed.
+
+Sent to Gemini in `malakai_9_corrections.txt` (not in the repo), answered on the same day, saved as Answer 8. **All seven points are settled:**
+
+| Point | Before | Gemini's correction | Checked |
+|---|---|---|---|
+| Mid Shieldwall Hold | 21 units | 1 Gyrocopters out | 20 units, its three swaps fit |
+| Runes | Rune of Luck 4 or 5 times in one army. Each Rune can be forged once: 3 copies, Master Runes 1. This was missing in our data until 2026-12-27, so it was our gap | 49 new Rune rows for all characters, and a table with 17 rows that says who gets the copies first | No army needs more than there are, nobody has more than 3 Runes (Ulrika Magdova 1), copies as in the data |
+| Ring of Grimnir | Daemon Slayer and Garagrim Ironfist, 1 copy | Garagrim Ironfist wears Dragon Slayer's Fang | Name, price and effect right, the forge makes any number |
+| Cannons (Malakai's Adventures) | Malakai's early army and Early Runic Frontier need 4, there are 3 | Early Runic Frontier has 1 and a third Thunderers | 2 + 1 = 3. The page names the limit at each of the four early armies |
+| Ironbreaker Anvil | "Unbreakable heavy infantry frontline" | "Heavy-armour infantry frontline" | Right |
+| Trollhammer Torpedoes, two reasons | "regenerating Trolls and Mammoths" | Trolls regenerate, War Mammoths do not | Right |
+| Early Northern Crusher | Turns 1 to 25 in the brief, 1 to 20 in the table | Turns 1 to 20 | Changed in section 4 of the brief |
+
+Two small things follow from the corrections. The page puts the fact beside the text, nothing goes back to Gemini:
+
+- Early Runic Frontier against Warriors of Chaos: "doubles direct-fire AP gunline volume" was right with 2 Thunderers. Now the swap takes them from 3 to 5.
+- Runesmith in Hold Warden Throng: his Rune of Iron is only free if he takes the place of a Thane, because the Lord and two Thanes wear all 3 copies.
+
+Rune slots, which Gemini marked as missing: 3 for every lord and hero, Ulrika Magdova 1 (`mechanics_dwarfs.md`). His lists fit.
 
 ## Third answer: passed
 

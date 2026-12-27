@@ -28,8 +28,8 @@ S = hold it at any price. A = worth the trip. B = leave it to an ally. C = only 
 | Karak Izor | S | HOLD FOREVER: Instant +1 Global Recruit cap at Tier 2! | 10 neighbours, the most of all on the list. Held by Broken Nose on turn 1. |
 | Galbaraz | A | HOLD: Huge Oathgold & gold engine. | Nothing against it. |
 
-## Open for Gemini
+## Later answers
 
-1. Norscan Mountain Holds. The answer of 2026-12-26 (`malakai_additions.md`) says tier B, which means leave it to an ally, and "take cheaply in mid-game", which is tier C. It is no trap any more. The page shows no tier until this is decided.
+Norscan Mountain Holds: tier C, decided by the user on 2026-12-27: take them and sell them, for example to Kislev. Gemini had given the letter B and a reason that fits C.
 
-Settled by the same answer: Lair of the Troll King A, Uzkulak A, Dark Tower D as a row of its own, Northern Chaos Wastes D for three whole provinces, Fort Straghov B, Fort Ostrosk B, Winter Pyre C, Karak Vlag A, Karak Ungor A. These tiers win over the table above.
+From Gemini, 2026-12-26 (`malakai_additions.md`): Lair of the Troll King A, Uzkulak A, Dark Tower D as a row of its own, Northern Chaos Wastes D for three whole provinces, Fort Straghov B, Fort Ostrosk B, Winter Pyre C, Karak Vlag A, Karak Ungor A. These tiers win over the table above.

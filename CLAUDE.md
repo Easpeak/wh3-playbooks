@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-26:** Malakai is through phase 2 and 3: his brief in `strategy/malakai.md` is clean and his page is built from it. The five newer parts are in `strategy/malakai_additions.md` and on his page. Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
+**Status, 2026-12-27:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`. Gemini's corrections (Answer 8 there) are in, nothing waits for him, and all of it is on the page. Next: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
 
 ## Repo
 
@@ -29,6 +29,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `reviews/<lord>_brief.md` | Result of the check of Gemini's brief | Claude |
 | `strategy/<lord>.md` | Gemini's brief, saved exactly as written | Gemini, saved by Claude |
 | `strategy/<lord>_additions.md` | Optional: control groups, abilities and Runes, what if, swaps, holding armies, if Gemini sends them after the brief. Saved exactly as written. The page shows each part only when it is there | Gemini, saved by Claude |
+| `strategy/<lord>_builds.md` | Optional: builds, stages, new armies, level paths, gear, traits, swaps for the new armies. Saved as written. Corrections go into the rows they replace, with a note in the review | Gemini, saved by Claude |
 | `strategy/malakai_map.md` | Tiers from Gemini's older map. Used only while the brief has no Tier column | Gemini, saved by Claude |
 | `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` is generated, never edit it by hand | Claude, phase 3 only |
 | `tools/page/` | Style, logic, fonts and icons of the new pages, and one file per lord with theme, short lines and map positions | Claude |
@@ -47,7 +48,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
    ```
 
    Look at the page yourself, on a desktop and a phone size. In `index.html` set `checkedPatch`, `maxBadges` and the highlights of the lord. After a change of the brief or the data, build again.
-6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The same file can hold a table Settlement, Tier, Reason with later answers about the map: they win over older tiers and add settlements. Where a reason of Gemini is not exact, do not rewrite it: put the fact beside it with `FACTS` or `LAND_NOTES` in the lord file. The user does not want movable units on the battle map, nor battle scenarios by the second.
+6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The same file can hold a table Settlement, Tier, Reason with later answers about the map: they win over older tiers and add settlements. Where a reason of Gemini is not exact, do not rewrite it: put the fact beside it with `FACTS` or `LAND_NOTES` in the lord file. A sixth part are the builds: `--part builds` writes that file for Gemini, with the tables Build, Stage of, New army, Level path, Gear of, Trait of and swaps for the new armies. `check_brief.py` tests units and counts, every rank, need and lock, items, prices and traits. Save it as `strategy/<lord>_builds.md`. The answer can come in pieces: what is missing shows as "Not written yet". A test that fails and waits for Gemini goes into `OPEN` in the lord file: the page is then built without that army and says what is open. The build stops when an entry in `OPEN` is settled. The table Rune, Copies, First, Then, Why says who gets the few copies first, and stands under the gear of each build. Facts beside a reason: `ARMY_FACTS`, `SWAP_FACTS` and `HERO_FACTS` in the lord file. Until the table Build is there, `BUILDS` in the lord file says which army belongs to which build. A new army gets its places on the battle map from `positions()` in `build_page.py`, a swapped unit from `place()`. The best places by unit are in `PLACES` in the lord file. To set a whole army by hand, add it to `MAPS`. The user does not want movable units on the battle map, nor battle scenarios by the second.
 
 ## Naming rule
 
@@ -57,6 +58,9 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 
 - First tab: a condensed overview. How to play the faction, a memory refresh after a break, what never to do.
 - Always show cause and effect: the why behind each action and choice.
+- Seven pages: Overview, Battle, Legendary lord, Generic lords, Goals, Empire, Lore.
+- A build ties lord, army, levels, gear, traits and heroes together. The two lord pages have the same parts in the same order: build and army, levels, gear, traits, heroes. Everything on them follows the chosen build. The main lord never stands on the page of the generic lords, and the other way round.
+- The Battle page has one place to choose: build, then stage (early, mid, late), then enemy. An enemy swaps up to 2 units out and 2 in, in the army itself. Everything about one army follows that choice: units, costs, map, steps, control groups, abilities, banners. No extra section for swaps, and nothing the reader does not expect in a place (user, 2026-12-27).
 - Strong core structure, not turn-by-turn orders. Events are too random to script.
 - Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
   - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
@@ -129,15 +133,24 @@ After a game patch: update the dump, rebuild every finished race, read the git d
 
 Remove a line when it is settled.
 
-- Malakai, Fire & Fury (his build does not take it, so nothing depends on it now): does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
+- Malakai, Fire & Fury (Ironbreaker Anvil and Blackpowder Gunline take it for Irondrakes, so nothing depends on this): does his own Cannon, the version from Malakai's Adventures, get the bonus? The user confirmed Flame Cannons and Flame Cannons (Grudge Settlers) in the game. The text of the skill names no Cannon, the tables include this one.
 - Malakai's Adventures: how many final battles open each locked adventure, and whether missions stay open after the final battle. The script never cancels them. Airship Traversal: can it be intercepted? All three need a look in the game.
-- Malakai's map: Gemini has to choose between tier B (leave it to an ally) and C (only if it is easy) for the Norscan holds. His letter says B, his reason says C. The page shows no tier until then (`TIER_OPEN` in `tools/page/malakai.py`).
+- The 17 new armies of Malakai's builds have no control groups. The page says so. If the user wants them, Gemini writes them.
+- A Rune can be forged once in a campaign: 3 copies, a Master Rune 1 copy. From the tables (waiting time 9001 turns), and comments under two mods for unlimited Runes say the same. A look in the game would settle it.
+- Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
 - The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.
+
+Decided by the user on 2026-12-27:
+
+- Norscan Mountain Holds are tier C: take them and sell them, for example to Kislev. Holding the land costs too much, selling pays in the mid and late game. In `TIER_PLAYER` in `tools/page/malakai.py`, it beats Gemini's letter.
+- Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds, labelled as most efficient, best option or lore friendly. All builds can be chosen on the Battle page as early, mid and late army.
+- His armies are built around Thanes, not Runesmiths. Lowering corruption is not their main job.
+- Neighbours: compare provinces, not single settlements. Gianthome Mountains and Goromadny Mountains touch, so Karak Vlag does count as next to Kraka Drak. Directions on the map are meant roughly.
 
 Confirmed by the user in the game on 2026-12-26, all as in `data/`:
 

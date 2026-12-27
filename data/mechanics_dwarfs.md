@@ -1,7 +1,7 @@
 # Dwarfs: faction mechanics
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-27 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Read from the campaign scripts and tables, not from descriptions. Unit lists such as [U4]: `skills_dwarfs_lookup.md` for [U1] to [U31], `lookup_dwarfs_groups.md` for higher numbers.
 `[T]` for the whole file: one source.
@@ -22,6 +22,7 @@ Read from the campaign scripts and tables, not from descriptions. Unit lists suc
 - There is no target while all grudges in the world together are 5000 or less, or while you have met nobody with grudges.
 - Grudges are settled by winning a battle against the army that carries them, or by taking the settlement. Several Dwarf factions in the battle share them.
 - When an age ends with level 1 or more, a dilemma offers to delay the next one. A delayed age counts as level 0 for the next target.
+- A delayed age settles nothing. It ends at level 0, without the rewards and without the higher upkeep of levels 1 and 2. The effects of the level reached before it keep running for these 15 turns.
 
 | Level | Name | Share of the target | Effects during the next age | Grudge Settlers units added to the pool, one each |
 |---|---|---|---|---|

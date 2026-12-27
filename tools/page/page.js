@@ -15,8 +15,18 @@ let S = { ...FRESH }, canSave = true;
 try { const raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (raw && typeof raw === "object") S = { ...FRESH, ...raw }; } catch (e) { canSave = false; }
 for (const k in FRESH) if (Array.isArray(FRESH[k]) && !Array.isArray(S[k])) S[k] = [];
 S.turn = Math.min(999, Math.max(1, Math.round(+S.turn) || 1));
-if (!D.variants.some(v => v.id === S.flexMode)) S.flexMode = D.oldbuilds[S.flexMode] || "main";
-let army = D.armies.some(a => a.id === S.rosterPreset) ? S.rosterPreset : "early";
+/* the choice of the Battle page: a build, a stage of the campaign and an enemy. The page of the legendary lords and the page of the generic lords each keep a build of their own */
+const STAGE = { early: "Early", mid: "Mid", late: "Late" };
+const bld = id => D.builds.find(b => b.id === id), stageOf = (b, id) => Object.keys(b.st).find(k => b.st[k].a === id);
+let stage, wish, army, facing = "";
+function settle() {                                          /* makes the choice of a save fit the builds of this page */
+  if (!bld(S.flexMode) || bld(S.flexMode).lord !== D.meta.lord) S.flexMode = bld(D.oldbuilds[S.flexMode]) ? D.oldbuilds[S.flexMode] : "main";
+  if (!bld(S.legend) || bld(S.legend).lord === D.meta.lord) S.legend = S.flexMode;
+  if (!bld(S.generic) || bld(S.generic).leg) S.generic = (D.builds.find(b => !b.leg) || {}).id;
+  if (!bld(S.build)) S.build = (stageOf(bld(S.legend), S.rosterPreset) ? bld(S.legend) : D.builds.find(b => stageOf(b, S.rosterPreset)) || bld(S.legend)).id;
+  stage = wish = stageOf(bld(S.build), S.rosterPreset) || Object.keys(bld(S.build).st)[0]; army = bld(S.build).st[stage].a; facing = "";
+}
+settle();
 function save() { S.rosterPreset = S.mapPreset = army; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { canSave = false; } }
 const has = (f, id) => S[f].includes(id);
 function flip(f, id, on) { const i = S[f].indexOf(id); if (on && i < 0) S[f].push(id); if (!on && i >= 0) S[f].splice(i, 1); }
@@ -91,7 +101,7 @@ function overview() {
   + `<section class="band dark" id="overview-why"><div class="wrap cols c2"><div><header class="head"><h2>Why these choices</h2></header>${lines(D.why, ARROW)}</div><div><header class="head"><h2>Every battle in five beats</h2><p>Formation, ranges and what to do against each enemy are on the Battle page.</p></header><ol class="lines">${D.beats.map((b, i) => `<li><span class="no">${i + 1}</span><div><h3>${b.h}</h3><p>${b.p}</p></div></li>`).join("")}</ol>
   <h2 class="gap">Every turn</h2>${lines(D.turn, "", "plain")}</div></div></section>`
   + `<section class="band" id="overview-back"><div class="wrap cols c2"><div><header class="head"><h2>Back after a long break</h2><p>Read these eight lines, then set the turn and the rank at the top.</p></header><ol class="lines">${D.refresh.map((r, i) => `<li><span class="no">${i + 1}</span><div><h3>${r.h}</h3><p>${r.p}</p></div></li>`).join("")}</ol></div>
-  <div><header class="head"><h2>Pick the army by what you see</h2></header><ul class="lines plain">${D.armies.map(a => `<li><h3><a href="#battle-army" data-army="${a.id}">${a.n}</a></h3><p>${a.foe}. ${a.who}.</p></li>`).join("")}</ul><h2 class="gap">What ${D.meta.setting.split(" (")[0]} changes</h2><div class="facts">${D.hard.map(h => `<div><b>${h.n}</b>${h.p}</div>`).join("")}</div></div></div></section>`
+  <div><header class="head"><h2>Pick the build by what you need</h2></header><ul class="lines plain">${D.builds.map(b => `<li><h3><a href="#battle-army" data-pick="${b.id}||-">${b.n}</a></h3><p>${b.lord}. ${b.f || b.w}.</p></li>`).join("")}</ul><h2 class="gap">What ${D.meta.setting.split(" (")[0]} changes</h2><div class="facts">${D.hard.map(h => `<div><b>${h.n}</b>${h.p}</div>`).join("")}</div></div></div></section>`
   + `<section class="band dark foot"><div class="wrap"><p class="soft sm">Turn, rank and badges are saved in this browser only.<span class="warn" data-savewarn hidden> This browser blocks saving, so they are lost when you close the page.</span><br>Patch ${D.meta.patch}. ${D.meta.setting}.</p><div class="seg"><a class="btn" href="./index.html">All playbooks</a><button data-act="backup">Copy my progress</button><button data-act="restore">Load progress</button><button data-act="reset">Clear all progress</button></div></div></section>`;
 }
 
@@ -146,7 +156,13 @@ function labeller(k, x0, y0, W, H) {
 /* ---------- page 2: battle ---------- */
 const KINDS = { lord: "Lord", hero: "Hero", line: "Front line", shot: "Missile infantry", gun: "Artillery", air: "Flying" };
 const brief = n => Object.entries(D.w.slots).reduce((t, [a, b]) => t.replace(a, b), n);
-const A = () => D.armies.find(a => a.id === army);
+/* the army on the page: the standard army, or the same with the two units swapped for the chosen enemy */
+const standard = () => D.armies.find(a => a.id === army), swapOf = () => standard().swaps.find(s => s.r === facing), swapped = {};
+function A() {
+  const a = standard(), s = swapOf(); if (!s) return a;
+  return swapped[army + facing] ??= { ...a, u: a.u.map((u, i) => s.at[i] ? { ...u, at: s.at[i], c: s.at[i].length, nw: (s.i.find(x => x[0] === brief(u.n) || x[0] === u.n) || [0, 0])[1] } : u).concat(s.add.map(u => ({ ...u, nw: u.c }))), groups: s.groups, steps: s.steps };
+}
+const isNew = id => { const { u, j } = unitOf(id); return j >= u.c - (u.nw || 0); };
 const cap = t => t[0].toUpperCase() + t.slice(1);
 const half = a => [a.slice(0, Math.ceil(a.length / 2)), a.slice(Math.ceil(a.length / 2))];
 const FIELD = { arcs: "picked", auras: true, lines: true, foe: "", many: false, step: -1, aura: {} };
@@ -163,49 +179,69 @@ const unitOf = id => { const [i, j] = id.split("-").map(Number), u = A().u[i]; r
 const auraOf = n => { const l = D.auras[n]; return l ? l[FIELD.aura[n] ?? 0] : null; };
 function battle() {
   const chip = (d, v, t) => `<button data-${d}="${v}">${t}</button>`;
-  $("#p-battle").innerHTML = title("battle", "Battle", "Five armies, where every unit stands, how far it shoots, and what to do when the fight changes.", [["battle-army", "Armies"], ["battle-map", "Battle map"], ...(hasCtrl() ? [["battle-groups", "Control groups"]] : []), ["battle-line", "Formation"], ["battle-reach", "Ranges"], ["battle-drills", "What to do when"], ...(D.abil.length ? [["battle-abilities", "Abilities and Runes"]] : []), ...(D.swap.length ? [["battle-swaps", "Swaps"]] : []), ["battle-start", "Starting army"]])
-  + `<section class="band" id="battle-army"><div class="wrap"><header class="head"><h2>Choose the army</h2></header><div class="seg armies" id="armies"></div><p class="intro" id="armytext"></p><div class="facts" id="armyfacts"></div><div class="slots" id="slots"></div></div></section>
+  $("#p-battle").innerHTML = title("battle", "Battle", "Choose a build, the stage of the campaign and the enemy. Everything below follows that choice.", [["battle-army", "Army"], ["battle-map", "Battle map"], ...(hasCtrl() ? [["battle-groups", "Control groups"]] : []), ...(D.abil.length ? [["battle-abilities", "Abilities and Runes"]] : []), ["battle-banners", "Banners"], ["battle-line", "Formation"], ["battle-reach", "Ranges"], ["battle-drills", "What to do when"]])
+  + `<section class="band" id="battle-army"><div class="wrap"><div class="choose" id="choose"></div><div id="armyhead"></div><div class="slots" id="slots"></div><div id="swapbox" aria-live="polite"></div><div class="facts" id="armyfacts"></div></div></section>
   <section class="band dark" id="battle-map"><div class="wrap"><header class="head"><h2>The battle, step by step</h2><p>Tap a step to see who acts and how far they reach, or tap units yourself. Drag to move the map. Zoom with the wheel, two fingers or the buttons.</p></header><ol class="steps" id="steps"></ol>
   <div class="field"><div><div class="mapbox"><svg id="map" class="cammap" viewBox="${fview(0).join(" ")}" tabindex="0" role="group" aria-label="Battle map from above. Arrow keys move it, plus and minus zoom."></svg>${camButtons("map")}</div>
   <div class="tools"><div><b>View</b><div class="pills">${D.fviews.map((v, i) => chip("fview", i, v[0])).join("")}</div></div><div><b>Firing arcs</b><div class="pills">${[["off", "Off"], ["picked", "Selected units"], ["all", "All"]].map(([v, t]) => chip("arcs", v, t)).join("")}</div></div>
   <div><b>Show</b><div class="pills">${chip("tog", "auras", "Auras")}${chip("tog", "lines", "Distances")}<label class="foe"><span class="sr">Enemy gun</span><select id="foe"><option value="">Enemy gun: none</option>${D.reach.filter(r => r.f).map(r => `<option value="${r.n}">${r.n}, ${r.m} m</option>`).join("")}</select></label></div></div>
   <div><b>Select</b><div class="pills" id="groups"></div></div></div>
   <div class="legend">${Object.entries(KINDS).map(([k, n]) => `<span style="--c:var(--k-${k})">${n}</span>`).join("")}</div><p class="soft sm mapnote" id="mapnote"></p></div><aside class="insp" id="insp" aria-live="polite"></aside></div></div></section>`
-  + (hasCtrl() ? band("battle-groups", "Control groups", "Set them once, when the battle is loaded. Tap a group to see it on the map. The game files say which units have a skirmish mode. Guard mode and fire at will are advice, not a measurement.", `<div class="scroll"><table class="tbl" id="ctrl"></table></div>`, 1) : "")
+  + (hasCtrl() ? band("battle-groups", "Control groups of this army", "Set them once, when the battle is loaded. Tap a group to see it on the map. The game files say which units have a skirmish mode. Guard mode and fire at will are advice, not a measurement.", `<div class="scroll"><table class="tbl" id="ctrl"></table></div><p class="soft sm" id="ctrlnew" style="margin-top:8px"></p>`, 1) : "")
+  + (D.abil.length ? band("battle-abilities", "Abilities and Runes of this army", "What to press, when, and what to leave alone. The numbers come from the game files.", `<div class="pills" id="verdicts" style="margin-bottom:12px"></div><div class="cards" id="abil"></div>`) : "")
+  + band("battle-banners", "Banners for the units of this army", "The cost is what you pay at the forge.", `<div id="banners"></div>`, 1)
   + band("battle-line", "The formation, unit by unit", "It holds for every army with a front line. Distances are in metres.", `<div class="cols c2">${half(D.formation).map(h => `<ul class="lines plain">${h.map(f => `<li><h3>${f.u}</h3><p>${cap(f.at)}. ${f.job}.</p>${more(f.why, "Why there")}</li>`).join("")}</ul>`).join("")}</div>`)
   + band("battle-reach", "Who outranges whom", "Longest shot in metres. The striped part needs a skill, a trait or technologies.", `<div class="legend" style="margin-bottom:12px"><span style="--c:var(--own)">Ours</span><span style="--c:#c0605b">Enemy</span></div><div class="reach">${D.reach.map(r => { const m = 500, long = Math.max(r.m, r.x); return `<div class="r ${r.f ? "foe" : ""}"><span>${r.n}</span><div class="tr" style="--v:${long / m}">${r.x ? `<i class="ext"></i>` : ""}<i style="--v:${r.m / m}"></i><em>${r.m}${r.x ? `, ${r.x} with ${r.xw.replace(/ (\+|x).*/, "")}` : ""}</em></div></div>`; }).join("")}</div>`, 1)
-  + band("battle-drills", "What to do when", "The decisions inside a battle, with the reason.", D.drills.map(d => `<details class="fold" id="drill-${slug(d.h)}"><summary><h3>${d.h}</h3></summary><div class="in"><dl class="dw"><div><dt>Do</dt><dd>${d.p}</dd></div><div class="y"><dt>Why</dt><dd>${d.why}</dd></div></dl></div></details>`).join(""))
-  + (D.abil.length ? band("battle-abilities", "Abilities and Runes", "What to press, when, and what to leave alone. The numbers come from the game files.", `<div class="pills" id="verdicts" style="margin-bottom:12px"></div><div class="cards" id="abil"></div>`, 1) : "")
-  + (D.swap.length ? band("battle-swaps", "Two units out, two units in", "Small changes for one enemy, so you do not need a new army.", table("", ["Against", "Army", "Out", "In", "Upkeep", "Why"], D.swap.map(x => [x.n, x.a, x.o, x.i, (x.up > 0 ? "+" : "") + x.up, x.w]))) : "")
-  + band("battle-start", "The army of turn 1", "Read from your own save, since the game files do not hold it.", `<div class="chips">${D.start.map(([n, c]) => `<span class="chip">${c > 1 ? c + " x " : ""}${n}</span>`).join("")}</div>`, 1);
+  + band("battle-drills", "What to do when", "The decisions inside a battle, with the reason.", D.drills.map(d => `<details class="fold" id="drill-${slug(d.h)}"><summary><h3>${d.h}</h3></summary><div class="in"><dl class="dw"><div><dt>Do</dt><dd>${d.p}</dd></div><div class="y"><dt>Why</dt><dd>${d.why}</dd></div></dl></div></details>`).join(""));
   camera("map", () => fview(0), [-500, -560, 500, 170], 50, drawField);
   drawArmy();
 }
 const hasCtrl = () => Object.keys(D.ctrl).length > 0;
 /* a control group takes the first units of its kind that no group before it has taken */
-function ctrlIds(k) { const used = {}; let out = []; (D.ctrl[army] || []).forEach((g, i) => { const ids = g.u.flatMap(([u, c]) => { const from = used[u] || 0; used[u] = from + c; return Array.from({ length: c }, (_, j) => u + "-" + (from + j)); }); if (i === k) out = ids; }); return out; }
+function ctrlIds(k) { const used = {}; let out = []; (D.ctrl[army] || []).forEach((g, i) => { const ids = g.u.flatMap(([u, c]) => { const from = used[u] || 0, there = Math.max(0, Math.min(c, A().u[u].c - (A().u[u].nw || 0) - from)); used[u] = from + c; return Array.from({ length: there }, (_, j) => u + "-" + (from + j)); }); if (i === k) out = ids; }); return out; }
 function drawCtrl() {
-  const t = $("#ctrl"); if (!t) return; const on = v => `<span class="sw ${v}">${v === "none" ? "not there" : v}</span>`;
-  t.innerHTML = D.ctrl[army] ? rowsOf(["Group", "Units", "Guard mode", "Fire at will", "Skirmish", "Use", "Why"], D.ctrl[army].map((g, i) => [`<button class="plainlink" data-ctrl="${i}">${g.n}</button>`, g.u.map(([u, c]) => c + " " + brief(A().u[u].n)).join(", "), ...g.s.map(on), g.p, g.w])) : `<tbody><tr><td>No control groups for this army yet.</td></tr></tbody>`;
+  const t = $("#ctrl"); if (!t) return; const on = v => `<span class="sw ${v}">${v === "none" ? "not there" : v}</span>`, there = i => Object.entries(ctrlIds(i).reduce((o, id) => (o[id.split("-")[0]] = (o[id.split("-")[0]] || 0) + 1, o), {}));
+  t.innerHTML = D.ctrl[army] ? rowsOf(["Group", "Units", "Guard mode", "Fire at will", "Skirmish", "Use", "Why"], D.ctrl[army].map((g, i) => [`<button class="plainlink" data-ctrl="${i}">${g.n}</button>`, there(i).map(([u, c]) => c + " " + brief(A().u[u].n)).join(", ") || "Nobody left after the swap", ...g.s.map(on), g.p, g.w])) : `<tbody><tr><td>No control groups for this army yet.</td></tr></tbody>`;
+  const nw = A().u.filter(u => u.nw); $("#ctrlnew").innerHTML = nw.length && D.ctrl[army] ? `New in the army and in no group yet: ${nw.map(u => u.nw + " " + brief(u.n)).join(", ")}.` : "";
 }
-let verdict = "";
+let verdict = "", everyone = false;
+const inA = who => A().u.some(u => u.c && baseName(u.n) === baseName(who));
 function drawAbil() {
-  const box = $("#abil"); if (!box) return; const V = { core: "Core", situational: "Situational", ignore: "Ignore" };
-  $("#verdicts").innerHTML = Object.entries(V).map(([k, n]) => `<button data-verdict="${k}" aria-pressed="${verdict === k}">${n}, ${D.abil.filter(a => a.v === k).length}</button>`).join("");
-  box.innerHTML = D.abil.filter(a => !verdict || a.v === verdict).map(a => `<article class="item v-${a.v}"><h4>${a.n}<span class="tag">${V[a.v]}</span></h4><span class="lab">${a.who}. ${a.k}</span><p><b>When:</b> ${a.p}</p><p><b>When not:</b> ${a.x}</p><p class="soft">${a.w}</p><p class="sm num">${upper(a.u + ". " + a.d)}</p></article>`).join("");
+  const box = $("#abil"); if (!box) return; const V = { core: "Core", situational: "Situational", ignore: "Ignore" }, list = D.abil.filter(a => everyone || inA(a.who));
+  $("#verdicts").innerHTML = Object.entries(V).map(([k, n]) => `<button data-verdict="${k}" aria-pressed="${verdict === k}">${n}, ${list.filter(a => a.v === k).length}</button>`).join("") + `<button data-verdict="*" aria-pressed="${everyone}">All armies, ${D.abil.length}</button>`;
+  box.innerHTML = list.filter(a => !verdict || a.v === verdict).map(a => `<article class="item v-${a.v}"><h4>${a.n}<span class="tag">${V[a.v]}</span></h4><span class="lab">${a.who}. ${a.k}</span><p><b>When:</b> ${a.p}</p><p><b>When not:</b> ${a.x}</p><p class="soft">${a.w}</p><p class="sm num">${upper(a.u + ". " + a.d)}</p></article>`).join("") || `<p class="soft">Nothing of this kind in this army.</p>`;
 }
-function chooseArmy(id) { army = id; picks = new Set(["0-0"]); FIELD.step = -1; FIELD.foe = ""; save(); drawArmy(); cams.map.home(); }
+/* b = build, st = stage, r = enemy, "-" for the standard army. What is not given stays as it is */
+function pick(b, st, r) {
+  if (b && bld(b)) { const x = bld(b); S.build = b; S[x.leg ? "legend" : "generic"] = b; if (x.lord === D.meta.lord) S.flexMode = b; }
+  if (st) wish = st;
+  const x = bld(S.build), have = Object.keys(x.st), was = army + facing; stage = x.st[wish] ? wish : have[have.length - 1]; army = x.st[stage].a;
+  if (r) facing = r === "-" ? "" : r;
+  if (!swapOf()) facing = "";
+  if (was !== army + facing) { picks = new Set(["0-0"]); FIELD.step = -1; FIELD.foe = ""; }
+  save(); drawArmy(); if (was !== army + facing) cams.map.home(); drawBuild(true); drawBuild(false); shelf();
+}
+function chooseArmy(id) { const b = [bld(S.build), bld(S.legend), bld(S.generic), ...D.builds].find(b => b && stageOf(b, id)); pick(b.id, stageOf(b, id), "-"); }
+/* the buttons of the builds, lord by lord */
+const buildButtons = (list, on, bare) => [...new Set(list.map(b => b.lord))].map(l => `<div class="${bare ? "" : "lordrow"}">${bare ? "" : `<h3 class="lab">${l}</h3>`}<div class="seg">${list.filter(b => b.lord === l).map(b => `<button data-pick="${b.id}||" aria-pressed="${b.id === on}">${b.n}${b.label ? `<small>${b.label}</small>` : ""}</button>`).join("")}</div></div>`).join("");
+const stageButtons = (b, on) => `<div class="seg">${Object.entries(STAGE).map(([k, n]) => b.st[k] ? `<button data-pick="${b.id}|${k}|" aria-pressed="${on === k}">${n}${b.st[k].t ? `<small>${b.st[k].t}</small>` : ""}</button>` : `<button disabled>${n}<small>${b.no[k] ? "Left out" : b.open[k] ? "Being corrected" : "Not written yet"}</small></button>`).join("")}</div>`;
+const signed = n => (n > 0 ? "+" : "") + n;
+const sameAsMain = b => b.lord === D.meta.lord && b.id !== "main" && JSON.stringify(b.st) === JSON.stringify(bld("main").st);
+const token = (n, c) => { const u = D.armies.flatMap(a => a.u.concat(a.swaps.flatMap(s => s.add))).find(u => u.n === n || brief(u.n) === n); return Array.from({ length: c }, () => `<span class="slot still" style="--c:var(--k-${u.k})">${ic("k-" + u.k)}<span>${brief(u.n)}</span></span>`).join(""); };
 function drawArmy() {
-  const a = A();
-  $("#armies").innerHTML = D.armies.map(x => `<button data-army="${x.id}" aria-pressed="${x.id === army}">${x.n}<small>${x.who}</small></button>`).join("");
-  $("#armytext").innerHTML = a.p;
-  const buy = a.u.filter(u => u.k !== "lord" && u.k !== "hero"), sum = (l, f) => l.reduce((t, u) => t + f(u) * u.c, 0), shots = a.u.filter(u => u.r).sort((x, y) => y.r - x.r)[0];
-  $("#armyfacts").innerHTML = [[sum(a.u, u => u.g[1]), "gold upkeep each turn, before any discount"], [sum(buy, u => u.g[0]), "gold to recruit the units, without lords and heroes"], [sum(a.u.filter(u => u.r), u => 1), "of 20 can shoot"], [shots.r + " m", "longest shot: " + brief(shots.n).replace("*", "")]].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("");
+  const a = A(), b = bld(S.build), sw = swapOf(), can = D.races.filter(r => standard().swaps.some(s => s.r === r));
+  $("#choose").innerHTML = `<div class="ch"><h2><span class="no">1</span>Build</h2><div>${buildButtons(D.builds, b.id)}</div></div><div class="ch"><h2><span class="no">2</span>Stage</h2><div>${stageButtons(b, stage)}</div></div>
+  <div class="ch"><h2><span class="no">3</span>Enemy</h2><div class="pills"><button data-pick="||-" aria-pressed="${!sw}">Anyone</button>${D.races.map(r => `<button data-pick="||${r}" aria-pressed="${!!sw && r === facing}" ${can.includes(r) ? "" : `disabled title="No swap for this army"`}>${r}</button>`).join("")}</div></div>`;
+  $("#armyhead").innerHTML = `<div class="armyname"><h2>${a.n}</h2><a class="link" href="#${b.leg ? "lord" : "command"}-build">Levels, gear and heroes of this build</a></div>${sameAsMain(b) ? `<p class="soft sm">This build has no army of its own yet. It uses the armies of the main build, only the last skill points differ.</p>` : ""}<p class="intro">${a.p}</p>${a.fact ? `<p class="sm"><span class="warn">From the game files:</span> ${a.fact}</p>` : ""}${army === D.startarmy ? `<div class="start"><h3 class="lab">You start with, on turn 1</h3><div class="chips">${D.start.map(([n, c]) => `<span class="chip">${c > 1 ? c + " x " : ""}${n}</span>`).join("")}</div></div>` : ""}`;
+  $("#swapbox").innerHTML = sw ? `<div class="swapin"><div><h3 class="lab">Out</h3><div>${sw.o.map(x => token(...x)).join("")}</div></div>${ARROW}<div class="in"><h3 class="lab">In against ${sw.r}</h3><div>${sw.i.map(x => token(...x)).join("")}</div></div><p>${sw.w}${sw.f ? ` <span class="warn">From the game files:</span> ${sw.f}` : ""}<br><b>${signed(sw.up)} upkeep, ${signed(sw.buy)} gold to recruit.</b></p></div>` : can.length ? "" : `<p class="soft sm">No swaps for one enemy are written for this army.</p>`;
+  const on = a.u.filter(u => u.c), buy = on.filter(u => u.k !== "lord" && u.k !== "hero"), sum = (l, f) => l.reduce((t, u) => t + f(u) * u.c, 0), shots = on.filter(u => u.r).sort((x, y) => y.r - x.r)[0];
+  $("#armyfacts").innerHTML = [[sum(on, u => u.g[1]), "gold upkeep each turn, before any discount"], [sum(buy, u => u.g[0]), "gold to recruit the units, without lords and heroes"], [sum(on.filter(u => u.r), u => 1), `of ${sum(on, u => 1)} can shoot`], [shots.r + " m", "longest shot: " + brief(shots.n).replace("*", "")], ...(a.tier.length && !b.leg ? [["Tier " + a.tier[0], `settlement needed for ${a.tier[1]}`]] : [])].map(([n, t]) => `<div><b>${n}</b>${t}</div>`).join("");
+  $("#banners").innerHTML = (l => l.length ? slots(l) : `<p class="soft">No banner is written for these units.</p>`)(D.gear.filter(g => g.n === "Banners for units").flatMap(g => g.s).filter(s => on.some(u => u.k !== "lord" && u.k !== "hero" && s.slot.includes(baseName(u.n)))));
   drawCtrl(); drawAbil();
   $("#steps").innerHTML = a.steps.map((s, i) => `<li><button data-bstep="${i}"><b><span class="no">${i + 1}</span>${s.h}</b><span>${s.p}</span></button></li>`).join("");
   $("#groups").innerHTML = Object.keys(a.groups).map(g => `<button data-group="${g}">${g}</button>`).join("") + `<button data-group="*">All who shoot</button><button data-tog="many">Several at once</button><button data-group="">None</button>`;
-  $("#slots").innerHTML = a.u.flatMap((u, i) => idsOf(i).map(id => `<button class="slot" style="--c:var(--k-${u.k})" data-unit="${id}" title="${u.n}">${ic("k-" + u.k)}<span>${brief(u.n)}</span></button>`)).join("");
-  $("#mapnote").innerHTML = (a.u.some(u => brief(u.n).endsWith("*")) ? D.w.special + " " : "") + "Ranges, firing arcs and unit sizes are to scale and come from the game files. A size is the first line of a unit on Ultra unit size, and in the game you can drag it wider. Flying units are drawn in rows of four to save room. " + a.note;
+  $("#slots").innerHTML = a.u.flatMap((u, i) => idsOf(i).map(id => `<button class="slot ${isNew(id) ? "new" : ""}" style="--c:var(--k-${u.k})" data-unit="${id}" title="${u.n}">${ic("k-" + u.k)}<span>${brief(u.n)}</span></button>`)).join("");
+  $("#mapnote").innerHTML = (a.u.some(u => brief(u.n).endsWith("*")) ? D.w.special + " " : "") + "Ranges, firing arcs and unit sizes are to scale and come from the game files. A size is the first line of a unit on Ultra unit size, and in the game you can drag it wider. Flying units are drawn in rows of four to save room. " + a.note + (a.auto ? " The guide names the units of this army, not their places: this page has worked them out." : "") + (sw ? " The guide names the units of a swap, not their places: this page puts them where the old ones stood, or on the nearest free ground." : "");
   drawField();
 }
 const arc = (x, y, r, deg, rot) => { if (deg >= 360) return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; const p = t => [(x + r * Math.sin(t * Math.PI / 180)).toFixed(1), (y - r * Math.cos(t * Math.PI / 180)).toFixed(1)]; const [a, b] = [p(rot - deg / 2), p(rot + deg / 2)]; return `M${x} ${y}L${a}A${r} ${r} 0 ${deg > 180 ? 1 : 0} 1 ${b}Z`; };
@@ -233,7 +269,7 @@ function drawField() {
   if (FIELD.auras) all.forEach(id => { const { u, at } = unitOf(id), au = auraOf(u.n), on = picks.has(id); if (!au || (!on && !au.now)) return; g.push(`<circle cx="${at[0]}" cy="${at[1]}" r="${au.r}" fill="var(--hot)" fill-opacity="${on ? .1 : .02}" stroke="var(--hot)" stroke-opacity="${on ? 1 : .35}" stroke-width="${n1((on ? 2 : 1) * k)}" stroke-dasharray="${n1(7 * k)} ${n1(5 * k)}" pointer-events="none"/>`); const name = `${au.n}, ${au.r} m`; if (on && !late.some(l => l[4] === name)) late.push([at[0], at[1] - au.r, 0, 3 * k, name, small ? 12 : 14, "var(--hot)", ["t", "b"], [at[0], at[1] + au.r]]); });
   /* units */
   const dot = (small ? 7 : 9) * k, people = u => u.k === "lord" || u.k === "hero";
-  all.forEach(id => { const { u, at: [x, y, r] } = unitOf(id), on = picks.has(id), st = `fill="var(--k-${u.k})" stroke="${on ? "var(--ink)" : "var(--deep)"}" stroke-width="${n1((on ? 3 : 1.2) * k)}"`;
+  all.forEach(id => { const { u, at: [x, y, r] } = unitOf(id), on = picks.has(id), st = `fill="var(--k-${u.k})" stroke="${on ? "var(--ink)" : isNew(id) ? "var(--ok)" : "var(--deep)"}" stroke-width="${n1((on || isNew(id) ? 3 : 1.2) * k)}"`;
     if (people(u)) { g.push(`<g data-unit="${id}" class="tok"><title>${u.n}</title><circle cx="${x}" cy="${y}" r="${n1(dot * 1.7)}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${n1(Math.max(1.5, dot))}" ${st}/></g>`); lab.block(x - dot, y - dot, x + dot, y + dot); }
     else { const w = Math.max(u.w, 10 * k), h = Math.max(u.d, 5 * k); g.push(`<g data-unit="${id}" class="tok" transform="translate(${x} ${y}) rotate(${r || 0})"><title>${u.n}</title><rect x="${n1(-w / 2 - 4 * k)}" y="${n1(-h / 2 - 4 * k)}" width="${n1(w + 8 * k)}" height="${n1(h + 8 * k)}" fill="transparent"/><rect x="${n1(-w / 2)}" y="${n1(-h / 2)}" width="${n1(w)}" height="${n1(h)}" rx="${n1(2 * k)}" ${st}/>${u.k === "gun" && k < .55 ? [0, 1, 2, 3].map(i => `<circle cx="${n1(-w / 2 + w * (i + .5) / 4)}" r="${n1(h * .22)}" fill="var(--deep)" opacity=".55"/>`).join("") : ""}</g>`); const t = (r || 0) * Math.PI / 180, bw = Math.abs(Math.cos(t)) * w / 2 + Math.abs(Math.sin(t)) * h / 2, bh = Math.abs(Math.sin(t)) * w / 2 + Math.abs(Math.cos(t)) * h / 2; if (!r) lab.block(x - bw, y - bh, x + bw, y + bh); } });
   late.forEach(l => lab.put(...l.slice(0, 8)) || (l[8] && lab.put(...l[8], ...l.slice(2, 7), ["b", "t"])));
@@ -250,7 +286,7 @@ function drawField() {
 function groupIds(g) { const a = A(); return !g ? [] : g === "*" ? a.u.flatMap((u, i) => u.r ? idsOf(i) : []) : a.groups[g].flatMap(idsOf); }
 let shown = "";
 function inspector() {
-  const key = army + [...picks].join() + JSON.stringify(FIELD.aura); if (key === shown) return; shown = key;
+  const key = army + facing + [...picks].join() + JSON.stringify(FIELD.aura); if (key === shown) return; shown = key;
   const list = [...picks].map(unitOf), types = [...new Set(list.map(x => x.i))];
   if (!list.length) { $("#insp").innerHTML = `<div><h3>Nothing selected</h3><p class="soft">Tap a unit, a group or a step. With "Several at once", or with Shift held, every tap adds a unit.</p></div>`; return; }
   if (types.length > 1) {
@@ -269,30 +305,73 @@ function battleStep(i) {
   cams.map.to(fview(s.v));
 }
 
-/* ---------- page 3: the lord ---------- */
+/* ---------- pages 3 and 4: the legendary lords and the generic lords. Both have the same parts in the same order, and all of it follows the chosen build ---------- */
 const LC = l => ({ Blue: "var(--Blue)", Red: "var(--Red)", Yellow: "var(--Yellow)" })[l] || "var(--soft)";
-function lord() {
-  $("#p-lord").innerHTML = title("lord", D.meta.lord, "Skills, heroes, gear and the traits worth hunting.", [["lord-skills", "Skills"], ["lord-heroes", "Heroes"], ["lord-gear", "Gear"], ["lord-traits", "Traits"]])
-  + `<section class="band" id="lord-skills"><div class="wrap"><header class="head"><h2>49 skill points, in order</h2><p>Rank 1 gives no point, so rank 2 is point 1. Tick a rank and everything before it is ticked too.</p></header><h3 style="margin-bottom:10px">The last points, from rank 44</h3><div class="seg" id="variants"></div><p class="soft sm" id="varwhy" style="margin:10px 0 20px"></p><div class="ribbon" id="ribbon"></div><div class="legend" style="margin:10px 0 18px"><span style="--c:var(--Blue)">Blue line</span><span style="--c:var(--Red)">Red line</span><span style="--c:var(--Yellow)">Yellow line</span></div><div id="skills"></div>
-  <div class="cols c2" style="margin-top:28px"><div><h3>Skills that come by themselves</h3><p class="soft sm" style="margin-top:6px">${D.skillnote}</p></div><div><h3>Skills to leave alone</h3><ul class="lines plain" style="margin-top:8px">${D.skip.map(s => `<li><p>${s}</p></li>`).join("")}</ul></div></div></div></section>`
-  + band("lord-heroes", "Heroes and second lords", "Each skill with its line and the points to put in.", D.heroes.map(h => fold("hero-" + slug(h.n), h.n, h.job, `<div class="chips">${h.s.map(s => `<span class="chip" style="--c:${LC(s[2])}">${s[0]}<em>${s[1]}${s[2] ? ", " + s[2] : ""}</em></span>`).join("")}</div>${h.alt ? `<p class="soft sm">${h.alt[0].toUpperCase() + h.alt.slice(1)}.</p>` : ""}<p>${h.why}</p>`)).join(""), 1)
-  + band("lord-gear", "Gear and Runes", "The cost is what you pay at the forge.", D.gear.map(g => `<h3 class="gap">${g.n}</h3><div class="slotsg">${g.s.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span></div>`).join("")}</div>`).join(""))
-  + band("lord-traits", "Lords worth beating for their trait", `The trait goes to the lord who wins the battle. Tick it when you have it.`, `<div>${D.traits.map(t => `<label class="trait ${has("traitsDone", t.id) ? "dn" : ""}">${tick("traitsDone", t.id, t.n)}<div><h3>${t.n}: ${t.t}</h3><p>${t.e}</p><p class="soft sm">${t.w} ${t.where && t.where !== "-" ? "Turn 1: " + t.where + "." : ""}</p></div></label>`).join("")}</div>`, 1);
-  drawSkills();
+const baseName = n => n.replace(/ \(.*/, "");
+const slots = l => `<div class="slotsg">${l.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span>${D.once[s.i] ? `<span class="soft sm">The forge makes it once: ${D.once[s.i] > 1 ? D.once[s.i] + " copies" : "1 copy"}</span>` : ""}</div>`).join("")}</div>`;
+const inBuild = (l, b) => l.in.includes("*") || l.in.includes(b.id) || Object.values(b.st).some(s => l.in.includes(s.a));
+/* gear and skills of a character in a build. What is not split by build yet is the same in every build, and the page says so */
+const kitOf = (n, b) => D.kit.filter(x => x.who === n && inBuild(x, b)), levelOf = (n, b) => D.levels.filter(x => x.who === n && inBuild(x, b));
+const gearOf = (n, b) => { const k = kitOf(n, b), names = [...new Set(k.map(x => x.n))]; return k.length ? names.map(x => `${names.length > 1 ? `<h4>${x}</h4>` : ""}${slots(k.filter(y => y.n === x))}`).join("") : D.gear.some(g => g.n.split(" or ").includes(n)) ? slots(D.gear.filter(g => g.n.split(" or ").includes(n)).flatMap(g => g.s)) : ""; };
+const levelPath = l => `<h4>${l.n}, rank 2 to 50</h4><ol class="path">${l.s.map(s => `<li style="--c:${LC(s.l)}"><b>${s.a === s.b ? s.a : s.a + " to " + s.b}</b><div><h4>${s.n}<span class="br">${s.l} line, ${s.pt}</span></h4><p>${s.w}</p></div></li>`).join("")}</ol>`;
+const skillChips = h => `<div class="chips">${h.s.map(s => `<span class="chip" style="--c:${LC(s[2])}">${s[0]}<em>${s[1]}${s[2] ? ", " + s[2] : ""}</em></span>`).join("")}</div>${h.alt ? `<p class="soft sm">${h.alt[0].toUpperCase() + h.alt.slice(1)}.</p>` : ""}<p class="soft">${h.why}</p>`;
+const skillsOf = (n, b) => { const l = levelOf(n, b), h = D.heroes.find(h => baseName(h.n) === n); return l.length ? l.map(levelPath).join("") : h ? skillChips(h) : ""; };
+const wait = t => `<p class="soft sm wait">${t}</p>`;
+/* the heroes of a build, stage by stage. Job and reason come from the last army that has them */
+function heroesOf(b) {
+  const l = []; Object.entries(b.st).forEach(([k, s]) => D.armies.find(a => a.id === s.a).u.filter(u => u.k === "hero" || (u.k === "lord" && u.n !== b.lord)).forEach(u => { const h = l.find(h => h.n === u.n); if (h) { Object.assign(h, { c: Math.max(h.c, u.c), job: u.job, why: u.why }); h.in.push(k); } else l.push({ n: u.n, k: u.k, c: u.c, job: u.job, why: u.why, in: [k] }); }));
+  return l;
+}
+const hero = (h, b, page) => { const g = gearOf(h.n, b), sk = skillsOf(h.n, b), some = Object.keys(b.st).length > 1; return `<details class="fold hero" id="${page}-hero-${slug(h.n)}"><summary>${ic("k-" + h.k)}<div><h3>${h.c > 1 ? h.c + " x " : ""}${h.n}</h3><small>${D.legendary.includes(h.n) ? "Legendary hero" : "Hero"}${some && h.in ? ", " + (h.in.length === Object.keys(b.st).length ? "every stage" : h.in.map(k => STAGE[k].toLowerCase()).join(" and ") + " only") : ""}. ${h.job}</small></div></summary><div class="in">${h.why ? `<p>${h.why}</p>` : ""}${sk ? `<h4>Skills, in this order</h4>${sk}` : wait("No skills are written for this hero yet.")}${g ? `<h4>Gear and Runes</h4>${g}` : ""}</div></details>`; };
+const armyCard = (b, k) => { const s = b.st[k]; if (!s) return `<article class="item none"><span class="lab">${STAGE[k]}</span><h4>${b.no[k] ? "Left out on purpose" : b.open[k] ? "Being corrected" : "Not written yet"}</h4><p class="soft">${b.no[k] || b.open[k] || `The strategist has given no ${k} army for this build.`}</p></article>`;
+  const a = D.armies.find(a => a.id === s.a), up = a.u.reduce((t, u) => t + u.g[1] * u.c, 0); return `<article class="item"><span class="lab">${STAGE[k]}${s.t ? ". " + s.t : ""}</span><h4>${a.n}</h4><p>${a.u.filter(u => u.k !== "lord" && u.k !== "hero").map(u => u.c + " " + u.n).join(", ")}</p>${s.w ? `<p class="soft">${s.w}</p>` : ""}${a.tier.length && !b.leg ? `<p class="soft">Needs a settlement of tier ${a.tier[0]} for ${a.tier[1]}.</p>` : ""}<span class="cost">${up} gold upkeep, before discounts</span><a class="btn" href="#battle-army" data-pick="${b.id}|${k}|-">Open in Battle</a></article>`; };
+/* one page: its fixed frame, and the parts that change with the build */
+const SIDE = { lord: true, command: false }, sideOf = leg => leg ? "lord" : "command", chosen = leg => bld(leg ? S.legend : S.generic);
+function lordPage(id, h, p, extra) {
+  const parts = [["build", "Build and army"], ["skills", "Levels"], ["gear", "Gear"], ["traits", "Traits"], ["heroes", "Heroes"]].filter(([k]) => k !== "traits" || SIDE[id] || D.wish.some(w => D.builds.some(b => !b.leg && b.lord === w.who)));
+  $("#p-" + id).innerHTML = title(id, h, p, [...parts.map(([a, t]) => [`${id}-${a}`, t]), ...extra.map(([a, t]) => [a, t])])
+  + `<section class="band" id="${id}-build"><div class="wrap"><header class="head"><h2>Choose his build</h2><p>Levels, gear, ${SIDE[id] ? "traits, " : ""}heroes and army below follow this choice.</p></header><div id="${id}-pick"></div><div id="${id}-head"></div></div></section>`
+  + band(id + "-skills", "How to level him", "", `<div id="${id}-lv"></div>`, 1) + band(id + "-gear", "What he wears", "The cost is what you pay at the forge.", `<div id="${id}-kit"></div>`)
+  + (parts.some(x => x[0] === "traits") ? band(id + "-traits", "Lords worth beating for their trait", "The trait goes to the lord who wins the battle. Tick it when you have it.", `<div id="${id}-tr"></div>`, 1) : "")
+  + band(id + "-heroes", "Heroes who go with him", "Tap a hero for his skills and his gear.", `<div id="${id}-with"></div>`, parts.length < 5) + extra.map(([a, , h, p, body]) => band(a, h, p, body, parts.length > 4)).join("");
+  drawBuild(SIDE[id]);
+}
+function drawBuild(leg) {
+  const id = sideOf(leg), b = chosen(leg); if (!b || !$(`#${id}-pick`)) return;
+  const own = b.lord === D.meta.lord, open = $$(`#${id}-with details[open]`).map(d => d.id), runesOpen = !!$(`#${id}-runes[open]`);
+  $(`#${id}-pick`).innerHTML = buildButtons(D.builds.filter(x => x.leg === leg), b.id, leg && D.builds.every(x => !x.leg || x.lord === b.lord));
+  const facts = [[b.f, "Made for"], [b.t, "Raise it when"], [b.w, own ? "Why this one" : "Why"]].filter(x => x[0]);
+  $(`#${id}-head`).innerHTML = `${facts.length ? `<dl class="dw buildfacts">${facts.map(([v, n], i) => `<div ${n.startsWith("Why") ? 'class="y"' : ""}><dt>${n}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}<div class="stagecards">${Object.keys(STAGE).map(k => armyCard(b, k)).join("")}</div>${sameAsMain(b) ? wait("This build has no army of its own yet. It uses the armies of the main build, only the last skill points differ.") : ""}${!b.st.early && !b.st.mid && !b.st.late?.t && !own ? wait("The guide names no stage for this army. It stands under Late because of the settlement tier it needs.") : ""}`;
+  if (own) { if (!$("#skills")) $(`#${id}-lv`).innerHTML = `<p class="soft" style="margin-bottom:12px">Rank 1 gives no point, so rank 2 is point 1. Tick a rank and everything before it is ticked too.</p><div class="ribbon" id="ribbon"></div><div class="legend" style="margin:10px 0 18px"><span style="--c:var(--Blue)">Blue line</span><span style="--c:var(--Red)">Red line</span><span style="--c:var(--Yellow)">Yellow line</span></div><p class="soft sm" id="varwhy" style="margin-bottom:12px"></p><div id="skills"></div>
+  <div class="cols c2" style="margin-top:28px"><div><h3>Skills that come by themselves</h3><p class="soft sm" style="margin-top:6px">${D.skillnote}</p></div><div><h3>Skills to leave alone</h3><ul class="lines plain" style="margin-top:8px">${D.skip.map(s => `<li><p>${s}</p></li>`).join("")}</ul></div></div>`; drawSkills(); }
+  else $(`#${id}-lv`).innerHTML = skillsOf(b.lord, b) + (levelOf(b.lord, b).length ? "" : wait(`So far the strategist gives ${b.lord} one list of skills without ranks, the same in every build.`)) || wait("No skills are written yet.");
+  $(`#${id}-kit`).innerHTML = gearOf(b.lord, b) + (kitOf(b.lord, b).length ? "" : wait(`So far the strategist gives ${b.lord} one set of gear, the same in every build.`));
+  if ($(`#${id}-tr`)) { const w = D.wish.filter(w => w.who === b.lord && inBuild(w, b)); $(`#${id}-tr`).innerHTML = (w.length ? w : own ? D.traits : []).map(t => `<label class="trait ${has("traitsDone", t.id) ? "dn" : ""}">${tick("traitsDone", t.id, t.n)}<div><h3>${t.n}: ${t.t}</h3><p>${t.e}</p><p class="soft sm">${t.w} ${t.where && t.where !== "-" ? "Turn 1: " + t.where + "." : ""}</p></div></label>`).join("") + (w.length ? "" : wait("So far the strategist gives one list of traits, the same in every build.")); }
+  if (b.short.length) $(`#${id}-kit`).innerHTML += wait(`<span class="warn">Open:</span> lord and heroes of one army together are given ${b.short.map(([i, c, n]) => `${i} ${c} times, but the forge makes only ${n}`).join("; ")}. ${D.askrunes}`);
+  const wears = new Set([b.lord, ...heroesOf(b).map(h => h.n)].flatMap(n => kitOf(n, b)).map(x => x.i)), share = D.prio.filter(r => wears.has(r.n));
+  if (share.length) $(`#${id}-kit`).innerHTML += `<details class="fold" style="margin-top:18px" id="${id}-runes" ${runesOpen ? "open" : ""}><summary><div><h3>Who gets a Rune first</h3><small>All your armies share the same few copies. These are the Runes of this build, lord and heroes.</small></div></summary><div class="in">${table("", ["Rune", "Copies", "First", "Then", "Why"], share.map(r => [r.n, r.c, r.a, r.b, r.w]))}</div></details>`;
+  const hs = heroesOf(b), one = hs.length && !hs.some(h => levelOf(h.n, b).length);
+  $(`#${id}-with`).innerHTML = hs.map(h => hero(h, b, id)).join("") + (one ? wait("So far the strategist gives every hero one list of skills and one set of gear, the same in every build.") : "");
+  open.forEach(o => { const d = document.getElementById(o); if (d) d.open = true; });
+}
+const lord = () => lordPage("lord", D.builds.some(b => b.leg && b.lord !== D.meta.lord) ? "Legendary lords" : D.meta.lord, "Choose the kind of army he leads. His levels, his gear, the traits he hunts and the heroes who go with him follow from it.", []);
+function command() {
+  const free = D.heroes.filter(h => !D.builds.some(b => b.lord === baseName(h.n) || heroesOf(b).some(x => x.n === baseName(h.n))));
+  lordPage("command", "Generic lords", "The lords you can recruit. Each build has one speciality, and it decides his levels, his gear, his heroes and his army.", free.length ? [["command-reserve", "Not in an army", "Heroes no build uses yet", "The guide has skills and gear for them, but no army takes them along.", free.map(h => { const n = baseName(h.n), l = D.levels.find(l => l.who === n), b = l && D.builds.find(b => l.in.includes(b.id)); return hero({ n, c: 1, k: "hero", job: h.job, why: D.reserve[n] || "" }, b ? { ...b, st: {} } : { id: "", st: {} }, "command"); }).join("")]] : []);
 }
 function drawSkills() {
   const p = path(), nx = p.find(s => !has("checked", s.r));
-  $("#variants").innerHTML = D.variants.map(v => `<button data-var="${v.id}" aria-pressed="${v.id === S.flexMode}">${v.n}<small>${v.id === "main" ? "Recommended" : "Variant " + v.id}</small></button>`).join("");
-  $("#varwhy").innerHTML = D.variants.find(v => v.id === S.flexMode).w;
+  if (!$("#skills")) return; const alt = D.variants.find(v => v.id === S.flexMode).rows, main = D.variants.find(v => v.id === "main").rows, base = D.skills.map(s => main.find(r => r.r === s.r) || s), other = S.flexMode === "main" ? [] : alt.filter(r => !base.some(s => s.n === r.n && s.pt === r.pt)).map(r => r.r);
+  $("#varwhy").innerHTML = S.flexMode === "main" || !alt.length ? "" : `${other.length} points go into skills the main build does not take. They are marked. ${alt.length < 49 ? `Up to rank ${alt[0].r - 1} both builds are the same.` : ""}`;
   $("#ribbon").innerHTML = p.map(s => `<button style="--c:${LC(s.l)}" class="${has("checked", s.r) ? "dn" : ""} ${s === nx ? "nx" : ""}" data-jump="sk-${s.r}" title="Rank ${s.r}: ${s.n}" aria-label="Rank ${s.r}: ${s.n}"></button>`).join("");
-  const row = s => `<label class="sk ${has("checked", s.r) ? "dn" : ""} ${s === nx ? "nx" : ""}" id="sk-${s.r}"><span class="rk">${s.r}</span>${`<input type="checkbox" class="check" data-sk="${s.r}" aria-label="Rank ${s.r}, ${s.n}" ${has("checked", s.r) ? "checked" : ""}>`}<div><h4>${s.n}<span class="br" style="--c:${LC(s.l)}">${s.l} line, point ${s.pt}</span></h4><p>${s.why}</p></div></label>`;
+  const row = s => `<label class="sk ${has("checked", s.r) ? "dn" : ""} ${s === nx ? "nx" : ""} ${other.includes(s.r) ? "own" : ""}" id="sk-${s.r}"><span class="rk">${s.r}</span>${`<input type="checkbox" class="check" data-sk="${s.r}" aria-label="Rank ${s.r}, ${s.n}" ${has("checked", s.r) ? "checked" : ""}>`}<div><h4>${s.n}<span class="br" style="--c:${LC(s.l)}">${s.l} line, point ${s.pt}</span>${other.includes(s.r) ? `<span class="tag">Not in the main build</span>` : ""}</h4><p>${s.why}</p></div></label>`;
   const parts = [[2, 10], [11, 20], [21, 30], [31, 43], [44, 50]], open = $$("#skills details[open]").map(d => d.dataset.p);
   $("#skills").innerHTML = parts.map(([a, b]) => { const r = p.filter(s => s.r >= a && s.r <= b), n = r.filter(s => has("checked", s.r)).length; const names = r.map(s => s.n).filter((x, i, l) => l.indexOf(x) === i);
     const isOpen = open.length ? open.includes(String(a)) : nx && nx.r >= a && nx.r <= b;
     return `<details class="fold" data-p="${a}" ${isOpen ? "open" : ""}><summary><div><h3>Rank ${a} to ${b}</h3><small>${n} of ${r.length} spent. ${names.slice(0, 4).join(", ")}${names.length > 4 ? " and " + (names.length - 4) + " more" : ""}</small></div></summary><div>${r.map(row).join("")}</div></details>`; }).join("");
 }
 
-/* ---------- page 4: goals ---------- */
+/* ---------- page 5: goals ---------- */
 function goals() {
   $("#p-goals").innerHTML = title("goals", "Goals", "Tick a badge once it has happened in the game. The page then says what you gained and what comes next.", [["goals-badges", "Badges"], ...(D.adv.length ? [["goals-adventures", D.w.advtitle]] : [])])
   + `<section class="band" id="goals-badges"><div class="wrap"><div class="stages" id="stages"></div></div></section>`
@@ -308,7 +387,7 @@ function drawGoals() {
     return `<details class="adv ${w ? "won" : ""}" id="${a.id}" ${open.includes(a.id) || (!open.length && a === first && booted === 0) ? "open" : ""}><summary>${ic(a.ic)}<div><h3>${i + 1}. ${a.n}</h3><small>${a.price} for ${a.units}</small></div><span class="tag">${w ? "Finished" : n + " of " + a.m.length + " missions"}</span></summary><div class="body"><ul class="mis">${a.m.map((m, j) => `<li><label>${tick("missions", a.id + "-" + j, m[0])}<span><b><em>${m[0]}:</em> ${m[1]}</b><span>${m[2] === "-" ? "No reward in the script." : "Gives: " + m[2]}</span></span></label></li>`).join("")}</ul></div></details>`; }).join("");
 }
 
-/* ---------- page 5: empire ---------- */
+/* ---------- page 6: empire ---------- */
 const tc = t => D.tiers[t].c;
 let at = { place: 0 };
 /* filters of the settlements: tier, reason, climate, walls. They work on the map and on the list */
@@ -325,7 +404,7 @@ function facts(p) {
   if (rows.length === 1) { const r = rows[0]; return `<dl class="kv"><dt>Climate</dt><dd>${r[5]}</dd><dt>Defence</dt><dd>${wall(r)}, ${ways(r)} ways in</dd><dt>Borders</dt><dd>${r[10].split(": ")[1] || "none"}</dd>${r[6] !== "-" ? `<dt>Resource</dt><dd>${r[6]}</dd>` : ""}<dt>From ${D.home}</dt><dd>${r[8] === "start" ? "your capital" : r[8] + " on the map"}</dd><dt>Turn 1</dt><dd>${r[7]}</dd></dl>`; }
   return `<ul class="lines plain">${rows.map(r => `<li><h3>${r[0]}</h3><p>${r[5]}. ${wall(r)}, ${ways(r)} ways in. ${r[8]}. Turn 1: ${r[7]}.</p></li>`).join("")}</ul>`;
 }
-const placeWhy = p => `${values(p)}${p.note ? `<p class="warn sm">${p.note}</p>` : ""}<dl class="dw">${p.do ? `<div><dt>What to do</dt><dd>${p.do}</dd></div>` : ""}${p.b ? `<div><dt>Build</dt><dd>${p.b}</dd></div>` : ""}<div class="y"><dt>Why</dt><dd>${p.w}</dd></div>${p.r ? `<div class="y"><dt>Why this tier</dt><dd>${p.r}</dd></div>` : ""}</dl>`;
+const placeWhy = p => `${values(p)}${p.note ? `<p class="warn sm">${p.note}</p>` : ""}<dl class="dw">${p.do ? `<div><dt>What to do</dt><dd>${p.do}</dd></div>` : ""}${p.b ? `<div><dt>Build</dt><dd>${p.b}</dd></div>` : ""}<div class="y"><dt>Why</dt><dd>${p.w}</dd></div>${p.r ? `<div class="y"><dt>Why this tier</dt><dd>${p.r}</dd></div>` : ""}${p.me ? `<div><dt>Decided from play</dt><dd>${p.me}</dd></div>` : ""}</dl>`;
 const placeBody = p => placeWhy(p) + facts(p);
 function landMap() {
   const svg = $("#land"); if (!svg || !cams.land) return;
@@ -381,7 +460,7 @@ function empire() {
   drawFilters();
 }
 
-/* ---------- page 6: lore ---------- */
+/* ---------- page 7: lore ---------- */
 function lore() {
   const tickList = (f, rows) => `<div class="cols c3 tight">${rows.map(r => `<label class="trait ${has(f, r.id) ? "dn" : ""}">${tick(f, r.id, strip(r.h))}<div><h3>${r.h}</h3><p class="soft">${r.p}</p></div></label>`).join("")}</div>`;
   $("#p-lore").innerHTML = title("lore", "Lore", "The story around the campaign, rules of your own, and how sure this guide is.", [["lore-story", "Story"], ["lore-oaths", "Oaths"], ["lore-heroes", "Legendary heroes"], ["lore-sure", "How sure is this"]])
@@ -393,24 +472,33 @@ function lore() {
 
 /* ---------- search ---------- */
 const INDEX = [
-  ...D.armies.flatMap(a => a.u.map(u => [u.n, `${a.n}: ${u.job}`, "battle-army", a.id])), ...D.skills.concat(...D.variants.map(v => v.rows.map(r => ({ ...r, v: v.id })))).map(s => [s.n, `Skill, ${s.l} line, rank ${s.r}${s.v ? ", variant " + s.v : ""}. ${s.why}`, "sk-" + s.r, , s.v]),
-  ...D.heroes.flatMap(h => [[h.n, h.job, "hero-" + slug(h.n)], ...h.s.map(s => [s[0], `Skill of ${h.n}, ${s[1]}`, "hero-" + slug(h.n)])]), ...D.gear.flatMap(g => g.s.map(s => [s.i, `${g.n}, ${s.slot}. ${s.w}`, "lord-gear"])),
-  ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
+  ...D.armies.flatMap(a => a.u.map(u => [u.n, `${a.n}: ${u.job}`, "battle-army", a.id])), ...D.skills.concat(...D.variants.map(v => v.rows.map(r => ({ ...r, v: v.id })))).map(s => [s.n, `Skill, ${s.l} line, rank ${s.r}${s.v ? ", build " + bld(s.v).n : ""}. ${s.why}`, "sk-" + s.r, , s.v && s.v + "||"]),
+  ...D.heroes.flatMap(h => [[h.n, h.job, "hero-" + slug(baseName(h.n))], ...h.s.map(s => [s[0], `Skill of ${h.n}, ${s[1]}`, "hero-" + slug(baseName(h.n))])]), ...D.gear.flatMap(g => g.s.map(s => [s.i, `${g.n}, ${s.slot}. ${s.w}`, g.n === D.meta.lord ? "lord-gear" : g.n === "Banners for units" ? "battle-banners" : "hero-" + slug(g.n.split(" or ")[0])])),
+  ...D.kit.map(k => [k.i, `Gear of ${k.n}, ${k.slot}. ${k.w}`, "hero-" + slug(k.who)]),
+  ...D.levels.flatMap(l => l.s.map(s => [s.n, `Skill of ${l.n}, rank ${s.a}. ${s.w}`, "hero-" + slug(l.who)])), ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
   ...D.places.map((p, i) => [p.n, `${D.tiers[p.t].n}. ${p.do ? p.do + ". " : ""}${p.w}`, "place-" + i]), ...D.ship.map(b => [b.n, `${D.w.shiptab}. ${b.w}`, "empire-airship"]), ...D.build.map(b => [b.n, `Building, ${b.where}. ${b.w}`, "empire-buildings"]), ...D.tech.map(t => [t.n, `Technology. ${t.w}`, "empire-tech"]),
-  ...D.mech.map(m => [m.h, m.p, "mech-" + slug(m.h)]), ...D.risks.map(r => [r.h, r.p, "risk-" + slug(r.h)]), ...D.drills.map(d => [d.h, d.p, "drill-" + slug(d.h)]), ...D.abil.map(a => [a.n, `Ability, ${a.who}. ${a.p}`, "battle-abilities"]), ...D.swap.map(x => ["Against " + x.n, `${x.a}: out ${x.o}, in ${x.i}`, "battle-swaps"]), ...D.holding.map(h => [h.n, `Holding army. ${h.p}`, "empire-defence"]), ...D.whatif.map(c => [c.h, c.p, "case-" + slug(c.h)]), ...D.never.map(n => [n.h, n.p, "overview-never"]), ...D.bars.map(b => [b.s, b.p, "overview-plan"])
-].map(r => ({ n: strip(r[0]), t: strip(r[1]), go: r[2], a: r[3], v: r[4] }));
+  ...D.mech.map(m => [m.h, m.p, "mech-" + slug(m.h)]), ...D.risks.map(r => [r.h, r.p, "risk-" + slug(r.h)]), ...D.drills.map(d => [d.h, d.p, "drill-" + slug(d.h)]), ...D.abil.map(a => [a.n, `Ability, ${a.who}. ${a.p}`, "battle-abilities"]), ...D.armies.flatMap(a => a.swaps.map(x => { const b = D.builds.find(b => stageOf(b, a.id)), l = t => t.map(([n, c]) => c + " " + n).join(", "); return ["Against " + x.r, `Swap, ${a.n}: out ${l(x.o)}, in ${l(x.i)}`, "battle-army", , `${b.id}|${stageOf(b, a.id)}|${x.r}`]; })), ...D.builds.map(b => [b.n, `Build of ${b.lord}. ${b.f || b.w}`, sideOf(b.leg) + "-build", , b.id + "||"]), ...D.holding.map(h => [h.n, `Holding army. ${h.p}`, "empire-defence"]), ...D.whatif.map(c => [c.h, c.p, "case-" + slug(c.h)]), ...D.never.map(n => [n.h, n.p, "overview-never"]), ...D.bars.map(b => [b.s, b.p, "overview-plan"])
+].map(r => ({ n: strip(r[0]), t: strip(r[1]), go: r[2], a: r[3], p: r[4] }));
 function search() {
   const words = $("#q").value.toLowerCase().split(/\s+/).filter(Boolean);
   const hits = words.length ? INDEX.map(x => { const n = x.n.toLowerCase(), all = n + " " + x.t.toLowerCase(); return words.every(w => all.includes(w)) ? [words.every(w => n.includes(w)) ? (n.startsWith(words[0]) ? 0 : 1) : 2, x] : 0; }).filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 40) : [];
-  $("#res").innerHTML = hits.length ? hits.map(([, x]) => `<button data-go="${x.go}" ${x.a ? `data-army="${x.a}"` : ""} ${x.v ? `data-build="${x.v}"` : ""}><b>${x.n}</b><small>${x.t.slice(0, 130)}${x.t.length > 130 ? "..." : ""}</small></button>`).join("") : `<p class="soft" style="padding:14px">${words.length ? "Nothing found. Try one word of the in-game name." : "Type a name from the game."}</p>`;
+  $("#res").innerHTML = hits.length ? hits.map(([, x]) => `<button data-go="${x.go}" ${x.a ? `data-army="${x.a}"` : ""} ${x.p ? `data-to="${x.p}"` : ""}><b>${x.n}</b><small>${x.t.slice(0, 130)}${x.t.length > 130 ? "..." : ""}</small></button>`).join("") : `<p class="soft" style="padding:14px">${words.length ? "Nothing found. Try one word of the in-game name." : "Type a name from the game."}</p>`;
 }
 
 /* ---------- moving around ---------- */
-const PAGES = ["overview", "battle", "lord", "goals", "empire", "lore"];
-const OWN = [["sk-", "lord"], ["hero-", "lord"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"]];
+const PAGES = ["overview", "battle", "lord", "command", "goals", "empire", "lore"];
+const OWN = [["sk-", "lord"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"]];
 let booted = 0, cur = "";
+/* where a lord or hero stands: with the builds on the page now, or with another build, which is then chosen */
+function heroId(s) {
+  const l = [chosen(true), chosen(false), ...D.builds].filter(Boolean), b = l.find(b => heroesOf(b).some(h => slug(h.n) === s)) || l.find(b => slug(b.lord) === s);
+  if (!b) return document.getElementById("command-hero-" + s) ? "command-hero-" + s : "command"; const page = sideOf(b.leg);
+  if (chosen(b.leg) !== b) { S[b.leg ? "legend" : "generic"] = b.id; save(); drawBuild(b.leg); }
+  return slug(b.lord) === s ? page + "-skills" : `${page}-hero-${s}`;
+}
 function go(id, push = true) {
   id = id || "overview";
+  if (/^(lord-|command-)?hero-/.test(id) && !document.getElementById(id)) id = heroId(id.replace(/^(lord-|command-)?hero-/, ""));
   const page = PAGES.find(p => id === p || id.startsWith(p + "-")) || (OWN.find(o => id.startsWith(o[0])) || [])[1] || "overview";
   const fresh = page !== cur; cur = page; if (fresh || id !== "empire-map") small();
   $$(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + page));
@@ -426,7 +514,7 @@ function go(id, push = true) {
   const y = el.getBoundingClientRect().top + scrollY - 118;
   scrollTo({ top: Math.max(0, y), behavior: fresh || calm.matches ? "auto" : "smooth" });
   if (page === "empire") landMap();
-  if (/^(sk|hero|goal|adv\d|place|mech|risk|drill|case)/.test(id)) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  if (/^(sk|lord-hero|command-hero|goal|adv\d|place|mech|risk|drill|case)/.test(id)) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
   spy();
 }
 function spy() { const links = $$(".page.on .sub a"); let on = links[0]; links.forEach(a => { const e = document.getElementById(a.hash.slice(1)); if (e && e.getBoundingClientRect().top < 170) on = a; }); links.forEach(a => a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); }
@@ -443,7 +531,7 @@ function setBadge(id, on) {
 }
 function ask(html) { $("#askin").innerHTML = html; $("#ask").showModal(); }
 function centre() { const b = $("#planbox"), s = $(".ship"); if (b && s && b.scrollWidth > b.clientWidth) b.scrollLeft = s.offsetLeft + 118 - b.clientWidth / 2; }
-function redraw() { status(); plan(); shelf(); drawArmy(); lord(); drawGoals(); lore(); }
+function redraw() { status(); plan(); shelf(); lord(); command(); pick(S.build); drawGoals(); lore(); }
 
 /* a drag on a map is not a tap on what lies under the pointer */
 document.addEventListener("click", e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
@@ -458,20 +546,20 @@ document.addEventListener("click", e => {
   const sky = q("#sky"); if (sky) { const r = sky.getBoundingClientRect(); S.turn = Math.max(1, Math.min(D.meta.maxTurn, Math.round((e.clientX - r.left) / r.width * (D.meta.maxTurn - 1)) + 1)); picked = -1; save(); status(); plan(); shelf(); return; }
   const g = q("[data-goal]"); if (g) return go("goal-" + g.dataset.goal);
   const b = q("[data-badge]"); if (b) return setBadge(b.dataset.badge, !has("badges", b.dataset.badge));
-  const go1 = q("[data-go]"); if (go1) { if (go1.dataset.army) chooseArmy(go1.dataset.army); if (go1.dataset.build) { S.flexMode = go1.dataset.build; save(); drawSkills(); shelf(); } $("#find").close(); return go(go1.dataset.go); }
+  const go1 = q("[data-go]"); if (go1) { if (go1.dataset.army) chooseArmy(go1.dataset.army); if (go1.dataset.to) pick(...go1.dataset.to.split("|")); $("#find").close(); return go(go1.dataset.go); }
+  const pk = q("[data-pick]"); if (pk) { pick(...pk.dataset.pick.split("|")); if (pk.hash) { e.preventDefault(); go(pk.hash.slice(1)); } else { const again = $(`${pk.closest("#choose") ? "#choose" : "#p-" + cur} [data-pick="${pk.dataset.pick}"]`); if (again) again.focus({ preventScroll: true }); } return; }
   const ar = q("[data-army]"); if (ar) { chooseArmy(ar.dataset.army); if (ar.hash) { e.preventDefault(); go(ar.hash.slice(1)); } return; }
   const cb = q("[data-cam]"); if (cb) { const c = cams[cb.dataset.cam], d = cb.dataset.do; d === "big" ? large(cb.dataset.cam) : d === "home" ? c.home() : c.zoom(d === "in" ? .65 : 1 / .65); return; }
   const un = q("[data-unit]"); if (un) { const id = un.dataset.unit, add = FIELD.many || e.shiftKey || e.ctrlKey || e.metaKey, on = picks.has(id); if (add) on ? picks.delete(id) : picks.add(id); else picks = new Set(on && picks.size === 1 ? [] : [id]); FIELD.step = -1; drawField(); return; }
   const only1 = q("[data-only]"); if (only1) { picks = new Set(idsOf(+only1.dataset.only)); FIELD.step = -1; drawField(); return; }
   const gr = q("[data-group]"); if (gr) { const l = groupIds(gr.dataset.group); if (FIELD.many && l.length) { const full = l.every(i => picks.has(i)); l.forEach(i => full ? picks.delete(i) : picks.add(i)); } else picks = new Set(l); FIELD.step = -1; drawField(); return; }
   const cg = q("[data-ctrl]"); if (cg) { picks = new Set(ctrlIds(+cg.dataset.ctrl)); FIELD.step = -1; drawField(); $("#map").scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" }); return; }
-  const vd = q("[data-verdict]"); if (vd) { verdict = verdict === vd.dataset.verdict ? "" : vd.dataset.verdict; return drawAbil(); }
+  const vd = q("[data-verdict]"); if (vd) { if (vd.dataset.verdict === "*") everyone = !everyone; else verdict = verdict === vd.dataset.verdict ? "" : vd.dataset.verdict; return drawAbil(); }
   const bs = q("[data-bstep]"); if (bs) return battleStep(+bs.dataset.bstep);
   const fv = q("[data-fview]"); if (fv) return cams.map.to(fview(fv.dataset.fview));
   const ac = q("[data-arcs]"); if (ac) { FIELD.arcs = ac.dataset.arcs; return drawField(); }
   const tg = q("[data-tog]"); if (tg) { FIELD[tg.dataset.tog] = !FIELD[tg.dataset.tog]; return drawField(); }
   const av = q("[data-aura]"); if (av) { FIELD.aura[av.dataset.of] = +av.dataset.aura; FIELD.auras = true; return drawField(); }
-  const v = q("[data-var]"); if (v) { S.flexMode = v.dataset.var; save(); drawSkills(); shelf(); return; }
   const j = q("[data-jump]"); if (j) return go(j.dataset.jump);
   const pin = q("[data-pin]"); if (pin) { at = { place: +pin.dataset.pin }; const r = D.land[D.places[at.place].pins[0][0]]; if (pin.tagName === "BUTTON") cams.land.show(r[1], r[2]); landMap(); if (pin.tagName !== "g" && !$(".field.big")) go("empire-map"); return; }
   const dot = q("[data-dot]"); if (dot) { at = { dot: +dot.dataset.dot }; landMap(); return; }
@@ -483,9 +571,9 @@ document.addEventListener("click", e => {
     if (a === "backup") { const text = JSON.stringify(S); ask(`<h2>Your progress</h2><p class="soft">Keep this text. On another device choose "Load progress" and paste it.</p><textarea readonly rows="5" style="width:100%;background:var(--deepsheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px">${text.replace(/</g, "&lt;")}</textarea><div class="seg"><button data-act="copy">Copy</button><button data-close>Close</button></div>`); }
     if (a === "copy") { const x = $("#askin textarea"); x.select(); (navigator.clipboard ? navigator.clipboard.writeText(x.value) : Promise.reject()).catch(() => document.execCommand("copy")).finally(() => act.textContent = "Copied"); }
     if (a === "restore") ask(`<h2>Load progress</h2><p class="soft">Paste the text you copied. It replaces the progress in this browser.</p><textarea rows="5" id="paste" style="width:100%;background:var(--deepsheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px"></textarea><p class="warn" id="pastebad" hidden>This is not a progress text from this page.</p><div class="seg"><button data-act="load">Load</button><button data-close>Close</button></div>`);
-    if (a === "load") { try { const x = JSON.parse($("#paste").value); if (!x || !Array.isArray(x.checked)) throw 0; S = { ...FRESH, ...x }; for (const k in FRESH) if (Array.isArray(FRESH[k]) && !Array.isArray(S[k])) S[k] = []; save(); $("#ask").close(); redraw(); } catch (x) { $("#pastebad").hidden = false; } }
+    if (a === "load") { try { const x = JSON.parse($("#paste").value); if (!x || !Array.isArray(x.checked)) throw 0; S = { ...FRESH, ...x }; for (const k in FRESH) if (Array.isArray(FRESH[k]) && !Array.isArray(S[k])) S[k] = []; settle(); save(); $("#ask").close(); redraw(); } catch (x) { $("#pastebad").hidden = false; } }
     if (a === "reset") ask(`<h2>Clear all progress?</h2><p>Turn, rank, badges, missions and traits go back to the start. This cannot be undone.</p><div class="seg"><button data-act="reallyreset">Clear everything</button><button data-close>Keep it</button></div>`);
-    if (a === "reallyreset") { S = JSON.parse(JSON.stringify(FRESH)); army = "early"; save(); $("#ask").close(); redraw(); centre(); }
+    if (a === "reallyreset") { S = { ...JSON.parse(JSON.stringify(FRESH)), legend: "main", build: "main", generic: S.generic }; wish = "early"; facing = ""; save(); $("#ask").close(); redraw(); centre(); }
     return; }
   if (q("#opensearch")) { $("#find").showModal(); $("#q").focus(); search(); return; }
   if (q("[data-close]")) return q("dialog").close();
@@ -511,5 +599,5 @@ addEventListener("scroll", () => { lastScroll = performance.now(); requestAnimat
 
 /* an older save knows finished adventures but no single missions */
 D.adv.forEach(a => { if (has("advDone", a.id)) a.m.forEach((_, j) => flip("missions", a.id + "-" + j, true)); });
-overview(); battle(); lord(); goals(); empire(); lore(); status(); plan(); shelf(); booted = 1;
+overview(); battle(); lord(); command(); goals(); empire(); lore(); status(); plan(); shelf(); booted = 1;
 go(location.hash.slice(1), false); centre();

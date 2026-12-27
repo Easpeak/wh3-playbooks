@@ -93,21 +93,46 @@ MAPS = {
     "steel": {"Runelord": [(0, 34, 0)], "Thane": [(-45, -10, 0)], "Garagrim Ironfist": [(45, -10, 0)], "Ironbreakers": ARMS, "Giant Slayers": [(-112, 36, -20), (112, 36, 20)], "Thunderers": [(-22, 46, 0), (22, 46, 0)],
               "Irondrakes (Trollhammer Torpedoes)": [(-60, 46, 0), (60, 46, 0)], "Gyrobombers": [(-84, -18, 0), (84, -18, 0)], **BATTERY},
 }
-FOREST = {"sky": (-144, 72, 72, 40)}
+# the mid army of the sky build hides its ground units in a forest too: "over a hidden forest anchor"
+MAPS["mid-sky-squadron"] = {**{u: MAPS["sky"][u] for u in ("Gyrobombers", "Bugman's Rangers", "Runelord", "Master Engineer", "Thane")}, "Gyrocopters": MAPS["sky"]["Gyrocopters"] + [(-32, 52, 0), (32, 52, 0)]}
+# best places by unit for armies without a map by hand, from the formation table of the brief: tips 10 to 15 m ahead, Goblin Hewers and Slayers on the flank
+TIPS = [(-45, -10, 0), (45, -10, 0)]
+PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (0, 62, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+          "Doomseekers": [(-112, -14, 0), (112, -14, 0), (-146, 24, -20), (146, 24, 20)]}
+FOREST = {"sky": (-144, 72, 72, 40), "mid-sky-squadron": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
              "sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
 # groups for the quick selection, by the places of the formation table
-GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors"], "Second row": ["Malakai Makaisson", "Ulrika Magdova", "Runelord", "Thunderers", "Irondrakes (Trollhammer Torpedoes)"],
+GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors"], "Second row": ["Malakai Makaisson", "Ulrika Magdova", "Runelord", "Thunderers", "Irondrakes (Trollhammer Torpedoes)", "Irondrakes"],
           "Rear": ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Master Engineer"], "Flanks": ["Longbeards", "Giant Slayers", "Miners (Blasting Charges)", "Doomseekers"],
           "Air": ["Gyrocopters", "Gyrocopters (Malakai's Adventures)", "Gyrocopters (Brimstone Guns)", "Gyrobombers", "Thunderbarge"]}
 GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers", "Runelord", "Master Engineer", "Thane"]}}
+GROUPS["Front"] += ["Dragon Slayer"]
+GROUPS["Flanks"] += ["Goblin Hewers", "Slayers"]
+GROUPS_OF["mid-sky-squadron"] = GROUPS_OF["sky"]
 # circles on the map: unit -> abilities of the brief. Radius or reach comes from the ability tables. The first one shows at once
 AURAS = {"Malakai Makaisson": ["Artillery Master", "The Eyes of Grungni", "Deranged Munitions Upgraded", "Makaisson's Persuader"], "Master Engineer": ["Gatekeeper's Helm", "Prospector's Spyglass", "Ballistics Calibration", "Restock!", "Flash Bomb"],
          "Garagrim Ironfist": ["The War-Mourner"], "Felix": ["Blood Oath", "Committed Blood Oath"], "Runelord": ["Rune of Oath & Steel", "Rune of Negation", "Rune of Wrath & Ruin", "Master Rune of Slowness"], "Thunderbarge": ["Spear of Grungni"]}
 # steps of a battle on the map, in the order of BEATS: view, units to select, abilities to show, enemy gun. Only steps whose units are there appear
 STEPS = [(2, ["Cannons", "Cannons (Malakai's Adventures)", "Gyrocopters", "Gyrocopters (Malakai's Adventures)"], [], "Warp Lightning Cannons"), (1, ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Malakai Makaisson", "Master Engineer"], ["Deranged Munitions Upgraded", "Ballistics Calibration"], ""),
          (0, ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors", "Thunderers"], [], ""), (1, ["Malakai Makaisson"], [], ""), (0, ["Runelord", "Master Engineer", "Thunderers", "Irondrakes (Trollhammer Torpedoes)", "Ulrika Magdova"], ["Master Rune of Slowness", "Flash Bomb"], "")]
-STEP_ALT = {1: "Switch Cannons to Grapeshot. Put Ballistics Calibration on the busiest guns.", 2: "The Thanes, or a Thane and Garagrim Ironfist, stand 10 to 15 m ahead of the line. Ironbreakers hold it, Thunderers fire through the gaps."}    # text for armies without Malakai
+
+
+def step_text(i, text, here):
+    """Text of step i for an army. here = {unit: count}. Same advice as the brief, but only about units that are there."""
+    if i == 1 and "Malakai Makaisson" not in here:          # only he has Deranged Munitions
+        text = text.replace("Put Deranged Munitions and Ballistics Calibration on", "Put Ballistics Calibration on")
+    if i == 1 and "Master Engineer" not in here:            # only he has Ballistics Calibration
+        text = text.replace("Put Deranged Munitions and Ballistics Calibration on", "Put Deranged Munitions on").replace(" Put Ballistics Calibration on the busiest guns.", "")
+    if i == 2 and "Gotrek" not in here:
+        tip = "The Thane and Garagrim Ironfist stand" if {"Thane", "Garagrim Ironfist"} <= set(here) else "The Thanes stand" if here.get("Thane", 0) > 1 else "The Thane stands" if "Thane" in here else ""
+        text = text.replace("Gotrek and Felix stand 10 to 15 m ahead of the line.", tip + " 10 to 15 m ahead of the line." if tip else "").strip()
+    if i == 4:
+        have = [t for u, t in (("Runelord", "Master Rune of Slowness"), ("Master Engineer", "Flash Bomb")) if u in here]
+        text = text.replace("Master Rune of Slowness or Flash Bomb", " or ".join(have)) if have else ""
+    return text
+
+
 STEP_NEEDS = {3: "Malakai Makaisson"}                                          # only he can summon the Spirit of Grungni
 # armies with steps of their own: (words of the brief, heading, text, view, units, abilities, enemy gun)
 STEPS_OF = {"sky": [
@@ -115,6 +140,11 @@ STEPS_OF = {"sky": [
     ("sending 8 Vanguard non-flaming Gyrocopters", "Kill the guns", "Send the Gyrocopters onto Deathshrieker Rocket Launcher and Dreadquake Mortar first. They also kite Bale Taurus.", 1, ["Gyrocopters"], [], "Deathshrieker Rocket Launcher"),
     ("use 4 standard Gyrobombers", "Kill the shooters", "Gyrobombers clear Infernal Guard (Fireglaives) at 145 m, Infernal Castellan at 180 m, Blunderbusses and K'daai.", 1, ["Gyrobombers"], [], "Infernal Castellan"),
     ("move Thunderbarges into 300 m for Spear of Grungni", "Barges move in", "Now the Thunderbarges come to 300 m for Spear of Grungni, then to 100 m for the broadsides.", 1, ["Thunderbarge"], ["Spear of Grungni"], "")]}
+STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
+MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
+ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
+SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
+HERO_FACTS = {"Runesmith": "Hold Warden Throng already uses all 3 copies of Rune of Iron. In the place of a Thane the Runesmith can wear that one, as an extra hero he goes without."}
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
 # reach chart: name in the data, shot (None = longest), label, extra range with its reason
@@ -130,8 +160,31 @@ TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway.")
 # the ids are those of the older page, so finished Adventures stay finished
 ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
 
+# builds: a kind of army and the lord who leads it. Levels, gear and heroes follow the build. id -> army and time for each stage of the campaign.
+# The builds of the main lord are the main build and the variants of the brief, by letter. The other builds have the id of their army. New tables of the strategist (Build, Stage of) win over this list
+OWN_STAGES = {"early": ("early", "Turns 1 to 25"), "late": ("flagship", "")}    # the brief gives all his builds the same two armies
+BUILDS = {"main": OWN_STAGES, "A": OWN_STAGES, "B": OWN_STAGES, "C": OWN_STAGES, "gunline": {"late": ("gunline", "")}, "sky": {"late": ("sky", "")}, "steel": {"late": ("steel", "")}}
+START_ARMY = "early"                                                           # the first army grows out of the one of turn 1
+GENERIC = ["Runelord", "Lord", "Daemon Slayer"]                               # every other lord is legendary and stands on the page of the main lord
+
+# for make_additions.py: characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
+LEVELS = ["Malakai Makaisson", "Runelord", "Lord", "Daemon Slayer", "Thane", "Master Engineer", "Runesmith", "Dragon Slayer", "Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]
+LEVEL_PARTS = ["Malakai's builds: the tables Build, Stage of and New army",
+               "Malakai's builds: Level path of Malakai for each build, Gear of and Trait of Malakai",
+               "generic lords: the tables Build, Stage of and New army",
+               "generic lords: Level path, Gear of and Trait of the Runelord, the Lord and the Daemon Slayer",
+               "regular heroes: Level path and Gear of Thane, Master Engineer, Runesmith and Dragon Slayer, for each build that has them",
+               "legendary heroes: Level path and Gear of Gotrek, Felix, Ulrika Magdova and Garagrim Ironfist, for each build that has them",
+               "swaps for the new armies"]
+LEVEL_WISH = ["Malakai and the generic lords are kept completely apart.",
+              "Malakai gets options: a main build, one for the front line with Ironbreakers, one for the gunline. How he is levelled, what he wears, which traits he hunts and which heroes go with him depend on the army he leads.",
+              "The generic lords get optional builds too. Say which are the most efficient, which are the best options and which are lore friendly.",
+              "Every build can be chosen in the Battle tab as an early, a mid and a late army. For one enemy he swaps up to 2 units out and 2 in.",
+              "He builds his armies around Thanes rather than Runesmiths. Lowering corruption is not their main job."]
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
-OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page
+OLD_BUILDS = {"anvil": "ironbreaker-anvil", "A": "ironbreaker-anvil", "B": "blackpowder-gunline", "C": "slayer-airship-expedition"}      # names of older pages, for a saved choice
+# tests of the strategist's answer that still fail, by the name of the test. The page is built all the same, leaves the army out and says what is open
+OPEN = {}                                                                   # failed tests of check_brief.py that wait for the strategist: name of the test -> what the page says
 CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill
 CHECKS_EXTRA = ["Does Ulrika Magdova's one slot take a Rune? The tables give her a slot of that kind and do not shut her out.",
                 "Is Malakai immortal from the start? His skill tree has no such skill."]
@@ -151,7 +204,7 @@ LAND = {
     "Hell Pit": (["Hell Pit"], "b", [("army", "Beating Throt: +10% hit points for Malakai", "(+10% HP)"), ("hold", "Sheltered by Kislev", "Sheltered by Kislev"), ("goal", "Counts for the Grudge The Thaggoraki Menace", "The Thaggoraki Menace")]),
     "Kislev, Zavastra": (["Kislev", "Zavastra", "Praag", "Erengrad"], "b", [("ally", "Shields your south", "Kislev shields your south"), ("goal", "A Trade Agreement completes missions in two Adventures", "Trade Agreement completes")]),
     "Northern Chaos Wastes": (["The Forest of Decay", "Bilious Cliffs", "Dark Tower", "The Writhing Fortress"], "b", [("trap", "Uninhabitable for you", "Uninhabitable"), ("army", "Go there only for the traits of Daemon Prince and Archaon", "Conquer only to defeat Daemon Prince and Archaon"), ("ally", "Sold to Ursun Revivalists or The Ice Court it shields the north", "to build an Order northern shield")]),
-    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("trap", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "All 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
+    "Norscan Mountain Holds": (["The Forbidden Citadel", "The Tower of Khrakk", "Sarl Encampment", "Monolith of Borkill the Bloody-Handed", "Doomkeep", "Graeling Moot"], "b", [("gold", "Take and sell, for example to Kislev", "!selling them pays"), ("hold", "No walls: Dwarf main buildings add none in Norscan homeland", "*homeland"), ("goal", "All 6 with Lair of the Troll King complete the Grudge The Umgi of Chaos", "complete The Umgi of Chaos Legendary Grudge")]),
     "Silver Pinnacle": (["Silver Pinnacle"], "r", [("gold", "Reclaimed Hold: 800 gold", "Reclaimed Hold grants 800 gold"), ("army", "No Vampiric attrition, +25% hero action success", "+25% hero action success chance"), ("goal", "Completes the Grudge The Shame of Silver Pinnacle", "Completes The Shame of Silver Pinnacle")]),
     "The Volary": (["Granite Spikes", "The Volary"], "b", [("army", "Beating Zhatan: +15% Artillery range for that army", "+15% Artillery range own army"), ("trap", "The Volary is Uninhabitable, Granite Spikes is not", "The Volary is Chaotic (Uninhabitable)")]),
     "Uzkulak": (["Uzkulak"], "t", [("goal", "Step to the Grudge The Fallen Ones, which opens Underway travel", "unlocks Underway travel")]),
@@ -175,12 +228,13 @@ PIN_TIER = {"The Volary": ("D", "Sell or raze The Volary")}                   # 
 # rows that stand for whole provinces: every settlement of them gets a pin
 PROVINCES = {"Northern Chaos Wastes": ["The Noisome Tumour", "The Blood Marshes", "The Cold Mires"]}
 # answers whose letter and reason do not fit together. They show no tier until the strategist has decided
-TIER_OPEN = {"Norscan Mountain Holds": "Open: the strategist gave tier B, which means leave it to an ally, and wrote take them cheaply in mid-game, which would be tier C. No longer a trap, that much is decided."}
+TIER_OPEN = {}
+# decided by the player: tier and his reason
+TIER_PLAYER = {"Norscan Mountain Holds": ("C", "Take them and sell them, for example to Kislev. Holding this land costs too much, but selling them pays in the mid and late game.")}
 # facts from the game files, where a reason of the strategist is not exact
-LAND_NOTES = {"Karak Vlag": "From the game files: it lies 146 to the south-east and has no border with Kraka Drak.",
-              "Northern Chaos Wastes": "From the game files: only The Noisome Tumour lies north, 95 to 138 away. The Blood Marshes are 144 to 214 to the east, The Cold Mires 252 to 312 to the west."}
+LAND_NOTES = {}
 FACTS = {"Control drops below 50 in a Deeps Hold on Hard difficulty": "A Runesmith lowers corruption by 2 in his province. A Thane does not: he adds 1 Control.",
-         "An Age of Reckoning target spikes too high to reach Gorm tier safely": "A delayed age counts as level 0, and that raises the next target by 20%. After Tromm it changes by 0%, after Gorm it rises by 10%.",
+         "An Age of Reckoning target spikes too high to reach Gorm tier safely": "Delaying raises the target after it by 20%, but the delayed age ends without a penalty. Not delaying is the risk if you have many Grudge Settler units: an age that ends below 25% adds 100% to their upkeep for 15 turns, below 50% it adds 50%.",
          "Northern Cauldron Defender": "Dragonsbane gives 3 of these Cannons in all, and the Early Northern Crusher uses 2. Both armies together need 4."}
 KIND_NAMES = {"gold": "Economy", "army": "Military", "hold": "Defence", "ally": "Diplomacy", "goal": "Goal or Grudge", "trap": "Trap"}
 # the way of the three acts, and the words of the story that say so

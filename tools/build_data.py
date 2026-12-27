@@ -1002,11 +1002,12 @@ class Files(Campaign):
         for k, a in self.anc.items():
             if a["provided_banner"] in bundle:
                 self.anc_eff[k] += g.bundle_eff.get(bundle[a["provided_banner"]], [])
-        self.craft = {}
+        self.craft, self.copies = {}, collections.Counter()
         for r in T("ritual_payload_ancillaries"):
             x = rit.get(r["payload"])
             if x and x["category"] == "CRAFTING_RITUAL":
                 self.craft[r["ancillary"]] = x
+                self.copies[r["ancillary"]] += 1            # one row for each copy that the recipe gives
         self.sets = collections.defaultdict(list)
         for r in T("ancillary_set_ancillary_junctions"):
             self.sets[r["set_key"]].append(r["ancillary_key"])
@@ -1089,8 +1090,10 @@ class Files(Campaign):
         crafts = [k for k in left if k in self.craft]
         if crafts:
             left = [k for k in left if k not in crafts]
-            section("Items from the forge", "Price in Oathgold plus a trade good that the faction must have.", crafts, ["Item", "Slot", "Price", "Effects"],
-                    lambda k: [self.item_name(k), self.item_kind(k), g.cost(self.craft[k]["expended_resources"]) or "-", eff(k) + self.set_note(k)])
+            once = lambda k: int(self.craft[k]["cooldown_time"]) > 1000                 # the waiting time is 9001 or 9999 turns
+            section("Items from the forge", "Price in Oathgold plus a trade good that the faction must have. Can be made: \"once\" means that the recipe has a waiting time of 9001 or 9999 turns, so one time in a campaign. The number of copies is what that one time gives. Items can be moved from one character to another.",
+                    crafts, ["Item", "Slot", "Price", "Effects", "Can be made"],
+                    lambda k: [self.item_name(k), self.item_kind(k), g.cost(self.craft[k]["expended_resources"]) or "-", eff(k) + self.set_note(k), f"once, {self.copies[k]} cop{'y' if self.copies[k] == 1 else 'ies'}" if once(k) else "any number"])
         given = [k for k in left if self.how.get(k)]
         left = [k for k in left if k not in given]
         if given:
