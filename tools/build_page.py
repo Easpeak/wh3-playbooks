@@ -27,8 +27,17 @@ BRIEF = f"{ROOT}/strategy/{A.lord}.md"
 sys.argv = ["check_brief.py", "--brief", BRIEF, "--race", M["race"], "--lord", M["lord"]]
 with contextlib.redirect_stdout(io.StringIO()) as said:
     import check_brief as cb                                # runs every test of the brief
-if cb.bad:
+OPEN = getattr(L, "OPEN", {})                                # failed tests that wait for the strategist
+if set(cb.bad) - set(OPEN):
     raise SystemExit(said.getvalue() + "\nthe brief has errors, no page built")
+if set(OPEN) - set(cb.bad):
+    raise SystemExit(f"settled, take it out of OPEN in the lord file: {sorted(set(OPEN) - set(cb.bad))}")
+shut = {}                                                   # (build, stage) -> why its army is not on the page yet
+for name in [n[10:] for n in OPEN if n.startswith("new army: ")]:
+    shut.update({(r["name"], r["stage"].lower()): OPEN["new army: " + name] for r in cb.extra["Stage of"] if r["army"] == name})
+    for t, col in (("New army", "name"), ("Stage of", "army"), ("Enemy race", "army")):
+        cb.extra[t][:] = [r for r in cb.extra[t] if r[col] != name]
+    del cb.fresh[name]
 B = open(BRIEF, encoding="utf-8").read()                   # the additions come through cb.extra
 DATA = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{ROOT}/data/*.md"))}
 
@@ -279,6 +288,7 @@ BAND = {"line": (0, 60), "shot": (34, 74), "gun": (70, 150), "air": (-70, 60), "
 LIKES = {"line": [*L.ARMS, (-108, 34, -20), (108, 34, 20)], "shot": [(-44, 44, 0), (44, 44, 0), (0, 60, 0), (0, 36, 0), (-65, 46, 0), (65, 46, 0)], "gun": [(-21, 76, 0), (21, 76, 0), (-21, 90, 0), (21, 90, 0), (-64, 82, 0), (64, 82, 0)],
          "air": [(-84, -18, 0), (84, -18, 0), (-116, -4, 0), (116, -4, 0), (0, -40, 0)], "lord": [(0, 40, 0)], "hero": [(14, 40, 0), (-14, 40, 0), (0, 102, 0)]}
 WIDE = [*L.ARMS, (-112.5, 16, -45), (-85.5, 16, 45), (85.5, 16, -45), (112.5, 16, 45), (-145, 36, -20), (145, 36, 20)]      # more than six units of infantry: two more tips
+LINE = [(-31, 12, 0), (31, 12, 0), (-93, 16, 0), (93, 16, 0), (-31, 24, 0), (31, 24, 0), (-93, 28, 0), (93, 28, 0)]      # units that are too wide for a tip, such as Slayers, stand in a straight line
 AHEAD = [(-6, -10, 0), (6, -8, 0), (-45, -10, 0), (45, -10, 0)]   # heroes of the group Front
 
 
@@ -325,10 +335,12 @@ def positions(rows_):
     """Places for a whole army without a map by hand: front line first, then the rest from front to rear."""
     taken, out = [], {}
     order = ["line", "gun", "shot", "lord", "hero", "air"]
-    many = sum(c for n, c in rows_ if kind(n) == "line") > 6
+    foot = [(blocks(n, "line")["w"], c) for n, c in rows_ if kind(n) == "line"]
+    many, wide = sum(c for _, c in foot) > 6, sum(c for w, c in foot if w > 45) > sum(c for w, c in foot if w <= 45)
     for n, count in sorted(rows_, key=lambda r: order.index(kind(r[0]))):
         b = blocks(n, kind(n))
-        likes = AHEAD if n in L.GROUPS["Front"] and kind(n) == "hero" else [(0, 102, 0)] if n in L.GROUPS["Rear"] and kind(n) == "hero" else WIDE if many and kind(n) == "line" else []
+        back = max([p[1] for m, ps in out.items() if kind(m) == "gun" for p in ps] + [60])      # the last row of guns
+        likes = L.PLACES.get(n) or (AHEAD if n in L.GROUPS["Front"] and kind(n) == "hero" else [(0, back + 12, 0)] if n in L.GROUPS["Rear"] and kind(n) == "hero" else LINE if wide and kind(n) == "line" else WIDE if many and kind(n) == "line" else [])
         out[n] = []
         for i in range(count):                               # units of one kind stand in pairs, left and right
             twin = [(-x, y, -r) for x, y, r in out[n][-1:] if x and i % 2]
@@ -340,20 +352,25 @@ def wiring(aid, us):
     """Groups for the quick choice and the steps of a battle, by the numbers of the units in the list us. A unit with count 0 is out."""
     index_of = {u["n"]: i for i, u in enumerate(us) if u["c"]}
     pick = lambda ns: [index_of[n] for n in ns if n in index_of]
-    rest = {"line": "Flanks", "shot": "Second row", "gun": "Rear", "air": "Air", "lord": "Second row", "hero": "Second row"}
+    rest = {"line": "Front", "shot": "Second row", "gun": "Rear", "air": "Air", "lord": "Second row", "hero": "Second row"}
     groups = {g: list(ns) for g, ns in L.GROUPS_OF.get(aid, L.GROUPS).items()}
     for n in index_of:                                      # a unit the lord file does not know stands with its kind
         if not any(n in ns for ns in groups.values()):
             groups.setdefault(rest[kind(n)] if rest[kind(n)] in groups else next(iter(groups)), []).append(n)
+    foot = lambda g: [n for n in groups.get(g, []) if n in index_of and kind(n) == "line"]
+    if "Front" in groups and foot("Flanks") and not foot("Front"):      # without Ironbreakers the largest kind of infantry on the flank is the front line
+        n = max(foot("Flanks"), key=lambda n: us[index_of[n]]["c"])
+        groups["Flanks"].remove(n)
+        groups["Front"].append(n)
     need(all(sum(n in ns for ns in groups.values()) == 1 for n in index_of), "one group for every unit of " + aid)
     if aid in L.STEPS_OF:
         steps = [(h, p, v, ns, ab, foe) for ref, h, p, v, ns, ab, foe in short(L.STEPS_OF[aid])]
     else:
-        steps = [(h, p if L.STEP_NEEDS[3] in index_of else L.STEP_ALT.get(i, p), *st) for i, ((_, h, p), st) in enumerate(zip(L.BEATS, L.STEPS)) if i not in L.STEP_NEEDS or L.STEP_NEEDS[i] in index_of]
+        steps = [(h, L.step_text(i, p, {u["n"]: u["c"] for u in us if u["c"]}), *st) for i, ((_, h, p), st) in enumerate(zip(L.BEATS, L.STEPS)) if i not in L.STEP_NEEDS or L.STEP_NEEDS[i] in index_of]
     known = {n.split(" (")[0] for ns in L.GROUPS.values() for n in ns}
     here = {n.split(" (")[0] for n in index_of}
     fits = lambda p: " ".join(x for x in re.split(r"(?<=\.) ", p) if not any(re.match(rf"(Switch )?{re.escape(n)} ", x) for n in known - here))      # no sentence about a unit that this army does not have
-    return {g: pick(ns) for g, ns in groups.items() if pick(ns)}, [{"h": h, "p": fits(p), "v": v, "u": pick(ns), "a": ab, "f": foe} for h, p, v, ns, ab, foe in steps if pick(ns) and fits(p)]
+    return {g: pick(ns) for g, ns in groups.items() if pick(ns)}, [{"h": h, "p": fits(p), "v": v, "u": pick(ns + [n for n in groups.get("Front", []) if n not in ns] if h == "Contact" else ns), "a": ab, "f": foe} for h, p, v, ns, ab, foe in steps if pick(ns) and fits(p)]
 
 
 def tier(us):
@@ -386,7 +403,7 @@ for aid, start, name, who, foe in ARMIES:
     need(not set(pos) - {u["n"] for u in units}, f"a map position without a unit in {aid}: {set(pos) - {u['n'] for u in units}}")
     groups, steps = wiring(aid, units)
     D["armies"].append({"id": aid, "n": name, "who": who, "foe": foe, "p": T(text), "u": units, "note": L.MAP_NOTES.get(aid, L.MAP_NOTES[""] if len(pos.get("Cannons", [])) + len(pos.get("Organ Guns", [])) > 3 else ""),
-                        "groups": groups, "steps": steps, "forest": L.FOREST.get(aid), "tier": tier(units), "swaps": [], "auto": aid not in L.MAPS})
+                        "groups": groups, "steps": steps, "forest": L.FOREST.get(aid), "tier": tier(units), "swaps": [], "auto": aid not in L.MAPS, "fact": getattr(L, "ARMY_FACTS", {}).get(aid, "")})
 start_rows = next(t for t in sec4 if t[1] == ["Unit", "Count"])[2]
 D["fviews"] = [[n, *box] for n, box in L.FIELD_VIEWS]
 D["start"] = [[n, int(c)] for n, c in start_rows]
@@ -541,7 +558,13 @@ if cb.builds:
     D["builds"] += keep
 order = list(D["builds"])
 D["builds"].sort(key=lambda b: (b["lord"] != M["lord"], b["lord"] in L.GENERIC, [x["lord"] for x in order].index(b["lord"])))
+# sentences under the tables: why a build has no army for a stage, and what a hero without an army is for
+said_ = " ".join(l.strip() for l in cb.B.split("\n") if l.strip() and not l.strip().startswith(("|", "#")))
 for b in D["builds"]:
+    name = next((n for n, i in by_name.items() if i == b["id"]), None)
+    b["no"] = {s: T(t[0].upper() + t[1:] + ".") for s in ("early", "mid", "late") for t in re.findall(rf"{re.escape(name)} has no {s} stage because (.+?)\.(?= [A-Z]|$)", said_)} if name else {}
+    b["open"] = {s: t for (n, s), t in shut.items() if n == name}
+    b["short"] = [[i, c, cb.rare[i]] for i, c in cb.scarce.get(name, {}).items()]
     b["leg"] = b["lord"] not in L.GENERIC
     need(b["st"], "an army for the build " + b["n"])
 need(len({b["id"] for b in D["builds"]}) == len(D["builds"]) and D["builds"][0]["id"] == "main", "one id for every build, the main build first")
@@ -561,6 +584,11 @@ for b in D["builds"]:                                        # a full path of th
 D["variants"] = [v for v in D["variants"] if any(b["id"] == v["id"] for b in D["builds"])]
 D["levels"] = [l for l in D["levels"] if l["who"] != M["lord"]]
 D["startarmy"] = L.START_ARMY
+D["once"] = {T(i): n for i, n in cb.rare.items() if i in cb.B}      # items that the forge makes only once, and how many copies that gives
+D["askrunes"] = OPEN.get("one army does not need more Runes than the forge makes", "")
+D["reserve"] = {n: T(t[0]) for n in cb.builds and {k[0] for k in cb.paths} for t in [re.findall(rf"(?:^|(?<=\. )){re.escape(n)} is not a permanent slot .+?\.(?= [A-Z]|$)", said_)] if t}
+if cb.builds:                                                # the army of the moment on the first page follows the turns of the main build
+    D["byturn"] = [[int(re.search(r"\d+", st["t"])[0]), st["a"]] for st in D["builds"][0]["st"].values()]
 
 # ------------------------------------------------------------ 6. adventures
 mech = DATA[f"mechanics_{M['race']}"]

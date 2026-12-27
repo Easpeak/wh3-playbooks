@@ -1,7 +1,7 @@
 # Dwarfs: items, part 2
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-27 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Unit lists such as [U4]: `skills_dwarfs_lookup.md` for [U1] to [U31], `lookup_dwarfs_groups.md` for higher numbers. Abilities: `lookup_dwarfs_abilities.md` and `skills_dwarfs_lookup.md`.
 `[T]` for the whole file unless noted: only the game tables.
@@ -9,40 +9,40 @@ Part 2 of 2: `items_dwarfs_1.md`, `items_dwarfs_2.md`.
 
 ## Items from the forge (61 to 90 of 90)
 
-Price in Oathgold plus a trade good that the faction must have.
+Price in Oathgold plus a trade good that the faction must have. Can be made: "once" means that the recipe has a waiting time of 9001 or 9999 turns, so one time in a campaign. The number of copies is what that one time gives. Items can be moved from one character to another.
 
-| Item | Slot | Price | Effects |
-|---|---|---|---|
-| Master Rune of Skalf Blackhammer | Rune | 500 Oathgold | Armour-piercing weapon damage: +10; Weapon strength: +30% |
-| Master Rune of Snorri Spangelhelm | Rune | 500 Oathgold | Melee attack: +25 |
-| Master Rune of Spite | Rune | 500 Oathgold | Passive ability: "Master Rune of Spite" |
-| Rune of Cleaving | Rune | 300 Oathgold | Armour-piercing weapon damage: +50 |
-| Rune of Fear | Rune | 300 Oathgold | Attribute: Causes Fear; Attribute: Causes Terror; Enemy leadership: -3 (enemy armies in region) |
-| Rune of Fire | Rune | 300 Oathgold | Enables flaming attacks; Base weapon damage: +70 |
-| Rune of Fury | Rune | 300 Oathgold | Passive ability: "Frenzy"; Melee attack: +5 |
-| Rune of Impact | Rune | 300 Oathgold | Enables "Dazed" contact effect (reduced Speed and Melee Defence); Charge bonus: +25 |
-| Rune of Iron | Rune | 300 Oathgold | Armour: +20; Physical resistance: 5% |
-| Rune of Luck | Rune | 300 Oathgold | Ward save: +10% |
-| Rune of Might | Rune | 300 Oathgold | Bonus vs Large: +15 |
-| Rune of Parrying | Rune | 300 Oathgold | Melee defence: +8 |
-| Rune of Shielding | Rune | 300 Oathgold | Missile resistance: 15% |
-| Rune of Striking | Rune | 300 Oathgold | Weapon strength: +20% |
-| Ancestor Rune | Banner | 300 Oathgold | Passive ability: "Ancestor Rune" & Vigour loss reduction: -25% (assigned non-character unit) |
-| Flakkson's Rune of Seeking | Banner | 300 Oathgold | Increases Bonus vs. Large and enables projectiles to home in on targets (assigned non-Grudge Settler artillery unit) |
-| Master Rune of Disguise | Banner | 500 Oathgold | Attribute: Snipe & Attribute: Stalk & Missile resistance: 20% (assigned non-Grudge Settler artillery unit) |
-| Master Rune of Groth One-Eye | Banner | 500 Oathgold | Attribute: Causes Fear when fighting against Greenskins & Attacks cause "Discouraged" effect, reducing leadership & Passive ability: "Master Rune of Groth One-Eye" & Attribute: Causes Terror (assigned non-character unit) |
-| Master Rune of Grungni | Banner | 500 Oathgold | Passive ability: "Master Rune of Grungni" & Ward save: +10% (assigned non-character unit) |
-| Master Rune of Immolation | Banner | 500 Oathgold | Ability: "Master Rune of Immolation" & Missile strength: +20% (assigned non-Grudge Settler artillery unit) |
-| Master Rune of Stromni Redbeard | Banner | 500 Oathgold | Passive ability: "Master Rune of Stromni Redbeard" & Melee attack: +8 (assigned non-character unit) |
-| Master Rune of Valaya | Banner | 500 Oathgold | Attribute: Perfect Vigour & Spell resistance: 50% (assigned non-character unit) |
-| Rune of Battle | Banner | 300 Oathgold | Bonus vs Infantry: +8 & Leadership: +4 & Melee attack: +6 (assigned non-character unit) |
-| Rune of Burning | Banner | 300 Oathgold | Adds explosive damage that reduces enemy leadership (assigned non-Grudge Settler artillery unit) |
-| Rune of Courage | Banner | 300 Oathgold | Charge bonus: +15 & Passive ability: "Rune of Courage" (assigned non-character unit) |
-| Rune of Dismay | Banner | 300 Oathgold | Passive ability: "Rune of Dismay" & Attribute: Causes Terror (assigned non-character unit) |
-| Rune of Penetration | Banner | 300 Oathgold | Increases armour-piercing missile damage and penetration (assigned non-Grudge Settler artillery unit) |
-| Rune of Sanctuary | Banner | 300 Oathgold | Spell resistance: 30% & Physical resistance: 15% (assigned non-character unit) |
-| Rune of Stoicism | Banner | 300 Oathgold | Passive ability: "Rune of Stoicism" & Attribute: Expert Charge Defence & Bonus vs Large: +8 (assigned non-character unit) |
-| Strollaz' Rune | Banner | 300 Oathgold | Attribute: Vanguard Deployment & Speed: +20% (assigned non-character unit) |
+| Item | Slot | Price | Effects | Can be made |
+|---|---|---|---|---|
+| Master Rune of Skalf Blackhammer | Rune | 500 Oathgold | Armour-piercing weapon damage: +10; Weapon strength: +30% | once, 1 copy |
+| Master Rune of Snorri Spangelhelm | Rune | 500 Oathgold | Melee attack: +25 | once, 1 copy |
+| Master Rune of Spite | Rune | 500 Oathgold | Passive ability: "Master Rune of Spite" | once, 1 copy |
+| Rune of Cleaving | Rune | 300 Oathgold | Armour-piercing weapon damage: +50 | once, 3 copies |
+| Rune of Fear | Rune | 300 Oathgold | Attribute: Causes Fear; Attribute: Causes Terror; Enemy leadership: -3 (enemy armies in region) | once, 3 copies |
+| Rune of Fire | Rune | 300 Oathgold | Enables flaming attacks; Base weapon damage: +70 | once, 3 copies |
+| Rune of Fury | Rune | 300 Oathgold | Passive ability: "Frenzy"; Melee attack: +5 | once, 3 copies |
+| Rune of Impact | Rune | 300 Oathgold | Enables "Dazed" contact effect (reduced Speed and Melee Defence); Charge bonus: +25 | once, 3 copies |
+| Rune of Iron | Rune | 300 Oathgold | Armour: +20; Physical resistance: 5% | once, 3 copies |
+| Rune of Luck | Rune | 300 Oathgold | Ward save: +10% | once, 3 copies |
+| Rune of Might | Rune | 300 Oathgold | Bonus vs Large: +15 | once, 3 copies |
+| Rune of Parrying | Rune | 300 Oathgold | Melee defence: +8 | once, 3 copies |
+| Rune of Shielding | Rune | 300 Oathgold | Missile resistance: 15% | once, 3 copies |
+| Rune of Striking | Rune | 300 Oathgold | Weapon strength: +20% | once, 3 copies |
+| Ancestor Rune | Banner | 300 Oathgold | Passive ability: "Ancestor Rune" & Vigour loss reduction: -25% (assigned non-character unit) | once, 3 copies |
+| Flakkson's Rune of Seeking | Banner | 300 Oathgold | Increases Bonus vs. Large and enables projectiles to home in on targets (assigned non-Grudge Settler artillery unit) | once, 3 copies |
+| Master Rune of Disguise | Banner | 500 Oathgold | Attribute: Snipe & Attribute: Stalk & Missile resistance: 20% (assigned non-Grudge Settler artillery unit) | once, 1 copy |
+| Master Rune of Groth One-Eye | Banner | 500 Oathgold | Attribute: Causes Fear when fighting against Greenskins & Attacks cause "Discouraged" effect, reducing leadership & Passive ability: "Master Rune of Groth One-Eye" & Attribute: Causes Terror (assigned non-character unit) | once, 1 copy |
+| Master Rune of Grungni | Banner | 500 Oathgold | Passive ability: "Master Rune of Grungni" & Ward save: +10% (assigned non-character unit) | once, 1 copy |
+| Master Rune of Immolation | Banner | 500 Oathgold | Ability: "Master Rune of Immolation" & Missile strength: +20% (assigned non-Grudge Settler artillery unit) | once, 1 copy |
+| Master Rune of Stromni Redbeard | Banner | 500 Oathgold | Passive ability: "Master Rune of Stromni Redbeard" & Melee attack: +8 (assigned non-character unit) | once, 1 copy |
+| Master Rune of Valaya | Banner | 500 Oathgold | Attribute: Perfect Vigour & Spell resistance: 50% (assigned non-character unit) | once, 1 copy |
+| Rune of Battle | Banner | 300 Oathgold | Bonus vs Infantry: +8 & Leadership: +4 & Melee attack: +6 (assigned non-character unit) | once, 3 copies |
+| Rune of Burning | Banner | 300 Oathgold | Adds explosive damage that reduces enemy leadership (assigned non-Grudge Settler artillery unit) | once, 3 copies |
+| Rune of Courage | Banner | 300 Oathgold | Charge bonus: +15 & Passive ability: "Rune of Courage" (assigned non-character unit) | once, 3 copies |
+| Rune of Dismay | Banner | 300 Oathgold | Passive ability: "Rune of Dismay" & Attribute: Causes Terror (assigned non-character unit) | once, 3 copies |
+| Rune of Penetration | Banner | 300 Oathgold | Increases armour-piercing missile damage and penetration (assigned non-Grudge Settler artillery unit) | once, 3 copies |
+| Rune of Sanctuary | Banner | 300 Oathgold | Spell resistance: 30% & Physical resistance: 15% (assigned non-character unit) | once, 3 copies |
+| Rune of Stoicism | Banner | 300 Oathgold | Passive ability: "Rune of Stoicism" & Attribute: Expert Charge Defence & Bonus vs Large: +8 (assigned non-character unit) | once, 3 copies |
+| Strollaz' Rune | Banner | 300 Oathgold | Attribute: Vanguard Deployment & Speed: +20% (assigned non-character unit) | once, 3 copies |
 
 ## Items from missions, events, technologies and scripts (1 to 30 of 35)
 

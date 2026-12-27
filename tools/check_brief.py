@@ -5,6 +5,7 @@ hero builds, army sizes, technology order, item prices, and whether every name i
   python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"
 
 strategy/<lord>_additions.md, if it exists, is read as a part of the brief: control groups, abilities, swaps, holding armies, what if.
+strategy/<lord>_builds.md, if it exists, too: builds, stages, new armies, level paths, gear, traits, swaps for the new armies.
 """
 import argparse, collections, glob, os, re
 
@@ -17,8 +18,9 @@ D = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(
 MINE = {n: t for n, t in D.items() if not n.startswith("enemies_") and (A.race in n or not re.search("dwarfs|high_elves", n))}     # a unit of an enemy is no unit of ours
 ALL = "\n".join(MINE.values())
 B = open(A.brief, encoding="utf-8").read()
-if os.path.exists(A.brief[:-3] + "_additions.md"):
-    B += "\n\n" + open(A.brief[:-3] + "_additions.md", encoding="utf-8").read()
+for more in ("_additions.md", "_builds.md"):
+    if os.path.exists(A.brief[:-3] + more):
+        B += "\n\n" + open(A.brief[:-3] + more, encoding="utf-8").read()
 bad = []
 
 
@@ -200,7 +202,12 @@ for r in rows(sec[8]):
 say(not err, "technology order", f"{len(done)} technologies" + ("; " + "; ".join(err) if err else ""))
 
 # ------------------------------------------------------------ 5. items: exact name and price
-items = {r[0]: r for n, t in MINE.items() if n.startswith("items_") for r in rows(t) if len(r) >= 3}
+items = {}                                                  # name -> its rows. Two items can share a name: Rune of Might from the forge and another one without a source
+for n, t in MINE.items():
+    if n.startswith("items_"):
+        for r in rows(t):
+            if len(r) >= 3:
+                items.setdefault(r[0], []).append(r)
 
 
 def gear_errors(table):
@@ -213,8 +220,9 @@ def gear_errors(table):
         first = re.split(r" \(|, ", r[2])[0]
         m = re.match(r"([\d,]+) Oathgold(?:, ([^(]+))?", r[3])
         if first in items and m:
-            want = items[first][2]
-            if not want.startswith(m[1] + " Oathgold") or (m[2] and {x.strip() for x in m[2].split(",")} != {x.strip() for x in want.split(",")[1:]}):
+            fits = lambda want: want.startswith(m[1] + " Oathgold") and not (m[2] and {x.strip() for x in m[2].split(",")} != {x.strip() for x in want.split(",")[1:]})
+            want = " or ".join(r[2] for r in items[first])
+            if not any(fits(r[2]) for r in items[first]):
                 err.append(f"{first}: written {m[0].strip()}, data {want}")
     return err
 
@@ -236,7 +244,8 @@ for n, t in MINE.items():
         for r in rows(m[1]):
             ABILITY.setdefault(r[0], r[1:])
 extra, tiers = {k: [] for k in EXTRA}, []                  # tiers = later answers about the map: (settlement, tier, reason)
-for m in re.finditer(r"^\|([^\n]*)\|[ ]*\n\|[-:| ]+\|[ ]*\n((?:\|[^\n]*\n?)+)", B, re.M):
+APART = re.sub(r"^(\|[^\n]*\n)(\|[ ]*:?-[-:| ]+\|[ ]*\n)", r"\n\1\2", B, flags=re.M)      # two tables can follow each other without an empty line
+for m in re.finditer(r"^\|([^\n]*)\|[ ]*\n\|[-:| ]+\|[ ]*\n((?:\|[^\n]*\n?)+)", APART, re.M):
     first = m[1].split("|")[0].strip()
     if [c.strip() for c in m[1].split("|")] == ["Settlement", "Tier", "Reason"]:
         tiers += [(r[0], r[1].replace("Tier ", ""), r[2]) for r in rows(m[2])]
@@ -358,6 +367,23 @@ for (who, where), rs in paths.items():
 if extra["Gear of"]:
     err = gear_errors([[r[k] for k in ("name", "slot", "item", "cost", "why")] for r in extra["Gear of"]]) + [f"no build or army '{r['spec']}'" for r in extra["Gear of"] if not all(known(x) for x in armies_of(r["spec"]))]
     say(not err, "gear for each army", f"{len(extra['Gear of'])} rows" + ("; " + "; ".join(err) if err else ""))
+
+rare = {n: int(re.match(r"once, (\d+)", r[4])[1]) for n, rs in items.items() for r in rs if len(r) == 5 and r[4].startswith("once")}      # item -> copies in a campaign
+scarce = {}                                                 # build -> {item: how many characters of one army wear it}, where that is more than the forge gives
+for b in builds:
+    for st in (x for x in extra["Stage of"] if x["name"] == b and short_army(x["army"])):
+        have, wear = collections.Counter(), collections.Counter()
+        for u, c in armies[short_army(st["army"])]:
+            have[u] += c
+        for r in extra["Gear of"]:
+            who, second = re.sub(r" \(.*", "", r["name"]), "second" in r["name"]
+            if have[who] > second and any(x in ("*", b) or x != b and x not in builds and short_army(x) == short_army(st["army"]) for x in armies_of(r["spec"])):
+                wear[r["item"]] += 1
+        for i, c in wear.items():
+            if c > rare.get(i, 99):
+                scarce.setdefault(b, {})[i] = max(c, scarce.get(b, {}).get(i, 0))
+if builds and extra["Gear of"]:
+    say(not scarce, "one army does not need more Runes than the forge makes", "; ".join(f"{b}: " + ", ".join(f"{i} {c} times, {rare[i]} exist" for i, c in x.items()) for b, x in scarce.items()))
 
 if extra["Trait of"]:
     prize = {r[0]: r for n, t in MINE.items() if n.startswith("traits_defeated_lords") for r in rows(t) if len(r) >= 4}

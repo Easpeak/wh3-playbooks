@@ -27,11 +27,29 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
 
-## Gap found by the user on 2026-12-27
+## Fifth answer, 2026-12-27: nine builds
 
-The lists of section 6 spend 23 to 38 of 49 points, name no ranks and are the same in every army, gear included. The generic Lord and the Daemon Slayer have no build. Malakai has a main build and three variants, but they share two armies, one set of gear and one list of traits. No build has a mid army, and the brief names no stage for the three armies of the Runelord.
+Seven parts, saved as `strategy/malakai_builds.md` (left out: only the last line of each part, which announces the next one). They close the gap the user found: one skill list and one set of gear for every army, no build for the generic Lord and the Daemon Slayer.
 
-The user wants builds: the army decides the levels, the gear, the traits and the heroes, for Malakai and for the generic lords, each on a page of its own. Gemini writes them, the task is in `malakai_8_builds.txt` (made by `tools/make_additions.py --part builds`, not in the repo). Until then the page shows the lists of the brief under every build and says so.
+Checked against the data, and right:
+
+- 23 level paths with 49 points each: ranks, needs, locks, and every number in the reasons.
+- 123 gear rows: names, prices, effects, who may wear the item. 29 traits: names, beaten lords, effects.
+- 24 stages, 17 new armies, 51 new swaps: unit names, counts, first buildings, ranges, health, armour. All enemy units in the swaps: resistances, regeneration, ranges, speed.
+
+Open, sent to Gemini in `malakai_9_corrections.txt` (not in the repo):
+
+| Point | Gemini says | Data says | On the page |
+|---|---|---|---|
+| Mid Shieldwall Hold | 20 units | They add up to 21 | The army is left out, "Being corrected" |
+| Runes | Rune of Luck for nearly everyone, 4 or 5 in one army | Each Rune can be forged once: 3 copies, Master Runes 1. This was missing in our data until 2026-12-27, so it is our gap | Every such item says how many exist, and the build says what is open |
+| Ring of Grimnir | Daemon Slayer and Garagrim Ironfist | 1 copy | Same |
+| Cannons (Malakai's Adventures) | 2 in Early Northern Crusher, Early Slayer Trial and Early Runic Frontier, 1 in Early Hold Levy | Dragonsbane gives 3 in all | The fact stands above each of the four armies |
+| Ironbreaker Anvil | "Unbreakable heavy infantry frontline" | Ironbreakers and Longbeards are not Unbreakable | As written, until the answer comes |
+| Two reasons for Trollhammer Torpedoes | "regenerating Trolls and Mammoths" | War Mammoth has no Regeneration | As written |
+| Early Northern Crusher | New table: turns 1 to 20 | His own brief: turns 1 to 25 | Both texts are there |
+
+Rune slots, which Gemini marked as missing: 3 for every lord and hero, Ulrika Magdova 1 (`mechanics_dwarfs.md`). His lists fit.
 
 ## Third answer: passed
 

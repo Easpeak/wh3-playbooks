@@ -53,7 +53,7 @@ def builds():
             if m:
                 lists.append([c.strip() for c in m[0].strip("|").split("|")][:3])
                 break
-    now = "\n\n".join(f"### {next(x[1] for x in bp.L.ARMIES if x[0] == a['id'])}\n\nUnits: " + ", ".join(f"{u['c']} {u['n']}" for u in a["u"]) for a in D["armies"])
+    now = "\n\n".join(f"### {next(x[1] for x in bp.ARMIES if x[0] == a['id'])}\n\nUnits: " + ", ".join(f"{u['c']} {u['n']}" for u in a["u"]) for a in D["armies"])
     gear_now = [r for r in bp.table(6, "Character")]
     items = "\n\n".join(re.sub(r"^(Game|Built|Source): [^\n]*\n", "", t, flags=re.M).replace("\n## ", "\n#### ").replace("# ", "### ", 1).strip() for f, t in sorted(bp.DATA.items()) if re.fullmatch(rf"items_({bp.M['race']}(_\d)?|common)", f))
     pool = [[n, *bp.PRICE[n][:2]] for f, t in bp.DATA.items() if re.fullmatch(rf"units_{bp.M['race']}(_special)?(_\d)?", f) for n in bp.PRICE if re.search(rf"^\| {re.escape(n)} \|", t, re.M) and n != "The Spirit of Grungni"]
@@ -153,7 +153,7 @@ if A.part == "builds":
     sys.exit()
 armies = []
 for a in D["armies"]:
-    start = next(x[1] for x in bp.L.ARMIES if x[0] == a["id"])
+    start = next(x[1] for x in bp.ARMIES if x[0] == a["id"])
     rs = []
     for u in a["u"]:
         n = u["n"]

@@ -1,7 +1,7 @@
 # Dwarfs: items, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-27 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Unit lists such as [U4]: `skills_dwarfs_lookup.md` for [U1] to [U31], `lookup_dwarfs_groups.md` for higher numbers. Abilities: `lookup_dwarfs_abilities.md` and `skills_dwarfs_lookup.md`.
 `[T]` for the whole file unless noted: only the game tables.
@@ -33,74 +33,74 @@ Rank = rank of the character at which the quest starts. Effects count while the 
 
 ## Items from the forge (1 to 30 of 90)
 
-Price in Oathgold plus a trade good that the faction must have.
+Price in Oathgold plus a trade good that the faction must have. Can be made: "once" means that the recipe has a waiting time of 9001 or 9999 turns, so one time in a campaign. The number of copies is what that one time gives. Items can be moved from one character to another.
 
-| Item | Slot | Price | Effects |
-|---|---|---|---|
-| Dragon Slayer's Axe | Weapon | 500 Oathgold, Carved Obsidian | Passive ability: "Dragon Slayer's Axe"; Bonus vs Large: +15; Weapon strength: +15% |
-| Elfbane | Weapon | 1000 Oathgold, Salt, Marble | Weapon strength: +25% when fighting against Elves; Melee attack: +10 when fighting against Elves; Enables magical attacks; Melee attack: +5 when fighting against Elves (Lord's army) |
-| Gatekeeper's Hammer | Weapon | 500 Oathgold, Marble | Passive ability: "The Chilling Aura"; Enables frostbite attacks; Melee defence: +10 |
-| Ironbeard's Axe | Weapon | 90 Oathgold, Carved Obsidian | Enables flaming attacks; Melee defence: +8; Weapon strength: +16% |
-| Ironwarden's Hammer | Weapon | 500 Oathgold, Iron | Passive ability: "Ironwarden's Hammer"; Bonus vs Infantry: +15; Weapon strength: +15% |
-| Miner's Pickaxe | Weapon | 30 Oathgold | Armour-piercing weapon damage: +32; Bonus vs Infantry: +6 |
-| Old Guard's Hammer | Weapon | 90 Oathgold, Marble | Ward save: +5% when fighting against Greenskins, Ogres and Skaven; Melee attack: +12 when fighting against Greenskins, Ogres and Skaven; Weapon strength: +12% when fighting against Greenskins, Ogres and Skaven |
-| Prospector's Pickaxe | Weapon | 200 Oathgold | Enables sundering attacks; Armour-piercing weapon damage: +80 |
-| Ranger's Crossbow | Weapon | 200 Oathgold | Base missile damage: +50; Range: +10%; Reload time reduction: +15% |
-| Slayer's Axe | Weapon | 200 Oathgold | Charge bonus: +20; Melee attack: +8; Speed: +10% |
-| Starbreaker | Weapon | 1000 Oathgold, Gemstones, Carved Obsidian | Attacks cause "Discouraged" effect, reducing leadership; Ability: "Heroic Killing Blow"; Melee attack: +6; Weapon strength: +20% |
-| Troll Slayer's Axe | Weapon | 90 Oathgold, Iron | Enables flaming attacks; Bonus vs Large: +20 |
-| Veteran's Hammer | Weapon | 30 Oathgold | Attribute: Expert Charge Defence; Melee defence: +6 |
-| Alaric's Armour | Armour | 1000 Oathgold, Carved Obsidian, Marble | Unit mass: +20%; Attribute: Expert Charge Defence; Armour: +35; Ward save: +20% |
-| Dragon Slayer's Scales | Armour | 500 Oathgold, Dyes | Attribute: Causes Terror; Physical resistance: 15%; Speed: +10% |
-| Gatekeeper's Helm | Armour | 500 Oathgold, Iron | Passive ability: "Gatekeeper's Helm"; Armour: +20; Character's aura leadership effect: +4; Leadership aura size: +30% |
-| Ironbeard's Armour | Armour | 90 Oathgold, Golden Idols | Armour: +40; Fire resistance: 20% |
-| Ironwarden's Shield | Armour | 500 Oathgold, Wine | Passive ability: "Ironwarden's Shield"; Melee defence: +10; Missile block chance: +20% |
-| Miner's Helm | Armour | 30 Oathgold | Attribute: Immune to Psychology; Armour: +25 |
-| Old Guard's Armour | Armour | 90 Oathgold, Iron | Ward save: +15% when fighting against Greenskins, Ogres and Skaven; Armour: +15 |
-| Prospector's Mail | Armour | 200 Oathgold | Attribute: Snipe; Attribute: Stalk; Attribute: Strider; Speed: +5% |
-| Ranger's Cloak | Armour | 200 Oathgold | Attribute: Vanguard Deployment; Missile resistance: 10%; Physical resistance: 8% |
-| Slayer's Bracers | Armour | 30 Oathgold | Charge bonus: +10; Speed: +10% |
-| Starmetal Plate | Armour | 1000 Oathgold, Gemstones, Wine | Passive ability: "Starmetal Plate"; Armour: +10; Melee defence: +15; Missile resistance: 10% |
-| Troll Slayer's Hide | Armour | 90 Oathgold, Dyes | Armour: +15; Bonus vs Large: +5; Spell resistance: 25% |
-| Veteran's Armour | Armour | 200 Oathgold | Armour: +35; Melee defence: +5 |
-| Dragon Slayer's Fang | Talisman | 500 Oathgold, Iron | Passive ability: "Dragon Slayer's Fang"; Ward save: +10% |
-| Gatekeeper's Rat Catcher | Talisman | 200 Oathgold | Enables "Dazed" contact effect (reduced Speed and Melee Defence); Bonus vs Infantry: +10; Weapon strength: +10% when fighting against Skaven (Lord's army) |
-| Ironbeard's Ring | Talisman | 500 Oathgold, Spices | Passive ability: "Ironbeard's Ring"; Fire resistance: 50% |
-| Ironwarden's Wardstone | Talisman | 200 Oathgold, Golden Idols, Pottery | Ward save: +15% when fighting against Warriors of Chaos, Daemons of Chaos, Chaos Dwarfs, Norsca and Beastmen; Weapon strength: +10% when fighting against Warriors of Chaos, Daemons of Chaos, Chaos Dwarfs, Norsca and Beastmen; Corruption: -5 (local province) |
+| Item | Slot | Price | Effects | Can be made |
+|---|---|---|---|---|
+| Dragon Slayer's Axe | Weapon | 500 Oathgold, Carved Obsidian | Passive ability: "Dragon Slayer's Axe"; Bonus vs Large: +15; Weapon strength: +15% | any number |
+| Elfbane | Weapon | 1000 Oathgold, Salt, Marble | Weapon strength: +25% when fighting against Elves; Melee attack: +10 when fighting against Elves; Enables magical attacks; Melee attack: +5 when fighting against Elves (Lord's army) | once, 1 copy |
+| Gatekeeper's Hammer | Weapon | 500 Oathgold, Marble | Passive ability: "The Chilling Aura"; Enables frostbite attacks; Melee defence: +10 | any number |
+| Ironbeard's Axe | Weapon | 90 Oathgold, Carved Obsidian | Enables flaming attacks; Melee defence: +8; Weapon strength: +16% | any number |
+| Ironwarden's Hammer | Weapon | 500 Oathgold, Iron | Passive ability: "Ironwarden's Hammer"; Bonus vs Infantry: +15; Weapon strength: +15% | any number |
+| Miner's Pickaxe | Weapon | 30 Oathgold | Armour-piercing weapon damage: +32; Bonus vs Infantry: +6 | any number |
+| Old Guard's Hammer | Weapon | 90 Oathgold, Marble | Ward save: +5% when fighting against Greenskins, Ogres and Skaven; Melee attack: +12 when fighting against Greenskins, Ogres and Skaven; Weapon strength: +12% when fighting against Greenskins, Ogres and Skaven | any number |
+| Prospector's Pickaxe | Weapon | 200 Oathgold | Enables sundering attacks; Armour-piercing weapon damage: +80 | any number |
+| Ranger's Crossbow | Weapon | 200 Oathgold | Base missile damage: +50; Range: +10%; Reload time reduction: +15% | any number |
+| Slayer's Axe | Weapon | 200 Oathgold | Charge bonus: +20; Melee attack: +8; Speed: +10% | any number |
+| Starbreaker | Weapon | 1000 Oathgold, Gemstones, Carved Obsidian | Attacks cause "Discouraged" effect, reducing leadership; Ability: "Heroic Killing Blow"; Melee attack: +6; Weapon strength: +20% | once, 1 copy |
+| Troll Slayer's Axe | Weapon | 90 Oathgold, Iron | Enables flaming attacks; Bonus vs Large: +20 | any number |
+| Veteran's Hammer | Weapon | 30 Oathgold | Attribute: Expert Charge Defence; Melee defence: +6 | any number |
+| Alaric's Armour | Armour | 1000 Oathgold, Carved Obsidian, Marble | Unit mass: +20%; Attribute: Expert Charge Defence; Armour: +35; Ward save: +20% | once, 1 copy |
+| Dragon Slayer's Scales | Armour | 500 Oathgold, Dyes | Attribute: Causes Terror; Physical resistance: 15%; Speed: +10% | any number |
+| Gatekeeper's Helm | Armour | 500 Oathgold, Iron | Passive ability: "Gatekeeper's Helm"; Armour: +20; Character's aura leadership effect: +4; Leadership aura size: +30% | any number |
+| Ironbeard's Armour | Armour | 90 Oathgold, Golden Idols | Armour: +40; Fire resistance: 20% | any number |
+| Ironwarden's Shield | Armour | 500 Oathgold, Wine | Passive ability: "Ironwarden's Shield"; Melee defence: +10; Missile block chance: +20% | any number |
+| Miner's Helm | Armour | 30 Oathgold | Attribute: Immune to Psychology; Armour: +25 | any number |
+| Old Guard's Armour | Armour | 90 Oathgold, Iron | Ward save: +15% when fighting against Greenskins, Ogres and Skaven; Armour: +15 | any number |
+| Prospector's Mail | Armour | 200 Oathgold | Attribute: Snipe; Attribute: Stalk; Attribute: Strider; Speed: +5% | any number |
+| Ranger's Cloak | Armour | 200 Oathgold | Attribute: Vanguard Deployment; Missile resistance: 10%; Physical resistance: 8% | any number |
+| Slayer's Bracers | Armour | 30 Oathgold | Charge bonus: +10; Speed: +10% | any number |
+| Starmetal Plate | Armour | 1000 Oathgold, Gemstones, Wine | Passive ability: "Starmetal Plate"; Armour: +10; Melee defence: +15; Missile resistance: 10% | once, 1 copy |
+| Troll Slayer's Hide | Armour | 90 Oathgold, Dyes | Armour: +15; Bonus vs Large: +5; Spell resistance: 25% | any number |
+| Veteran's Armour | Armour | 200 Oathgold | Armour: +35; Melee defence: +5 | any number |
+| Dragon Slayer's Fang | Talisman | 500 Oathgold, Iron | Passive ability: "Dragon Slayer's Fang"; Ward save: +10% | any number |
+| Gatekeeper's Rat Catcher | Talisman | 200 Oathgold | Enables "Dazed" contact effect (reduced Speed and Melee Defence); Bonus vs Infantry: +10; Weapon strength: +10% when fighting against Skaven (Lord's army) | any number |
+| Ironbeard's Ring | Talisman | 500 Oathgold, Spices | Passive ability: "Ironbeard's Ring"; Fire resistance: 50% | any number |
+| Ironwarden's Wardstone | Talisman | 200 Oathgold, Golden Idols, Pottery | Ward save: +15% when fighting against Warriors of Chaos, Daemons of Chaos, Chaos Dwarfs, Norsca and Beastmen; Weapon strength: +10% when fighting against Warriors of Chaos, Daemons of Chaos, Chaos Dwarfs, Norsca and Beastmen; Corruption: -5 (local province) | any number |
 
 ## Items from the forge (31 to 60 of 90)
 
-Price in Oathgold plus a trade good that the faction must have.
+Price in Oathgold plus a trade good that the faction must have. Can be made: "once" means that the recipe has a waiting time of 9001 or 9999 turns, so one time in a campaign. The number of copies is what that one time gives. Items can be moved from one character to another.
 
-| Item | Slot | Price | Effects |
-|---|---|---|---|
-| Miner's Lantern | Talisman | 200 Oathgold | Passive ability: "Spotter"; Attribute: Vanguard Deployment; Armour-piercing weapon damage: +50 |
-| Old Guard's Tankard | Talisman | 500 Oathgold, Dwarf Beer | Passive ability: "Old Guard's Tankard"; Vigour loss reduction: -33% (own army) |
-| Prospector's Charge | Talisman | 90 Oathgold | Enables flaming attacks; Base weapon damage: +60; Attribute: Wallbreaker |
-| Ranger's Pouch | Talisman | 200 Oathgold | Casualty replenishment rate: +15% for this Character; Ammunition: +15%; Physical resistance: 10% |
-| Ring of Grimnir | Talisman | 1000 Oathgold, Dyes, Gemstones | Passive ability: "Ring of Grimnir"; Melee attack: +10; Weapon strength: +10% |
-| Slayer's Ring | Talisman | 30 Oathgold | Bonus vs Large: +5; Ward save: +5% |
-| The Ankor Chain | Talisman | 1000 Oathgold, Golden Idols, Salt | Attribute: Immune to Psychology; Melee defence: +6; Physical resistance: 15% |
-| Troll Slayer's Amulet | Talisman | 90 Oathgold, Gemstones | Attribute: Charge Defence vs Large; Attribute: Causes Fear; Charge bonus: +25; Speed: +10% |
-| Veteran's Flask | Talisman | 30 Oathgold | Melee attack: +3; Melee defence: +3; Vigour loss reduction: -10% |
-| Dragon Slayer's Boots | Enchanted item | 500 Oathgold, Dyes | Armour: +20; Charge bonus: +25; Fire resistance: 30%; Speed: +10% |
-| Gatekeeper's Belt | Enchanted item | 500 Oathgold, Furs | Passive ability: "Gatekeeper's Belt"; Attribute: Unbreakable; Armour: +20 |
-| Horn of the Ancestors | Enchanted item | 1000 Oathgold, Carved Obsidian, Timber | Ability: "Horn of the Ancestors"; Physical resistance: 15% |
-| Ironbeard's Bracers | Enchanted item | 200 Oathgold | Passive ability: "Ironbeard's Bracers"; Armour: +15; Melee defence: +4 |
-| Ironwarden's Tankard | Enchanted item | 500 Oathgold, Dwarf Beer | Passive ability: "Liquid Fortification"; Attribute: Immune to Psychology; Vigour loss reduction: -20% |
-| Miner's Drinking Horn | Enchanted item | 30 Oathgold | Vigour loss reduction: -20% |
-| Old Guard's Keg | Enchanted item | 90 Oathgold, Medicinal Plants | Character's aura leadership effect: +10; Leadership aura size: +25%; Vigour loss reduction: -15% |
-| Prospector's Spyglass | Enchanted item | 200 Oathgold | Passive ability: "Prospector's Spyglass"; Missile strength: +20% |
-| Ranger's Broach | Enchanted item | 30 Oathgold | Attribute: Stalk; Attribute: Strider; Physical resistance: 5%; Speed: +10% |
-| Sceptre of Stone | Enchanted item | 1000 Oathgold, Golden Idols, Marble | Ability: "Sceptre of Stone"; Melee attack: +15 |
-| Slayer's Belt | Enchanted item | 30 Oathgold | Passive ability: "Determined Deathblow" |
-| Troll Slayer's Gauntlets | Enchanted item | 200 Oathgold | Attribute: Strider; Bonus vs Large: +10; Melee attack: +5 |
-| Veteran's Gauntlets | Enchanted item | 30 Oathgold | Armour: +20; Melee defence: +3 |
-| Ancestor Rune of Grimnir | Rune | - | Army ability: "Ancestral Rune of Grimnir" |
-| Ancestor Rune of Grungni | Rune | - | Army ability: "Ancestral Rune of Grungni" |
-| Ancestor Rune of Valaya | Rune | - | Army ability: "Ancestral Rune of Valaya" |
-| Master Rune of Adamant | Rune | 500 Oathgold | Melee defence: +12 |
-| Master Rune of Alaric the Mad | Rune | 500 Oathgold | Base weapon damage: -75; Armour-piercing weapon damage: +75 |
-| Master Rune of Flight | Rune | 500 Oathgold | Ability: "Master Rune of Flight" |
-| Master Rune of Gromril | Rune | 500 Oathgold | Armour: +50; Physical resistance: 10% |
-| Master Rune of Passage | Rune | 500 Oathgold | Attribute: Strider; Speed: +25% |
+| Item | Slot | Price | Effects | Can be made |
+|---|---|---|---|---|
+| Miner's Lantern | Talisman | 200 Oathgold | Passive ability: "Spotter"; Attribute: Vanguard Deployment; Armour-piercing weapon damage: +50 | any number |
+| Old Guard's Tankard | Talisman | 500 Oathgold, Dwarf Beer | Passive ability: "Old Guard's Tankard"; Vigour loss reduction: -33% (own army) | any number |
+| Prospector's Charge | Talisman | 90 Oathgold | Enables flaming attacks; Base weapon damage: +60; Attribute: Wallbreaker | any number |
+| Ranger's Pouch | Talisman | 200 Oathgold | Casualty replenishment rate: +15% for this Character; Ammunition: +15%; Physical resistance: 10% | any number |
+| Ring of Grimnir | Talisman | 1000 Oathgold, Dyes, Gemstones | Passive ability: "Ring of Grimnir"; Melee attack: +10; Weapon strength: +10% | once, 1 copy |
+| Slayer's Ring | Talisman | 30 Oathgold | Bonus vs Large: +5; Ward save: +5% | any number |
+| The Ankor Chain | Talisman | 1000 Oathgold, Golden Idols, Salt | Attribute: Immune to Psychology; Melee defence: +6; Physical resistance: 15% | once, 1 copy |
+| Troll Slayer's Amulet | Talisman | 90 Oathgold, Gemstones | Attribute: Charge Defence vs Large; Attribute: Causes Fear; Charge bonus: +25; Speed: +10% | any number |
+| Veteran's Flask | Talisman | 30 Oathgold | Melee attack: +3; Melee defence: +3; Vigour loss reduction: -10% | any number |
+| Dragon Slayer's Boots | Enchanted item | 500 Oathgold, Dyes | Armour: +20; Charge bonus: +25; Fire resistance: 30%; Speed: +10% | any number |
+| Gatekeeper's Belt | Enchanted item | 500 Oathgold, Furs | Passive ability: "Gatekeeper's Belt"; Attribute: Unbreakable; Armour: +20 | any number |
+| Horn of the Ancestors | Enchanted item | 1000 Oathgold, Carved Obsidian, Timber | Ability: "Horn of the Ancestors"; Physical resistance: 15% | once, 1 copy |
+| Ironbeard's Bracers | Enchanted item | 200 Oathgold | Passive ability: "Ironbeard's Bracers"; Armour: +15; Melee defence: +4 | any number |
+| Ironwarden's Tankard | Enchanted item | 500 Oathgold, Dwarf Beer | Passive ability: "Liquid Fortification"; Attribute: Immune to Psychology; Vigour loss reduction: -20% | any number |
+| Miner's Drinking Horn | Enchanted item | 30 Oathgold | Vigour loss reduction: -20% | any number |
+| Old Guard's Keg | Enchanted item | 90 Oathgold, Medicinal Plants | Character's aura leadership effect: +10; Leadership aura size: +25%; Vigour loss reduction: -15% | any number |
+| Prospector's Spyglass | Enchanted item | 200 Oathgold | Passive ability: "Prospector's Spyglass"; Missile strength: +20% | any number |
+| Ranger's Broach | Enchanted item | 30 Oathgold | Attribute: Stalk; Attribute: Strider; Physical resistance: 5%; Speed: +10% | any number |
+| Sceptre of Stone | Enchanted item | 1000 Oathgold, Golden Idols, Marble | Ability: "Sceptre of Stone"; Melee attack: +15 | once, 1 copy |
+| Slayer's Belt | Enchanted item | 30 Oathgold | Passive ability: "Determined Deathblow" | any number |
+| Troll Slayer's Gauntlets | Enchanted item | 200 Oathgold | Attribute: Strider; Bonus vs Large: +10; Melee attack: +5 | any number |
+| Veteran's Gauntlets | Enchanted item | 30 Oathgold | Armour: +20; Melee defence: +3 | any number |
+| Ancestor Rune of Grimnir | Rune | - | Army ability: "Ancestral Rune of Grimnir" | once, 1 copy |
+| Ancestor Rune of Grungni | Rune | - | Army ability: "Ancestral Rune of Grungni" | once, 1 copy |
+| Ancestor Rune of Valaya | Rune | - | Army ability: "Ancestral Rune of Valaya" | once, 1 copy |
+| Master Rune of Adamant | Rune | 500 Oathgold | Melee defence: +12 | once, 1 copy |
+| Master Rune of Alaric the Mad | Rune | 500 Oathgold | Base weapon damage: -75; Armour-piercing weapon damage: +75 | once, 1 copy |
+| Master Rune of Flight | Rune | 500 Oathgold | Ability: "Master Rune of Flight" | once, 1 copy |
+| Master Rune of Gromril | Rune | 500 Oathgold | Armour: +50; Physical resistance: 10% | once, 1 copy |
+| Master Rune of Passage | Rune | 500 Oathgold | Attribute: Strider; Speed: +25% | once, 1 copy |

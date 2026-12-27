@@ -153,9 +153,12 @@ if A.code == "dwf":
     crafts = [r for r in T("rituals") if r["category"] == "CRAFTING_RITUAL" and "dwf" in r["key"] and r["completion_payload"] in payload]
     gold = {r["resource_cost"]: -int(float(r["amount"])) for r in T("resource_cost_pooled_resource_junctions") if "oathgold" in r["pooled_resource_factor"]}
     raw = sum(gold.get(r["expended_resources"], 0) for r in crafts)
-    rows = [r for r in tables(f"items_{A.race}", "Item") if len(r) == 4 and (re.match(r"\d+ Oathgold", r[2]) or r[2] == "-")]
+    rows = [r for r in tables(f"items_{A.race}", "Item") if len(r) == 5 and (re.match(r"\d+ Oathgold", r[2]) or r[2] == "-")]
     said = sum(int(m.group(1)) for r in rows for m in [re.match(r"(\d+) Oathgold", r[2])] if m)
     test("forge: number of items and sum of the Oathgold", len(rows) == len(crafts) and said == raw, f"{len(rows)} of {len(crafts)} items, {said} of {raw} Oathgold")
+    copies = collections.Counter(r["payload"] for r in T("ritual_payload_ancillaries"))
+    want = collections.Counter(f"once, {copies[r['completion_payload']]} cop" + ("y" if copies[r["completion_payload"]] == 1 else "ies") if int(r["cooldown_time"]) > 1000 else "any number" for r in crafts)
+    test("forge: how often each item can be made", collections.Counter(r[4] for r in rows) == want, str(dict(want)))
 
 # 5. settlements and start positions
 owner = {r["region"]: r["owning_faction"] for r in T("start_pos_regions") if r["campaign"] == CAMPAIGN}

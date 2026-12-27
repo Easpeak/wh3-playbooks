@@ -93,7 +93,13 @@ MAPS = {
     "steel": {"Runelord": [(0, 34, 0)], "Thane": [(-45, -10, 0)], "Garagrim Ironfist": [(45, -10, 0)], "Ironbreakers": ARMS, "Giant Slayers": [(-112, 36, -20), (112, 36, 20)], "Thunderers": [(-22, 46, 0), (22, 46, 0)],
               "Irondrakes (Trollhammer Torpedoes)": [(-60, 46, 0), (60, 46, 0)], "Gyrobombers": [(-84, -18, 0), (84, -18, 0)], **BATTERY},
 }
-FOREST = {"sky": (-144, 72, 72, 40)}
+# the mid army of the sky build hides its ground units in a forest too: "over a hidden forest anchor"
+MAPS["mid-sky-squadron"] = {**{u: MAPS["sky"][u] for u in ("Gyrobombers", "Bugman's Rangers", "Runelord", "Master Engineer", "Thane")}, "Gyrocopters": MAPS["sky"]["Gyrocopters"] + [(-32, 52, 0), (32, 52, 0)]}
+# best places by unit for armies without a map by hand, from the formation table of the brief: tips 10 to 15 m ahead, Goblin Hewers and Slayers on the flank
+TIPS = [(-45, -10, 0), (45, -10, 0)]
+PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (0, 62, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+          "Doomseekers": [(-112, -14, 0), (112, -14, 0), (-146, 24, -20), (146, 24, 20)]}
+FOREST = {"sky": (-144, 72, 72, 40), "mid-sky-squadron": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
              "sky": "The ground units hide in a forest at the side. The Thunderbarges are drawn close to save space: in battle they wait beyond 420 m, or beyond 450 m if a Dreadquake Mortar is there."}
 # groups for the quick selection, by the places of the formation table
@@ -101,13 +107,32 @@ GROUPS = {"Front": ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreake
           "Rear": ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Master Engineer"], "Flanks": ["Longbeards", "Giant Slayers", "Miners (Blasting Charges)", "Doomseekers"],
           "Air": ["Gyrocopters", "Gyrocopters (Malakai's Adventures)", "Gyrocopters (Brimstone Guns)", "Gyrobombers", "Thunderbarge"]}
 GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers", "Runelord", "Master Engineer", "Thane"]}}
+GROUPS["Front"] += ["Dragon Slayer"]
+GROUPS["Flanks"] += ["Goblin Hewers", "Slayers"]
+GROUPS_OF["mid-sky-squadron"] = GROUPS_OF["sky"]
 # circles on the map: unit -> abilities of the brief. Radius or reach comes from the ability tables. The first one shows at once
 AURAS = {"Malakai Makaisson": ["Artillery Master", "The Eyes of Grungni", "Deranged Munitions Upgraded", "Makaisson's Persuader"], "Master Engineer": ["Gatekeeper's Helm", "Prospector's Spyglass", "Ballistics Calibration", "Restock!", "Flash Bomb"],
          "Garagrim Ironfist": ["The War-Mourner"], "Felix": ["Blood Oath", "Committed Blood Oath"], "Runelord": ["Rune of Oath & Steel", "Rune of Negation", "Rune of Wrath & Ruin", "Master Rune of Slowness"], "Thunderbarge": ["Spear of Grungni"]}
 # steps of a battle on the map, in the order of BEATS: view, units to select, abilities to show, enemy gun. Only steps whose units are there appear
 STEPS = [(2, ["Cannons", "Cannons (Malakai's Adventures)", "Gyrocopters", "Gyrocopters (Malakai's Adventures)"], [], "Warp Lightning Cannons"), (1, ["Cannons", "Cannons (Malakai's Adventures)", "Organ Guns", "Malakai Makaisson", "Master Engineer"], ["Deranged Munitions Upgraded", "Ballistics Calibration"], ""),
          (0, ["Gotrek", "Felix", "Thane", "Garagrim Ironfist", "Ironbreakers", "Dwarf Warriors", "Thunderers"], [], ""), (1, ["Malakai Makaisson"], [], ""), (0, ["Runelord", "Master Engineer", "Thunderers", "Irondrakes (Trollhammer Torpedoes)", "Ulrika Magdova"], ["Master Rune of Slowness", "Flash Bomb"], "")]
-STEP_ALT = {1: "Switch Cannons to Grapeshot. Put Ballistics Calibration on the busiest guns.", 2: "The Thanes, or a Thane and Garagrim Ironfist, stand 10 to 15 m ahead of the line. Ironbreakers hold it, Thunderers fire through the gaps."}    # text for armies without Malakai
+
+
+def step_text(i, text, here):
+    """Text of step i for an army. here = {unit: count}. Same advice as the brief, but only about units that are there."""
+    if i == 1 and "Malakai Makaisson" not in here:          # only he has Deranged Munitions
+        text = text.replace("Put Deranged Munitions and Ballistics Calibration on", "Put Ballistics Calibration on")
+    if i == 1 and "Master Engineer" not in here:            # only he has Ballistics Calibration
+        text = text.replace("Put Deranged Munitions and Ballistics Calibration on", "Put Deranged Munitions on").replace(" Put Ballistics Calibration on the busiest guns.", "")
+    if i == 2 and "Gotrek" not in here:
+        tip = "The Thane and Garagrim Ironfist stand" if {"Thane", "Garagrim Ironfist"} <= set(here) else "The Thanes stand" if here.get("Thane", 0) > 1 else "The Thane stands" if "Thane" in here else ""
+        text = text.replace("Gotrek and Felix stand 10 to 15 m ahead of the line.", tip + " 10 to 15 m ahead of the line." if tip else "").strip()
+    if i == 4:
+        have = [t for u, t in (("Runelord", "Master Rune of Slowness"), ("Master Engineer", "Flash Bomb")) if u in here]
+        text = text.replace("Master Rune of Slowness or Flash Bomb", " or ".join(have)) if have else ""
+    return text
+
+
 STEP_NEEDS = {3: "Malakai Makaisson"}                                          # only he can summon the Spirit of Grungni
 # armies with steps of their own: (words of the brief, heading, text, view, units, abilities, enemy gun)
 STEPS_OF = {"sky": [
@@ -115,6 +140,9 @@ STEPS_OF = {"sky": [
     ("sending 8 Vanguard non-flaming Gyrocopters", "Kill the guns", "Send the Gyrocopters onto Deathshrieker Rocket Launcher and Dreadquake Mortar first. They also kite Bale Taurus.", 1, ["Gyrocopters"], [], "Deathshrieker Rocket Launcher"),
     ("use 4 standard Gyrobombers", "Kill the shooters", "Gyrobombers clear Infernal Guard (Fireglaives) at 145 m, Infernal Castellan at 180 m, Blunderbusses and K'daai.", 1, ["Gyrobombers"], [], "Infernal Castellan"),
     ("move Thunderbarges into 300 m for Spear of Grungni", "Barges move in", "Now the Thunderbarges come to 300 m for Spear of Grungni, then to 100 m for the broadsides.", 1, ["Thunderbarge"], ["Spear of Grungni"], "")]}
+STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
+MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
+ARMY_FACTS = {a: "Dragonsbane gives 3 Cannons (Malakai's Adventures) in all. The early armies of Malakai and of the generic lords share them." for a in ("early", "early-slayer-trial", "early-runic-frontier", "early-hold-levy")}
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
 # reach chart: name in the data, shot (None = longest), label, extra range with its reason
@@ -152,7 +180,10 @@ LEVEL_WISH = ["Malakai and the generic lords are kept completely apart.",
               "Every build can be chosen in the Battle tab as an early, a mid and a late army. For one enemy he swaps up to 2 units out and 2 in.",
               "He builds his armies around Thanes rather than Runesmiths. Lowering corruption is not their main job."]
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
-OLD_BUILDS = {"anvil": "A"}                                                  # names of the older page
+OLD_BUILDS = {"anvil": "ironbreaker-anvil", "A": "ironbreaker-anvil", "B": "blackpowder-gunline", "C": "slayer-airship-expedition"}      # names of older pages, for a saved choice
+# tests of the strategist's answer that still fail, by the name of the test. The page is built all the same, leaves the army out and says what is open
+OPEN = {"new army: Mid Shieldwall Hold": "The strategist gave this army 21 units, and an army holds 20. He decides which unit leaves.",
+        "one army does not need more Runes than the forge makes": "The strategist has to decide who wears them."}
 CHECKS_SKIP = ["When you take Fire & Fury"]                                 # the build does not take this skill
 CHECKS_EXTRA = ["Does Ulrika Magdova's one slot take a Rune? The tables give her a slot of that kind and do not shut her out.",
                 "Is Malakai immortal from the start? His skill tree has no such skill."]
