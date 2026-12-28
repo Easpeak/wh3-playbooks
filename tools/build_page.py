@@ -332,23 +332,16 @@ def unit(n, count, job, why, at):
             "r": max([r for s, r, _ in b["shots"] if not s.startswith("with ")] or [0]), "shots": reach_of(b["shots"]), "at": at, **blocks(n, k), "g": PRICE[n if n in PRICE else base(n)]}
 
 
-def positions(rows_, shape=""):
-    """Places for a whole army without a map by hand: front line first, then the rest from front to rear. shape = the front line in the words of the strategist, if he has given one."""
+def positions(rows_):
+    """Places for a whole army without a map by hand: front line first, then the rest from front to rear."""
     taken, out = [], {}
     order = ["line", "gun", "shot", "lord", "hero", "air"]
     foot = [(blocks(n, "line")["w"], c) for n, c in rows_ if kind(n) == "line"]
     many, wide = sum(c for _, c in foot) > 6, sum(c for w, c in foot if w > 45) > sum(c for w, c in foot if w <= 45)
-    if shape and foot:
-        n_, w_ = sum(c for _, c in foot), max(w for w, _ in foot) + 3
-        side_by = lambda c, y: sorted((((k - (c - 1) / 2) * w_, y, 0) for k in range(c)), key=lambda p: (abs(p[0]), p[0]))
-        wide = shape in ("Straight line", "Two lines", "Refused flanks")
-        straight = side_by(n_, 14) if shape == "Straight line" else side_by(-(-n_ // 2), 12) + side_by(n_ // 2, 28) if shape == "Two lines" else side_by(n_, 14)
-        if shape == "Refused flanks" and n_ > 2:            # the outer unit on each side stands back at an angle
-            straight = [p if abs(p[0]) < max(abs(q[0]) for q in straight) - 1 else (p[0] * .93, 34, -24 if p[0] < 0 else 24) for p in straight]
     for n, count in sorted(rows_, key=lambda r: order.index(kind(r[0]))):
         b = blocks(n, kind(n))
         back = max([p[1] for m, ps in out.items() if kind(m) == "gun" for p in ps] + [60])      # the last row of guns
-        likes = L.PLACES.get(n) or (AHEAD if n in L.GROUPS["Front"] and kind(n) == "hero" else [(0, back + 12, 0)] if n in L.GROUPS["Rear"] and kind(n) == "hero" else (straight if shape and foot else LINE) if wide and kind(n) == "line" else WIDE if many and kind(n) == "line" else [])
+        likes = L.PLACES.get(n) or (AHEAD if n in L.GROUPS["Front"] and kind(n) == "hero" else [(0, back + 12, 0)] if n in L.GROUPS["Rear"] and kind(n) == "hero" else LINE if wide and kind(n) == "line" else WIDE if many and kind(n) == "line" else [])
         out[n] = []
         for i in range(count):                               # units of one kind stand in pairs, left and right
             twin = [(-x, y, -r) for x, y, r in out[n][-1:] if x and i % 2]
@@ -403,8 +396,7 @@ for aid, start, name, who, foe in ARMIES:
         need(i is not None, "army " + start)
         text = SEC[4][i + 1]
         rows = next(t for t in sec4 if t[0] == text)[2]
-    line_of = next((r for r in cb.extra["Front line of"] if cb.short_army(r["name"]) == cb.short_army(start)), None)
-    pos = L.MAPS.get(aid) or positions([(r[0], int(r[1])) for r in rows], line_of["shape"] if line_of else "")
+    pos = L.MAPS.get(aid) or positions([(r[0], int(r[1])) for r in rows])
     units = []
     for n, count, job, why in rows:
         need(n in pos and len(pos[n]) == int(count), f"{count} map positions for {n} in {aid}")
@@ -628,6 +620,9 @@ MINE_ = "|".join(re.escape(n) for n in sorted(OWNUNITS, key=len, reverse=True))
 CUT = re.compile(rf"(?<=[.;])(?<!vs\.) |(?<=,) (?=and (?:(?:{MINE_}) |[a-z]+ing ))|(?<=,) (?=(?:{MINE_}) (?:fires?|stands?|holds?) )")      # "a, b, and c" stays whole, "..., and Organ Guns stay ..." does not
 
 
+COUNTS = re.compile(rf"\b(\d+) (?:outer |central |standard |Dig In! )?({MINE_})(?![\w])(?! \()")
+
+
 def clauses(text):
     return [c.strip() for c in CUT.split(text) if c.strip()]
 
@@ -641,6 +636,7 @@ def joined(cs):
 
 same_unit = lambda word, n: base(n) in OWNUNITS[word] or n in OWNUNITS[word]
 there = lambda word, us: any(u["c"] and same_unit(word, u["n"]) for u in us)
+absent = lambda c, us: [w for w in named(c)[0] if not there(w, us) and not re.search(rf"before {re.escape(w)} unlock", c)]      # our own units a sentence names that this army does not have
 PLACEWORD = re.compile(r"Chevron|front|\btips?\b|flank|shieldwall|wall\b|[Hh]idden|\bRear\b|ahead of|behind|centre")
 ZONE = {"front": "Front", "second row": "Second row", "rear": "Rear", "flank": "Flanks", "air": "Air"}
 
@@ -650,11 +646,13 @@ def fits(text, us, chevron, n="", race_=""):
     keep = []
     for c in clauses(text):
         mine, theirs = named(c)
+        if any(int(k) != have and (int(k) > have or not re.search("outer|behind|wave|two units", c, re.I)) for k, w in COUNTS.findall(c) for have in [sum(u["c"] for u in us if same_unit(w, u["n"]) or base(u["n"]) in OWNUNITS[w] or u["n"].startswith(w + " (Malakai"))]):
+            continue                                        # "2 Cannons" when a swap has changed their number
         if race_ and theirs and not any(race_ in FOEWORDS[w] for w in theirs):
             continue
-        if any(not there(w, us) for w in mine) or "Chevron" in c and not chevron:
+        if absent(c, us) or "Chevron" in c and not chevron:
             continue
-        if n and mine and not any(same_unit(w, n) for w in mine) and WORDS.match(re.sub(r"^(?:and |while |[Ss]tandard )+", "", c)):
+        if n and mine and not any(same_unit(w, n) for w in mine) and WORDS.match(re.sub(r"^(?:and |while |[Ss]tandard |The |(?:One|Two|Three|Four|Five|Six) (?:central |outer )?)+", "", c)):
             continue
         keep.append(c)
     t = joined(keep)
@@ -674,12 +672,19 @@ def rows_of(aid, us, groups, sent, chevron, new=(), race_=""):
             continue
         n, job, why = u["n"], html.unescape(re.sub(r"<[^>]+>|which\?", "", u["job"])), html.unescape(re.sub(r"<[^>]+>|which\?", "", u["why"]))
         e = {"i": i, "at": left, "z": {"Front": "front", "Second row": "second row", "Rear": "rear", "Flanks": "flank", "Air": "air"}.get(zone[i], "hidden"), "h": "", "w": "", "s": "ours"}
+        if i in new and u["k"] == "line" and e["z"] == "front" and min(p[1] for p in u["at"]) > 45:      # it took the place of a unit that waits behind the line
+            e["z"] = "flank" if min(abs(p[0]) for p in u["at"]) >= 60 else "reserve"
         general = next((r for r in FORM if any(same_unit(w, n) for w in named(r[0])[0])), None)
         most = int(m[1]) if general and (m := re.search(r"\((\d) units\)", general[0])) else 99
         g = getattr(L, "PLACE_FROM_GROUP", {}).get((aid, n))
-        own = next((r for r in cb.extra["Place of"] if OWN(r["name"])[0] == aid and cb.counted(r["units"])[0][1] == n), None)
+        own, line = own_place(aid, n), line_of(aid)
+        front = zone[i] == "Front" and line and (chevron or line["shape"] != "Chevron")
+        mine_ = " ".join(x for x in re.split(r"(?<=\.) (?=[A-Z])", line["how"]) if any(same_unit(w, n) for w in named(re.split(r"\bstands?\b|, kept\b|\bforms?\b|\bhold\b|side by side|\bin two\b|\bin the first\b", x)[0])[0])) if line else ""      # the whole sentences that are about this unit
+        said_ = (mine_ if not absent(mine_, us) else fits(mine_, us, chevron)) if front and u["k"] != "shot" and (u["k"] != "line" or len(left) == u["c"] and u["c"] == sum(x["c"] for x in standard_[aid] if x["n"] == n)) else ""
         if own:
-            e.update(z=own["to"].lower(), h=joined([own["how"]]), w=own["why"], s="rule")
+            e.update(z=own["to"].lower(), h=fits(own["how"], us, chevron), w=fits(own["why"], us, chevron, "", race_), s="rule")
+        elif said_:                                         # the front line in his own words, and only the sentence about this unit
+            e.update(z="front", h=said_, w=(fits(general[3], us, chevron, n, race_) if general and ZONE[general[1]] == zone[i] else "") or fits(why, us, chevron, "", race_), s="rule")
         elif general and ZONE[general[1]] == zone[i] and u["c"] <= most:
             how = general[2] if PLACEWORD.search(general[2]) and not (re.search(r"all (\d)", general[2]) and int(re.search(r"all (\d)", general[2])[1]) != guns) else ""
             how = ", ".join(x for x in how.split(", ") if chevron or "Chevron" not in x)
@@ -705,6 +710,155 @@ def rows_of(aid, us, groups, sent, chevron, new=(), race_=""):
         else:
             rows_.append({"u": {i: at}, **e})
     return rows_
+
+
+NUMBERS = {w: k for k, w in enumerate(("One", "Two", "Three", "Four", "Five", "Six"), 1)}
+own_place = lambda aid, n: next((r for r in cb.extra["Place of"] if OWN(r["name"])[0] == aid and cb.counted(r["units"])[0][1] == n), None)
+line_of = lambda aid: next((r for r in cb.extra["Front line of"] if OWN(r["name"])[0] == aid), None)
+
+
+def arrange(a, line):
+    """Sets an army on the map by the words of Front line of and Place of: gaps, distances and who stands ahead. The metres he gives are used, the rest is ours. Units he does not name stay, or step aside."""
+    us, how, m = a["u"], line["how"], lambda pat, d, t=None: number(pat, line["how"] if t is None else t, d)
+    zone = {i: g for g, l in a["groups"].items() for i in l}
+    own = {i: own_place(a["id"], u["n"]) for i, u in enumerate(us)}
+    to = lambda i: own[i]["to"].lower() if own[i] else {"Front": "front", "Flanks": "flank"}.get(zone[i], "")
+    foot = [i for i, u in enumerate(us) if u["k"] == "line" and to(i) == "front"]
+    ahead = [i for i, u in enumerate(us) if u["k"] in ("hero", "lord") and to(i) == "front"]
+    spots, w, d = [], max(us[i]["w"] for i in foot), max(us[i]["d"] for i in foot)
+    n, gap, back = sum(us[i]["c"] for i in foot), m(r"(\d+) m (?:V-)?gaps?", 10), m(r"(\d+) m (?:back|behind)", 15)
+    row = lambda c, y, g=gap: [((k - (c - 1) / 2) * (w + g), y, 0) for k in range(c)]
+    lean = (w + d) / 2 * math.sqrt(.5)                      # half the width of a unit at 45 degrees
+    tips = [0]
+    if line["shape"] == "Chevron":                          # two pairs, the gap is the open lane between them
+        x1 = gap / 2 + lean
+        x2 = x1 + 2 * lean + .3
+        tips = [-(x1 + x2) / 2, (x1 + x2) / 2]
+        spots = [(-x2, 16, -45), (-x1, 16, 45), (x1, 16, -45), (x2, 16, 45)] + [(s_ * (x2 + lean + w / 2 * .92 + 4), 16 + m(r"angle (\d+) m back", 15), s_ * 24) for s_ in (-1, 1)]
+    elif line["shape"] == "Refused flanks":
+        spots = row(n, 14)
+        spots = sorted(spots, key=lambda p: abs(p[0]))[:n - 2] + [(p[0], p[1] + back, 0) for p in sorted(spots, key=lambda p: -abs(p[0]))[:2]]
+    elif line["shape"] == "Two lines":
+        first = NUMBERS.get(how.split()[0], -(-n // 2))
+        spots = row(first, 14) + row(n - first, 14 + d + back)
+    else:
+        spots = row(n, 14)
+    need(len(spots) >= n, f"a place for {n} units in the front line of {a['id']}")
+    spots = sorted(spots[:n] if n > 4 or line["shape"] != "Chevron" else spots[:4], key=lambda p: (p[1] > 20, p[0]))
+    for i in foot:
+        us[i]["at"], spots = spots[:us[i]["c"]], spots[us[i]["c"]:]
+    blocks_ = [quad(p, us[i]["w"], us[i]["d"]) for i in foot for p in us[i]["at"]]
+    edge, top = max(abs(q[0]) for b in blocks_ for q in b), min(q[1] for b in blocks_ for q in b)
+    middle = [b for b in blocks_ if min(abs(q[0]) for q in b) < w / 2 + gap + lean]
+    first_ = min(max(q[1] for q in b) for b in middle)      # rear of the first line in the middle
+    last = max(max(q[1] for q in b) for b in middle)        # rear of the last line in the middle
+    outer = max(blocks_, key=lambda b: max(abs(q[0]) for q in b))
+    side_y, side_rear = sum(q[1] for q in outer) / 4, max(q[1] for q in outer)
+    y = top - (12 if "10 to 15 m" in how else m(r"(\d+) m ahead", 10))
+    pair = [i for i in ahead if us[i]["n"] in ("Gotrek", "Felix")]
+    if "tips" in how and len(tips) == 2 and sum(us[i]["c"] for i in ahead) > 1:   # Gotrek and Felix share a tip
+        at_ = [[(tips[0] + (-6, 6)[k], y, 0)] for k in range(len(pair))] if pair else []
+        rest_ = [i for i in ahead if i not in pair for _ in range(us[i]["c"])]
+        free_ = [(tips[k], y, 0) for k in range(2)][len(pair) // 2:]
+        seat = dict(zip(pair, at_))
+        for i, p in zip(rest_, free_):
+            seat.setdefault(i, []).append(p)
+    else:                                                    # side by side in the middle, the lord between his heroes
+        rest_ = [i for i in ahead for _ in range(us[i]["c"])]
+        lords = [i for i in rest_ if us[i]["k"] == "lord"]
+        heroes = [i for i in rest_ if us[i]["k"] == "hero"]
+        rest_ = heroes[:len(heroes) // 2] + lords + heroes[len(heroes) // 2:]
+        seat = {}
+        for k, i in enumerate(rest_):
+            seat.setdefault(i, []).append(((k - (len(rest_) - 1) / 2) * 12, y, 0))
+    for i, ps in seat.items():
+        us[i]["at"] = ps
+    set_ = {*foot, *seat}
+    taken = blocks_ + [quad(p, 0, 0) for i in seat for p in us[i]["at"]]
+    wish = {}
+    for i, u in enumerate(us):
+        if i in set_:
+            continue
+        r, c, t = own[i], u["c"], own[i]["how"] if own[i] else ""
+        both = [(-1 if k % 2 == 0 else 1, k // 2) for k in range(c)]
+        if u["k"] == "line" and (to(i) == "both flanks" or not r and to(i) == "flank"):
+            behind = m(r"(\d+) m behind", 15, t) if "behind" in t else 15 if re.search(rf"{re.escape(u['n'])} (?:held )?behind the (?:outer )?flanks", how) else 0
+            wish[i] = [(s_ * (edge + max(0, u["w"] / 2 - 17) + k * (u["w"] + 4)), side_rear + behind + u["d"] / 2, 0) for s_, k in both] if behind else [(s_ * (edge + m(r"(\d+) m outside", 6, t) + u["w"] / 2 * (1 if t else .94) + k * (u["w"] + 4)), side_y + (0 if t else 10), 0 if t else s_ * 20) for s_, k in both]
+        elif u["k"] == "gun" and to(i) == "flank":
+            wish[i] = [(s_ * (edge + 12 + u["w"] / 2 + k * (u["w"] + 6)), 34, 0) for s_, k in both]
+        elif r and to(i) in ("second row", "reserve", "centre"):
+            y = (top if "tips" in t else first_ if to(i) != "second row" else last) + m(r"(\d+) m behind", 15, t) + u["d"] / 2
+            named_ = [x for x in us if x["k"] == "shot" and x is not u and re.search(rf"behind the (?:\d+ )?{re.escape(x['n'])}", t)]
+            y = max([y] + [max(p[1] for p in x["at"]) + x["d"] / 2 + 4 + u["d"] / 2 for x in named_])
+            g_ = m(r"(\d+) m gaps", 6, t)
+            wish[i] = [(0, y, 0)] if c == 1 else [(s_ * (u["w"] / 2 + 8 + k * (u["w"] + g_)), y, 0) for s_, k in both] if "beside" in t else [((k - (c - 1) / 2) * (u["w"] + g_), y, 0) for k in range(c)]
+    by_hand = a["id"] in L.MAPS
+    size = lambda i: (max(us[i]["w"], 8), max(us[i]["d"], 8 if not us[i]["w"] else 0))
+
+    def stand(i, ps):
+        """Copies of a unit, in pairs left and right. The second of a pair mirrors the first if that ground is free."""
+        out = []
+        for k, p in enumerate(ps):
+            q = (-out[-1][0], out[-1][1], -out[-1][2]) if k % 2 and p[0] and abs(p[0] + ps[k - 1][0]) < .2 else None
+            if q and all(apart(quad(q, *size(i), 1.5), x) for x in taken):
+                taken.append(quad(q, *size(i)))
+                out.append(q)
+            else:
+                out.append(spot(taken, *size(i), tuple(round(v, 1) for v in p)))
+        us[i]["at"] = out
+    mirrored = lambda ps: [p for pair_ in zip(sorted((p for p in ps if p[0] < 0), key=lambda p: -p[0]), sorted((p for p in ps if p[0] > 0), key=lambda p: p[0])) for p in pair_] + [p for p in ps if not p[0]]
+    rest = [i for i in range(len(us)) if i not in set_]
+    for i in sorted((i for i in rest if i in wish), key=lambda i: us[i]["k"] == "shot"):      # his own words first
+        if us[i]["k"] != "shot" or not re.search("behind the (?:\\d+ )?Thunderers", own[i]["how"] if own[i] else ""):
+            stand(i, mirrored(wish[i]) if len(mirrored(wish[i])) == len(wish[i]) else wish[i])
+    if not by_hand:                                          # shooters in pairs behind the line, with the lord between them
+        people_ = [i for i in rest if us[i]["k"] in ("lord", "hero") and i not in wish and zone[i] != "Rear"]
+        for k, i in enumerate(people_):
+            stand(i, [((0, 14, -14)[k], (first_ if line["shape"] != "Two lines" else last) + 16, 0)])
+        for i in sorted((i for i in rest if us[i]["k"] == "shot" and i not in wish), key=lambda i: -us[i]["c"]):
+            u, y = us[i], last + 10 + us[i]["d"] / 2
+            stand(i, [(s_ * (u["w"] / 2 + 7 + k * (u["w"] + 5)), y, 0) if u["c"] - 2 * k - (s_ > 0) > 0 and not (u["c"] % 2 and 2 * k == u["c"] - 1) else (0, y + 14, 0) for k in range(-(-u["c"] // 2)) for s_ in (-1, 1)][:u["c"]])
+    for i in (i for i in rest if i in wish and us[i]["k"] == "shot" and re.search("behind the (?:\\d+ )?Thunderers", own[i]["how"] if own[i] else "")):
+        lead = max(p[1] + x["d"] / 2 for x in us if x["n"] == "Thunderers" for p in x["at"])
+        stand(i, mirrored([(p[0], max(p[1], lead + 4 + us[i]["d"] / 2), 0) for p in wish[i]]))
+    for i in (i for i in rest if by_hand and i not in wish and us[i]["k"] in ("shot", "lord", "line") or by_hand and i not in wish and us[i]["k"] == "hero" and zone[i] != "Rear"):
+        stand(i, us[i]["at"])
+    batteries = [i for i in rest if BATTERIES(us[i]["n"]) or zone[i] == "Rear" and us[i]["k"] == "hero"]
+    low = max([p[1] + u["d"] / 2 for i, u in enumerate(us) if u["k"] in ("line", "shot", "lord") for p in u["at"] if abs(p[0]) - u["w"] / 2 < 75] + [0])
+    high = min(p[1] - us[i]["d"] / 2 for i in batteries for p in us[i]["at"] if us[i]["k"] == "gun")
+    for i in batteries:                                      # the guns step back when the rows in front of them need the ground
+        us[i]["at"] = [(p[0], p[1] + max(0, low + 8 - high), p[2]) for p in us[i]["at"]]
+        taken += [quad(p, *size(i)) for p in us[i]["at"]]
+    if not by_hand:                                          # flyers: pairs on both sides of the front, the odd one ahead of the centre
+        flat = [(i, j) for i in rest if us[i]["k"] == "air" and us[i]["n"] not in L.PLACES for j in range(us[i]["c"])]
+        for k, (i, j) in enumerate(flat):
+            us[i]["at"][j] = (0, top - 58, 0) if len(flat) % 2 and k == len(flat) - 1 else ((-1 if k % 2 == 0 else 1) * (min(edge, 120) * .75 + k // 2 * 36), top - 40, 0)
+        for i in (i for i in rest if us[i]["k"] == "air" and us[i]["n"] in L.PLACES):
+            us[i]["at"] = list(L.PLACES[us[i]["n"]][:us[i]["c"]])
+    for u in us:
+        u["at"] = [tuple(round(v, 1) for v in p) for p in u["at"]]
+
+
+def covered(aid, us):
+    """What an ability of a lord or hero really covers on this map, where the strategist says it covers a unit. A unit counts when half of it is inside. Nothing to say when all of them are."""
+    out = []
+    for army_, who, ability, names_, words in getattr(L, "REACH_CLAIMS", []):
+        if army_ != aid:
+            continue
+        need(any(words in v for k in ("Front line of", "Place of") for r in cb.extra[k] if OWN(r["name"])[0] == aid for v in (r["how"], r["why"])), f"the words behind the measured reach in {aid}: {words}")
+        row = next(m[0] for t in DATA.values() for m in re.finditer(rf"^\| {re.escape(ability)}(?: \[T\])? \|.*radius (\d+) m.*$", t, re.M))
+        far, him = int(re.search(r"radius (\d+) m", row)[1]), next((u for u in us if u["n"] == who and u["c"]), None)
+        if not him:
+            continue
+        inside = lambda u, p: sum(any(math.hypot(p[0] + x * math.cos(t) - y * math.sin(t) - q[0], p[1] + x * math.sin(t) + y * math.cos(t) - q[1]) <= far for q in him["at"])
+                                  for t in [math.radians(p[2])] for x in [((k + .5) / 20 - .5) * u["w"] for k in range(20)] for y in [(k / 2 - .5) * u["d"] for k in range(3)]) >= 30
+        count = [(sum(inside(u, p) for p in u["at"]), u["c"], u["n"]) for n in names_ for u in us if u["n"] == n and u["c"]]
+        if any(k < c for k, c, _ in count):
+            many = lambda n: n if n.endswith("s") else n + "s"
+            parts = [f"{('both' if c == 2 else 'all ' + str(c)) if k == c else ('none' if not k else str(k)) + ' of the ' + str(c)} {many(n)}" if c > 1 else f"the {n}" if k else f"not the {n}" for k, c, n in count]
+            timed = re.search(r"lasts (\d+) s, recharge (\d+) s", row)
+            out.append(f"On this map {ability} of the {who} reaches {far} m and covers " .replace("of the Garagrim", "of Garagrim") + (", ".join(parts[:-1]) + " and " if parts[1:] else "") + parts[-1] + ". The others stand mostly or fully outside." + (f" It is no lasting aura: you press it, it lasts {timed[1]} s, then you wait {timed[2]} s." if timed else ""))
+    return " ".join(out)
 
 
 PLACED = re.compile(r"\b(stands?|holds? it|go(?:es)? wide|fires? through|hold the)\b", re.I)
@@ -739,7 +893,7 @@ def true_steps(aid, steps, us, rows_, name=""):
             keep = []
             for c in clauses(text):
                 mine, theirs = named(c)
-                if any(not there(w, us) for w in mine):
+                if absent(c, us):
                     continue
                 if not name:
                     keep.append(c)
@@ -775,29 +929,26 @@ def keep_text(t):
 
 
 packed = lambda rows_: [[[[i, at] for i, at in e["u"].items()], e["z"], keep_text(T(e["h"])), keep_text(T(e["w"])), e["s"], keep_text(T(e.get("job", "")))] for e in rows_]
+standard_ = {a["id"]: [{"n": u["n"], "c": u["c"]} for u in a["u"]] for a in D["armies"]}
 has_chevron = {a["id"]: "Chevron" in " ".join([u["job"] + u["why"] for u in a["u"]] + [r["use"] for r in cb.extra["Control group"] if OWN(r["army"])[0] == a["id"]]) for a in D["armies"]}
 for a in D["armies"]:
-    line_of = next((r for r in cb.extra["Front line of"] if OWN(r["name"])[0] == a["id"]), None)
-    if line_of:
-        has_chevron[a["id"]] = line_of["shape"] == "Chevron"
-        a["line"] = {"n": line_of["shape"], "h": T(line_of["how"]), "w": T(line_of["why"])}
-    mine = [r for r in cb.extra["Place of"] if OWN(r["name"])[0] == a["id"]]
-    zone = {i: g for g, l in a["groups"].items() for i in l}
-    here_ = lambda i: {"Front": ("front",), "Second row": ("second row", "centre"), "Rear": ("rear",), "Flanks": ("both flanks", "left flank", "right flank"), "Air": ("air",)}.get(zone[i], ("hidden",))
-    go = []                                                 # a unit that already stands where his words want it keeps its place on the map
-    for r in mine:
-        (c, n), = cb.counted(r["units"])
-        i = next(i for i, u in enumerate(a["u"]) if u["n"] == n)
-        if r["to"].lower() not in here_(i):
-            go.append((i, r))
-    if go:
-        _, a["forest"], *_ = moved(a["u"], [r for _, r in go], a["forest"])
+    line = line_of(a["id"])
+    if line:
+        has_chevron[a["id"]] = line["shape"] == "Chevron"
+        arrange(a, line)
+    for r in cb.extra["Place of"]:                          # a place far from the group of the unit, such as hidden: the words of Places against can draw it
+        if OWN(r["name"])[0] == a["id"] and (r["to"].lower() == "hidden" and not a["forest"] or not line):
+            i = next(i for i, u in enumerate(a["u"]) if u["n"] == cb.counted(r["units"])[0][1])
+            if {"Front": "front", "Second row": "second row", "Rear": "rear", "Flanks": "both flanks", "Air": "air"}.get(next(g for g, l in a["groups"].items() if i in l), "hidden") != r["to"].lower():
+                _, a["forest"], *_ = moved(a["u"], [r], a["forest"])
     a["rows"] = rows_of(a["id"], a["u"], a["groups"], [], has_chevron[a["id"]])
     raw = a["steps"]
+    if line:
+        a["line"] = [line["shape"], keep_text(T(joined([line["why"]]))), keep_text(T(covered(a["id"], a["u"])))]
     a["steps"], _ = true_steps(a["id"], raw, a["u"], a["rows"])
     GAPS["contact"] += [a["id"]] * (any(st["h"] == "Contact" for st in raw) and not any(st["h"] == "Contact" for st in a["steps"]))
     foot = [u for i, u in enumerate(a["u"]) if u["k"] == "line" and i in a["groups"].get("Front", [])]
-    if foot and not line_of:
+    if foot and not line:
         GAPS["line"].append((a["id"], ", ".join(f"{u['c']} {u['n']}" for u in foot), ("Chevron" if any(abs(p[2]) == 45 for u in foot for p in u["at"]) else "Straight line") + ("" if has_chevron[a["id"]] else ", our own choice")))
     GAPS["place"] += [(a["id"], a["u"][i]["n"], len(at), html.unescape(a["u"][i]["job"]), e["z"]) for e in a["rows"] if e["s"] == "ours" for i, at in e["u"].items()]
 
@@ -813,6 +964,9 @@ def against(a, name):
         cut = min(itertools.combinations(range(len(ps)), c), key=lambda q: (abs(sum(ps[x][0] for x in q)) * (-1 if us[k]["k"] == "line" and c % 2 else 1), -max(ps[x][0] for x in q)))      # both sides stay the same. A single unit of the front line leaves at the end of the line
         gone += [(us[k]["k"], ps[x]) for x in cut]
         us[k].update(at=[p for x, p in enumerate(ps) if x not in cut], c=len(ps) - c)
+    line = line_of(a["id"])
+    if line and line["shape"] != "Chevron" and any(us[k]["n"] in [n for _, n in o] and us[k]["k"] == "line" for k in a["groups"]["Front"]) and all(kind(n) != "line" for _, n in i):
+        arrange({"id": a["id"], "u": us, "groups": a["groups"]}, line)      # a shorter line: those who stand beside it close up
     taken = [quad(p, u["w"], u["d"]) for u in us for p in u["at"]]
     for c, n in i:
         b, k = blocks(n, kind(n)), next((k for k, u in enumerate(us) if u["n"] == n), None)
@@ -838,6 +992,11 @@ def against(a, name):
     rows_ = rows_of(a["id"], us, groups, [(*s_, "foe") for s_ in sent], has_chevron[a["id"]] and not loose, {x for x, u in enumerate(us) if u["n"] in [n for _, n in i]}, re.sub(r" \(.*", "", name))
     steps, cut = true_steps(a["id"], steps, us, rows_, name)
     e["rows"] = packed(rows_)
+    line = line_of(a["id"])
+    if line:                                                # the shape holds against this enemy only while the infantry of the front line stays where it is
+        still_ = not any(us[i]["k"] == "line" and i in groups.get("Front", []) for i, js, r in sent)
+        why_ = fits(line["why"], us, has_chevron[a["id"]], "", re.sub(r" \(.*", "", name)) if still_ else ""
+        e["line"] = [line["shape"], keep_text(T(why_)), keep_text(T(covered(a["id"], us)))] if still_ else 0
     GAPS["step"] += [(a["id"], name, h) for h in cut]
     same = {st["h"]: k for k, st in enumerate(a["steps"])}
     e["steps"] = [[same.get(st["h"], -1), {k: v for k, v in st.items() if st["h"] not in same or a["steps"][same[st["h"]]].get(k) != v}] for st in steps]      # what differs from the step of the army, -1 = only against this enemy

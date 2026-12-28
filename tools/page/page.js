@@ -160,7 +160,7 @@ const brief = n => Object.entries(D.w.slots).reduce((t, [a, b]) => t.replace(a, 
 const standard = () => D.armies.find(a => a.id === army), swapOf = () => standard().swaps.find(s => s.r === facing), swapped = {}, race = n => n.replace(/ \(.*/, ""), faction = n => (n.match(/ \((.+)\)$/) || [])[1];
 function A() {
   const a = standard(), s = swapOf(); if (!s) return a;
-  return swapped[army + facing] ??= { ...a, u: a.u.map((u, i) => s.at[i] ? { ...u, at: s.at[i], c: s.at[i].length, nw: (s.i.find(x => x[0] === brief(u.n) || x[0] === u.n) || [0, 0])[1] } : u).concat(s.add.map(u => ({ ...u, nw: u.c }))), rows: s.rows, steps: s.steps.map(([k, d]) => ({ ...(a.steps[k] || {}), ...d })), forest: s.forest || a.forest, mv: new Set(s.mv) };
+  return swapped[army + facing] ??= { ...a, u: a.u.map((u, i) => s.at[i] ? { ...u, at: s.at[i], c: s.at[i].length, nw: (s.i.find(x => x[0] === brief(u.n) || x[0] === u.n) || [0, 0])[1] } : u).concat(s.add.map(u => ({ ...u, nw: u.c }))), rows: s.rows, line: s.line, steps: s.steps.map(([k, d]) => ({ ...(a.steps[k] || {}), ...d })), forest: s.forest || a.forest, mv: new Set(s.mv) };
 }
 /* who stands where: [units, zone, how, why, source, job]. The same rows give the table, the quick selection and the new places in the steps */
 const placeRows = () => A().rows.map(([us, z, h, w, s, j]) => ({ us, z, h: D.texts[h], w: D.texts[w], s, j: D.texts[j], ids: us.flatMap(([i, at]) => at.map(k => i + "-" + k)) }));
@@ -260,7 +260,7 @@ function drawArmy() {
   drawCtrl(); drawAbil();
   const rows = placeRows(), who = race(facing) + (faction(facing) ? ", " + faction(facing) : "");
   $("#steps").innerHTML = a.steps.map((s, i) => `<li><button data-bstep="${i}"><b><span class="no">${i + 1}</span>${s.h}</b><span>${s.p}${s.y ? ` <i>${s.y}</i>` : ""}</span>${s.n.map(k => `<span class="np"><b>${rows[k].us.map(([u]) => brief(a.u[u].n).replace("*", "")).join(", ")}:</b> ${rows[k].h}</span>`).join("")}</button></li>`).join("");
-  $("#whonote").innerHTML = (a.line ? `<b>${a.line.n}.</b> ${a.line.h} ${a.line.w} ` : "") + (rows.some(r => r.s === "foe") ? `Rows with an orange edge are the new places against ${who}. ` : "") + (rows.some(r => r.s === "ours") ? `Where it says "Not written yet", the map shows our own place. ` : "") + "Tap a row's units to see them on the map.";
+  $("#whonote").innerHTML = (a.line ? `<b>Front line: ${a.line[0]}.</b> ${D.texts[a.line[1]]} ${D.texts[a.line[2]] ? `<br><span class="warn">From the game files:</span> ${D.texts[a.line[2]]}<br>` : ""}` : "") + (rows.some(r => r.s === "foe") ? `Rows with an orange edge are the new places against ${who}. ` : "") + (rows.some(r => r.s === "ours") ? `Where it says "Not written yet", the map shows our own place. ` : "") + "Tap a row's units to see them on the map.";
   $("#who").innerHTML = rowsOf(["Units", "Where", "Job and place", "Why"], rows.map((r, k) => [`<button class="plainlink" data-who="${k}">${unitList(r)}</button>`, `<b class="z">${cap(r.z)}</b>`, r.s === "ours" ? `<span class="soft">Not written yet.</span> ${r.j}` : r.h, r.w ? `<span class="soft">${r.w}</span>` : ""]));
   $$("#who tbody tr").forEach((t, k) => t.classList.toggle("np", rows[k].s === "foe"));
   const guns = foeGuns(), mine = D.reach.filter(r => !r.f && a.u.some(u => u.c && baseOf(u.n) === r.u)), all = [...mine, ...guns].sort((x, y) => y.m - x.m || x.f - y.f);

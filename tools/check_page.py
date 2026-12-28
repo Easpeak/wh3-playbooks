@@ -65,7 +65,7 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
             continue                                        # new builds have taken the place of the old variants
         if sec == 5 and head[0] == "Unit":                  # the formation: every sentence has to stand in the table of some army
             for r in rows:
-                for c in [x for k, col in enumerate(r[2:]) for x in bp.clauses(col) if k or bp.PLACEWORD.search(col)]:      # a job that names no place stands there in the words of the army
+                for c in [x for k, col in enumerate(r[2:]) for x in bp.clauses(col) if k or bp.PLACEWORD.search(col) and not bp.cb.extra["Front line of"]]:      # a job that names no place stands there in the words of the army
                     cells += 1
                     if word(bp.T(re.sub(r"^and |[ ,;.]+$", "", c))) not in have and "rear guns" not in c:
                         missing.append((sec, c[:80]))
@@ -85,6 +85,15 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
             missing += [(sec, p[:80]) for p in parts if word(bp.T(p)) not in have]
 for k, rs in bp.cb.extra.items():                            # the additions
     for r in rs:
+        if k in ("Front line of", "Place of"):              # sentence by sentence, each in the row of its unit
+            own_ = {n for q in bp.cb.extra["Place of"] if bp.OWN(q["name"])[0] == bp.OWN(r["name"])[0] for _, n in bp.cb.counted(q["units"])}
+            for c in bp.clauses(r["how"]) + bp.clauses(r["why"]):
+                if k == "Front line of" and c in bp.clauses(r["how"]) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in own_):
+                    continue                                # Place of says it again for that unit, in more detail
+                cells += 1
+                if word(bp.T(re.sub(r"[ ,;.]+$", "", c))) not in have:
+                    missing.append((k, r["name"], c[:80]))
+            continue
         for col, c in r.items():
             if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count", "units", "to", "shape") and c and c != "Anyone":
                 cells += 1
@@ -154,13 +163,17 @@ def true_place(z, u, p, us, rows, forest):
         return bool(forest) and forest[0] - 1 <= x <= forest[0] + forest[2] + 1 and forest[1] - 1 <= y <= forest[1] + forest[3] + 1
     if z == "air":
         return u["k"] == "air"
-    if z == "front":                                        # ahead of the lord, and heroes ahead of the infantry
-        return y < min([q[1] for v in us if v["k"] == "lord" or bp.BATTERIES(v["n"]) for q in v["at"]]) and (u["k"] != "hero" or not front or y < min(front))
+    if z == "front":                                        # heroes and lords ahead of the infantry, a second line at most 45 m deep
+        if u["k"] in ("hero", "lord"):
+            return y < min(front + [q[1] for v in us if v["k"] == "shot" for q in v["at"]] + [40])
+        return y < min([q[1] for q in guns] + [60]) and y < 45
     if z in ("flank", "both flanks", "left flank", "right flank"):      # outside of the middle, or a second pair that closes the back of the guns
         return abs(x) >= 60 or bool(guns) and (abs(x) + u["w"] / 2 >= max(abs(q[0]) for q in guns) or y > max(q[1] for q in guns))
+    if z == "centre" and u["k"] in ("lord", "hero") and abs(x) < 20:      # in the open lane of a Chevron, or behind the middle of the line
+        return y > min(front + [0]) - 20 and (not guns or y < min(q[1] for q in guns))
     if z in ("second row", "centre"):
         near = [us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "line" and abs(us[i]["at"][j][0] - x) < 30]
-        return y > max(near + [0]) and abs(x) <= 100 and (not guns or y < max(q[1] for q in guns)) or not front
+        return y > max(near + [0]) and abs(x) <= max([110] + [abs(us[i]["at"][j][0]) + us[i]["w"] / 2 for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at]) and (not guns or y < max(q[1] for q in guns)) or not front
     if z == "rear":
         return y >= 60
     return y >= 20 + max([us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "hero"] + [-20])      # reserve
@@ -181,13 +194,13 @@ for a in data["armies"]:
             for t in (h, w, job):
                 mine, theirs = bp.named(plainly(data["texts"][t]))
                 if src != "foe":
-                    alone += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for m in mine if t != h and not bp.there(m, us)]
+                    alone += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for c in bp.clauses(plainly(data["texts"][t])) for m in bp.absent(c, us) if t != h]
                     foreign += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for m in theirs if race_ and t == w and not any(race_ in bp.FOEWORDS[x] for x in theirs)]
                     still += [f"{who}: Chevron in the row of {us[us_[0][0]]['n']}"] * (loose and "Chevron" in data["texts"][t])
         moved = {us[i]["n"] for us_, _, _, _, src, _ in rows if src == "foe" for i, _ in us_}
         for st in steps:
             mine, theirs = bp.named(plainly(st["p"]))
-            alone += [f"{who}, step {st['h']}: {m}" for m in mine if not bp.there(m, us)]
+            alone += [f"{who}, step {st['h']}: {m}" for m in bp.absent(plainly(st["p"]), us)]
             foreign += [f"{who}, step {st['h']}: {m}" for m in theirs if race_ and race_ not in bp.FOEWORDS[m]]
             sight += [f"{who}, step {st['h']}: {c}" for c in bp.clauses(plainly(st["p"])) if s and "y" not in st and bp.PLACED.search(c) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in moved)]
             sight += [f"{who}, step {st['h']}: row {k} is no new place" for k in st["n"] if rows[k][4] != "foe"]
@@ -195,6 +208,8 @@ for a in data["armies"]:
         if s and any(set(range(len(us))) & {i for i, _ in us_} for us_, _, _, _, src, _ in rows if src == "foe") and any(st["h"] == "Contact" and not st["n"] and "y" not in st and {i for us_, _, _, _, src, _ in rows if src == "foe" for i, _ in us_} & set(st["u"]) for st in steps):
             sight.append(who + ": the step Contact is silent about a new place")
 n_ = sum(1 + len(a["swaps"]) for a in data["armies"])
+cut_ = sorted({plainly(data["texts"][t])[:120] for a in data["armies"] for x in [a, *a["swaps"]] for r in x["rows"] for t in (r[2], r[3]) if re.search(r"^[a-z]|\. (?:and|while|or|but) ", plainly(data["texts"][t]))})
+say(not cut_, "every sentence of the table of places is whole", str(cut_[:4]) if cut_ else "")
 for bad_, text in ((once, "every unit has exactly one row in the table of places"), (orange, "the orange units on the map are those of the orange rows"), (off, "every unit stands on the map where the table says"), (still, "no Chevron in the words when the line spreads out"),
                    (alone, "no place and no step names a unit the army does not have"), (foreign, "no step and no reason is about another enemy"), (sight, "no step keeps the old place of a unit that has a new one"), (guns_, "the gun on the map belongs to the chosen enemy")):
     say(not bad_, f"{n_} armies: {text}", f"{len(bad_)}: {bad_[:4]}" if bad_ else "")

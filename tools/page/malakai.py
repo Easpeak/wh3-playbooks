@@ -98,6 +98,7 @@ MAPS["mid-sky-squadron"] = {**{u: MAPS["sky"][u] for u in ("Gyrobombers", "Bugma
 # best places by unit for armies without a map by hand, from the formation table of the brief: tips 10 to 15 m ahead, Goblin Hewers and Slayers on the flank
 TIPS = [(-45, -10, 0), (45, -10, 0)]
 PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (132, 58, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+          "Thunderbarge": [(-84, 104, 0), (84, 104, 0)],
           "Doomseekers": [(-112, -14, 0), (112, -14, 0), (-146, 24, -20), (146, 24, 20)]}
 FOREST = {"sky": (-144, 72, 72, 40), "mid-sky-squadron": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
@@ -155,6 +156,16 @@ STEPS_OF = {"sky": [
 STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
 MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
 ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
+# A reason of the strategist says an ability covers these units. The build measures it on the map and says how many it covers, as long as his words stand: army, who, ability, units, his words
+REACH_CLAIMS = [("steel", "Garagrim Ironfist", "The War-Mourner", ["Ironbreakers", "Giant Slayers"], "inside Garagrim Ironfist's 55 m aura"),
+                ("mid-slayer-airship", "Garagrim Ironfist", "The War-Mourner", ["Giant Slayers"], "all four Giant Slayers inside Garagrim Ironfist's magical-attack aura"),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", ["Giant Slayers"], "kept tight inside Garagrim Ironfist's 55 m aura"),
+                ("mid-runic-daemon-guard", "Garagrim Ironfist", "The War-Mourner", ["Longbeards", "Slayers"], "melee units inside Garagrim Ironfist's 55 m aura"),
+                ("mid-runic-gunline", "Runelord", "Stand Your Ground!", ["Thane", "Longbeards"], "within 35 m of both Thanes"),
+                ("mid-hold-phalanx", "Lord", "Aura of Endurance", ["Thane", "Longbeards"], "across the line"),
+                ("late-hold-bulwark", "Lord", "Aura of Endurance", ["Thane", "Ironbreakers", "Hammerers"], "Covers the entire holding core"),
+                ("mid-slayer-hunt", "Daemon Slayer", "Glorious Death", ["Slayers"], "over all 6 Slayers"),
+                ("late-slayer-throng", "Daemon Slayer", "Glorious Death", ["Giant Slayers", "Doomseekers"], "over all 5 Giant Slayers and nearby Doomseekers")]
 SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
 FOE_FACTS = {**{n: "Flyers see hidden units no better than your other units do. They are only faster, so they get close sooner." for n in ("Clan Eshin", "Dark Elves", "Wood Elves")},
              "Kislev": "Daughters of the Forest, the faction of Mother Ostankya, can recruit Cave Bats, and those fly. No other faction of Kislev has a flyer.",

@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Open, 2026-12-28: `malakai_12_places.txt` is with Gemini. His one formation table was written for five armies and did not fit the advice of the sixth answer. The page now follows the advice. Missing: the shape of 20 front lines, 31 places, the step Contact in 36 battles.
+- Seventh answer, 2026-12-28: the places, part 1 of 2, saved as `strategy/malakai_places.md`. **On the page. Nine reasons about auras go back to Gemini.** Part 2, the step Contact in 36 battles, is still missing.
 
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
@@ -30,6 +30,29 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control | The fact stands beside the text |
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
+
+## Seventh answer, 2026-12-28: places, part 1 of 2
+
+20 front lines and 31 places. `tools/check_brief.py`: no fault in names, counts, shapes and places. The map draws his gaps and distances.
+
+Read by hand and right: armour, speed, bonus vs large and reach of Slayers, Giant Slayers, Doomseekers, Dragon Slayer, Daemon Slayer, Slayer Pirates, Miners (Blasting Charges), Quarrellers, Hammerers and the Lord. The radius of every aura he names. The Lord of this build does wear Gatekeeper's Helm. The Doomseekers of his late answers do turn back against Skaven, Dark Elves and Wood Elves.
+
+**Goes back to Gemini: the aura does not cover what the reason says.** Slayers and Giant Slayers are 60 m wide in their first formation, four of them with gaps of 10 m make a line of 270 m. A circle of 55 m is 110 m wide. Measured on the map, a unit counts when half of it is inside. The tables do not say how much of a unit has to be inside.
+
+| Army | Who, ability | The answer says | On the map |
+|---|---|---|---|
+| Mid Slayer Airship, Late Slayer Airship | Garagrim Ironfist, The War-Mourner, 55 m | All four Giant Slayers inside | 2 of 4. The outer two start 64 m and 88 m from him |
+| Runic Steel and Grapeshot | The same | Ironbreakers and Giant Slayers inside | 2 of 4 Ironbreakers, none of the 2 Giant Slayers. He stands on one tip |
+| Mid Runic Daemon Guard | The same | Longbeards and both Slayers inside | 2 of 4 Longbeards, none of the 2 Slayers |
+| Mid Slayer Hunt | Daemon Slayer, Glorious Death, 55 m | Over all 6 Slayers | 4 of 6. The outer two of the first line start 76 m away |
+| Late Slayer Throng | The same | Over all 5 Giant Slayers and nearby Doomseekers | 3 of 5, the outer two by a fifth. None of the 4 Doomseekers, 89 m and more |
+| Late Hold Bulwark | Lord, Aura of Endurance, 35 m | Within 35 m of both Thanes, covers the entire holding core | No Thane, 59 m. 2 of 6 Ironbreakers, both Hammerers |
+| Mid Runic Gunline | Runelord, 35 m | Within 35 m of both Thanes | 40 m, a near miss. 2 of 6 Longbeards |
+| Mid Hold Phalanx | Lord, Aura of Endurance, 35 m | Across the line | Both Thanes, 2 of 6 Longbeards |
+
+Also: Glorious Death is no lasting aura. It is pressed, lasts 40 s and comes back after 120 s. In Mid Runic Gunline the reason counts on Stand Your Ground!, which this Runelord takes at rank 29.
+
+Until he answers, the page keeps his words and says beside them what the ability covers. `covered()` in `tools/build_page.py` measures it for the army and for each enemy, from `REACH_CLAIMS` in `tools/page/malakai.py`. The build stops when his words change, so no old note can stay.
 
 ## Sixth answer, 2026-12-28: late enemies and friends who become enemies
 
