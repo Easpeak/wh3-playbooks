@@ -27,6 +27,22 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
 
+## Sixth answer, 2026-12-28: late enemies and friends who become enemies, part 1 of 4
+
+Saved as `strategy/malakai_late.md`: the tables Late enemy (five races and four factions) and Friend turned enemy (eight cases).
+
+Checked against the data, and right: every unit name, range, armour, resistance and health, the tier of each unit (all 3 to 5, or a unit of the faction), the units of the five armies he recommends, eight traits, seven landmarks, the values for treaties, gifts and treachery, climates, and the missions of Malakai's Adventures.
+
+Facts that go beside his text on the page. None of them changes a verdict:
+
+| Place | Gemini says | Data says |
+|---|---|---|
+| Reikland | Greed for the Stolen Flame of Ulric in Middenheim | On turn 1 Middenheim belongs to Middenland (Boris Todbringer), not to Reikland |
+| Knights of Caledor | Darkhold as a prize of the war with Imrik | On turn 1 Darkhold belongs to Dark Land Orcs. Imrik holds The Fortress of Vorag. He starts at war with Clan Helhein, a Dwarf faction |
+| Gyrobombers against Clan Eshin and Wood Elves | They spot units with Stalk | The tables give them the same spotting values as every other Dwarf unit. Their speed is the advantage: they can fly close |
+| The Great Orthodoxy | -60 relations with friends if you destroy his faction | The table has the value, not who sees it |
+| Ursun Revivalists, The Ice Court | A sold settlement gives +40 relations | The table has +40 for a gift of a settlement. Whether a sale counts too needs a look in the game |
+
 ## Fifth answer, 2026-12-27: nine builds
 
 Seven parts, saved as `strategy/malakai_builds.md` (left out: only the last line of each part, which announces the next one). They close the gap the user found: one skill list and one set of gear for every army, no build for the generic Lord and the Daemon Slayer.

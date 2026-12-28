@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Waiting for Gemini: late enemies and friends who become enemies (files `malakai_10_late_enemies.txt` and `malakai_11_late_enemies_data.txt`, answer in four parts). The page has no place for them yet: build it when the answer is there. Next after that: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
+**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Waiting for Gemini: late enemies and friends who become enemies (files `malakai_10_late_enemies.txt` and `malakai_11_late_enemies_data.txt`, answer in four parts, part 1 is saved in `strategy/malakai_late.md` and checked). The page has no place for them yet: build it when the answer is there. Next after that: phase 2 for Thorgrim, step 1 of the workflow below. Update this line when the phase changes.
 
 ## Repo
 
@@ -140,6 +140,7 @@ Remove a line when it is settled.
 - The 17 new armies of Malakai's builds have no control groups. The page says so. If the user wants them, Gemini writes them.
 - A Rune can be forged once in a campaign: 3 copies, a Master Rune 1 copy. From the tables (waiting time 9001 turns), and comments under two mods for unlimited Runes say the same. A look in the game would settle it.
 - The column `tier` of `main_units` is not the settlement tier (Ironbreakers have 3 there and need tier 4). `enemies_` files use the tier of the building instead, tested on all units of the Dwarfs and High Elves.
+- Selling a settlement: does it raise relations by 40 like a gift? The table only has the gift. Gemini's plan for the Chaotic Wastes counts on it. A look in the game would settle it.
 - Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
