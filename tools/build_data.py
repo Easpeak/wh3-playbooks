@@ -572,6 +572,8 @@ class Files(Campaign):
                 t = f"{name} (airship)" if "main_chain" in c else f"{name} (airship, needs {self.hull(c, n)})"
             elif "dragonship" in c:
                 t = f"{name} (Dragonship)"
+            elif main and "special_settlement_colony" in c and int(g.levels[first]["level"]) > 1:      # not from the first level, and only in a colony
+                t = f"{name} (main building of a colony, level {int(g.levels[first]['level'])})"
             elif main and not self.place.get(c):
                 t = "any settlement building"
             elif main:

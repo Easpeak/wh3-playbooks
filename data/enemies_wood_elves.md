@@ -1,7 +1,7 @@
 # Wood Elves as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -18,6 +18,17 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: 40% Firebark Elders (Tree Kin); -25% Ancient Treeman, Branchwraith, Coeddil, Dryads, Drycha, Durthu, Malevolent Ancient Treeman (Beasts), Malevolent Ancient Treeman (Life), Malevolent Ancient Treeman (Shadows), Malevolent Branchwraith (Beasts), Malevolent Branchwraith (Life), Malevolent Branchwraith (Shadows), Malevolent Dryads, Malevolent Tree Kin, Malevolent Treeman, Tree Kin, Treeman, Wraiths of the Frozen Heart (Dryads)
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- tier 1: Dryads, Eternal Guard, Eternal Guard (Shields), Glade Guard, Glade Guard (Hagbane Tips), Glade Guard (Starfire Shafts), Malevolent Dryads
+- tier 2: Deepwood Scouts, Deepwood Scouts (Swiftshiver Shards), Glade Riders, Glade Riders (Hagbane Tips), Glade Riders (Spears), Great Eagle, Malevolent Tree Kin (only Argwylon, Wargrove of Woe), Wardancers, Wardancers (Asrai Spears)
+- tier 3: Bladesingers, Hawk Riders, Tree Kin, Wild Riders, Wild Riders (Shields), Wildwood Rangers
+- tier 4: Malevolent Treeman (only Argwylon, Wargrove of Woe), Sisters of the Thorn, Waywatchers, Zoats
+- tier 5: Forest Dragon, Great Stag Knights, Treeman
+- no ordinary building: landmark, ship, mechanic, script or battle only: Cave Bats, Ceithin-Har, Feral Manticore, Giant Spiders, Giant Wolves, Great Hawks, Gwindalor
 
 ## Units
 

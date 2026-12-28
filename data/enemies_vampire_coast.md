@@ -1,7 +1,7 @@
 # Vampire Coast as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,16 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Death Shriek Terrorgheist, Luthor Harkon on terrorgheist, The Lamprey's Revenge (Rotting Promethean Gunnery Mob)
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Fell Bats, Zombie Pirate Deckhand Mob, Zombie Pirate Gunnery Mob
+- tier 1: Animated Hulks, Bloated Corpse, Mortars, Sartosa Free Company, Sartosa Militia, Scurvy Dogs, Zombie Pirate Deckhand Mob (Polearms), Zombie Pirate Gunnery Mob (Bombers), Zombie Pirate Gunnery Mob (Handgunners)
+- tier 2: Carronades, Deck Droppers, Mournguls, Rotting Prometheans, Syreens, Zombie Pirate Gunnery Mob (Hand Cannons)
+- tier 3: Deck Droppers (Bombers), Deck Droppers (Handgunners), Deck Gunners, Depth Guard, Rotting Prometheans (Gunnery Mob)
+- tier 4: Death Shriek Terrorgheist, Depth Guard (Polearms), Necrofex Colossus, Rotting Leviathan
 
 ## Units
 

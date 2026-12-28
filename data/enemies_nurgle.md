@@ -1,7 +1,7 @@
 # Nurgle as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,13 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Beast of Nurgle, Bile Trolls, Cultist of Nurgle, Cultist of Nurgle on chaos steed, Cultist of Nurgle on warshrine, Kayzk the Befouled, Mournhowl, Rot Knights, Skin Wolves, The Rotting Riders (Rot Knights)
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- tier 1: Nurglings
+- no ordinary building: landmark, ship, mechanic, script or battle only: Aspiring Champions, Beast of Nurgle, Bile Trolls, Centigors (Throwing Axes), Chaos Dwarf Blunderbusses, Chaos Frost Dragon, Chaos Furies (Nurgle), Cygor, Dragon Ogre Shaggoth, Dreadquake Mortar, Exalted Plaguebearers of Nurgle, Feral Mammoth, Fimir Warriors, Fimir Warriors (Great Weapons), Forsaken of Nurgle, Ghorgon, Great Unclean One, Hellcannon, Infernal Guard (Fireglaives), Pestigors, Plague Drones of Nurgle, Plague Drones of Nurgle (Death's Heads), Plague Ogres, Plague Ogres (Great Weapons), Plague Toads of Nurgle, Plaguebearers of Nurgle, Pox Riders of Nurgle, Rot Flies, Rot Knights, Skin Wolves, Soul Grinder of Nurgle, Spawn of Nurgle, Toad Dragon, War Mammoth
 
 ## Units
 

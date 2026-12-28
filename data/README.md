@@ -1,6 +1,6 @@
 # Game data
 
-Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-27 by the scripts in `tools/`. Do not edit these files by hand.
+Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-28 by the scripts in `tools/`. Do not edit these files by hand.
 
 ## Dwarfs
 
@@ -36,7 +36,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `skills_high_elves_heroes.md` | Skill trees of the heroes | 26 KB |
 | `skills_high_elves_lookup_1.md` to `skills_high_elves_lookup_2.md` | Exact unit lists and ability numbers for the skill files | 51 KB |
 | `units_high_elves_special.md` | Regiments of Renown, reward units, summoned units | 11 KB |
-| `units_high_elves.md` | Every recruitable unit: price, building, numbers, shots, attributes, abilities | 18 KB |
+| `units_high_elves.md` | Every recruitable unit: price, building, numbers, shots, attributes, abilities | 19 KB |
 | `formation_high_elves.md` | Room a unit takes on the battlefield, its firing arc and skirmish mode | 6 KB |
 | `characters_high_elves_1.md` to `characters_high_elves_2.md` | Lords and heroes: numbers on foot and on every mount | 33 KB |
 | `buildings_high_elves_core.md` | Military, support and economy buildings | 10 KB |
@@ -63,36 +63,38 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `map_malakai_1.md` to `map_malakai_3.md` | The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours | 75 KB |
 | `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1 | 20 KB |
 | `campaign_rules.md` | Difficulty effects and supply lines | 9 KB |
+| `rivals_1.md` to `rivals_3.md` | Every legendary lord and his faction: start, wars and treaties on turn 1, lord effect | 55 KB |
+| `diplomacy.md` | Base relations between races, what each deed costs or gives, what counts as treachery | 7 KB |
 
 ## Every other race, as an opponent
 
-Numbers, resistances, shots, attributes and ability names of all units, lords and heroes. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.
+Numbers, resistances, shots, attributes and ability names of all units, lords and heroes, and the settlement tier each unit needs. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.
 
 | File | Race | Size |
 |---|---|---|
-| `enemies_beastmen.md` | Beastmen | 17 KB |
-| `enemies_bretonnia.md` | Bretonnia | 14 KB |
-| `enemies_cathay.md` | Grand Cathay | 17 KB |
-| `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 22 KB |
+| `enemies_beastmen.md` | Beastmen | 18 KB |
+| `enemies_bretonnia.md` | Bretonnia | 15 KB |
+| `enemies_cathay.md` | Grand Cathay | 18 KB |
+| `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 23 KB |
 | `enemies_daemons_of_chaos.md` | Daemons of Chaos | 7 KB |
-| `enemies_dark_elves.md` | Dark Elves | 23 KB |
-| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 34 KB |
-| `enemies_greenskins.md` | Greenskins | 25 KB |
-| `enemies_khorne.md` | Khorne | 17 KB |
+| `enemies_dark_elves.md` | Dark Elves | 24 KB |
+| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 36 KB |
+| `enemies_greenskins.md` | Greenskins | 26 KB |
+| `enemies_khorne.md` | Khorne | 18 KB |
 | `enemies_kislev.md` | Kislev | 18 KB |
-| `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 35 KB |
-| `enemies_norsca.md` | Norsca | 20 KB |
-| `enemies_nurgle.md` | Nurgle | 21 KB |
-| `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 12 KB |
-| `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 29 KB |
-| `enemies_slaanesh.md` | Slaanesh | 18 KB |
-| `enemies_tomb_kings.md` | Tomb Kings | 22 KB |
-| `enemies_tzeentch.md` | Tzeentch | 15 KB |
+| `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 37 KB |
+| `enemies_norsca.md` | Norsca | 21 KB |
+| `enemies_nurgle.md` | Nurgle | 22 KB |
+| `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 13 KB |
+| `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 30 KB |
+| `enemies_slaanesh.md` | Slaanesh | 19 KB |
+| `enemies_tomb_kings.md` | Tomb Kings | 24 KB |
+| `enemies_tzeentch.md` | Tzeentch | 16 KB |
 | `enemies_undead_legions.md` | Undead Legions | 12 KB |
-| `enemies_vampire_coast.md` | Vampire Coast | 19 KB |
-| `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 31 KB |
-| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 49 KB |
-| `enemies_wood_elves.md` | Wood Elves | 22 KB |
+| `enemies_vampire_coast.md` | Vampire Coast | 20 KB |
+| `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 32 KB |
+| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 51 KB |
+| `enemies_wood_elves.md` | Wood Elves | 23 KB |
 
 ## Rules for an AI that uses these files
 

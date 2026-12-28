@@ -1,7 +1,7 @@
 # Greenskins as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,18 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Da Swamp Fings (River Trolls), Deff Creepers (Forest Goblin Spider Rider Archers), Feral Hydra, Giant River Troll Hag, Grom the Paunch, River Trolls, Stone Trolls, Trolls
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Goblins, Snotling Pump Wagons, Squig Herd
+- tier 1: Goblin Archers, Goblin Wolf Rider Archers, Goblin Wolf Riders, Goblins (Spears), Orc Boyz, Orc Boyz (Spears), Savage Orcs
+- tier 2: Forest Goblin Spider Rider Archers, Forest Goblin Spider Riders, Goblin Bolt Throwa, Goblin Rock Lobbers, Goblin Wolf Chariots, Mangler Squigs, Nasty Skulkers, Night Goblin Archers, Night Goblin Squig Hoppers, Night Goblins, Orc Arrer Boyz, Orc Big 'Uns, Orc Boar Boyz, Savage Orc Arrer Boyz, Savage Orc Boar Boyz, Snotling Pump Wagons (Flappas), Trolls
+- tier 3: Black Orcs, Black Orcs (Great Weapons), Giant, Night Goblin Archers (Fanatics), Night Goblins (Fanatics), Orc Boar Boy Big 'Uns, Orc Boar Chariots, River Trolls, Savage Orc Big 'Uns, Savage Orc Boar Boy Big 'Uns, Snotling Pump Wagons (Spiky Rollers), Stone Trolls
+- tier 4: Arachnarok Spider, Colossal Squig, Doom Diver Catapults
+- tier 5: Arachnarok Spider (Flinger), Rogue Idol
+- no ordinary building: landmark, ship, mechanic, script or battle only: Armoured Squig Hoppers, Feral Hydra, Feral Wyvern, Lava Arachnarok Spider, Lava Spider Rider Archers, Soopa-Squig!, Spider Hatchlings
 
 ## Units
 

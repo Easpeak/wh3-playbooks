@@ -1,7 +1,7 @@
 # Lizardmen as an opponent, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,18 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: -25% Lord Kroak
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Skink Cohort, Skink Cohort (Javelins)
+- tier 1: Feral Cold Ones, Red Crested Skinks, Skink Skirmishers
+- tier 2: Chameleon Skinks, Chameleon Stalkers, Feral Bastiladon, Razordon Hunting Pack, Salamander Hunting Pack, Saurus Spears, Saurus Warriors, Terradon Riders, Terradon Riders (Fireleech Bolas)
+- tier 3: Ancient Salamander, Bastiladon (Ark of Sotek), Bastiladon (Revivification Crystal), Bastiladon (Solar Engine), Cold One Riders, Cold One Spear-Riders, Feral Stegadon, Horned Ones, Kroxigor, Sacred Kroxigor, Saurus Spears (Shields), Saurus Warriors (Shields)
+- tier 4: Coatl, Dread Saurian, Feral Carnosaur, Feral Dread Saurian, Feral Troglodon, Ripperdactyl Riders, Stegadon, Temple Guard
+- tier 5: Ancient Stegadon, Ancient Stegadon (Engine of the Gods)
+- no ordinary building: landmark, ship, mechanic, script or battle only: Blessed Ancient Salamander, Blessed Ancient Stegadon, Blessed Bastiladon (Solar Engine), Blessed Carnosaur, Blessed Chameleon Skinks, Blessed Chameleon Stalkers, Blessed Cold One Spear-Riders, Blessed Horned Ones, Blessed Kroxigor, Blessed Razordon Hunting Pack, Blessed Ripperdactyl Riders, Blessed Sacred Kroxigor, Blessed Salamander Hunting Pack, Blessed Saurus Spears (Shields), Blessed Saurus Warriors (Shields), Blessed Skink Cohort (Javelins), Blessed Skink Skirmishers, Blessed Stegadon, Blessed Temple Guard, Blessed Terradon Riders, Blessed Terradon Riders (Fireleech Bolas)
 
 ## Units
 

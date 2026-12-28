@@ -169,6 +169,10 @@ GENERIC = ["Runelord", "Lord", "Daemon Slayer"]                               # 
 
 # for make_additions.py: characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
 LEVELS = ["Malakai Makaisson", "Runelord", "Lord", "Daemon Slayer", "Thane", "Master Engineer", "Runesmith", "Dragon Slayer", "Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]
+# part "late": the late enemies the user named on 2026-12-28, the friends next door, and the words by which a row of the brief counts on a friend
+LATE = dict(enemies=["Skaven", "The Empire", "Dark Elves", "High Elves", "Wood Elves"], next_door=["Kislev", "Dwarfs"], friends=["Kislev", "Dwarfs", "The Empire", "Bretonnia", "Grand Cathay", "High Elves", "Wood Elves"],
+            words=r"Kislev|Ice Court|Ursun Revivalists|Great Orthodoxy|Druzhina|Ropsmenn|Karak Kadrin|Karaz-a-Karak|Ungrim|Thorgrim|Trade Agreement|non-aggression|\| Ally|allied|Confederat",
+            guards=["Spirit of Grungni Flagship", "Standard Karaz Ankor Gunline"])
 LEVEL_PARTS = ["Malakai's builds: the tables Build, Stage of and New army",
                "Malakai's builds: Level path of Malakai for each build, Gear of and Trait of Malakai",
                "generic lords: the tables Build, Stage of and New army",

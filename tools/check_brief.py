@@ -6,6 +6,7 @@ hero builds, army sizes, technology order, item prices, and whether every name i
 
 strategy/<lord>_additions.md, if it exists, is read as a part of the brief: control groups, abilities, swaps, holding armies, what if.
 strategy/<lord>_builds.md, if it exists, too: builds, stages, new armies, level paths, gear, traits, swaps for the new armies.
+strategy/<lord>_late.md, if it exists, too: late enemies, what changes against them, friends who become enemies.
 """
 import argparse, collections, glob, os, re
 
@@ -18,7 +19,7 @@ D = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(
 MINE = {n: t for n, t in D.items() if not n.startswith("enemies_") and (A.race in n or not re.search("dwarfs|high_elves", n))}     # a unit of an enemy is no unit of ours
 ALL = "\n".join(MINE.values())
 B = open(A.brief, encoding="utf-8").read()
-for more in ("_additions.md", "_builds.md"):
+for more in ("_additions.md", "_builds.md", "_late.md"):
     if os.path.exists(A.brief[:-3] + more):
         B += "\n\n" + open(A.brief[:-3] + more, encoding="utf-8").read()
 bad = []
@@ -234,7 +235,9 @@ say(not err, "items and prices", "; ".join(err))
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
          "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why"),
          "Specialisation": ("lord", "units", "field", "when", "why"), "Build": ("lord", "label", "field", "when", "why"), "Stage of": ("stage", "army", "turns", "why"), "New army": ("unit", "count", "job", "why"),
-         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why")}
+         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why"),
+         "Late enemy": ("faction", "brings", "hurts", "first", "best", "why"), "Answer to": ("army", "verdict", "change", "why"), "Places against": ("army", "units", "to", "how", "why"),
+         "Friend turned enemy": ("how", "sign", "lose", "gain", "do", "worth", "why")}
 counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
 SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
 SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
@@ -314,6 +317,50 @@ if extra["Enemy race"]:
         if sum(short_army(x["army"]) == a and x["name"] == r["name"] for x in extra["Enemy race"]) > 1:
             err.append(f"{r['name']}: two rows for {a[:30]}")
     say(not err, "army swaps", f"{len(extra['Enemy race'])} rows" + ("; " + "; ".join(err) if err else ""))
+if extra["Late enemy"] or extra["Answer to"] or extra["Places against"] or extra["Friend turned enemy"]:
+    read_ = lambda f: open(f, encoding="utf-8").read()
+    here_ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+    RACES_ = {re.search(r"^# (.+?) as an opponent", read_(p), re.M)[1] for p in glob.glob(f"{here_}/enemies_*.md")} | {"Dwarfs", "High Elves"}
+    PEOPLE = {r[1] for p in glob.glob(f"{here_}/rivals*.md") for r in rows(read_(p)) if len(r) == 6} | {r[3] for p in glob.glob(f"{here_}/map_settlements*.md") for r in rows(read_(p)) if len(r) == 4}
+    ALWAYS = {"Skaven", "The Empire", "Dark Elves", "High Elves", "Wood Elves"}      # part 7 of GEMINI.md: these need an answer from every late army
+    TO = {"front", "centre", "second row", "rear", "left flank", "right flank", "both flanks", "air", "reserve", "hidden"}
+
+    def foe(n):
+        """'The Empire' or 'The Empire (Wissenland & Nuln)'. Returns what is wrong with it."""
+        m = re.fullmatch(r"(.+?) \((.+)\)", n)
+        return [f"no race '{m[1] if m else n}'"] * ((m[1] if m else n) not in RACES_) + [f"no faction '{m[2]}'" for _ in [0] if m and m[2] not in PEOPLE]
+    late_ = {short_army(x["army"]) for x in extra["Stage of"] if x["stage"].lower() == "late"}
+    swap_ = {(x["name"], short_army(x["army"])): x for x in extra["Enemy race"]}
+    err = [e for r in extra["Late enemy"] for e in foe(r["name"]) + [f"no faction '{r['faction']}'" for _ in [0] if r["faction"].lower() != "any" and r["faction"] not in PEOPLE] + [f"{r['name']}: no army '{r['best']}'" for _ in [0] if not short_army(r["best"])]]
+    err += [f"{n}: no row with the faction any" for n in {r["name"] for r in extra["Late enemy"]} if not any(r["name"] == n and r["faction"].lower() == "any" for r in extra["Late enemy"])]
+    say(not err, "late enemies", f"{len(extra['Late enemy'])} rows" + ("; " + "; ".join(err) if err else ""))
+    err, told_ = [], collections.Counter((r["name"], short_army(r["army"])) for r in extra["Answer to"])
+    moved = {(r["name"], short_army(r["army"])) for r in extra["Places against"]}
+    for r in extra["Answer to"]:
+        k, v = (r["name"], short_army(r["army"])), r["verdict"].lower()
+        err += foe(r["name"]) + [f"{k[0]}: no army '{r['army']}'" for _ in [0] if not k[1]] + [f"{k}: verdict '{v}'" for _ in [0] if v not in ("no change", "places", "units", "both")]
+        err += [f"{k}: verdict '{v}', but {'no' if v in ('units', 'both') else 'a'} swap" for _ in [0] if (k in swap_) != (v in ("units", "both"))]
+        err += [f"{k}: verdict '{v}', but {'no' if v in ('places', 'both') else 'some'} new places" for _ in [0] if (k in moved) != (v in ("places", "both"))]
+    err += [f"{k}: two answers" for k, c in told_.items() if c > 1] + [f"{k}: new places without an answer" for k in moved if k not in told_]
+    err += [f"{n}: no answer for {a}" for n in sorted(ALWAYS) for a in sorted(x for x in late_ if x) if extra["Answer to"] and (n, a) not in told_]
+    say(not err, "answers to late enemies", f"{len(extra['Answer to'])} rows" + ("; " + "; ".join(err) if err else ""))
+    err, sent = [], collections.defaultdict(collections.Counter)
+    for r in extra["Places against"]:
+        k, us = (r["name"], short_army(r["army"])), counted(r["units"])
+        err += foe(r["name"]) + [f"{k}: place '{r['to']}'" for _ in [0] if r["to"].lower() not in TO] + [f"{k}: no units in '{r['units']}'" for _ in [0] if not us]
+        for c, u in us:
+            sent[k][u] += c
+    for k, us in sent.items():
+        have = collections.Counter({u: 0 for u, _ in armies.get(k[1], [])})
+        for u, c in armies.get(k[1], []):
+            have[u] += c
+        for col, f in (("out", -1), ("in", 1)):
+            for c, u in counted(swap_[k][col]) if k in swap_ else []:
+                have[u] += f * c
+        err += [f"{k}: moves {c} {u}, the army has {have[u]}" for u, c in us.items() if c > have[u]]
+    say(not err, "new places against late enemies", f"{len(extra['Places against'])} rows" + ("; " + "; ".join(err) if err else ""))
+    err = [f"no faction '{r['name']}'" for r in extra["Friend turned enemy"] if r["name"] not in PEOPLE | RACES_] + ([] if not extra["Friend turned enemy"] or 5 <= len(extra["Friend turned enemy"]) <= 8 else ["5 to 8 cases"])
+    say(not err, "friends who become enemies", f"{len(extra['Friend turned enemy'])} cases" + ("; " + "; ".join(err) if err else ""))
 if extra["Holding army"]:
     err = []
     for r in extra["Holding army"]:

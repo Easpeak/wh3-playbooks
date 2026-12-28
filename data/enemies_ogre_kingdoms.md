@@ -1,7 +1,7 @@
 # Ogre Kingdoms as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -18,6 +18,16 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: 40% Firebelly; -25% Yhetees
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Gnoblar Flingers, Gnoblars, Ogre Bulls
+- tier 1: Blood Vultures, Gnoblar Trappers, Ogre Bulls (Dual Weapons), Ogre Bulls (Ironfists), Pigback Riders, Sabretusk Pack
+- tier 2: Giant, Gnoblar Scraplauncher, Gorgers, Ironguts, Leadbelchers, Maneaters, Mournfang Cavalry, Yhetees
+- tier 3: Golgfag's Maneaters, Ironblaster, Maneaters (Great Weapons), Maneaters (Ironfists), Mournfang Cavalry (Great Weapons), Mournfang Cavalry (Ironfists), Stonehorn, Stonehorn (Harpoon Launcher), Thundertusk
+- tier 4: Crushers (Great Weapons), Crushers (Ironfists), Maneaters (Ogre Pistols)
 
 ## Units
 
