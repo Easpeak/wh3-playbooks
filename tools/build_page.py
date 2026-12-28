@@ -1409,10 +1409,40 @@ for r in places[2] + [[n, "", "", later[n][1]] for n in fresh]:
 D["ship"], D["build"] = [], []
 for n, where, when, why in table(8, "Building"):
     (D["ship"] if where == "Spirit of Grungni" else D["build"]).append({"n": T(n), "where": T(where), "when": T(when), "w": T(why)})
+# the airship as a drawing: five frames, and for each row of compartments the frame that opens every step
+def airship():
+    first, *rows_ = D["ship"]
+    frames = [x for x in first["n"].split(" to ")]
+    cost, part = {}, {}
+    for l in DATA["buildings_%s_airship" % M.get("race", "dwarfs")].split("\n"):
+        c = cells(l) if l.startswith("|") else []
+        if len(c) == 5 and c[2].isdigit():
+            part.setdefault(html.unescape(c[0]), (html.unescape(c[1]), int(c[2])))
+        if c and html.unescape(c[0]) in [html.unescape(f) for f in frames] and c[0] not in cost:
+            cost[html.unescape(c[0])] = [int(c[2]), int((re.search(r"(\d+) growth point", c[4]) or [0, 0])[1])]
+    need(len(cost) == len(frames), "the price of every frame: " + ", ".join(frames))
+    out = []
+    for b in rows_:
+        names, when = [x for x in b["n"].split(" to ")], re.findall(r"([A-Z][\w' -]+?) \(([^)]+)\)", b["when"])
+        at = {n_.split(", ")[0]: (f, n_.split(", ", 1)[1:]) for f, n_ in when}
+        need(list(at) == names and all(f in frames for f, _ in at.values()), "the frame of every compartment in " + b["n"])
+        off = [n_ for n_ in names if part.get(html.unescape(n_), [None])[0] != html.unescape(at[n_][0])]
+        need(not off, "the frame that the game files name for " + ", ".join(off))
+        label = next((v for k, v in L.SHIP_ROWS.items() if b["n"].startswith(k)), None)
+        need(label, "a short label for the row " + b["n"])
+        out.append({"l": label, "w": b["w"], "c": [[n_, frames.index(at[n_][0]), (at[n_][1] or [""])[0], part[html.unescape(n_)][1]] for n_ in names]})
+    return {"f": [[f, *cost[html.unescape(f)]] for f in frames], "w": first["w"], "when": first["when"], "r": out}
+
+
+D["air"] = airship() if D["ship"] and " to " in D["ship"][0]["n"] else None
 D["tech"] = [{"n": T(n), "w": T(w)} for n, _, w in table(8, "Technology")]
 D["mech"] = [{"h": T(b.split(":")[0]), "p": T(b.split(":", 1)[1].strip())} for b in bullets(8, "Faction mechanics")]
 D["risks"] = [dict(zip(("h", "sign", "p", "why"), map(T, r))) for r in table(7, "Risk")]
 D["garrison"] = T(para(7, "Garrison or defence army"))
+D["trouble"] = [{"h": t, "r": [next((i for i, x in enumerate(D["risks"]) if html.unescape(x["h"]).startswith(w)), None) for w in rs], "c": [next((i for i, x in enumerate(D["whatif"]) if html.unescape(x["h"]).startswith(w)), None) for w in cs]} for t, rs, cs in L.TROUBLE]
+for key_, short_ in (("risks", "r"), ("whatif", "c")):
+    got_ = [i for t in D["trouble"] for i in t[short_]]
+    need(sorted(i for i in got_ if i is not None) == list(range(len(D[key_]))) and None not in got_, f"one place in TROUBLE for every row of {key_}: {[D[key_][i]['h'][:40] for i in range(len(D[key_])) if i not in got_]}")
 
 # ------------------------------------------------------------ 8. story
 D["theme"] = T(re.sub(r" The theme stays [^.]*\.", "", para(1, "Theme from the lore")))   # that sentence is a note for us, not for the player
@@ -1437,6 +1467,10 @@ for u in sorted(USED):
     if same:
         units = lists[same[1]][1]
     D["groups"][u] = ("Rank 7 and above: " if rank == "from rank 7" else "") + units
+
+said = html.unescape(re.sub(r"<[^>]+>", "", json.dumps({k: v for k, v in D.items() if k != "words"}, ensure_ascii=False))).lower()
+D["words"] = [[w, T(m)] for w, m in getattr(L, "GLOSSARY", [])]
+need(all(re.search(rf"(?<!\w){re.escape(w.lower())}", said) for w, _ in getattr(L, "GLOSSARY", [])), "the use of every word in GLOSSARY: " + ", ".join(w for w, _ in getattr(L, "GLOSSARY", []) if not re.search(rf"(?<!\w){re.escape(w.lower())}", said)))
 
 # ------------------------------------------------------------ icons, fonts, page
 FIXED = {"overview": "compass", "battle": "swords", "lord": "user-round", "command": "users-round", "goals": "flag", "empire": "castle", "lore": "book-open", "search": "search", "home": "locate-fixed", "big": "maximize-2", "small": "minimize-2",

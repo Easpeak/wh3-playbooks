@@ -188,6 +188,35 @@ FRIEND_FACTS = {"Reikland": "On turn 1 Middenheim belongs to Middenland, not to 
                 "The Great Orthodoxy": "The tables have the -60 for a destroyed faction. They do not say who holds it against you.",
                 "Ursun Revivalists": "+40 is the value for giving a settlement away. The tables do not say if a sale counts too."}
 HERO_FACTS = {"Runesmith": "Hold Warden Throng already uses all 3 copies of Rune of Iron. In the place of a Thane the Runesmith can wear that one, as an extra hero he goes without."}
+# The section "When things go wrong" on the Empire page: a short title of ours, then the risks and the cases of the strategist that belong to it, by the first words of their titles
+TROUBLE = [("The north attacks while Malakai is away", ["Multi-front northern invasions"], ["A second war opens in Norsca", "Kraka Drak is lost"]),
+           ("The treasury runs dry", ["Adventure activation gold drain"], ["Treasury runs dry"]),
+           ("Control falls below 50", ["Hard Control -2"], ["Control drops below 50"]),
+           ("Thunderbarges under fire", ["Thunderbarge losses"], []),
+           ("Chaos Dwarfs come from the southeast", ["Chaos Dwarf Dreadquake Mortars"], ["Chaos Dwarfs attack from the southeast"]),
+           ("Khorne shrugs off your damage", ["Khorne Physical Resistance"], []),
+           ("Ambush near Hell Pit", ["Ambush attacks"], []),
+           ("Land that costs more than it gives", ["Uninhabitable Chaotic climate"], []),
+           ("The Undead attack Silver Pinnacle", ["Undead counter-attacks"], []),
+           ("Kislev falls", [], ["Kislev collapses"]),
+           ("The grudge target is out of reach", [], ["An Age of Reckoning target"])]
+# What each row of compartments is for, in a word or two. The first words of the row in the building table, then our label
+SHIP_ROWS = {"Cargo Racks": "Growth, replenishment", "Beer Hall": "Upkeep", "Target Practice": "Experience", "Engine Room": "Speed, summon", "Compact Forge": "Artillery", "Engineering Workbench": "Aircraft, engineers",
+             "Arms Store": "Shooters", "Bunks": "Infantry", "Signals System": "Range of its bonuses"}
+# Words the playbook uses and the game does not explain. The build stops when a word is not used any more
+GLOSSARY = [("Chevron", "Pairs of infantry units set at 45 degrees, like two roofs side by side, with open lanes between them. The enemy runs into the arms, and your guns shoot through the lanes."),
+         ("V-gap", "The open lane in a Chevron. Units that shoot straight need it."),
+         ("Tip", "The point of a Chevron that the enemy reaches first. A Thane or Gotrek stands just ahead of it."),
+         ("Refused flanks", "A straight line in which the outer unit on each side stands back, so that nobody gets around it easily."),
+         ("Second wave", "Infantry behind the first line. It fills a hole or strikes when the enemy is tired."),
+         ("Pin", "To hold an enemy in melee, so that he cannot move on and your guns can hit him."),
+         ("Blob", "Many enemies packed together around one of your units. The best target for area fire."),
+         ("Killbox", "The ground that all your guns can hit at the same time."),
+         ("AP", "Armour-piercing damage. Armour does not reduce it."),
+         ("vs large", "Extra damage against monsters, cavalry and other big targets."),
+         ("Magical attacks", "They go past Physical Resistance, for example that of Daemons and Ethereals."),
+         ("Circle of influence", "The area around the airship on the campaign map. Armies inside it share some of its bonuses."),
+         ("Frame", "The size of the airship. Each better frame opens the next compartments.")]
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
 # reach chart: name in the data, shot (None = longest), label, extra range with its reason

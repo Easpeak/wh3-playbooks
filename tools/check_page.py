@@ -276,7 +276,7 @@ if A.browser:
             say(not mute, f"{name}: every control has a name", str(mute) if mute else "")
             pg.goto("about:blank")
             pg.goto(url)
-            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').textContent, v: document.querySelector('#lord-pick [aria-pressed=true]').dataset.pick, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
+            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').value, v: document.querySelector('#lord-pick [aria-pressed=true]').dataset.pick, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
             say(got["rank"] == "4" and got["v"] == (data["oldbuilds"]["anvil"] if any(b["id"] == data["oldbuilds"]["anvil"] for b in data["builds"]) else "main") + "||" and got["m"] == "Finished" and got["t"] == 11, f"{name}: a save of the older page loads", str(got))
             pg.locator("#where input.check").first.click()
             toast = pg.locator("#toast").inner_text()
@@ -432,6 +432,115 @@ if A.browser:
                 pg.locator("#q").fill("against " + foe[1]["r"])
                 pg.locator("#res button").first.click()
                 say(pg.locator("#swapbox .swapin").count() == 1 and foe[1]["r"] in pg.locator("#swapbox").inner_text(), f"{name}: the search opens a swap in its army")
+            # ---- the turn decides the stage, the enemy stays, the bar leads to the advice
+            fresh = lambda h="", s=None: (pg.goto("about:blank"), pg.goto(url), pg.evaluate("s => s ? localStorage.setItem(s[0], s[1]) : localStorage.clear()", [old, json.dumps(s)] if s else None), pg.goto("about:blank"), pg.goto(url + h), pg.wait_for_timeout(60))
+            chosen = lambda: pg.evaluate("[...document.querySelectorAll('#choose [aria-pressed=true]')].map(e => e.dataset.pick)")
+            typed = lambda n: (pg.goto(f"{url}#overview"), pg.locator("#turnout").fill(str(n)), pg.locator("#turnout").press("Enter"), pg.goto(f"{url}#battle"))
+            main, starts, stages = data["builds"][0], [x[0] for x in data["byturn"]], ["early", "mid", "late"]
+            fresh()
+            got = []
+            for i, n in enumerate(starts):
+                for t in {n, (starts[i + 1] if i + 1 < len(starts) else 200) - 1}:
+                    typed(t)
+                    got.append(chosen()[1] == f"{main['id']}|{stages[i]}|" and pg.locator("#choose .nowtag").count() == 1)
+            pg.locator(f'#choose [data-pick="{main["id"]}|early|"]').click()
+            pg.reload()
+            got.append(chosen()[1] == f"{main['id']}|early|")
+            typed(starts[1])
+            got.append(chosen()[1] == f"{main['id']}|mid|")
+            say(all(got), f"{name}: Battle opens on the stage of the turn, and a choice by hand stays until the next stage", str(got) if not all(got) else "")
+            here = {k: next(a for a in data["armies"] if a["id"] == v["a"]) for k, v in main["st"].items()}
+            named = next((s["r"] for s in here["late"]["swaps"] if " (" in s["r"] and s["r"].split(" (")[0] in [x["r"] for x in here["mid"]["swaps"]] and s["r"] not in [x["r"] for x in here["mid"]["swaps"]]), None) or next(s["r"] for s in here["late"]["swaps"] if " (" in s["r"])
+            race_ = named.split(" (")[0]
+            fresh("#battle", {"turn": 60})
+            pg.evaluate("([b, r]) => pick(b, 'late', r)", [main["id"], named])
+            pg.reload()
+            got = [f"||{named}" in chosen()]
+            pg.evaluate("b => pick(b, 'mid', '')", main["id"])
+            known = [x["r"] for x in here["mid"]["swaps"]]
+            got.append((f"||{named}" if named in known else f"||{race_}" if race_ in known else "||-") in chosen())
+            pg.evaluate("b => pick(b, 'late', '')", main["id"])
+            got.append(f"||{named}" in chosen())
+            say(all(got), f"{name}: the enemy is still there after a reload and after a look at another army", f"{named} {got}" if not all(got) else "")
+            sight = lambda q: pg.evaluate("q => { const r = document.querySelector(q).getBoundingClientRect(); return r.height > 0 && r.top >= 60 && r.top < innerHeight - 150; }", q)
+            pg.evaluate("scrollTo(0, 0)")
+            pg.wait_for_timeout(150)
+            bar, got = pg.locator("#pickbar"), []
+            if w < 900:
+                got += [bar.is_visible(), main["n"] in bar.inner_text() and "Late" in bar.inner_text() and race_ in bar.inner_text()]
+                bar.locator("button").click()
+                pg.wait_for_timeout(200)
+                got += [sight("#swapbox")]
+            else:
+                got += [not bar.is_visible()]
+            pg.evaluate("document.querySelector('#battle-map').scrollIntoView()")
+            pg.wait_for_timeout(200)
+            got += [bar.is_visible() and bar.locator("button").inner_text() == "Change" and main["n"] in bar.inner_text()]
+            bar.locator("button").click()
+            pg.wait_for_timeout(200)
+            got += [sight("#choose")]
+            say(all(got), f"{name}: the bar says what is chosen, leads to the advice and back", str(got) if not all(got) else "")
+            # ---- the strip of the turns, ticks for technologies and levels, badges, search, words
+            fresh()
+            pg.evaluate("document.querySelector('#planbox').scrollLeft = 0")
+            box = pg.locator("#sky").bounding_box()
+            pg.mouse.click(box["x"] + box["width"] * 9 / (data["meta"]["maxTurn"] - 1), box["y"] + 20)
+            got = [pg.locator("#turnout").input_value()]
+            pg.locator("#sky").focus()
+            pg.keyboard.press("ArrowRight")
+            got.append(pg.locator("#turnout").input_value())
+            pg.locator("#rankout").fill("70")
+            pg.locator("#rankout").press("Enter")
+            got.append(pg.locator("#rankout").input_value())
+            say(got == ["10", "11", "50"], f"{name}: a tap on the strip, an arrow key and a typed number set turn and rank", str(got))
+            fresh("#empire-tech")
+            pg.locator("#tech .check").nth(2).click()
+            pg.locator("#tech .u").first.evaluate("b => b.click()")
+            pg.goto(f"{url}#command-skills")
+            gen = next(x for x in data["builds"] if not x["leg"])
+            steps = pg.locator("#command-skills .path").first.locator("[data-lv]")
+            steps.nth(4).click()
+            five = [steps.nth(i).is_checked() for i in range(7)]
+            pg.reload()
+            again = [steps.nth(i).is_checked() for i in range(7)]
+            steps.nth(2).click()
+            back = [steps.nth(i).is_checked() for i in range(4)]
+            s = json.loads(pg.evaluate("k => localStorage.getItem(k)", old))
+            say(five == again == [True] * 5 + [False] * 2 and back == [True, True, False, False] and len(s["techDone"]) == 1 and pg.locator("#tech .check:checked").count() == 1, f"{name}: ticks for technologies and levels are saved", str([five, again, back, s["techDone"]]))
+            text = pg.evaluate("() => JSON.stringify(S)")
+            pg.goto(f"{url}#overview")
+            pg.locator('[data-act="reset"]').click()
+            pg.locator('[data-act="reallyreset"]').click()
+            gone = pg.evaluate("() => [S.techDone.length, Object.keys(S.ranks).length, document.querySelectorAll('#tech .check:checked, [data-lv]:checked').length]")
+            pg.locator('[data-act="restore"]').click()
+            pg.locator("#paste").fill(text)
+            pg.locator('[data-act="load"]').click()
+            back = pg.evaluate("() => [S.techDone.length, Object.keys(S.ranks).length, document.querySelectorAll('#tech .check:checked').length, document.querySelectorAll('#command-skills [data-lv]:checked').length]")
+            say(gone == [0, 0, 0] and back == [1, 1, 1, 2], f"{name}: clearing and loading progress take technologies and levels along", f"{gone} {back}")
+            pg.goto(f"{url}#goals")
+            say(pg.locator(".goal .donebtn").count() == len(data["badges"]) and pg.locator(".goal .donebtn").first.inner_text() == "Mark as done", f"{name}: every badge has a button that says what it does")
+            pg.locator(".goal .donebtn").first.click()
+            say("Done" in pg.locator(".goal .donebtn").first.inner_text() and json.loads(pg.evaluate("k => localStorage.getItem(k)", old))["badges"] == [data["badges"][0]["id"]], f"{name}: the button earns the badge")
+            miss = []
+            for text, want in [("steam tanks", "Steam Tank"), ("clan eshin", "Clan Eshin")] + [(x[0].lower(), x[0]) for x in data["words"]] + [(html.unescape(t["h"]), t["h"]) for t in data["trouble"]]:
+                pg.evaluate("t => { const q = document.querySelector('#q'); q.value = t; search(); }", text)
+                if want not in pg.evaluate("[...document.querySelectorAll('#res b')].map(e => e.innerHTML).join('|')"):
+                    miss.append(text)
+            say(not miss, f"{name}: the search finds enemies, their units, words and troubles", str(miss) if miss else "")
+            pg.goto(f"{url}#empire-whatif")
+            say(pg.locator("#empire-defence").is_visible() and pg.locator("#empire-defence .casebox").count() == len(data["risks"]) + len(data["whatif"]) and pg.locator("#empire-defence .fold").count() == len(data["trouble"]), f"{name}: every risk and every what if stands once, an old link still leads there")
+            cells = pg.evaluate("[...document.querySelectorAll('.airrow summary>span')].map(e => [e.firstChild.textContent, e.dataset.l])")
+            say(sorted(cells) == sorted([[html.unescape(n), html.unescape(data["air"]["f"][k][0])] for r in data["air"]["r"] for n, k, *_ in r["c"]]), f"{name}: the airship shows every compartment under its frame")
+            pg.goto(f"{url}#battle")
+            few = []
+            for a in data["armies"]:
+                for x in a["swaps"]:
+                    n = sum(c for _, c in x["i"])
+                    if n:
+                        pg.evaluate("([a, r]) => { chooseArmy(a); S.foe = r; pick(); }", [a["id"], x["r"]])
+                        if pg.locator('#map .plus').count() != n or pg.locator("#edges .edge").count() < 1:
+                            few.append(f"{a['id']} against {x['r']}")
+            say(not few, f"{name}: every new unit has its plus on the map", str(few[:4]) if few else "")
             say(not bad, f"{name}: every build, stage and enemy shows the right 20 units, upkeep, steps and groups", str(bad[:3]) if bad else "")
             say(not errs, f"{name}: no errors", str(errs[:3]) if errs else "")
             c.close()
