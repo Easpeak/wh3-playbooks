@@ -61,7 +61,7 @@ The page shows a map with a tier for every settlement in section 8. The user val
 - Go through the 30 nearest settlements in `map_<lord>_1.md` first, then the landmarks further away. 15 to 25 rows are enough. Settlements that deserve the same answer can share a row, but only when they lie together.
 - Distances in `map_<lord>` are straight lines on the map, not turns.
 
-## The eight newer parts
+## The nine newer parts
 
 The user asked for them between 2026-12-26 and 2026-12-28. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
 
@@ -85,6 +85,11 @@ The user asked for them between 2026-12-26 and 2026-12-28. Every brief has them.
    - **Places against**: only for the verdicts `places` and `both`. One row for each kind of unit that moves. Use the units the army has after the swap. The column To is one of these: `front`, `centre`, `second row`, `rear`, `left flank`, `right flank`, `both flanks`, `air`, `reserve`, `hidden`. How says the rest: distances in metres, wide or deep lines, gaps, who guards whom.
    - **Swaps** for the verdicts `units` and `both`: the same table as part 4, 1 or 2 units each way. A new row for an enemy and an army replaces the old one.
 8. **Friends who become enemies**: in a long campaign a friend by lore can turn into an enemy, because wars and treaties go wrong or because the player wants his land. 5 to 8 cases for the factions that matter to this lord, the closest friends first. Say how it happens, the first sign, what the player loses in trade, shields and goals, what he would gain, what to do, and whether it is worth it. At least one case is greed: the player attacks for land or a landmark. Use the values in `diplomacy`. If a friend next door has units your late armies are not built for, add rows for his race to the tables of part 7.
+
+9. **Places**: the formation has to fit the tactics (user, 2026-12-28). Every army has its own places, and the page builds the table "Who stands where", the battle map and the steps of the battle from the same rows. So never write one formation for all armies. The advice against a late enemy wins over the places of the army, and the places of the army win over the general formation table. The tables:
+   - **Front line of**: one row for each army with infantry. Shape is one of these: `Chevron` (pairs of units at 45 degrees with open lanes between them), `Straight line` (side by side), `Two lines` (a second line behind the first), `Refused flanks` (a straight line, the outer unit on each side stands back), `No front line` (everything flies or hides). How says the gaps and who stands ahead of the line.
+   - **Place of**: one row for each kind of unit in each army whose place the general formation table does not say, or says differently. All units of that kind stand in one row, with their count. If some stand elsewhere, say it in How. The column To has the same words as in part 7.
+   - **Step against**: one row where the step `Contact` of a battle is different against one enemy. Say in one or two short sentences who holds, who strikes and who fires when the lines meet. Write `Anyone` as the enemy for the normal step of an army.
 
 The assessment of threats in sections 1, 7 and 8 follows the same rule: friends by lore are not safe for ever. Say which borders are open if a friend turns, and which plans depend on him.
 
@@ -201,6 +206,20 @@ Swaps for one enemy, 1 or 2 units each way:
 
 | When this happens | Do this | Why |
 |---|---|---|
+
+Places of each army, for every army of section 4 and every new army:
+
+| Front line of | Shape | How | Why |
+|---|---|---|---|
+| <name of the army> | <Chevron, Straight line, Two lines, Refused flanks or No front line> | <gaps in metres, who stands ahead> | <reason> |
+
+| Place of | Units | To | How | Why |
+|---|---|---|---|---|
+| <name of the army> | <4 Quarrellers> | <front, centre, second row, rear, left flank, right flank, both flanks, air, reserve or hidden> | <distances, who guards whom> | <reason> |
+
+| Step against | Army | Step | What to do | Why |
+|---|---|---|---|---|
+| <race, race (faction), or Anyone> | <name of the army> | <Contact> | <who holds, who strikes, who fires> | <reason> |
 
 Control groups, one row per group, every army of section 4:
 

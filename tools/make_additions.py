@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes one text file with which Gemini can add newer parts to a finished brief. --part five: control groups, abilities and Runes, what if,
-army swaps, holding armies. --part late: what changes against late enemies, and friends who become enemies (two files: the task, and the numbers of the enemies). --part builds: builds of the main lord and of the generic lords, with armies by stage, level paths, gear, traits and swaps. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
+army swaps, holding armies. --part places: front line of each army, missing places, steps against one enemy. --part late: what changes against late enemies, and friends who become enemies (two files: the task, and the numbers of the enemies). --part builds: builds of the main lord and of the generic lords, with armies by stage, level paths, gear, traits and swaps. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
 The answer is saved unchanged as strategy/<lord>_additions.md. Then check_brief.py and build_page.py read it with the brief.
 
   python3 -B tools/make_additions.py --lord malakai --out ../upload --part builds
@@ -10,7 +10,7 @@ import argparse, contextlib, io, os, re, sys
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--lord", required=True)
 ap.add_argument("--out", required=True)
-ap.add_argument("--part", choices=("five", "builds", "late"), default="five")
+ap.add_argument("--part", choices=("five", "builds", "late", "places"), default="five")
 A = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -80,7 +80,7 @@ Read this file up to its END line. If you cannot see that line, say so and stop.
 
 ===== THE TASK =====
 
-{part('6. **Builds**', '## Turn numbers')}
+{part('6. **Builds**', '7. **Late enemies**')}
 
 For enemies use the data files you already have in this chat. If they are not here, ask the user for the full upload before you write swaps.
 
@@ -208,7 +208,7 @@ def late():
     near = sorted(spots.values(), key=far)[:45]
     own_text = "\n".join(open(p, encoding="utf-8").read() for p in (f"{ROOT}/strategy/{A.lord}.md", f"{ROOT}/strategy/{A.lord}_additions.md") if os.path.exists(p))
     count_on = list(dict.fromkeys(l.strip() for l in own_text.split("\n") if re.search(W["words"], l) and not re.search(r"^\| (Tab \d|\d+ \|)|\b\d of \d\b", l) and len(l) < 1500))
-    ways = clean("\n".join("- " + f"{x['u']}: {x['at']}. {x['job']}. {x['why']}" for x in D["formation"]))
+    ways = clean("\n".join("- " + bp.plain(f"{u}: {at}. {job}. {why}") for u, at, job, why in bp.FORM))
     drills = clean("\n".join("- " + f"{x['h']}: {x['p']} Why: {x['why']}" for x in D["drills"]))
     parts = ["tables Late enemy (all five races, and a faction only where it fights in another way) and Friend turned enemy"]
     for lord in dict.fromkeys(b["lord"] for a in armies for b in builds_[a["id"]]):
@@ -230,7 +230,7 @@ Upload this file together with {A.lord}_11_late_enemies_data.txt, which has the 
 
 ===== THE TASK =====
 
-{G[G.index('7. **Late enemies**'):G.index('## Turn numbers')].strip()}
+{part('7. **Late enemies**', '9. **Places**')}
 
 For the page:
 - The user chooses build, stage and enemy on the Battle page. Your verdict stands there, a swap changes the army, and new places change the battle map.
@@ -323,6 +323,93 @@ Settlement tier: the list near the top of each enemies_ file. For the High Elves
     write(f"{A.lord}_11_late_enemies_data.txt", text, f"{len(fs)} files")
 
 
+def places():
+    """The front line of each army, the places nobody has written, and the step Contact where it no longer fits."""
+    clean = lambda t: bp.html.unescape(re.sub(r"<[^>]+>|which\?", "", t))
+    army = {a["id"]: a for a in D["armies"]}
+    name = {x[0]: re.sub(r" \(.*", "", cb.short_army(x[1])) for x in bp.ARMIES}
+    text_ = lambda i: clean(D["texts"][i])
+    G_ = bp.GAPS
+    sizes = lambda a: tab(["Unit", "Count", "Job", "Width and depth of one unit", "Range", "Speed", "Armour"], [[u["n"], u["c"], clean(u["job"]), f"{u['w']:g} x {u['d']:g} m" if u["w"] else "one model", f"{u['r']} m" if u["r"] else "-", re.sub(r"<[^>]+>", "", u["sp"]), u["ar"]] for u in a["u"]])
+    lines = [[name[i], us, shape] for i, us, shape in G_["line"]]
+    missing = [[name[i], f"{c} {n}", job, z] for i, n, c, job, z in G_["place"]]
+    steps = []
+    for i, foe, h in G_["step"]:
+        if h != "Contact":
+            continue
+        s = next(s for s in army[i]["swaps"] if s["r"] == foe)
+        st = next(({**(army[i]["steps"][k] if k >= 0 else {}), **d} for k, d in s["steps"] if d.get("h", army[i]["steps"][k]["h"] if k >= 0 else "") == "Contact"), None)
+        if not st:                                          # an army without words of its own for this step: asked once, against Anyone
+            assert i in G_["contact"], (i, foe)
+            continue
+        us = [{**u, "at": s["at"].get(str(k), u["at"]) if isinstance(next(iter(s["at"]), 0), str) else s["at"].get(k, u["at"])} for k, u in enumerate(army[i]["u"])] + s["add"]
+        new = "; ".join(f"{', '.join(f'{len(at)} ' + us[k]['n'] for k, at in s['rows'][r][0])}: {s['rows'][r][1]}. {text_(s['rows'][r][2])}" for r in st["n"])
+        steps.append([foe, name[i], clean(st["p"]) or "nothing", new])
+    steps += [["Anyone", name[i], "nothing", "no words for this army yet"] for i in G_["contact"]]
+    blocks = [f"### {name[a['id']]}\n\n{clean(a['p'])}\n\n{sizes(a)}" for a in D["armies"]]
+    ways = "\n".join("- " + bp.plain(f"{u}: {at}. {job}. {why}") for u, at, job, why in bp.FORM)
+    text = f"""PLACES: {bp.M['lord'].upper()} AND THE GENERIC LORDS
+
+The user found that the formation on the page did not match your tactics against some enemies, and he is right. You wrote one formation table for your first five armies. {len(bp.NEWARMY)} armies and the advice against late enemies came later. The page now builds the table of places, the battle map and the steps of the battle from the same rows. Your words for one enemy win over the general table.
+
+Three gaps are left. You decide them, because it is strategy. Everything else you wrote stays as it is: do not send it again.
+
+1. The shape of the front line of each army. A Chevron may be wrong for Slayers.
+2. The place of {len(missing)} kinds of units that no table of yours names.
+3. The step Contact in {len(steps)} battles, where the units now stand in other places.
+
+Read this file up to its END line. If you cannot see that line, say so and stop.
+
+===== THE TASK =====
+
+{part('9. **Places**', 'The assessment of threats in sections 1, 7 and 8')}
+
+Rules for this answer:
+- Use the exact names of units and armies from the tables below.
+- "As it is" is a real answer: if the shape or the place the page shows now is right, write it down with your reason. Do not invent a change.
+- The shapes and the words in the column To are fixed, because the battle map draws them.
+- A place has to fit your advice against the late enemies, your jobs for the units and their ranges.
+- Short sentences. No long dashes.
+
+Send the answer in 2 parts, so that nothing is cut off, and wait for the user between them. Only tables with their header row:
+
+- Answer 1: tables Front line of ({len(lines)} rows) and Place of ({len(missing)} rows).
+- Answer 2: table Step against ({len(steps)} rows).
+
+===== THE TABLES TO FILL IN =====
+
+{part('| Front line of | Shape | How | Why |', 'Control groups, one row per group')}
+
+===== GAP 1: FRONT LINES =====
+
+{tab(['Army', 'Infantry in the front line', 'What the page draws now'], lines)}
+
+===== GAP 2: PLACES NOBODY HAS WRITTEN =====
+
+{tab(['Army', 'Units', 'Your job for them', 'Where the page puts them now, our own guess'], missing)}
+
+===== GAP 3: THE STEP CONTACT =====
+
+What is left of the old step, and your new places, which the page shows beside it. Write one step that says both.
+
+{tab(['Enemy', 'Army', 'What the step still says', 'Your new places'], steps)}
+
+===== YOUR GENERAL FORMATION TABLE =====
+
+{ways}
+
+===== YOUR ARMIES =====
+
+{(chr(10) * 2).join(blocks)}
+
+===== END OF PLACES =====
+"""
+    write(f"{A.lord}_12_places.txt", text, f"{len(lines)} front lines, {len(missing)} places, {len(steps)} steps")
+
+
+if A.part == "places":
+    places()
+    sys.exit()
 if A.part == "builds":
     builds()
     sys.exit()
@@ -360,7 +447,7 @@ For enemies, buildings and garrisons use the data files you already have in this
 
 ===== THE FIVE PARTS =====
 
-{part('## The eight newer parts', '6. **Builds**')}
+{part('## The nine newer parts', '6. **Builds**')}
 
 ===== THE TABLES TO FILL IN =====
 

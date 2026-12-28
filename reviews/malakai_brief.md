@@ -7,6 +7,8 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
+- Open, 2026-12-28: `malakai_12_places.txt` is with Gemini. His one formation table was written for five armies and did not fit the advice of the sixth answer. The page now follows the advice. Missing: the shape of 20 front lines, 31 places, the step Contact in 36 battles.
+
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
 - Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page.**

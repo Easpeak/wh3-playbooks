@@ -7,6 +7,7 @@ hero builds, army sizes, technology order, item prices, and whether every name i
 strategy/<lord>_additions.md, if it exists, is read as a part of the brief: control groups, abilities, swaps, holding armies, what if.
 strategy/<lord>_builds.md, if it exists, too: builds, stages, new armies, level paths, gear, traits, swaps for the new armies.
 strategy/<lord>_late.md, if it exists, too: late enemies, what changes against them, friends who become enemies.
+strategy/<lord>_places.md, if it exists, too: the front line of each army, places of units, battle steps against one enemy.
 """
 import argparse, collections, glob, os, re
 
@@ -19,7 +20,7 @@ D = {os.path.basename(p)[:-3]: open(p, encoding="utf-8").read() for p in sorted(
 MINE = {n: t for n, t in D.items() if not n.startswith("enemies_") and (A.race in n or not re.search("dwarfs|high_elves", n))}     # a unit of an enemy is no unit of ours
 ALL = "\n".join(MINE.values())
 B = open(A.brief, encoding="utf-8").read()
-for more in ("_additions.md", "_builds.md", "_late.md"):
+for more in ("_additions.md", "_builds.md", "_late.md", "_places.md"):
     if os.path.exists(A.brief[:-3] + more):
         B += "\n\n" + open(A.brief[:-3] + more, encoding="utf-8").read()
 bad = []
@@ -237,7 +238,10 @@ EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", 
          "Specialisation": ("lord", "units", "field", "when", "why"), "Build": ("lord", "label", "field", "when", "why"), "Stage of": ("stage", "army", "turns", "why"), "New army": ("unit", "count", "job", "why"),
          "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why"),
          "Late enemy": ("faction", "brings", "hurts", "first", "best", "why"), "Answer to": ("army", "verdict", "change", "why"), "Places against": ("army", "units", "to", "how", "why"),
-         "Friend turned enemy": ("how", "sign", "lose", "gain", "do", "worth", "why")}
+         "Friend turned enemy": ("how", "sign", "lose", "gain", "do", "worth", "why"),
+         "Front line of": ("shape", "how", "why"), "Place of": ("units", "to", "how", "why"), "Step against": ("army", "step", "do", "why")}
+SHAPES = ("Chevron", "Straight line", "Two lines", "Refused flanks", "No front line")      # shapes the battle map can draw
+TO = {"front", "centre", "second row", "rear", "left flank", "right flank", "both flanks", "air", "reserve", "hidden"}
 counted = lambda t: [(int(n), u.strip()) for n, u in re.findall(r"(\d+) (.+?)(?=, \d+ |$)", t.strip().rstrip("."))]
 SKIRMISH = {r[0]: r[5] == "yes" for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6}
 SHOOTS = {r[0] for n, t in MINE.items() if n.startswith("formation_") for r in rows(t) if len(r) == 6 and r[4] != "-"}
@@ -323,7 +327,6 @@ if extra["Late enemy"] or extra["Answer to"] or extra["Places against"] or extra
     RACES_ = {re.search(r"^# (.+?) as an opponent", read_(p), re.M)[1] for p in glob.glob(f"{here_}/enemies_*.md")} | {"Dwarfs", "High Elves"}
     PEOPLE = {r[1] for p in glob.glob(f"{here_}/rivals*.md") for r in rows(read_(p)) if len(r) == 6} | {r[3] for p in glob.glob(f"{here_}/map_settlements*.md") for r in rows(read_(p)) if len(r) == 4}
     ALWAYS = {"Skaven", "The Empire", "Dark Elves", "High Elves", "Wood Elves"}      # part 7 of GEMINI.md: these need an answer from every late army
-    TO = {"front", "centre", "second row", "rear", "left flank", "right flank", "both flanks", "air", "reserve", "hidden"}
 
     def foe(n):
         """'The Empire' or 'The Empire (Wissenland & Nuln)'. Returns what is wrong with it."""
@@ -361,6 +364,24 @@ if extra["Late enemy"] or extra["Answer to"] or extra["Places against"] or extra
     say(not err, "new places against late enemies", f"{len(extra['Places against'])} rows" + ("; " + "; ".join(err) if err else ""))
     err = [f"no faction '{r['name']}'" for r in extra["Friend turned enemy"] if r["name"] not in PEOPLE | RACES_] + ([] if not extra["Friend turned enemy"] or 5 <= len(extra["Friend turned enemy"]) <= 8 else ["5 to 8 cases"])
     say(not err, "friends who become enemies", f"{len(extra['Friend turned enemy'])} cases" + ("; " + "; ".join(err) if err else ""))
+if extra["Front line of"] or extra["Place of"]:              # who stands where, for armies the formation table does not cover
+    err = [f"no army '{r['name']}'" for k in ("Front line of", "Place of") for r in extra[k] if not short_army(r["name"])] + [f"{r['name']}: shape '{r['shape']}'" for r in extra["Front line of"] if r["shape"] not in SHAPES]
+    err += [f"{n}: two front lines" for n, c in collections.Counter(short_army(r["name"]) for r in extra["Front line of"]).items() if c > 1]
+    sent = collections.defaultdict(collections.Counter)
+    for r in extra["Place of"]:
+        err += [f"{r['name']}: place '{r['to']}'" for _ in [0] if r["to"].lower() not in TO] + [f"{r['name']}: no units in '{r['units']}'" for _ in [0] if not counted(r["units"])]
+        for c, u in counted(r["units"]):
+            sent[short_army(r["name"])][u] += c
+    for a, us in sent.items():
+        have = collections.Counter()
+        for u, c in armies.get(a, []):
+            have[u] += c
+        err += [f"{a}: places {c} {u}, the army has {have[u]}" for u, c in us.items() if c != have[u]]
+    err += [f"{a}: two rows for {u}" for (a, u), c in collections.Counter((short_army(r["name"]), u) for r in extra["Place of"] for _, u in counted(r["units"])).items() if c > 1]
+    say(not err, "front lines and places", f"{len(extra['Front line of'])} front lines, {len(extra['Place of'])} places" + ("; " + "; ".join(err) if err else ""))
+if extra["Step against"]:
+    err = [f"{r['name']}: no army '{r['army']}'" for r in extra["Step against"] if not short_army(r["army"])] + [f"{k}: written twice" for k, c in collections.Counter((r["name"], short_army(r["army"]), r["step"].lower()) for r in extra["Step against"]).items() if c > 1]
+    say(not err, "battle steps against one enemy", f"{len(extra['Step against'])} rows" + ("; " + "; ".join(err) if err else ""))
 if extra["Holding army"]:
     err = []
     for r in extra["Holding army"]:

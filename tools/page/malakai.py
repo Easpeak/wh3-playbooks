@@ -97,7 +97,7 @@ MAPS = {
 MAPS["mid-sky-squadron"] = {**{u: MAPS["sky"][u] for u in ("Gyrobombers", "Bugman's Rangers", "Runelord", "Master Engineer", "Thane")}, "Gyrocopters": MAPS["sky"]["Gyrocopters"] + [(-32, 52, 0), (32, 52, 0)]}
 # best places by unit for armies without a map by hand, from the formation table of the brief: tips 10 to 15 m ahead, Goblin Hewers and Slayers on the flank
 TIPS = [(-45, -10, 0), (45, -10, 0)]
-PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (0, 62, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (132, 58, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
           "Doomseekers": [(-112, -14, 0), (112, -14, 0), (-146, 24, -20), (146, 24, 20)]}
 FOREST = {"sky": (-144, 72, 72, 40), "mid-sky-squadron": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
@@ -110,6 +110,18 @@ GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers",
 GROUPS["Front"] += ["Dragon Slayer"]
 GROUPS["Flanks"] += ["Goblin Hewers", "Slayers"]
 GROUPS_OF["mid-sky-squadron"] = GROUPS_OF["sky"]
+# places that only the control groups of the brief name: (army, unit) -> (number of the group, place, his words)
+HIDE = "Hide deep in forest cover to prevent airborne leadership penalties"
+PLACE_FROM_GROUP = {("early", "Dwarf Warriors"): (1, "front", "Form the early Chevron wall"), ("early", "Doomseekers"): (2, "flank", "Doomseekers guard the rear flank or shred low-armour infantry blobs"),
+                    ("gunline", "Runelord"): (2, "second row", "Runelord stays behind the center casting Master Rune of Slowness and Rune of Negation"),
+                    **{("sky", n): (1, "hidden", HIDE) for n in ("Runelord", "Thane", "Master Engineer", "Bugman's Rangers")}}
+# short names the strategist uses in his texts
+NICK = {"Trollhammers": "Irondrakes (Trollhammer Torpedoes)", "Brimstone Guns": "Gyrocopters (Brimstone Guns)"}
+NICK_FOE = {"Deathshrieker rockets": "Deathshrieker Rocket Launcher"}
+# cases of "What to do when" that need an enemy or a unit: words of the case -> (races, units). The others fit every battle
+DRILL_FOR = {"Fighting Khorne": (["Khorne", "Warriors of Chaos", "Daemons of Chaos"], []), "Fighting Chaos Dwarfs": (["Chaos Dwarfs"], []), "Fighting Norsca or Clan Moulder": (["Norsca", "Skaven"], []),
+             "Fighting Vampire Counts": (["Vampire Counts"], []), "Enemy infantry blobs around Gotrek": ([], ["Gotrek", "Ulrika Magdova"]), "120 seconds have elapsed": ([], ["Malakai Makaisson"]),
+             "A Thunderbarge (11560 HP) or Gyrocopter takes": ([], ["Malakai Makaisson", "Thunderbarge"]), "Malakai takes chip damage": ([], ["Malakai Makaisson"])}
 # circles on the map: unit -> abilities of the brief. Radius or reach comes from the ability tables. The first one shows at once
 AURAS = {"Malakai Makaisson": ["Artillery Master", "The Eyes of Grungni", "Deranged Munitions Upgraded", "Makaisson's Persuader"], "Master Engineer": ["Gatekeeper's Helm", "Prospector's Spyglass", "Ballistics Calibration", "Restock!", "Flash Bomb"],
          "Garagrim Ironfist": ["The War-Mourner"], "Felix": ["Blood Oath", "Committed Blood Oath"], "Runelord": ["Rune of Oath & Steel", "Rune of Negation", "Rune of Wrath & Ruin", "Master Rune of Slowness"], "Thunderbarge": ["Spear of Grungni"]}
