@@ -1,15 +1,15 @@
 # Dwarfs: lords and heroes, numbers and mounts
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
-Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing.
+Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this character, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
 The same lord can stand here twice when the game has several variants.
 
 ### Belegar Ironhammer (lord)
 
-Recruitment 1200, upkeep 300. Attributes: Encourage, Expert Charge Defence, Hide (forest). Abilities without any skill: Revenge Incarnate.
+Recruitment 1200, upkeep 300. Attributes: Encourage, Expert Charge Defence, Hide (forest), Siege Attacker. Abilities without any skill: Revenge Incarnate.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ Recruitment 1200, upkeep 300. Attributes: Encourage, Expert Charge Defence, Hide
 
 ### Daemon Slayer (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Slayer, Unbreakable. Abilities without any skill: Wards of Grimnir.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Siege Attacker, Slayer, Unbreakable. Abilities without any skill: Wards of Grimnir.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Slayer, Unbr
 
 ### Grombrindal, The White Dwarf (lord)
 
-Recruitment 1400, upkeep 350. Attributes: Encourage, Expert Charge Defence, Hide (forest), Unbreakable. Abilities without any skill: Grombrindal Has No Fear.
+Recruitment 1400, upkeep 350. Attributes: Encourage, Expert Charge Defence, Hide (forest), Siege Attacker, Unbreakable. Abilities without any skill: Grombrindal Has No Fear.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Expert Charge Defence, Hide
 
 ### Malakai Makaisson (lord)
 
-Recruitment 1200, upkeep 300. Attributes: Encourage, Hide (forest), Slayer, Unbreakable. Abilities without any skill: none.
+Recruitment 1200, upkeep 300. Attributes: Encourage, Hide (forest), Siege Attacker, Slayer, Unbreakable. Abilities without any skill: none.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -62,7 +62,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 
 ### Thorek Ironbrow (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities without any skill: Master of the Ancient Lore.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Master of the Ancient Lore.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -71,7 +71,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 
 ### Thorgrim Grudgebearer (lord)
 
-Recruitment 1200, upkeep 300. Attributes: Encourage, Hide (forest). Abilities without any skill: Oath of Vengeance.
+Recruitment 1200, upkeep 300. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Oath of Vengeance.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -79,7 +79,7 @@ Recruitment 1200, upkeep 300. Attributes: Encourage, Hide (forest). Abilities wi
 
 ### Ungrim Ironfist (lord)
 
-Recruitment 1200, upkeep 300. Attributes: Charge Defence vs. Large, Encourage, Hide (forest), Slayer, Unbreakable. Abilities without any skill: Red Ruin.
+Recruitment 1200, upkeep 300. Attributes: Charge Defence vs. Large, Encourage, Hide (forest), Siege Attacker, Slayer, Unbreakable. Abilities without any skill: Red Ruin.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|

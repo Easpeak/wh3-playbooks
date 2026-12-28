@@ -12,6 +12,7 @@ import build_data as bd
 
 LORDS = {  # lord: (race, faction, name of the start capital in the regions table, radius on the map)
     "malakai": ("dwarfs", "wh3_dlc25_dwf_malakai", "kraka_drak", 585),
+    "belegar": ("dwarfs", "wh_main_dwf_karak_izor", "zarakzil", 460),      # up to Zharr-Naggrund and Hell Pit
 }
 NO_WALLS = {"wh_dlc05_sc_wef_wood_elves": "Wood Elf", "wh3_main_sc_ogr_ogre_kingdoms": "Ogre", "wh_dlc08_sc_nor_norsca": "Norscan"}      # condition WallEffect in building_effect_context_expressions
 fnv = lambda s: "%08x" % functools.reduce(lambda h, c: ((h ^ ord(c)) * 0x01000193) & 0xffffffff, s, 0x811C9DC5)

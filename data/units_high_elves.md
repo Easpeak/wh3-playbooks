@@ -55,7 +55,7 @@ Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has t
 | Eagle Claw Bolt Throwers | warmachine | 700 | 175 | Elven Workshop (settlement tier 2); Tiranoc Fletcher & Wheeler (settlement tier 2), only High Elf Sea Patrol; Bolt Thrower Array (Dragonship) |
 | Knights of Tor Gaval | monstrous cavalry | 2600 | 650 | Mistwalkers' Citadel (settlement tier 5), only Yvresse; Tor Yvresse (Spired Citadel), only Yvresse |
 
-Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes.
+Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 
 ### Numbers
 
@@ -172,19 +172,19 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 | Ithilmar Chariots | Hide (forest) | Martial Prowess |
 | Lothern Skycutters | Can Fly, Causes Fear, Fire Whilst Moving | Martial Prowess, Momentum |
 | Lion Chariots of Chrace | Causes Fear, Hide (forest) | Martial Prowess |
-| Lothern Skycutters (Bolt Throwers) | Can Fly, Causes Fear, Fire Whilst Moving | Martial Prowess, Momentum |
+| Lothern Skycutters (Bolt Throwers) | Can Fly, Causes Fear, Fire Whilst Moving, Siege Attacker | Martial Prowess, Momentum |
 | War Lions of Chrace | Causes Fear, Hide (forest), Strider | - |
-| Tree Kin | Causes Fear, Charge Defence vs. Large, Hide (forest), Immune to Psychology, Vanguard Deployment, Woodsman | - |
+| Tree Kin | Causes Fear, Charge Defence vs. Large, Hide (forest), Immune to Psychology, Siege Attacker, Vanguard Deployment, Woodsman | - |
 | Oceanids | Causes Fear, Elemental, Hide (forest), Immune to Contact Effects, Perfect Vigour, Strider | Elemental Instability, Fade Away! |
 | Great Eagle | Can Fly, Causes Fear | - |
 | Flamespyre Phoenix | Can Fly, Causes Fear, Causes Terror | Attuned to Magic, Rebirth, Wake of Fire |
-| Treeman | Causes Fear, Causes Terror, Expert Charge Defence, Hide (forest), Vanguard Deployment, Woodsman | Ancient Protector |
+| Treeman | Causes Fear, Causes Terror, Expert Charge Defence, Hide (forest), Siege Attacker, Vanguard Deployment, Woodsman | Ancient Protector |
 | Frostheart Phoenix | Can Fly, Causes Fear, Causes Terror | Attuned to Magic, Blizzard Aura |
-| Sea Elemental | Causes Fear, Causes Terror, Elemental, Immune to Contact Effects, Perfect Vigour, Strider | Elemental Instability, Fade Away!, Split Up, The Writhing Mist |
-| Sun Dragon | Can Fly, Causes Fear, Causes Terror | Sun Dragon's Breath |
+| Sea Elemental | Causes Fear, Causes Terror, Elemental, Immune to Contact Effects, Perfect Vigour, Siege Attacker, Strider | Elemental Instability, Fade Away!, Split Up, The Writhing Mist |
+| Sun Dragon | Can Fly, Causes Fear, Causes Terror, Siege Attacker | Sun Dragon's Breath |
 | Arcane Phoenix | Can Fly, Causes Fear, Causes Terror | Attuned to Magic, Emberstorm, Fiery Rebirth |
-| Moon Dragon | Can Fly, Causes Fear, Causes Terror | Moon Dragon's Breath |
-| Star Dragon | Can Fly, Causes Fear, Causes Terror | Star Dragon's Breath |
-| Merwyrm | Causes Fear, Causes Terror, Wallbreaker | Abyssal Cloak, Regeneration |
-| Eagle Claw Bolt Throwers | Cannot Run, Hide (forest) | Martial Prowess |
-| Knights of Tor Gaval | Can Fly, Causes Fear, Causes Terror, Encourage | - |
+| Moon Dragon | Can Fly, Causes Fear, Causes Terror, Siege Attacker | Moon Dragon's Breath |
+| Star Dragon | Can Fly, Causes Fear, Causes Terror, Siege Attacker | Star Dragon's Breath |
+| Merwyrm | Causes Fear, Causes Terror, Siege Attacker, Wallbreaker | Abyssal Cloak, Regeneration |
+| Eagle Claw Bolt Throwers | Cannot Run, Hide (forest), Siege Attacker | Martial Prowess |
+| Knights of Tor Gaval | Can Fly, Causes Fear, Causes Terror, Encourage, Siege Attacker | - |

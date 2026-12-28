@@ -1,9 +1,9 @@
 # High Elves: lords and heroes, numbers and mounts, part 2
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
-Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing.
+Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this character, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
 The same lord can stand here twice when the game has several variants.
 Part 2 of 2: `characters_high_elves_1.md`, `characters_high_elves_2.md`.
@@ -31,7 +31,7 @@ Recruitment 850, upkeep 213. Attributes: Encourage, Fire Whilst Moving, Hide (fo
 | moon dragon | 180 | 190 + 80 | - | 338 | 8 | 40 | - |
 | star dragon | 180 | 190 + 80 | - | 338 | 8 | 40 | - |
 
-Attributes that differ on a mount: hef griffon: Can Fly, Causes Fear, Causes Terror, Hide (forest); great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest); star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: hef griffon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker; great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker; star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Sea Helm (lord)
 
@@ -47,7 +47,7 @@ Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Charge Ref
 
 ### Sea Lord Aislinn (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Causes Fear, Encourage, Hide (forest). Abilities without any skill: Iron-Handed Captain, Martial Mastery.
+Recruitment 1000, upkeep 250. Attributes: Causes Fear, Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Iron-Handed Captain, Martial Mastery.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -59,7 +59,7 @@ Attributes that differ on a mount: star dragon: Can Fly, Causes Terror, Hide (fo
 
 ### Teclis (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities without any skill: Martial Prowess.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Martial Prowess.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -71,7 +71,7 @@ Attributes that differ on a mount: arcane phoenix: Can Fly, Causes Fear, Causes 
 
 ### Tyrion (lord)
 
-Recruitment 1300, upkeep 325. Attributes: Encourage, Hide (forest). Abilities without any skill: Martial Mastery.
+Recruitment 1300, upkeep 325. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Martial Mastery.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -170,7 +170,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | ithilmar chariot | 4188 | 110 | 0% | 60 | 84 | 24 | 18 | 64 | 200 + 85 | +30 infantry | 15% missile |
 | sun dragon | 7124 | 70 | 0% | 70 | 100 flying | 50 | 44 | 65 | 135 + 325 | - | 25% missile |
 
-Attributes that differ on a mount: sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Mage (Heavens) (hero)
 

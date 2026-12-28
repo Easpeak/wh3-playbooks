@@ -22,7 +22,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `buildings_dwarfs_foreign.md` | Outposts and buildings in settlements of others | 4 KB |
 | `technologies_dwarfs.md` | Every technology: price, what it needs, effects | 12 KB |
 | `items_dwarfs_1.md` to `items_dwarfs_2.md` | Quest items with rank, forge or rare items, followers, banners | 29 KB |
-| `factions_dwarfs.md` | Start position, lord effect, victory conditions with rewards, climates | 9 KB |
+| `factions_dwarfs.md` | Start position, lord effect, victory conditions with rewards, climates | 12 KB |
 | `mechanics_dwarfs.md` | Faction mechanics with their numbers, legendary heroes | 22 KB |
 | `lookup_dwarfs_groups.md` | Unit lists that the skill files do not use | 5 KB |
 | `lookup_dwarfs_abilities.md` | Abilities of units, items and buildings | 19 KB |
@@ -73,28 +73,30 @@ Numbers, resistances, shots, attributes and ability names of all units, lords an
 | File | Race | Size |
 |---|---|---|
 | `enemies_beastmen.md` | Beastmen | 18 KB |
-| `enemies_bretonnia.md` | Bretonnia | 15 KB |
-| `enemies_cathay.md` | Grand Cathay | 18 KB |
-| `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 23 KB |
+| `enemies_bretonnia.md` | Bretonnia | 16 KB |
+| `enemies_cathay.md` | Grand Cathay | 19 KB |
+| `enemies_chaos_dwarfs.md` | Chaos Dwarfs | 24 KB |
 | `enemies_daemons_of_chaos.md` | Daemons of Chaos | 7 KB |
-| `enemies_dark_elves.md` | Dark Elves | 24 KB |
-| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 36 KB |
-| `enemies_greenskins.md` | Greenskins | 26 KB |
+| `enemies_dark_elves.md` | Dark Elves | 25 KB |
+| `enemies_empire_1.md` to `enemies_empire_2.md` | The Empire | 37 KB |
+| `enemies_greenskins_1.md` to `enemies_greenskins_2.md` | Greenskins | 28 KB |
 | `enemies_khorne.md` | Khorne | 18 KB |
-| `enemies_kislev.md` | Kislev | 18 KB |
-| `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 37 KB |
-| `enemies_norsca.md` | Norsca | 21 KB |
-| `enemies_nurgle.md` | Nurgle | 22 KB |
-| `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 13 KB |
-| `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 30 KB |
+| `enemies_kislev.md` | Kislev | 19 KB |
+| `enemies_lizardmen_1.md` to `enemies_lizardmen_2.md` | Lizardmen | 38 KB |
+| `enemies_norsca.md` | Norsca | 22 KB |
+| `enemies_nurgle.md` | Nurgle | 23 KB |
+| `enemies_ogre_kingdoms.md` | Ogre Kingdoms | 14 KB |
+| `enemies_skaven_1.md` to `enemies_skaven_2.md` | Skaven | 31 KB |
 | `enemies_slaanesh.md` | Slaanesh | 19 KB |
 | `enemies_tomb_kings.md` | Tomb Kings | 24 KB |
 | `enemies_tzeentch.md` | Tzeentch | 16 KB |
-| `enemies_undead_legions.md` | Undead Legions | 12 KB |
+| `enemies_undead_legions.md` | Undead Legions | 13 KB |
 | `enemies_vampire_coast.md` | Vampire Coast | 20 KB |
 | `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 32 KB |
-| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 51 KB |
+| `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 52 KB |
 | `enemies_wood_elves.md` | Wood Elves | 23 KB |
+
+Other files: `map_belegar_1.md`, `map_belegar_2.md`, `map_belegar_3.md`.
 
 ## Rules for an AI that uses these files
 

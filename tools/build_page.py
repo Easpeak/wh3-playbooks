@@ -657,11 +657,14 @@ def moved(us, rows_, forest):
 # then the places of this army, then the formation table of the brief. What nobody has written is marked, and the map shows our own place
 FORM = table(5, "Unit")
 ENEMY, GUNS = {}, {}                                        # enemy unit -> its races; race -> {unit: longest shot}
-for f, t in DATA.items():
+last, RARE = {}, {}                                         # a split file goes on where the part before it stopped: race -> its last heading, race -> units without an ordinary building
+for f, t in sorted(DATA.items()):
     m = re.search(r"^# (.+?) as an opponent", t, re.M)
     if m:
-        rare = {n.strip() for l in t.split("\n") if l.startswith("- no ordinary building") for n in re.split(r", (?![^(]*\))", l.split(": ", 2)[-1])}
-        part = t.split("\n## Units\n")[1].split("\n## ")[0] if "\n## Units\n" in t else ""
+        rare = RARE.setdefault(m[1], set())
+        rare |= {n.strip() for l in t.split("\n") if l.startswith("- no ordinary building") for n in re.split(r", (?![^(]*\))", l.split(": ", 2)[-1])}
+        part = t.split("\n## Units\n")[1].split("\n## ")[0] if "\n## Units\n" in t else t.split("\n## ")[0] if last.get(m[1]) == "Units" else ""
+        last[m[1]] = (re.findall(r"^## (.+)$", t, re.M) or [last.get(m[1])])[-1]
         for l in t.split("\n"):
             c = cells(l) if l.startswith("|") else []
             if len(c) > 10 and c[0] not in ("Unit", "Name", "Lord", "Hero") and not set(c[0]) <= {"-", ":"}:

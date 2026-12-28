@@ -12,14 +12,27 @@ Revise one existing playbook. The user names the lord. Your old playbooks were a
 
 The user uploads text files in five parts: `1_start_here`, `2_skills`, `3_army`, `4_empire` and `5_enemies`. A big part comes as several files, such as `5_enemies_1`, `5_enemies_2` and `5_enemies_3`. They hold the files of the repo that you need. Each one starts with a line `===== FILE: data/... =====`, and each upload ends with a line `===== END OF ... =====`. When these instructions name a file, look for its FILE line.
 
-Your answer is one brief in the template below. The user passes it to Claude.
+Your answer is one brief in the template below. The user passes it to Claude. It is too long for one message, so send it in eight parts. Stop after each part and wait until the user writes "next". Do not shorten anything to save room. If a part does not fit into one message, split it at a table and say so.
+
+| Part | Sections of the template |
+|---|---|
+| 1 | 1, 2 and 3: overview, changes, skill build |
+| 2 | 4 and the start of 5: starting army, armies, general formation table, "When this happens", abilities and Runes |
+| 3 | From 6: the tables Build, Stage of and New army |
+| 4 | From 5: Front line of, Place of, Step against and Control groups, for every army of parts 2 and 3 |
+| 5 | From 6: Heroes, then Level path, Gear of and Trait of for the lord of the playbook and the heroes only he has |
+| 6 | From 6: Level path, Gear of and Trait of for the generic lords and all other heroes, and which army gets the few Runes first |
+| 7 | From 4 and 5: Swaps for one enemy for all armies, then Late enemy, Answer to and Places against |
+| 8 | 7, 8, 9, 10 and 11: defence, friends who become enemies, empire, story, data requests, questions |
+
+Start each part with its headings, such as `## 5. Formation and battle`, and end it with the line `===== END OF PART 3 OF 8 =====`. Use the same army names in every part, letter by letter.
 
 ## Read in this order
 
 1. This file.
 2. `data/README.md`: which data files exist and for which patch.
 3. The data files of the lord's race and the files for all races. The table below says which file answers which section of your brief. Some files are split: read `_1`, `_2` and `_3`.
-4. `reviews/<lord>.md`: every place where the old playbook and the data disagree.
+4. `reviews/<lord>.md`: every place where the old playbook and the data disagree, what the old playbook leaves out, and the wishes of the user.
 5. `<lord>_playbook.html`: your old playbook, as text. Use it only to see what has to change. Never take a name or a number from it.
 6. The screenshot of turn 1, if the user sends one. It shows the starting army.
 
@@ -89,6 +102,7 @@ The user asked for them between 2026-12-26 and 2026-12-28. Every brief has them.
 9. **Places**: the formation has to fit the tactics (user, 2026-12-28). Every army has its own places, and the page builds the table "Who stands where", the battle map and the steps of the battle from the same rows. So never write one formation for all armies. The advice against a late enemy wins over the places of the army, and the places of the army win over the general formation table. The tables:
    - **Front line of**: one row for each army with infantry. Shape is one of these: `Chevron` (pairs of units at 45 degrees with open lanes between them), `Straight line` (side by side), `Two lines` (a second line behind the first), `Refused flanks` (a straight line, the outer unit on each side stands back), `No front line` (everything flies or hides). How says the gaps and who stands ahead of the line.
    - **Place of**: one row for each kind of unit in each army whose place the general formation table does not say, or says differently. All units of that kind stand in one row, with their count. If some stand elsewhere, say it in How. The column To has the same words as in part 7.
+   - Units that come in as a swap need a place too, in Places against, and so do heroes when the infantry in front of them moves, thins out or hides. On the map for the last lord 21 battles had such a gap.
    - Auras: before you write that an aura covers units, compare its radius with the width of the units in `formation_<race>.md`. A radius of 55 m is a circle 110 m wide. Four Giant Slayers of 60 m with gaps of 10 m are 270 m wide, so he covers two of them.
    - **Step against**: one row where the step `Contact` of a battle is different against one enemy. Say in one or two short sentences who holds, who strikes and who fires when the lines meet. Write `Anyone` as the enemy for the normal step of an army.
 

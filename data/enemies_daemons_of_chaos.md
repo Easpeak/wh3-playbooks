@@ -5,7 +5,7 @@ Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
@@ -37,13 +37,13 @@ Without skills and items. Mount: - is the version without a mount to choose.
 
 | Name | Mount | Type | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Arcalux, Prince of Fury | - | lord | 8288 | 30 | 0% | 70 | 80 flying | 50 | 45 | 40 | 180 + 270 magical | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage |
-| Be'lakor | - | lord | 9304 | 45 | 0% | 90 | 90 flying | 70 | 55 | 55 | 150 + 350 magical | - | 20% physical, 25% missile | - | Can Fly, Causes Fear, Causes Terror, Daemonic, Encourage, Banished!, Daemonic Instability |
-| Caress, the Darkling Prince | - | lord | 7828 | 50 | 30% | 80 | 80 flying | 50 | 60 | 35 | 115 + 355 magical | +25 large | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Devastating Flanker, Encourage, Mark of Slaanesh |
-| Daemon Prince | - | lord | 8588 | 20 | 0% | 70 | 80 flying | 55 | 45 | 40 | 180 + 270 magical | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Arcane Mirth, Banished!, Cloud of Flies, Copious Vomit, Daemonic Instability, Frenzy, Gorefeast, Hidden in Time, Pestilent Breath, Slime Trail, Swarm of Flies |
-| Grand Vomitus, Prince of Buboes | - | lord | 9588 | 60 | 0% | 70 | 80 flying | 45 | 55 | 30 | 90 + 280 magical | +25 infantry | 10% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Nurgle |
-| Red Ulgor, Prince of Slaughter | - | lord | 8588 | 90 | 0% | 80 | 80 flying | 50 | 50 | 50 | 150 + 365 magical flaming | +25 large | 20% physical, 35% spell | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Khorne |
-| Zarrivyk, Feathered-Prince | - | lord | 7728 | 50 | 0% | 80 | 80 flying | 45 | 45 | 30 | 135 + 295 magical flaming | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Tzeentch |
+| Arcalux, Prince of Fury | - | lord | 8288 | 30 | 0% | 70 | 80 flying | 50 | 45 | 40 | 180 + 270 magical | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Siege Attacker |
+| Be'lakor | - | lord | 9304 | 45 | 0% | 90 | 90 flying | 70 | 55 | 55 | 150 + 350 magical | - | 20% physical, 25% missile | - | Can Fly, Causes Fear, Causes Terror, Daemonic, Encourage, Siege Attacker, Banished!, Daemonic Instability |
+| Caress, the Darkling Prince | - | lord | 7828 | 50 | 30% | 80 | 80 flying | 50 | 60 | 35 | 115 + 355 magical | +25 large | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Devastating Flanker, Encourage, Mark of Slaanesh, Siege Attacker |
+| Daemon Prince | - | lord | 8588 | 20 | 0% | 70 | 80 flying | 55 | 45 | 40 | 180 + 270 magical | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Siege Attacker, Arcane Mirth, Banished!, Cloud of Flies, Copious Vomit, Daemonic Instability, Frenzy, Gorefeast, Hidden in Time, Pestilent Breath, Slime Trail, Swarm of Flies |
+| Grand Vomitus, Prince of Buboes | - | lord | 9588 | 60 | 0% | 70 | 80 flying | 45 | 55 | 30 | 90 + 280 magical | +25 infantry | 10% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Nurgle, Siege Attacker |
+| Red Ulgor, Prince of Slaughter | - | lord | 8588 | 90 | 0% | 80 | 80 flying | 50 | 50 | 50 | 150 + 365 magical flaming | +25 large | 20% physical, 35% spell | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Khorne, Siege Attacker |
+| Zarrivyk, Feathered-Prince | - | lord | 7728 | 50 | 0% | 80 | 80 flying | 45 | 45 | 30 | 135 + 295 magical flaming | - | 20% physical | - | Causes Fear, Causes Terror, Daemonic, Encourage, Mark of Tzeentch, Siege Attacker |
 
 ## Units shared with other races
 

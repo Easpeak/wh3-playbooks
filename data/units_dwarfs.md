@@ -1,7 +1,7 @@
 # Dwarfs: units
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this unit, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
@@ -42,7 +42,7 @@ Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has t
 | Gyrobombers | warmachine | 1150 | 288 | Engineers' Guild Hall (settlement tier 4); Engineer's Compartment (airship, needs Reinforced Airship Frame) |
 | Thunderbarge | warmachine | 3200 | 800 | Guild Masters' Council (settlement tier 5); Assembly Line (airship, needs Rune-Etched Hull) |
 
-Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes.
+Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 
 ### Numbers
 
@@ -151,13 +151,13 @@ Block = chance to block a missile with the shield. Strength per 10 s = all shots
 
 | Unit | Attributes | Abilities |
 |---|---|---|
-| Bolt Throwers | Cannot Run, Hide (forest) | - |
-| Grudge Throwers | Cannot Run | - |
-| Cannons | Cannot Run | - |
+| Bolt Throwers | Cannot Run, Hide (forest), Siege Attacker | - |
+| Grudge Throwers | Cannot Run, Siege Attacker | - |
+| Cannons | Cannot Run, Siege Attacker | - |
 | Gyrocopters | Can Fly | Gyrocopter Bomb |
 | Gyrocopters (Brimstone Guns) | Can Fly | Gyrocopter Bomb |
-| Goblin Hewers | Hide (forest), Slayer, Unbreakable | Deathblow |
-| Organ Guns | Cannot Run | - |
-| Flame Cannons | Cannot Run | - |
+| Goblin Hewers | Hide (forest), Siege Attacker, Slayer, Unbreakable | Deathblow |
+| Organ Guns | Cannot Run, Siege Attacker | - |
+| Flame Cannons | Cannot Run, Siege Attacker | - |
 | Gyrobombers | Can Fly | Gyrobomber Bomb |
-| Thunderbarge | Always Flying, Encourage, Fire Whilst Moving, Gunship, Immune to Psychology | Spear of Grungni, Thunderburner |
+| Thunderbarge | Always Flying, Encourage, Fire Whilst Moving, Gunship, Immune to Psychology, Siege Attacker | Spear of Grungni, Thunderburner |

@@ -205,7 +205,7 @@ class Enemies:
         second = (f"Compared on {self.stats['read']} with twwstats.com ({self.stats['version']}): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site."
                   if self.same else "`[T]` for the whole file: only the game tables.")
         notes = ["Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.",
-                 second, "Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.",
+                 second, "Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.",
                  "Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate."]
         return bd.cut(self.slug(s), f"{self.name[s]} as an opponent", self.meta, notes, blocks)
 

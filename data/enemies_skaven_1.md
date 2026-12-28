@@ -5,7 +5,7 @@ Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 Part 1 of 2: `enemies_skaven_1.md`, `enemies_skaven_2.md`.
 
@@ -43,7 +43,7 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | Clanrat Spears | melee infantry | 160 | 9600 | 25 | 0% | 45 | 42 | 18 | 24 | 6 | 18 + 5 | +9 large | - | - | Charge Defence vs. Large, Charge Reflection, Hide (forest), Scurry Away!, Strength in Numbers |
 | Clanrats (Shields) | melee infantry | 160 | 9600 | 25 | 35% | 45 | 42 | 24 | 22 | 10 | 20 + 6 | - | - | - | Hide (forest), Scurry Away!, Strength in Numbers |
 | Clanrat Spears (Shields) | melee infantry | 160 | 9600 | 25 | 35% | 45 | 42 | 18 | 28 | 6 | 18 + 5 | +9 large | - | - | Charge Defence vs. Large, Charge Reflection, Hide (forest), Scurry Away!, Strength in Numbers |
-| Warp-Grinders | melee infantry | 24 | 4416 | 70 | 0% | 45 | 38 | 20 | 18 | 8 | 18 + 78 magical | - | - | - | Hide (forest), Vanguard Deployment, Wallbreaker, Scurry Away!, Seismic Snare, Strength in Numbers, Warp-Quake |
+| Warp-Grinders | melee infantry | 24 | 4416 | 70 | 0% | 45 | 38 | 20 | 18 | 8 | 18 + 78 magical | - | - | - | Hide (forest), Siege Attacker, Vanguard Deployment, Wallbreaker, Scurry Away!, Seismic Snare, Strength in Numbers, Warp-Quake |
 | Plague Monks | melee infantry | 120 | 9120 | 10 | 0% | 68 | 42 | 28 | 25 | 22 | 24 + 8 | +7 infantry | 15% physical | - | Hide (forest), Frenzy, Scurry Away!, Strength in Numbers |
 | Eshin Triads | melee infantry | 72 | 5760 | 20 | 0% | 64 | 54 | 30 | 28 | 10 | 8 + 22 | +15 large | 30% physical | - | Charge Defence vs. Large, Charge Reflection, Stalk, Strider, Vanguard Deployment, Concealment Bombs, Scurry Away!, Strength in Numbers |
 | Death Runners | melee infantry | 72 | 5760 | 20 | 0% | 68 | 54 | 32 | 28 | 22 | 8 + 22 | +10 infantry | 30% physical | - | Stalk, Strider, Vanguard Deployment, Concealment Bombs, Scurry Away!, Strength in Numbers |
@@ -74,22 +74,22 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Wolf Rats | war beast | 80 | 6640 | 15 | 0% | 34 | 95 | 28 | 19 | 30 | 6 + 10 magical | - | - | - | Hide (forest), Moulder Monster, Strider, Vanguard Deployment, Scurry Away! |
 | Wolf Rats (Poison) | war beast | 80 | 6640 | 15 | 0% | 34 | 95 | 28 | 19 | 30 | 24 + 2 | - | - | - | Hide (forest), Moulder Monster, Strider, Vanguard Deployment, Scurry Away! |
-| Rat Ogres | monstrous infantry | 16 | 7728 | 30 | 0% | 56 | 60 | 26 | 26 | 46 | 20 + 55 | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Stormfiends (Grinderfists) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 38 | 31 | 45 | 25 + 80 magical | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Vanguard Deployment, Wallbreaker, Frenzy, Scurry Away!, Seismic Snare |
-| Stormfiends (Doom-flayer Gauntlets) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 45 | 31 | 35 | 50 + 90 | +15 infantry | - | - | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Stormfiends (Warpfire Projectors) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 90 m, 8 + 3, explosion 40 + 14, 400 per 10 s, magical, flaming | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Stormfiends (Ratling Cannons) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 145 m, 2 + 6, 672 per 10 s | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Stormfiends (Shock Gauntlets) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 48 | 31 | 35 | 30 + 95 magical | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Stormfiends (Windlaunchers) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 200 m, 8 + 46, explosion 10 + 13, 110 per 10 s, magical | Causes Fear, Hide (forest), Moulder Monster, Frenzy, Scurry Away! |
-| Brood Horror | monster | 1 | 6009 | 40 | 0% | 55 | 95 | 40 | 30 | 65 | 125 + 250 | - | - | - | Causes Fear, Causes Terror, Hide (forest), Moulder Monster, Frenzy, Regeneration, Scurry Away! |
-| Mutant Rat Ogre | monster | 1 | 6508 | 30 | 0% | 60 | 70 | 52 | 38 | 60 | 100 + 320 magical | - | 20% physical | - | Causes Fear, Causes Terror, Moulder Monster, Frenzy, Scurry Away! |
+| Rat Ogres | monstrous infantry | 16 | 7728 | 30 | 0% | 56 | 60 | 26 | 26 | 46 | 20 + 55 | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Stormfiends (Grinderfists) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 38 | 31 | 45 | 25 + 80 magical | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Vanguard Deployment, Wallbreaker, Frenzy, Scurry Away!, Seismic Snare |
+| Stormfiends (Doom-flayer Gauntlets) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 45 | 31 | 35 | 50 + 90 | +15 infantry | - | - | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Stormfiends (Warpfire Projectors) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 90 m, 8 + 3, explosion 40 + 14, 400 per 10 s, magical, flaming | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Stormfiends (Ratling Cannons) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 145 m, 2 + 6, 672 per 10 s | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Stormfiends (Shock Gauntlets) | monstrous infantry | 12 | 8772 | 90 | 0% | 65 | 50 | 48 | 31 | 35 | 30 + 95 magical | - | - | - | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Stormfiends (Windlaunchers) | monstrous infantry | 12 | 8772 | 70 | 0% | 65 | 50 | 26 | 26 | 30 | 30 + 70 | - | - | 200 m, 8 + 46, explosion 10 + 13, 110 per 10 s, magical | Causes Fear, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
+| Brood Horror | monster | 1 | 6009 | 40 | 0% | 55 | 95 | 40 | 30 | 65 | 125 + 250 | - | - | - | Causes Fear, Causes Terror, Hide (forest), Moulder Monster, Siege Attacker, Frenzy, Regeneration, Scurry Away! |
+| Mutant Rat Ogre | monster | 1 | 6508 | 30 | 0% | 60 | 70 | 52 | 38 | 60 | 100 + 320 magical | - | 20% physical | - | Causes Fear, Causes Terror, Moulder Monster, Siege Attacker, Frenzy, Scurry Away! |
 | Cauldron of a Thousand Poxes | monster | 1 | 5408 | 60 | 0% | 72 | 33 | 25 | 35 | 10 | 150 + 50 | - | 15% physical | - | Causes Fear, Encourage, Immune to Psychology, Decadent Miasma, Frenzy, Irresistible Plague!, Pestilent Breath, Unholiest Relic |
-| Hell Pit Abomination | monster | 1 | 12100 | 50 | 0% | 90 | 58 | 42 | 30 | 25 | 120 + 400 | +20 large | 15% missile | - | Causes Fear, Causes Terror, Moulder Monster, Regeneration, The Rats Emerge, Too Horrible to Die |
-| Plagueclaw Catapults | warmachine | 56 | 5028 | 30 | 0% | 54 | 42 | 15 | 17 | 2 | 20 + 6 | - | - | 400 m, 45 + 105, explosion 35 + 70, 142 per 10 s, magical | Cannot Run |
+| Hell Pit Abomination | monster | 1 | 12100 | 50 | 0% | 90 | 58 | 42 | 30 | 25 | 120 + 400 | +20 large | 15% missile | - | Causes Fear, Causes Terror, Moulder Monster, Siege Attacker, Regeneration, The Rats Emerge, Too Horrible to Die |
+| Plagueclaw Catapults | warmachine | 56 | 5028 | 30 | 0% | 54 | 42 | 15 | 17 | 2 | 20 + 6 | - | - | 400 m, 45 + 105, explosion 35 + 70, 142 per 10 s, magical | Cannot Run, Siege Attacker |
 
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Warp Lightning Cannons | warmachine | 56 | 4848 | 30 | 0% | 50 | 42 | 16 | 16 | 2 | 14 + 4 | - | - | 430 m, 80 + 260, explosion 5 + 20, 174 per 10 s, +70 vs large, magical | Cannot Run |
+| Warp Lightning Cannons | warmachine | 56 | 4848 | 30 | 0% | 50 | 42 | 16 | 16 | 2 | 14 + 4 | - | - | 430 m, 80 + 260, explosion 5 + 20, 174 per 10 s, +70 vs large, magical | Cannot Run, Siege Attacker |
 | Doomwheel | warmachine | 25 | 6420 | 100 | 0% | 65 | 72 | 26 | 37 | 50 | 150 + 250 | +30 infantry | - | 60 m, 20 + 45, explosion 0 + 20, 71 per 10 s, magical; with Double Shot: 60 m, 20 + 45, explosion 0 + 20, 142 per 10 s, magical | Causes Fear, Causes Terror |
-| Warp-Doom Magma-Cannon | warmachine | 48 | 4844 | 30 | 0% | 60 | 42 | 16 | 16 | 2 | 14 + 4 | - | - | 450 m, 240 + 960, explosion 144 + 60, 669 per 10 s, magical | Cannot Run, Of Warp and Ruin |
+| Warp-Doom Magma-Cannon | warmachine | 48 | 4844 | 30 | 0% | 60 | 42 | 16 | 16 | 2 | 14 + 4 | - | - | 450 m, 240 + 960, explosion 144 + 60, 669 per 10 s, magical | Cannot Run, Siege Attacker, Of Warp and Ruin |

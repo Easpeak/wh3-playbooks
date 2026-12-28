@@ -5,7 +5,7 @@ Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 
 ## Resistances at a glance
@@ -60,17 +60,17 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | Jet Lion | war beast | 1 | 5808 | 90 | 0% | 65 | 75 | 40 | 60 | 40 | 145 + 275 | - | 15% missile, 50% spell | - | Causes Fear, Construct, Hide (forest), Strider, Yin, Battle Harmony: Yin, Crumbling, Disintegrating, Guardian Shield, Missile Mirror |
 | Onyx Crowmen | monstrous infantry | 60 | 5220 | 15 | 0% | 50 | 90 flying | 30 | 32 | 20 | 30 + 15 magical | - | 20% physical | - | Can Fly, Causes Fear, Elemental, Vanguard Deployment, Yin, Battle Harmony: Yin, Elemental Instability, Eyes of the Empress, Fade Away! |
 | Great Longma Riders | monstrous cavalry | 24 | 6264 | 110 | 30% | 72 | 105 flying | 36 | 34 | 75 | 45 + 20 | - | - | - | Can Fly, Causes Fear, Yang, Battle Harmony: Yang |
-| Celestial Lion | monster | 1 | 6176 | 80 | 0% | 65 | 85 flying | 42 | 36 | 65 | 180 + 270 | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Yang, Battle Harmony: Yang, Fearsome Roar, Wounded Pride |
-| Great Moon Bird | monster | 1 | 7298 | 40 | 0% | 70 | 120 flying | 44 | 50 | 46 | 360 + 200 magical flaming | - | 15% missile, 40% fire | - | Can Fly, Causes Fear, Causes Terror, Yin, Battle Harmony: Yin, Moon Flare |
-| Terracotta Sentinel | monster | 1 | 12620 | 100 | 0% | 85 | 48 | 65 | 30 | 40 | 160 + 470 magical | - | 15% missile | - | Causes Fear, Causes Terror, Construct, Encourage, Yang, Battle Harmony: Yang, Crumbling, Disintegrating |
-| Grand Cannons | warmachine | 44 | 4756 | 20 | 0% | 50 | 30 | 10 | 6 | 5 | 21 + 3 | - | - | 450 m, 88 + 352, 200 per 10 s, flaming; with Shrapnel: 450 m, 88 + 352, 200 per 10 s, flaming; with Shrapnel: 450 m, 175 + 500, explosion 9 + 33, 326 per 10 s | Yin, Battle Harmony: Yin |
+| Celestial Lion | monster | 1 | 6176 | 80 | 0% | 65 | 85 flying | 42 | 36 | 65 | 180 + 270 | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Yang, Battle Harmony: Yang, Fearsome Roar, Wounded Pride |
+| Great Moon Bird | monster | 1 | 7298 | 40 | 0% | 70 | 120 flying | 44 | 50 | 46 | 360 + 200 magical flaming | - | 15% missile, 40% fire | - | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Yin, Battle Harmony: Yin, Moon Flare |
+| Terracotta Sentinel | monster | 1 | 12620 | 100 | 0% | 85 | 48 | 65 | 30 | 40 | 160 + 470 magical | - | 15% missile | - | Causes Fear, Causes Terror, Construct, Encourage, Siege Attacker, Yang, Battle Harmony: Yang, Crumbling, Disintegrating |
+| Grand Cannons | warmachine | 44 | 4756 | 20 | 0% | 50 | 30 | 10 | 6 | 5 | 21 + 3 | - | - | 450 m, 88 + 352, 200 per 10 s, flaming; with Shrapnel: 450 m, 88 + 352, 200 per 10 s, flaming; with Shrapnel: 450 m, 175 + 500, explosion 9 + 33, 326 per 10 s | Siege Attacker, Yin, Battle Harmony: Yin |
 | Sky Lantern | warmachine | 5 | 6048 | 30 | 0% | 70 | 60 flying | 8 | 8 | 1 | 20 + 6 | - | - | 275 m, 22 + 108, 108 per 10 s | Always Flying, Fire Whilst Moving, Yin, Battle Harmony: Yin, Eye of the Dragon |
-| Fire Rain Rocket Battery | warmachine | 44 | 4556 | 20 | 0% | 50 | 30 | 10 | 6 | 5 | 21 + 3 | - | - | 400 m, 63 + 27, explosion 49 + 21, 560 per 10 s, flaming | Yin, Battle Harmony: Yin |
+| Fire Rain Rocket Battery | warmachine | 44 | 4556 | 20 | 0% | 50 | 30 | 10 | 6 | 5 | 21 + 3 | - | - | 400 m, 63 + 27, explosion 49 + 21, 560 per 10 s, flaming | Siege Attacker, Yin, Battle Harmony: Yin |
 
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Sky-junk | warmachine | 5 | 10048 | 80 | 0% | 80 | 30 flying | 8 | 8 | 1 | 20 + 6 | - | - | 360 m, 63 + 27, explosion 49 + 21, 560 per 10 s, flaming; 4 x junk crane gun bullet: 275 m, 22 + 108, 108 per 10 s | Always Flying, Yin, Battle Harmony: Yin, Eye of the Dragon, Sky-Junk Bomb |
+| Sky-junk | warmachine | 5 | 10048 | 80 | 0% | 80 | 30 flying | 8 | 8 | 1 | 20 + 6 | - | - | 360 m, 63 + 27, explosion 49 + 21, 560 per 10 s, flaming; 4 x junk crane gun bullet: 275 m, 22 + 108, 108 per 10 s | Always Flying, Siege Attacker, Yin, Battle Harmony: Yin, Eye of the Dragon, Sky-Junk Bomb |
 
 ## Regiments of Renown
 
@@ -82,7 +82,7 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | The Jade War Drum (Zhangu War Drum) | chariot | 2 | 6232 | 95 | 0% | 75 | 30 | 38 | 27 | 20 | 110 + 50 | - | 15% missile | - | Encourage, Mastery of Elemental Winds, Unbreakable, Yang, Yin, Bastion of the Great Cities, Battle Harmony: Yang, Battle Harmony: Yin, Disdain of the Dragon Emperor, Fury of the Falling Blade, Icon of the Great Cities |
 | Empress Crowmen (Onyx Crowmen) | monstrous infantry | 60 | 5220 | 15 | 0% | 60 | 90 flying | 38 | 41 | 40 | 30 + 15 magical | - | 20% physical | - | Can Fly, Causes Fear, Elemental, Vanguard Deployment, Yin, Battle Harmony: Yin, Elemental Instability, Eyes of the Empress, Fade Away!, Nan-Gau Grenades |
 | Righteous Lances of Wei-Jin (Great Longma Riders) | monstrous cavalry | 24 | 6264 | 110 | 30% | 82 | 105 flying | 45 | 43 | 75 | 20 + 45 | - | - | - | Can Fly, Causes Fear, Immune to Psychology, Yang, Battle Harmony: Yang, Guardian |
-| The Green Guardian (Terracotta Sentinel) | monster | 1 | 12620 | 100 | 0% | 95 | 48 | 78 | 38 | 40 | 160 + 470 magical | - | 25% missile | - | Causes Fear, Causes Terror, Construct, Encourage, Yang, Battle Harmony: Yang, Crumbling, Disintegrating, Redirecting Aura |
+| The Green Guardian (Terracotta Sentinel) | monster | 1 | 12620 | 100 | 0% | 95 | 48 | 78 | 38 | 40 | 160 + 470 magical | - | 25% missile | - | Causes Fear, Causes Terror, Construct, Encourage, Siege Attacker, Yang, Battle Harmony: Yang, Crumbling, Disintegrating, Redirecting Aura |
 
 ## Lords and heroes
 
@@ -90,10 +90,10 @@ Without skills and items. Mount: - is the version without a mount to choose.
 
 | Name | Mount | Type | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Bhashiva, the White Tiger | - | lord | 5248 | 60 | 0% | 80 | 52 | 65 | 50 | 50 | 180 + 320 magical flaming | +20 infantry | 20% physical | - | Devastating Flanker, Encourage, Stalk, Strider, Tiger Warrior, Vanguard Deployment, Woodsman, Ferocious Ambush, Hidden Huntress, Master of the Hunt |
+| Bhashiva, the White Tiger | - | lord | 5248 | 60 | 0% | 80 | 52 | 65 | 50 | 50 | 180 + 320 magical flaming | +20 infantry | 20% physical | - | Devastating Flanker, Encourage, Siege Attacker, Stalk, Strider, Tiger Warrior, Vanguard Deployment, Woodsman, Ferocious Ambush, Hidden Huntress, Master of the Hunt |
 | Celestial General | - | lord | 4868 | 100 | 0% | 80 | 38 | 60 | 40 | 30 | 130 + 290 magical | - | 15% missile | - | Encourage, Hide (forest), Lord of Grand Cathay |
 | Celestial General | warhorse | lord | 5488 | 110 | 0% | 80 | 78 | 60 | 45 | 50 | 130 + 290 magical | - | 15% missile | - | Encourage, Hide (forest), Lord of Grand Cathay |
-| Celestial General | celestial lion | lord | 6584 | 80 | 0% | 80 | 85 flying | 50 | 36 | 65 | 190 + 280 magical | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Encourage, Fearsome Roar, Lord of Grand Cathay, Wounded Pride |
+| Celestial General | celestial lion | lord | 6584 | 80 | 0% | 80 | 85 flying | 50 | 36 | 65 | 190 + 280 magical | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Encourage, Siege Attacker, Fearsome Roar, Lord of Grand Cathay, Wounded Pride |
 | Celestial General | jade longma | lord | 6088 | 110 | 0% | 80 | 105 flying | 60 | 45 | 70 | 140 + 310 magical | - | 15% missile | - | Can Fly, Causes Fear, Encourage, Lord of Grand Cathay |
 | Dragon-blooded Shugengan Lord (Yang, Yin) | - | lord | 4368 | 30 | 0% | 70 | 38 | 55 | 40 | 30 | 280 + 120 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
 | Dragon-blooded Shugengan Lord (Yang, Yin) | warhorse | lord | 4980 | 70 | 0% | 70 | 78 | 55 | 40 | 50 | 280 + 120 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
@@ -101,19 +101,19 @@ Without skills and items. Mount: - is the version without a mount to choose.
 | Lord Magistrate | - | lord | 4568 | 40 | 0% | 70 | 34 | 45 | 45 | 25 | 250 + 125 | - | 15% missile | - | Encourage, Hide (forest) |
 | Lord Magistrate | warhorse | lord | 5180 | 80 | 0% | 70 | 78 | 45 | 45 | 45 | 250 + 125 | - | 15% missile | - | Encourage, Hide (forest) |
 | Lord Magistrate | sky lantern | lord | 7048 | 30 | 0% | 70 | 60 flying | 20 | 20 | 1 | 20 + 6 | - | 15% missile | 275 m, 22 + 108, 108 per 10 s; with Whistling Rounds: 275 m, 22 + 108, 217 per 10 s | Always Flying, Encourage, Fire Whilst Moving, Eye of the Dragon |
-| Miao Ying, the Storm Dragon | - | lord | 8424 | 70 | 0% | 90 | 46 | 65 | 55 | 50 | 290 + 140 magical | - | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, Disdain of the Dragons, Transformation of the Dragon, Wrath of the Storm |
+| Miao Ying, the Storm Dragon | - | lord | 8424 | 70 | 0% | 90 | 46 | 65 | 55 | 50 | 290 + 140 magical | - | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, Siege Attacker, Disdain of the Dragons, Transformation of the Dragon, Wrath of the Storm |
 | Tiger Warrior Sawai | - | lord | 5076 | 40 | 0% | 75 | 44 | 50 | 55 | 45 | 170 + 280 | +30 large | 15% missile | - | Charge Defence vs. Large, Charge Reflection, Encourage, Hide (forest), Tiger Warrior, Woodsman, Ferocious Ambush, Guiding Strike |
-| Yuan Bo, the Jade Dragon | - | lord | 8424 | 120 | 0% | 90 | 46 | 65 | 45 | 40 | 150 + 310 magical | +14 infantry | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, The Emperor's Executioner, Transformation of the Dragon |
+| Yuan Bo, the Jade Dragon | - | lord | 8424 | 120 | 0% | 90 | 46 | 65 | 45 | 40 | 150 + 310 magical | +14 infantry | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, Siege Attacker, The Emperor's Executioner, Transformation of the Dragon |
 
 
 | Name | Mount | Type | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Zhao Ming, the Iron Dragon | - | lord | 8424 | 70 | 0% | 90 | 46 | 55 | 60 | 35 | 290 + 140 magical | - | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, Transformation of the Dragon |
+| Zhao Ming, the Iron Dragon | - | lord | 8424 | 70 | 0% | 90 | 46 | 55 | 60 | 35 | 290 + 140 magical | - | 15% missile, 25% spell | - | Encourage, Hide (forest), Mastery of Elemental Winds, Siege Attacker, Transformation of the Dragon |
 | Alchemist | - | hero | 3420 | 15 | 0% | 60 | 34 | 35 | 30 | 15 | 210 + 90 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
 | Alchemist | warhorse | hero | 3848 | 50 | 0% | 60 | 78 | 35 | 30 | 35 | 210 + 90 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
 | Alchemist | sky lantern | hero | 6548 | 30 | 0% | 60 | 60 flying | 20 | 20 | 1 | 20 + 6 | - | 15% missile | 275 m, 22 + 108, 108 per 10 s | Always Flying, Encourage, Fire Whilst Moving, Mastery of Elemental Winds, Eye of the Dragon |
 | Astromancer | - | hero | 3420 | 15 | 0% | 60 | 34 | 40 | 25 | 10 | 210 + 90 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
-| Astromancer | great moon bird | hero | 7306 | 40 | 0% | 60 | 120 flying | 44 | 50 | 46 | 360 + 200 magical flaming | - | 15% missile, 40% fire | - | Can Fly, Causes Fear, Causes Terror, Encourage, Mastery of Elemental Winds, Moon Flare |
+| Astromancer | great moon bird | hero | 7306 | 40 | 0% | 60 | 120 flying | 44 | 50 | 46 | 360 + 200 magical flaming | - | 15% missile, 40% fire | - | Can Fly, Causes Fear, Causes Terror, Encourage, Mastery of Elemental Winds, Siege Attacker, Moon Flare |
 | Astromancer | warhorse | hero | 3848 | 50 | 0% | 60 | 78 | 40 | 25 | 30 | 210 + 90 magical | - | 15% missile | - | Encourage, Hide (forest), Mastery of Elemental Winds |
 | Astromancer | wu xing war compass | hero | 6656 | 80 | 0% | 60 | 30 | 30 | 20 | 20 | 210 + 90 magical | - | 15% missile | - | Encourage, Mastery of Elemental Winds, Celestial Comet, Celestial Lightning, Nexus of Elemental Winds |
 | Clawspeaker (Beasts, Life, Shadows) | - | hero | 4548 | 20 | 0% | 65 | 44 | 42 | 40 | 40 | 225 + 100 magical | - | 15% missile | - | Encourage, Hide (forest), Tiger Warrior, Woodsman, Ferocious Ambush |
@@ -121,7 +121,7 @@ Without skills and items. Mount: - is the version without a mount to choose.
 | Gate Master | - | hero | 4128 | 95 | 55% | 70 | 34 | 46 | 50 | 25 | 250 + 125 | - | 15% missile | 160 m, 55 + 125, 300 per 10 s | Encourage, Expert Charge Defence, Hide (forest) |
 | Gate Master | warhorse | hero | 4536 | 115 | 55% | 70 | 78 | 46 | 50 | 55 | 250 + 125 | - | 15% missile | 160 m, 55 + 125, 300 per 10 s | Encourage, Fire Whilst Moving, Hide (forest) |
 | Gotrek | - | hero | 5902 | 0 | 0% | 100 | 42 | 70 | 50 | 65 | 120 + 350 magical | +35 large | 15% missile, 35% spell | - | Charge Defence vs. Large, Encourage, Hide (forest), Slayer, Unbreakable, Heroic Fortitude |
-| Saytang the Watcher | - | hero | 12620 | 100 | 0% | 90 | 48 | 42 | 28 | 20 | 125 + 425 magical | - | 15% missile | 350 m, 100 + 425, explosion 30 + 10, 514 per 10 s, +200 vs large, magical | Causes Fear, Causes Terror, Construct, Encourage, Crumbling, Disintegrating, Master of the Stone Legions |
+| Saytang the Watcher | - | hero | 12620 | 100 | 0% | 90 | 48 | 42 | 28 | 20 | 125 + 425 magical | - | 15% missile | 350 m, 100 + 425, explosion 30 + 10, 514 per 10 s, +200 vs large, magical | Causes Fear, Causes Terror, Construct, Encourage, Siege Attacker, Crumbling, Disintegrating, Master of the Stone Legions |
 
 
 | Name | Mount | Type | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |

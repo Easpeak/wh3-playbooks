@@ -1,16 +1,16 @@
 # High Elves: lords and heroes, numbers and mounts, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
-Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing.
+Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this character, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
 The same lord can stand here twice when the game has several variants.
 Part 1 of 2: `characters_high_elves_1.md`, `characters_high_elves_2.md`.
 
 ### Alarielle the Radiant (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities without any skill: Boon of Isha, Martial Prowess.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Boon of Isha, Martial Prowess.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (fore
 
 ### Alarielle the Radiant (lord)
 
-Recruitment 1100, upkeep 275. Attributes: Encourage, Hide (forest). Abilities without any skill: Boon of Isha, Martial Prowess.
+Recruitment 1100, upkeep 275. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Boon of Isha, Martial Prowess.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -40,11 +40,11 @@ Recruitment 1000, upkeep 300. Attributes: Encourage, Hide (forest), Woodsman. Ab
 | sun dragon | 6876 | 80 | 0% | 80 | 100 flying | 50 | 44 | 65 | 135 + 325 | - | 25% missile |
 | star dragon | 9444 | 90 | 0% | 80 | 85 flying | 64 | 50 | 45 | 145 + 435 | - | 25% missile |
 
-Attributes that differ on a mount: white lion chariot: Causes Fear, Woodsman; great eagle: Can Fly, Causes Fear, Hide (forest), Woodsman; sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Woodsman; star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Woodsman.
+Attributes that differ on a mount: white lion chariot: Causes Fear, Woodsman; great eagle: Can Fly, Causes Fear, Hide (forest), Woodsman; sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker, Woodsman; star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker, Woodsman.
 
 ### Alith Anar (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Fire Whilst Moving, Hide (forest), Vanguard Deployment. Abilities without any skill: Martial Prowess.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Fire Whilst Moving, Hide (forest), Siege Attacker, Vanguard Deployment. Abilities without any skill: Martial Prowess.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -90,7 +90,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Death) (lord)
 
@@ -104,7 +104,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Fire) (lord)
 
@@ -118,7 +118,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Heavens) (lord)
 
@@ -132,7 +132,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (High) (lord)
 
@@ -146,7 +146,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Life) (lord)
 
@@ -160,7 +160,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Light) (lord)
 
@@ -174,7 +174,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Metal) (lord)
 
@@ -188,7 +188,7 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Archmage (Shadows) (lord)
 
@@ -202,11 +202,11 @@ Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities wi
 | great eagle | 5080 | 30 | 0% | 75 | 110 flying | 44 | 30 | 62 | 252 + 168 | - | 15% missile |
 | moon dragon | 8444 | 70 | 0% | 75 | 95 flying | 50 | 44 | 50 | 140 + 380 | - | 25% missile |
 
-Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: great eagle: Can Fly, Causes Fear, Hide (forest); moon dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.
 
 ### Eltharion the Grim (lord)
 
-Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest). Abilities without any skill: Grim Discipline.
+Recruitment 1000, upkeep 250. Attributes: Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Grim Discipline.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -218,7 +218,7 @@ Attributes that differ on a mount: hef griffon: Can Fly, Causes Fear, Causes Ter
 
 ### Imrik (lord)
 
-Recruitment 1200, upkeep 300. Attributes: Charge Defence vs. Large, Charge Reflection, Encourage, Hide (forest). Abilities without any skill: Martial Mastery.
+Recruitment 1200, upkeep 300. Attributes: Charge Defence vs. Large, Charge Reflection, Encourage, Hide (forest), Siege Attacker. Abilities without any skill: Martial Mastery.
 
 | Mount | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -241,4 +241,4 @@ Recruitment 850, upkeep 213. Attributes: Encourage, Hide (forest). Abilities wit
 | sun dragon | 7124 | 80 | 0% | 80 | 100 flying | 50 | 44 | 65 | 135 + 325 | - | 25% missile |
 | star dragon | 9444 | 90 | 0% | 80 | 85 flying | 68 | 54 | 45 | 145 + 435 | - | 25% missile |
 
-Attributes that differ on a mount: hef griffon: Can Fly, Causes Fear, Causes Terror, Hide (forest); great eagle: Can Fly, Causes Fear, Hide (forest); sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest); star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest).
+Attributes that differ on a mount: hef griffon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker; great eagle: Can Fly, Causes Fear, Hide (forest); sun dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker; star dragon: Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker.

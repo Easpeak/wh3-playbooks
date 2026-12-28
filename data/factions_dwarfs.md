@@ -1,7 +1,7 @@
 # Dwarfs: factions, start position and victory conditions
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Unit lists such as [U4]: `skills_dwarfs_lookup.md` for [U1] to [U31], `lookup_dwarfs_groups.md` for higher numbers.
 Victory conditions are read from the campaign script `victory_objectives_config.lua`. `[T]` for the whole file: one source.
@@ -51,6 +51,14 @@ Reward: Conscription: Global recruitment duration: -1 turn for all units (all ar
 | Unsuitable | Desert, Temperate |
 | Uninhabitable | Chaotic, Island, Jungle, Magical forest, Ocean |
 
+### Missions the scripts give at the start
+
+No time limit.
+
+| Turn | Mission | Goal | Reward |
+|---|---|---|---|
+| 1 | The Return to Karak Dum | Capture Karak Dum | item The Hammer of Smednir; 2500 gold |
+
 ## Thorgrim Grudgebearer: Karaz-a-Karak
 
 | Start, turn 1 | Value |
@@ -93,6 +101,15 @@ Reward: Conscription: Global recruitment duration: -1 turn for all units (all ar
 | Unsuitable | Desert, Frozen, Temperate |
 | Uninhabitable | Chaotic, Island, Jungle, Magical forest, Ocean |
 
+### Missions the scripts give at the start
+
+No time limit.
+
+| Turn | Mission | Goal | Reward |
+|---|---|---|---|
+| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite |
+| 1 | The Mad Rodent Grudge | Win 5 battles against Clan Mors | 2500 gold |
+
 ## Belegar Ironhammer: Clan Angrund
 
 | Start, turn 1 | Value |
@@ -134,15 +151,29 @@ Reward: Conscription: Global recruitment duration: -1 turn for all units (all ar
 | Unsuitable | Desert, Frozen, Temperate |
 | Uninhabitable | Chaotic, Island, Jungle, Magical forest, Ocean |
 
+### Missions the scripts give at the start
+
+No time limit.
+
+| Turn | Mission | Goal | Reward |
+|---|---|---|---|
+| 1 | The Greatest of Grudges | Capture Karak Eight Peaks | An Oath Fulfilled: Unit experience gain per turn: +100 & Leadership: +10 when fighting against Greenskins (all armies); Control: +4 & Lord recruit rank: +5 (all provinces) |
+| 1 | The Dragonback Grudge | Hinder the settlement Ekrund. The tables have no words for this goal, the mission text in the game says what counts | 300 Settled Grudges; 2500 gold |
+| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite |
+| 1 | The Mad Rodent Grudge | Win 5 battles against Clan Mors | 2500 gold |
+| 1 | The Immediate Threat | Win 2 battles against Broken Nose | A choice: Confederate (Karak Hirn joins you); Take Tribute (2000 gold); Spread the Word (better relations (value 3)). The mission is cancelled if Karak Hirn is destroyed. Until then anybody can still confederate or attack Karak Hirn |
+
 ### Characters at the start
 
 | Name | Type | Rank given by the script | Skills already taken |
 |---|---|---|---|
 | Belegar Ironhammer | Lord | 1 | - |
 | King Lunn Ironhammer | Thane | 5 | Blade Master, Devastating Charge, Hard to Hit, Deadly Blade |
-| Throni Ironbrow | Runesmith | 5 | Rune of Speed, Damping |
+| Throni Ironbrow | Runesmith | 5 | Rune of Speed, Rune of Wrath & Ruin, Rune of Oath & Steel, Damping |
 | Halkenhaf Stonebeard | Thane | 5 | Blade Master, Devastating Charge, Hard to Hit, Deadly Blade |
 | Dramar Hammerfist | Engineer | 5 | Break Open the Casks!, Increase Mobility, Wound, Boost Income |
+
+By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.
 
 ### Karak Eight Peaks
 
@@ -150,6 +181,8 @@ Reward: Conscription: Global recruitment duration: -1 turn for all units (all ar
 - While Clan Angrund holds it ("Karak Eight Peaks"): You are in control of Karak Eight Peaks (faction*)
 - After it is lost again ("Karak Eight Peaks"): Control: -5 (all provinces); You do not control Karak Eight Peaks (faction*)
 - Peace between Clan Angrund and Crooked Moon (Skarsnik) is switched off by the script. The Crooked Moon Mutinous Gits accept no diplomacy at all.
+- Its defenders, the army of the Crooked Moon Mutinous Gits, get on turn 1 on top of their own units: 2 Black Orcs (Great Weapons), 3 Orc Big 'Uns, 2 Night Goblin Archers, 2 Orc Arrer Boyz. On Normal and above also 1 Orc Big 'Uns, on Hard and above also 1 Trolls, on Very Hard and above also 1 Arachnarok Spider. Their lord gets experience on turn 1 and more every turn, and the army does not leave the settlement on its own. Its effects: Enables lightning strike battles when reinforcements are present; Attrition: -25% when under siege (Lord's army); Control: +10 (local province)
+- When you play Belegar, Crooked Moon (Skarsnik) gets a hidden boost for the whole campaign: Unit experience gain per turn: +100 & Upkeep: -25% (all armies*); Income from all buildings: +50% (all settlements*); Control: +4 (all provinces*)
 
 ## What a climate does
 

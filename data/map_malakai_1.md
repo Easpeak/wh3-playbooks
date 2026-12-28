@@ -1,7 +1,7 @@
 # The land around Kraka Drak, start of Masters of Innovation, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_map.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_map.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Every settlement up to 585 from Kraka Drak, nearest first. 352 settlements.
 Distance = straight line on the campaign map, with the whole map 1374 wide. It is not a number of turns: mountains, seas and roads are not in it. x grows to the east, y to the south.
