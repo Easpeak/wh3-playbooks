@@ -156,16 +156,24 @@ STEPS_OF = {"sky": [
 STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
 MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
 ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
-# A reason of the strategist says an ability covers these units. The build measures it on the map and says how many it covers, as long as his words stand: army, who, ability, units, his words
-REACH_CLAIMS = [("steel", "Garagrim Ironfist", "The War-Mourner", ["Ironbreakers", "Giant Slayers"], "inside Garagrim Ironfist's 55 m aura"),
-                ("mid-slayer-airship", "Garagrim Ironfist", "The War-Mourner", ["Giant Slayers"], "all four Giant Slayers inside Garagrim Ironfist's magical-attack aura"),
-                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", ["Giant Slayers"], "kept tight inside Garagrim Ironfist's 55 m aura"),
-                ("mid-runic-daemon-guard", "Garagrim Ironfist", "The War-Mourner", ["Longbeards", "Slayers"], "melee units inside Garagrim Ironfist's 55 m aura"),
-                ("mid-runic-gunline", "Runelord", "Stand Your Ground!", ["Thane", "Longbeards"], "within 35 m of both Thanes"),
-                ("mid-hold-phalanx", "Lord", "Aura of Endurance", ["Thane", "Longbeards"], "across the line"),
-                ("late-hold-bulwark", "Lord", "Aura of Endurance", ["Thane", "Ironbreakers", "Hammerers"], "Covers the entire holding core"),
-                ("mid-slayer-hunt", "Daemon Slayer", "Glorious Death", ["Slayers"], "over all 6 Slayers"),
-                ("late-slayer-throng", "Daemon Slayer", "Glorious Death", ["Giant Slayers", "Doomseekers"], "over all 5 Giant Slayers and nearby Doomseekers")]
+# A reason of the strategist says how many units an ability covers. The build measures it on the map and speaks up when it covers fewer, for every army and enemy where his words stand on the page: army, who, ability, units with his number, his words
+REACH_CLAIMS = [("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers": 4}, "covers all 4 Ironbreakers instead of only 2"),
+                ("mid-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "Two lines fit all 4 wide Giant Slayer units"),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "Two lines fit all 4 wide Giant Slayer units"),
+                ("mid-runic-daemon-guard", "Garagrim Ironfist", "The War-Mourner", {"Longbeards": 4}, "covers all 4 Longbeards instead of only 2"),
+                ("mid-runic-gunline", "Runelord", "Rune of Hearth & Home", {"Thane": 2, "Longbeards": 4}, "covers both Thanes and the central Longbeards with 55 m"),
+                ("mid-runic-gunline", "Runelord", "Forgefire", {"Longbeards": 2}, "2 central Longbeards with 35 m Forgefire"),
+                ("mid-hold-phalanx", "Lord", "Aura of Endurance", {"Thane": 2, "Longbeards": 2}, "cover both Thanes and the 2 central Longbeards"),
+                ("late-hold-bulwark", "Lord", "Aura of Endurance", {"Ironbreakers": 2, "Hammerers": 2}, "cover the 2 central Ironbreakers and both Hammerers"),
+                ("mid-slayer-hunt", "Daemon Slayer", "Glorious Death", {"Slayers": 4}, "covers 4 of 6 Slayers"),
+                ("late-slayer-throng", "Daemon Slayer", "Glorious Death", {"Giant Slayers": 3}, "covers 3 of 5 Giant Slayers"),
+                ("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers": 4}, "covering all 4 spread Ironbreakers with magical attacks"),
+                *(("steel", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 2}, words) for words in ("inside Garagrim Ironfist's 55 m The War-Mourner aura", "Organ Guns inside Garagrim Ironfist's 55 m aura", "inside Garagrim Ironfist's 55 m magical-attack aura")),
+                *((army, "Master Engineer", "Gatekeeper's Helm", {"Organ Guns": n}, words) for army, n, words in (
+                    ("flagship", 2, "still within 35 m of Master Engineer"), ("gunline", 2, "staying inside Master Engineer's 35 m aura"),
+                    *((x, 2, "behind the centre inside Master Engineer's aura") for x in ("flagship", "gunline", "steel", "late-hold-bulwark"))))]
+# A step of the strategist that also gives a place: the unit goes there on the map and in the table. (enemy, army): units, where, his words
+STEP_PLACES = {("Skaven (Clan Eshin)", "late-hold-bulwark"): [("1 Lord", "rear", "the Lord plus 2 Hammerers wait inside behind the guns")]}
 SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
 FOE_FACTS = {**{n: "Flyers see hidden units no better than your other units do. They are only faster, so they get close sooner." for n in ("Clan Eshin", "Dark Elves", "Wood Elves")},
              "Kislev": "Daughters of the Forest, the faction of Mother Ostankya, can recruit Cave Bats, and those fly. No other faction of Kislev has a flyer.",

@@ -66,6 +66,8 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
         if sec == 5 and head[0] == "Unit":                  # the formation: every sentence has to stand in the table of some army
             for r in rows:
                 for c in [x for k, col in enumerate(r[2:]) for x in bp.clauses(col) if k or bp.PLACEWORD.search(col) and not bp.cb.extra["Front line of"]]:      # a job that names no place stands there in the words of the army
+                    if any(bp.same_unit(m, n) for m in bp.named(c)[0] if any(bp.OWNUNITS[m] & bp.OWNUNITS[x] for x in bp.named(r[0])[0]) for q in bp.cb.extra["Place of"] for _, n in bp.cb.counted(q["units"])):
+                        continue                            # Place of has taken the place of this row for that unit
                     cells += 1
                     if word(bp.T(re.sub(r"^and |[ ,;.]+$", "", c))) not in have and "rear guns" not in c:
                         missing.append((sec, c[:80]))
@@ -149,7 +151,7 @@ against = {bp.key(s["r"], a["n"]): s for a in data["armies"] for s in a["swaps"]
 wrong = [f"{r['army']}: {r['name']}" for r in told if (s := against.get(bp.key(r["name"], r["army"]))) is None or s.get("v") != r["verdict"] or bool(s["o"]) != (r["verdict"] in ("units", "both")) or bool(s.get("mv")) != (r["verdict"] in ("places", "both"))]
 say(not wrong and sum("v" in s for s in against.values()) == len(told), f"{len(told)} answers to late enemies, each with its verdict, its swap and its new places", str(wrong[:3]) if wrong else "")
 wrong = [f"{a['id']} against {s['r']}: {i}-{j}" for a in data["armies"] for s in a["swaps"] for i, j in (map(int, m.split("-")) for m in s.get("mv") or []) if i >= len(after(a, s)) or j >= after(a, s)[i]["c"]]
-say(not wrong and sum(len(s.get("m") or []) for s in against.values()) == len(places), f"{len(places)} new places, every moved unit is in the army", str(wrong[:3]) if wrong else "")
+say(not wrong and sum(len(s.get("m") or []) for s in against.values()) == len(places) + sum(map(len, getattr(bp.L, "STEP_PLACES", {}).values())), f"{len(places)} new places, every moved unit is in the army", str(wrong[:3]) if wrong else "")
 say(set(data["foes"]) >= {r["name"] for r in told} and all(any(a["id"] == f["a"] for a in data["armies"]) for f in data["foes"].values()), f"{len(data['foes'])} late enemies, each with what it brings and the best army")
 say({s["a"] for b in data["builds"] for s in b["st"].values()} == {a["id"] for a in data["armies"]} and all(any(u["n"] == b["lord"] for a in data["armies"] if a["id"] == s["a"] for u in a["u"]) for b in data["builds"] for s in b["st"].values()), f"{len(data['builds'])} builds, each with its lord in every army")
 
@@ -180,7 +182,7 @@ def true_place(z, u, p, us, rows, forest):
 
 
 plainly = lambda t: html.unescape(re.sub(r"<[^>]+>|which\?", "", t))
-once, orange, off, alone, foreign, sight, guns_, still = [], [], [], [], [], [], [], []
+once, orange, off, alone, foreign, sight, guns_, still, number_ = [], [], [], [], [], [], [], [], []
 for a in data["armies"]:
     for s in [None, *a["swaps"]]:
         us, rows, steps, who = after(a, s), (s or a)["rows"], steps_of(a, s), a["id"] + (" against " + s["r"] if s else "")
@@ -197,10 +199,11 @@ for a in data["armies"]:
                     alone += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for c in bp.clauses(plainly(data["texts"][t])) for m in bp.absent(c, us) if t != h]
                     foreign += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for m in theirs if race_ and t == w and not any(race_ in bp.FOEWORDS[x] for x in theirs)]
                     still += [f"{who}: Chevron in the row of {us[us_[0][0]]['n']}"] * (loose and "Chevron" in data["texts"][t])
+        number_ += [f"{who}: {m}" for t in [plainly(data["texts"][t]) for r in rows for t in (r[2], r[3])] + [plainly(st["p"] + " " + st.get("y", "")) for st in steps] for c in bp.clauses(t) for m in bp.stale(c, us)]
         moved = {us[i]["n"] for us_, _, _, _, src, _ in rows if src == "foe" for i, _ in us_}
         for st in steps:
             mine, theirs = bp.named(plainly(st["p"]))
-            alone += [f"{who}, step {st['h']}: {m}" for m in bp.absent(plainly(st["p"]), us)]
+            alone += [f"{who}, step {st['h']}: {m}" for m in bp.absent(plainly(st["p"]), us) if race_ != "Dwarfs" or any(bp.same_unit(m, u["n"]) for u in a["u"] if not (s and any(o[0] in u["n"] for o in s["o"])))]      # against Dwarfs the enemy has our units too
             foreign += [f"{who}, step {st['h']}: {m}" for m in theirs if race_ and race_ not in bp.FOEWORDS[m]]
             sight += [f"{who}, step {st['h']}: {c}" for c in bp.clauses(plainly(st["p"])) if s and "y" not in st and bp.PLACED.search(c) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in moved)]
             sight += [f"{who}, step {st['h']}: row {k} is no new place" for k in st["n"] if rows[k][4] != "foe"]
@@ -211,7 +214,8 @@ n_ = sum(1 + len(a["swaps"]) for a in data["armies"])
 cut_ = sorted({plainly(data["texts"][t])[:120] for a in data["armies"] for x in [a, *a["swaps"]] for r in x["rows"] for t in (r[2], r[3]) if re.search(r"^[a-z]|\. (?:and|while|or|but) ", plainly(data["texts"][t]))})
 say(not cut_, "every sentence of the table of places is whole", str(cut_[:4]) if cut_ else "")
 for bad_, text in ((once, "every unit has exactly one row in the table of places"), (orange, "the orange units on the map are those of the orange rows"), (off, "every unit stands on the map where the table says"), (still, "no Chevron in the words when the line spreads out"),
-                   (alone, "no place and no step names a unit the army does not have"), (foreign, "no step and no reason is about another enemy"), (sight, "no step keeps the old place of a unit that has a new one"), (guns_, "the gun on the map belongs to the chosen enemy")):
+                   (alone, "no place and no step names a unit the army does not have"), (foreign, "no step and no reason is about another enemy"), (sight, "no step keeps the old place of a unit that has a new one"), (guns_, "the gun on the map belongs to the chosen enemy"),
+                   (sorted(set(number_)), "every number of units in the table and the steps fits the army")):
     say(not bad_, f"{n_} armies: {text}", f"{len(bad_)}: {bad_[:4]}" if bad_ else "")
 
 land = {r[0]: r for r in data["land"]}

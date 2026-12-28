@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Seventh answer, 2026-12-28: the places, part 1 of 2, saved as `strategy/malakai_places.md`. **On the page. Nine reasons about auras go back to Gemini.** Part 2, the step Contact in 36 battles, is still missing.
+- Seventh answer, 2026-12-28: the places, two parts, saved as `strategy/malakai_places.md`. **On the page. All nine points about auras are settled.** Open: where heroes stand in ten battles in which the infantry in front of them hides, see below.
 
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
@@ -31,13 +31,50 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
 
+## Seventh answer, 2026-12-28: places, part 2 of 2
+
+Seven new front lines and 13 new or changed places for nine armies, and the step Contact in 36 battles. New rows stand in the place of the old ones, the old ones are in the git history. "Place stays:" at the start of a row answers our question and is left off the page.
+
+**All nine points of part 1 are settled.** Measured again on the map, a unit counts when half of it is inside:
+
+| Army | His answer | On the map |
+|---|---|---|
+| Mid Slayer Airship, Late Slayer Airship | Two lines of 2 Giant Slayers | The War-Mourner covers all 4 |
+| Runic Steel and Grapeshot, Mid Runic Daemon Guard | Garagrim Ironfist in the middle between the tips | All 4 Ironbreakers, all 4 Longbeards. He says himself that the units behind the flanks start outside |
+| Mid Slayer Hunt, Late Slayer Throng | Place stays, true number | 4 of 6 and 3 of 5 |
+| Late Hold Bulwark, Mid Runic Gunline, Mid Hold Phalanx | Place stays, true number | As he says. Rune of Hearth & Home (55 m) does reach both Thanes |
+
+**The 36 steps, checked and right:** every number of units against the army after its swap for that enemy, and every step against his own places for the same battle. Resistances of Gutter Runners, Death Runners, Eshin Triads, Mutant Rat Ogre and Doomfire Warlocks. Speed of Wild Riders and Great Stag Knights. Range of Waywatchers. Weakness of Treeman to fire. Regeneration of War Hydra and Hell Pit Abomination, and that fire halves it. Amethyst Outriders cannot aim at flying units. Directional Shield of the Steam Tank.
+
+**Not exact, the fact stands beside the text or is small:**
+
+| Where | He says | Game files and map |
+|---|---|---|
+| Skaven, Runic Steel and Grapeshot | Garagrim Ironfist covers all 4 spread Ironbreakers | 2 of 4 when they spread with 15 m gaps. Beside the text |
+| Runic Steel and Grapeshot against Clan Eshin, Dark Elves, Knights of Caledor and Wood Elves (sixth answer) | Giant Slayers beside the guns stand inside his 55 m | None of the 2. The guns are too far behind him. We had missed this. Beside the text |
+| Organ Guns 30 m apart, five battles (sixth answer) | Inside the 35 m of the Master Engineer | Only one end of each battery. Beside the text |
+| Dark Elves, Late Blackpowder Gunline | Thunderers outrange Scourgerunner Chariots | 145 m against 150 m, or 174 m with two technologies. The other guns do outrange them |
+
+**Open: nobody has written where these stand.** The Giant Slayers hide or go to the guns, and the general row says "ahead of the infantry". The page says "Not written yet".
+
+| Army | Enemy | Units |
+|---|---|---|
+| Late Slayer Airship | The Empire, Wissenland & Nuln, High Elves | Gotrek, Felix, Garagrim Ironfist, 2 Doomseekers |
+| Late Slayer Airship | Wood Elves | Gotrek, Felix, Garagrim Ironfist |
+| Late Slayer Throng | Clan Eshin, Wood Elves | Daemon Slayer, 2 Dragon Slayers, 2 Doomseekers |
+| Late Slayer Throng | High Elves | Daemon Slayer, 2 Dragon Slayers, 4 Doomseekers |
+| Late Slayer Throng | The Empire, Wissenland & Nuln | Daemon Slayer, 2 Dragon Slayers |
+| Late Hold Bulwark | Wood Elves | Lord, because the Hammerers beside him go to the guns |
+
+On the page: the Lord of Late Hold Bulwark stands behind the guns against Clan Eshin, because the step says so (`STEP_PLACES` in the lord file).
+
 ## Seventh answer, 2026-12-28: places, part 1 of 2
 
 20 front lines and 31 places. `tools/check_brief.py`: no fault in names, counts, shapes and places. The map draws his gaps and distances.
 
 Read by hand and right: armour, speed, bonus vs large and reach of Slayers, Giant Slayers, Doomseekers, Dragon Slayer, Daemon Slayer, Slayer Pirates, Miners (Blasting Charges), Quarrellers, Hammerers and the Lord. The radius of every aura he names. The Lord of this build does wear Gatekeeper's Helm. The Doomseekers of his late answers do turn back against Skaven, Dark Elves and Wood Elves.
 
-**Goes back to Gemini: the aura does not cover what the reason says.** Slayers and Giant Slayers are 60 m wide in their first formation, four of them with gaps of 10 m make a line of 270 m. A circle of 55 m is 110 m wide. Measured on the map, a unit counts when half of it is inside. The tables do not say how much of a unit has to be inside.
+**Went back to Gemini, settled in part 2: the aura does not cover what the reason says.** Slayers and Giant Slayers are 60 m wide in their first formation, four of them with gaps of 10 m make a line of 270 m. A circle of 55 m is 110 m wide. Measured on the map, a unit counts when half of it is inside. The tables do not say how much of a unit has to be inside.
 
 | Army | Who, ability | The answer says | On the map |
 |---|---|---|---|
@@ -52,7 +89,7 @@ Read by hand and right: armour, speed, bonus vs large and reach of Slayers, Gian
 
 Also: Glorious Death is no lasting aura. It is pressed, lasts 40 s and comes back after 120 s. In Mid Runic Gunline the reason counts on Stand Your Ground!, which this Runelord takes at rank 29.
 
-Until he answers, the page keeps his words and says beside them what the ability covers. `covered()` in `tools/build_page.py` measures it for the army and for each enemy, from `REACH_CLAIMS` in `tools/page/malakai.py`. The build stops when his words change, so no old note can stay.
+Settled in part 2, see above. `covered()` in `tools/build_page.py` measures every such reason for the army and for each enemy, from `REACH_CLAIMS` in `tools/page/malakai.py`, and the page says so when he is not right. The build stops when his words change, so no old note can stay.
 
 ## Sixth answer, 2026-12-28: late enemies and friends who become enemies
 
