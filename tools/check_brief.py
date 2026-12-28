@@ -344,7 +344,7 @@ if extra["Late enemy"] or extra["Answer to"] or extra["Places against"] or extra
         err += foe(r["name"]) + [f"{k[0]}: no army '{r['army']}'" for _ in [0] if not k[1]] + [f"{k}: verdict '{v}'" for _ in [0] if v not in ("no change", "places", "units", "both")]
         err += [f"{k}: verdict '{v}', but {'no' if v in ('units', 'both') else 'a'} swap" for _ in [0] if (k in swap_) != (v in ("units", "both"))]
         err += [f"{k}: verdict '{v}', but {'no' if v in ('places', 'both') else 'some'} new places" for _ in [0] if (k in moved) != (v in ("places", "both"))]
-    err += [f"{k}: two answers" for k, c in told_.items() if c > 1] + [f"{k}: new places without an answer" for k in moved if k not in told_]
+    err += [f"{k}: two answers" for k, c in told_.items() if c > 1] + [f"{k}: new places without an answer" for k in moved if k not in told_ and not (k in swap_ and all(u in [n for _, n in counted(swap_[k]["in"])] for r in extra["Places against"] if (r["name"], short_army(r["army"])) == k for _, u in counted(r["units"])))]      # the place of a unit that comes in as a swap needs none
     err += [f"{n}: no answer for {a}" for n in sorted(ALWAYS) for a in sorted(x for x in late_ if x) if extra["Answer to"] and (n, a) not in told_]
     say(not err, "answers to late enemies", f"{len(extra['Answer to'])} rows" + ("; " + "; ".join(err) if err else ""))
     err, sent = [], collections.defaultdict(collections.Counter)

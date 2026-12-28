@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Seventh answer, 2026-12-28: the places, three parts, saved as `strategy/malakai_places.md`. **On the page.** Open, and small: the places of Irondrakes and Hammerers that come in as a swap, 21 battles, see part 3.
+- Seventh answer, 2026-12-28: the places, four parts, saved as `strategy/malakai_places.md`. **On the page, nothing is open.**
 
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
@@ -31,11 +31,17 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
 
+## Seventh answer, 2026-12-28: places, part 4
+
+21 places for Irondrakes (16 battles) and Hammerers (5 battles) that come in as a swap. **Every unit of the 22 armies has a written place in all 181 cases, with and without an enemy.**
+
+Checked and right: every count after the swap. Irondrakes reach 80 m and shoot straight. Armour and weakness to fire of every unit he names, who of them regenerates, and that Regeneration makes its owner 20% weaker to fire, so -45% for Norscan Ice Trolls. Physical Resistance of Cairn Wraiths, Spirit Host, Hexwraiths (55%), Azazel (25%) and Daemon Prince (20%). Hammerers: 0% block, no Charge Defence, 14 + 41 magical. Ironbeard gives +50% ammunition, Keeper of the Gate -33% vigour loss for Hammerers.
+
+On the map the shooters behind the Irondrakes step back, and both sides of an army now look the same where the ground allows it.
+
 ## Seventh answer, 2026-12-28: places, part 3
 
-29 new places in ten battles: Late Slayer Airship against The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Slayer Throng against Clan Eshin, The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Hold Bulwark against Wood Elves. Every unit of the 22 armies now has a written place, in every battle where it stands.
-
-Still "Not written yet": units that only come in as a swap. 2 Irondrakes in 16 battles and 2 Hammerers in 5, all early and mid armies and two late ones against Greenskins and Norsca. The table shows where the map puts them, which is the ground of the unit that goes out, or the nearest free one.
+29 new places in ten battles: Late Slayer Airship against The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Slayer Throng against Clan Eshin, The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Hold Bulwark against Wood Elves. Units that only come in as a swap were still open after this part. Settled in part 4.
 
 Checked and right: all five heroes and both Slayer units can hide in a forest. Armour, speed, ranges and resistances of every enemy unit he names. Committed Blood Oath reaches 50 m and heals up to 2 allies, Guardian 35 m. Elfslayer gives missile block, and Gotrek takes it in this build. The War-Mourner covers all 4 Giant Slayers in the forest, Aura of Endurance both front Ironbreakers against Wood Elves, measured on the map.
 

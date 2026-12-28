@@ -465,6 +465,25 @@ def spot(taken, w, d, at, room=1.5):
     need(False, f"free ground near {at}")
 
 
+def pair_spot(taken, w, d, at, room=1.5):
+    """The wished place and its mirror image on the other side, or the nearest ground that is free on both sides. None when there is none close by."""
+    side = -1 if at[0] < 0 else 1
+    for dx, dy in sorted(((x, y) for x in range(-16, 31, 2) for y in range(-8, 25, 2)), key=lambda p: (math.hypot(p[0], 1.4 * p[1]), p)):
+        x, y = round(abs(at[0]) + dx, 1), round(at[1] + dy, 1)
+        if x >= w / 2 + 1 and all(apart(quad((s * x, y, s * side * at[2]), w, d, room), q) for q in taken for s in (-1, 1)):
+            two = [(side * x, y, at[2]), (-side * x, y, -at[2])]
+            taken += [quad(p, w, d) for p in two]
+            return two
+
+
+def first_line(us, away):
+    """The infantry in the first line that holds the centre: its blocks, how far back it reaches, and the middle of the gaps in it. A Chevron has one open lane in the middle."""
+    foot = [(p, x) for a, x in enumerate(us) if x["k"] == "line" for b, p in enumerate(x["at"]) if (a, b) not in away and abs(p[2]) != 90 and p[1] < 45 and abs(p[0]) - x["w"] / 2 < 45]
+    foot = sorted((p, x["w"], x["d"]) for p, x in foot if p[1] <= min(q[1] for q, _ in foot) + 12)
+    lanes = [0] if any(p[2] for p, *_ in foot) else [(p[0] + w / 2 + q[0] - v / 2) / 2 for (p, w, _), (q, v, _) in zip(foot, foot[1:])]
+    return max(q[1] for p, w, d in foot for q in quad(p, w, d)), sorted(lanes, key=abs)
+
+
 def moved(us, rows_, forest):
     """Sets the units of the rows of Places against on the map. The words of the strategist give the place, the metres are ours.
     Returns the ids of the units that moved, the forest, whether something stands closer than the words say, and the ids behind each row."""
@@ -490,7 +509,62 @@ def moved(us, rows_, forest):
         bx, by0, by1 = (max(abs(p[0]) + x["w"] / 2 for p, x in guns), min(p[1] for p, _ in guns), max(p[1] + x["d"] / 2 for p, x in guns)) if guns else (30, 76, 96)
         mid, side = (by0 + by1) / 2, [-1 if k < c / 2 else 1 for k in range(c)]
         row = lambda y, gap, per=9: [((k % per - (min(per, c - k // per * per) - 1) / 2) * (w + gap), y + k // per * (d + 8), 0) for k in range(c)]
-        if to == "hidden" and forest:                        # the whole group goes deeper into the corner
+        behind_ = number(r"(\d+) m behind the (?!heroes)", how, 0)
+        if "replacing the" in how:                           # a new unit in the place of the one that goes out
+            at = [us[i]["at"][j] for j in js]
+        elif to == "reserve" and u["k"] == "line" and behind_:      # behind the middle of the line, on both sides of the lord
+            y = first_line(us, away)[0] + behind_ + d / 2
+            xs = [(-1 if k % 2 == 0 else 1) * (w / 2 + 8 + k // 2 * (w + 6)) for k in range(c)]
+            rest = [(a, b) for a, x in enumerate(us) if x["k"] in ("shot", "gun", "hero") for b, p in enumerate(x["at"]) if (a, b) not in away and p[1] > 0]
+            first = [quad(us[a]["at"][b], us[a]["w"], us[a]["d"]) for a, b in rest if us[a]["at"][b][1] < y]
+            y = next((y + k / 2 for k in range(13) if all(apart(quad((x, y + k / 2, 0), w, d, .2), q) for x in xs for q in first)), y)      # who stands before them stays, who stands behind them steps back
+            at = [(x, round(y, 1), 0) for x in xs]
+            rest = [(a, b) for a, b in rest if us[a]["at"][b][1] >= y]
+            step = max([y + d / 2 + 2 - (us[a]["at"][b][1] - us[a]["d"] / 2) for a, b in rest if us[a]["w"] and abs(us[a]["at"][b][0]) - us[a]["w"] / 2 < max(xs) + w / 2] + [0])
+            for a, b in rest if step else ():
+                p = us[a]["at"][b]
+                taken.remove(quad(p, us[a]["w"], us[a]["d"]))
+                us[a]["at"][b] = (p[0], round(p[1] + step, 1), p[2])
+                taken.append(quad(us[a]["at"][b], us[a]["w"], us[a]["d"]))
+        elif to == "second row" and u["k"] == "shot" and behind_:      # short range: right behind the gaps. Who stood there steps back, or aside when the words say beside
+            back, lanes = first_line(us, away)
+            y, turn = back + behind_ + d / 2, 15 if "angled" in how else 0
+            at = [(lanes[0], y, 0)] if c == 1 else [(-w / 2 - 1, y, turn), (w / 2 + 1, y, -turn)] if abs(lanes[0]) < 2 else [(x, y, 0) for x in sorted(lanes[:2])]
+            near, far = ({n_ for n_ in {x["n"] for x in us} for t in re.findall(rf"\b{word_} the ((?:[^,.;]|, and )*)", how) if any(same_unit(w_, n_) for w_ in named(t)[0])} for word_ in ("beside", "ahead of"))
+            rest = [(a, b) for a, x in enumerate(us) for b in range(x["c"]) if (a, b) not in away and (x["k"] in ("shot", "gun", "lord") or x["k"] == "hero" and x["at"][b][1] > back) and x["n"] not in near and abs(x["at"][b][0]) < 100 and x["at"][b][1] > back - 4]
+            room = number(r"(\d+) m ahead of", how, 4)
+            tops = [us[a]["at"][b][1] - us[a]["d"] / 2 - (room if us[a]["n"] in far else 4) for a, b in rest if us[a]["n"] in far or us[a]["k"] in ("shot", "lord")]
+            step = max(0, y + d / 2 - min(tops)) if tops else 0
+            blocks_ = [quad(p, w, d, 1.5) for p in at]
+            for a, b in rest:
+                p = us[a]["at"][b]
+                taken.remove(quad(p, us[a]["w"], us[a]["d"]))
+                us[a]["at"][b] = (p[0], round(p[1] + step, 1), p[2])
+            aside = [(a, b) for a, x in enumerate(us) if x["n"] in near for b, p in enumerate(x["at"]) if (a, b) not in away and not all(apart(quad(p, x["w"], x["d"]), q) for q in blocks_)]
+            for a, b in aside:
+                taken.remove(quad(us[a]["at"][b], us[a]["w"], us[a]["d"]))
+            twins = {}                                      # both sides stay the same where the ground allows it
+            for a, b in rest:
+                x, p = us[a], us[a]["at"][b]
+                if (a, b) in twins:
+                    x["at"][b] = twins[a, b]
+                    continue
+                other = next((e for a_, e in rest if a_ == a and e > b and p[0] and abs(x["at"][e][0] + p[0]) < .2 and abs(x["at"][e][1] - p[1]) < 5 and (a, e) not in twins), None)
+                full = taken + blocks_
+                two = pair_spot(full, x["w"], x["d"], p, .5) if other is not None else None
+                if two:
+                    x["at"][b], twins[a, other] = two
+                    taken += full[-2:]
+                else:
+                    x["at"][b] = spot(full, x["w"], x["d"], p, .5)
+                    taken.append(quad(x["at"][b], x["w"], x["d"]))
+            edge = max(p[0] for p in at) + w / 2 + 3
+            for a, b in aside:
+                x, p = us[a], us[a]["at"][b]
+                x_ = (-1 if p[0] < 0 else 1) * (edge + x["w"] / 2)      # beside, or as little behind as the infantry on the flanks allows
+                x["at"][b] = next((q for q in ((round(x_, 1), round(y + k, 1), 0) for k in range(0, 40, 2)) if all(apart(quad(q, x["w"], x["d"], 1), z) for z in taken + blocks_)), None) or spot(taken + blocks_, x["w"], x["d"], (x_, y, 0))
+                taken.append(quad(x["at"][b], x["w"], x["d"]))
+        elif to == "hidden" and forest:                      # the whole group goes deeper into the corner
             dx, dy = -26, 34
             at = [(us[i]["at"][j][0] + dx, us[i]["at"][j][1] + dy - (8 if u["k"] == "shot" else 0), 0) for j in js]
         elif to == "hidden":                                 # a wood on the left flank, one behind the other
@@ -568,7 +642,9 @@ def moved(us, rows_, forest):
                 at = [((-1 if not k % 2 else 1) * (x0 - (k // 2 % 2) * (w + 8)), y0 + (k // 4) * (d + 6), 0) if not (c % 2 and k == c - 1) else (0, y0 - 14, 0) for k in range(c)]
                 lead[0] = max(lead[0] if lead[0] > 0 else -99, max(p[1] for p in at) + d / 2)
         for j, p in zip(js, at):
-            u["at"][j] = spot(taken, u["w"], u["d"], p)
+            tight = to == "reserve" and u["k"] == "line" and behind_ and all(apart(quad(p, u["w"], u["d"], .1), q) for q in taken)
+            u["at"][j] = p if tight else spot(taken, u["w"], u["d"], p)
+            taken += [quad(p, u["w"], u["d"])] * bool(tight)
             ids.append((i, j))
     if hidden:
         ps = [(us[i]["at"][j], us[i]) for (i, _), js in hidden for j in js]
@@ -643,7 +719,7 @@ CUT = re.compile(rf"(?<=[.;])(?<!vs\.) |(?<=,) (?=and (?:(?:{MINE_}) |[a-z]+ing 
 NUMBERS = {w: k for k, w in enumerate(("One", "Two", "Three", "Four", "Five", "Six"), 1)}
 AMOUNT = "|".join([r"\d+", *NUMBERS, *(w.lower() for w in NUMBERS)])
 PART = r"outer|cent(?:ral|re)|front|rear|first-line|second-wave|other"      # words for a part of the units of one kind
-COUNTS = re.compile(rf"\b({AMOUNT}) ((?:(?:{PART}|standard|spread|spaced|flaming|magical|fast|shielded|unshielded|Stalking|Ironbeard-boosted|Vampireslayer|Dig In!) )*)({MINE_})(?![\w])(?! \()")
+COUNTS = re.compile(rf"(?<!tier )(?<!replacing the )\b({AMOUNT}) ((?:(?:{PART}|standard|spread|spaced|flaming|magical|fast|shielded|unshielded|Stalking|Ironbeard-boosted|Vampireslayer|Dig In!) )*)({MINE_})(?![\w])(?! \()")
 number_of = lambda w: int(w) if w.isdigit() else NUMBERS[w.capitalize()]
 have_ = lambda w, us: sum(u["c"] for u in us if same_unit(w, u["n"]) or base(u["n"]) in OWNUNITS[w] or u["n"].startswith(w + " (Malakai"))
 
@@ -873,6 +949,12 @@ def arrange(a, line):
         """Copies of a unit, in pairs left and right. The second of a pair mirrors the first if that ground is free."""
         out = []
         for k, p in enumerate(ps):
+            if len(out) > k:
+                continue
+            two = pair_spot(taken, *size(i), p) if us[i]["k"] == "shot" and p[0] and k + 1 < len(ps) and abs(p[0] + ps[k + 1][0]) < .2 and p[1] == ps[k + 1][1] else None
+            if two:
+                out += two
+                continue
             q = (-out[-1][0], out[-1][1], -out[-1][2]) if k % 2 and p[0] and abs(p[0] + ps[k - 1][0]) < .2 else None
             if q and all(apart(quad(q, *size(i), 1.5), x) for x in taken):
                 taken.append(quad(q, *size(i)))
@@ -1052,7 +1134,7 @@ def against(a, name):
     for c, n in o:
         k = next(k for k, u in enumerate(us) if u["n"] == n)
         ps = us[k]["at"]
-        cut = min(itertools.combinations(range(len(ps)), c), key=lambda q: (abs(sum(ps[x][0] for x in q)) * (-1 if us[k]["k"] == "line" and c % 2 else 1), -max(ps[x][0] for x in q)))      # both sides stay the same. A single unit of the front line leaves at the end of the line
+        cut = min(itertools.combinations(range(len(ps)), c), key=lambda q: (abs(sum(ps[x][0] for x in q)) * (-1 if us[k]["k"] == "line" and c % 2 else 1), -sum(ps[x][1] for x in q) if us[k]["k"] == "line" and not any(p[2] for p in ps) else 0, -max(ps[x][0] for x in q)))      # both sides stay the same. A single unit of the front line leaves at the end of the line
         gone += [(us[k]["k"], ps[x]) for x in cut]
         us[k].update(at=[p for x, p in enumerate(ps) if x not in cut], c=len(ps) - c)
     line = line_of(a["id"])
@@ -1073,6 +1155,8 @@ def against(a, name):
               for step_ in [next((r for r in cb.extra["Step against"] if r["name"] == name and OWN(r["army"])[0] == a["id"] and w_ in r["do"]), None)] if need(step_, f"the words of the step that give a place in {a['id']} against {name}") or True]
     ids, forest, closer, sent = moved(us, MOVES.get((name, a["id"]), []) + extra_, a["forest"])
     groups, steps = wiring(a["id"], us)
+    home = {i: g for g, l in a["groups"].items() for i in l}      # a swap does not change the group of a unit that was there before
+    groups = {g: l for g in dict.fromkeys([*a["groups"], *groups]) if (l := [i for i in range(len(us)) if us[i]["c"] and home.get(i, next((h for h, m in groups.items() if i in m), None)) == g])}
     kin = {k: [x for x, u in enumerate(us) if u["n"] in [n for _, n in i] and u["k"] == k] for k in BAND}
     before = {st["h"]: st for st in a["steps"]}
     for st in steps:                                         # a new unit takes part in the steps of the unit of its kind that it stands in for
