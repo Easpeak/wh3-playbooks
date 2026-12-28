@@ -169,6 +169,9 @@ REACH_CLAIMS = [("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers
                 ("late-slayer-throng", "Daemon Slayer", "Glorious Death", {"Giant Slayers": 3}, "covers 3 of 5 Giant Slayers"),
                 ("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers": 4}, "covering all 4 spread Ironbreakers with magical attacks"),
                 *(("steel", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 2}, words) for words in ("inside Garagrim Ironfist's 55 m The War-Mourner aura", "Organ Guns inside Garagrim Ironfist's 55 m aura", "inside Garagrim Ironfist's 55 m magical-attack aura")),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "The War-Mourner aura over all 4 Giant Slayers at launch"),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "The War-Mourner aura centered on all 4 Giant Slayers"),
+                ("late-hold-bulwark", "Lord", "Aura of Endurance", {"Ironbreakers": 2}, "over both front Ironbreakers"),
                 *((army, "Master Engineer", "Gatekeeper's Helm", {"Organ Guns": n}, words) for army, n, words in (
                     ("flagship", 2, "still within 35 m of Master Engineer"), ("gunline", 2, "staying inside Master Engineer's 35 m aura"),
                     *((x, 2, "behind the centre inside Master Engineer's aura") for x in ("flagship", "gunline", "steel", "late-hold-bulwark"))))]

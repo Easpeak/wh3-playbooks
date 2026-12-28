@@ -494,12 +494,25 @@ def moved(us, rows_, forest):
             dx, dy = -26, 34
             at = [(us[i]["at"][j][0] + dx, us[i]["at"][j][1] + dy - (8 if u["k"] == "shot" else 0), 0) for j in js]
         elif to == "hidden":                                 # a wood on the left flank, one behind the other
-            before = sum(len(x) for (a, _), x in hidden[:[a for (a, _), _ in hidden].index(i)])
+            troops = [(a, len(x)) for (a, _), x in hidden if us[a]["k"] not in ("hero", "lord")]
+            before = sum(x for a, x in troops[:[a for a, _ in troops].index(i)]) if u["k"] not in ("hero", "lord") else 0
             edge = max([abs(p[0]) + x["w"] / 2 for a, x in enumerate(us) if x["k"] != "air" for b, p in enumerate(x["at"]) if (a, b) not in away] + [60])
             at = [(-(edge + 62), -6 + (before + k) * 19, 0) for k in range(c)]
+            if u["k"] in ("hero", "lord"):                   # beside the middle of the largest unit that hides with them, one behind the other
+                people, big = [(a, x) for (a, _), js_ in hidden if us[a]["k"] in ("hero", "lord") for x in js_], max(range(len(troops)), key=lambda q: troops[q][1])
+                first = sum(x for _, x in troops[:big])
+                chief = [p for p in people if us[p[0]]["k"] == "lord"]      # the lord in the middle of his heroes
+                people = [p for p in people if p not in chief]
+                people = people[:len(people) // 2] + chief + people[len(people) // 2:] if chief else people
+                at = [(-(edge + 24), -6 + (first + (troops[big][1] - 1) / 2) * 19 + (people.index((i, j)) - (len(people) - 1) / 2) * 9.5, 0) for j in js]
         elif to == "rear" and BATTERIES(u["n"]):
             y = min(us[i]["at"][j][1] for j in js)
             at = row(y, number(r"(\d+) m apart", how, 15))
+        elif to == "front" and u["k"] in ("hero", "lord") and "ahead of the reserve" in how:      # they wait alone in front of infantry that holds back
+            near = next((us[a]["at"][b] for a, b in ids if us[a]["k"] in ("hero", "lord") and re.search(rf"(?:within \d+ m of|side of the) {re.escape(us[a]['n'])}\b", how)), None)
+            m = number(r"(\d+) m (?:off|of|on either side)", how, 0)
+            last_ = max([us[a]["at"][b][0] for a, b in ids if us[a]["k"] in ("hero", "lord")] + [0])
+            at = [(near[0] - m, -10, 0), (near[0] + m, -10, 0)] if near and c == 2 else [(near[0] + m - 1, -10, 0)] if near else [(last_ + m, -10, 0)] if " off " in how else [(-5 if "beside" in how else 0, -10, 0)]
         elif to == "front" and u["k"] == "hero":
             at = [(p[0], p[1], 0) for p in (AHEAD[2:] + AHEAD[:2])[:c]] if c < 3 else row(-10, 20)
         elif to == "front":
@@ -526,14 +539,19 @@ def moved(us, rows_, forest):
         elif to == "rear":                                   # guards of the guns
             m = number(r"within (\d+) m", how, 10) * .6
             at = [(14, by1 + 8, 0)] if c == 1 and "inside" in how else [(s_ * bx * .62, by1 + m + d / 2 + 4, 0) if "behind" in how else (s_ * (bx + d / 2 + m), mid, s_ * 90) for s_ in side]
+        elif to == "centre" and u["k"] == "lord":            # the words of the army and of this enemy give the same distance
+            at = [us[i]["at"][j] for j in js]
         elif to in ("second row", "centre"):
             lord = next(x for x in us if x["k"] == "lord")["at"][0]
             m = number(r"(\d+) m (?:away )?from", how, 0)
             at = [(lord[0] + m, lord[1], 0)] if m and c == 1 else [(x + lord[0], y, 0) for x, y, _ in row(lord[1] + 14, 4)]
         elif to == "reserve":
             m = number(r"(\d+) m (?:back|behind)", how, 40)
-            if re.search("behind heroes", how):
-                at = row(-10 + m, 6, 3)
+            if re.search("behind (?:the )?heroes", how) and "beside" in how:
+                wide_ = max(abs(us[a]["at"][b][0]) + us[a]["w"] / 2 for a, b in ids if us[a]["k"] == "line" and us[a]["at"][b][1] < 60 and "eserve" in next(r_["to"] for (a_, r_), js_ in todo if a_ == a and b in js_))
+                at = [((-1 if k % 2 == 0 else 1) * (wide_ + 6 + w / 2 + k // 2 * (w + 6)), -10 + m, 0) for k in range(c)]
+            elif re.search("behind (?:the )?heroes", how):
+                at = row(-10 + m, 6, 2 if c == 4 else 3)
             else:
                 closer |= m > 40 or "beyond" in how
                 at = row(max(by1, max([p[1] for x in us if x["k"] in ("shot", "gun") for p in x["at"]] + [0])) + min(m, 40), 10)

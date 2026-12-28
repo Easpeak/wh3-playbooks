@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Seventh answer, 2026-12-28: the places, two parts, saved as `strategy/malakai_places.md`. **On the page. All nine points about auras are settled.** Open: where heroes stand in ten battles in which the infantry in front of them hides, see below.
+- Seventh answer, 2026-12-28: the places, three parts, saved as `strategy/malakai_places.md`. **On the page, nothing is open.**
 
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
@@ -30,6 +30,16 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Control below 50 | A Thane or a Runesmith until corruption clears | The Runesmith lowers corruption by 2. The Thane adds 1 Control | The fact stands beside the text |
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
+
+## Seventh answer, 2026-12-28: places, part 3
+
+29 new places in ten battles: Late Slayer Airship against The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Slayer Throng against Clan Eshin, The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Hold Bulwark against Wood Elves. No place on the page says "Not written yet" any more.
+
+Checked and right: all five heroes and both Slayer units can hide in a forest. Armour, speed, ranges and resistances of every enemy unit he names. Committed Blood Oath reaches 50 m and heals up to 2 allies, Guardian 35 m. Elfslayer gives missile block, and Gotrek takes it in this build. The War-Mourner covers all 4 Giant Slayers in the forest, Aura of Endurance both front Ironbreakers against Wood Elves, measured on the map.
+
+| Where | He says | Game files say |
+|---|---|---|
+| Late Slayer Throng against Clan Eshin | Both Dragon Slayers have 35% missile resistance | The first one: 15% base, Toughened Skin and Rune of Grimnir. The second takes Experienced Wanderer instead of Toughened Skin, so he has 25%. Small, it changes no place |
 
 ## Seventh answer, 2026-12-28: places, part 2 of 2
 
@@ -55,16 +65,7 @@ Seven new front lines and 13 new or changed places for nine armies, and the step
 | Organ Guns 30 m apart, five battles (sixth answer) | Inside the 35 m of the Master Engineer | Only one end of each battery. Beside the text |
 | Dark Elves, Late Blackpowder Gunline | Thunderers outrange Scourgerunner Chariots | 145 m against 150 m, or 174 m with two technologies. The other guns do outrange them |
 
-**Open: nobody has written where these stand.** The Giant Slayers hide or go to the guns, and the general row says "ahead of the infantry". The page says "Not written yet".
-
-| Army | Enemy | Units |
-|---|---|---|
-| Late Slayer Airship | The Empire, Wissenland & Nuln, High Elves | Gotrek, Felix, Garagrim Ironfist, 2 Doomseekers |
-| Late Slayer Airship | Wood Elves | Gotrek, Felix, Garagrim Ironfist |
-| Late Slayer Throng | Clan Eshin, Wood Elves | Daemon Slayer, 2 Dragon Slayers, 2 Doomseekers |
-| Late Slayer Throng | High Elves | Daemon Slayer, 2 Dragon Slayers, 4 Doomseekers |
-| Late Slayer Throng | The Empire, Wissenland & Nuln | Daemon Slayer, 2 Dragon Slayers |
-| Late Hold Bulwark | Wood Elves | Lord, because the Hammerers beside him go to the guns |
+Open after part 2: where heroes, Doomseekers and one Lord stand in ten battles in which the infantry hides, holds back or goes to the guns. Settled in part 3.
 
 On the page: the Lord of Late Hold Bulwark stands behind the guns against Clan Eshin, because the step says so (`STEP_PLACES` in the lord file).
 
