@@ -31,6 +31,8 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("map_malakai", "The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours"),
     ("traits_defeated_lords", "Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1"),
     ("campaign_rules", "Difficulty effects and supply lines"),
+    ("rivals", "Every legendary lord and his faction: start, wars and treaties on turn 1, lord effect"),
+    ("diplomacy", "Base relations between races, what each deed costs or gives, what counts as treachery"),
 ]
 RACES = (("dwarfs", "Dwarfs"), ("high_elves", "High Elves"))
 
@@ -69,7 +71,7 @@ def write(out, patch):
         races = {}
         for f in enemy:
             races.setdefault(re.sub(r"(_\d+)?\.md$", "", f), []).append(f)
-        t += ["## Every other race, as an opponent", "", "Numbers, resistances, shots, attributes and ability names of all units, lords and heroes. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.", "",
+        t += ["## Every other race, as an opponent", "", "Numbers, resistances, shots, attributes and ability names of all units, lords and heroes, and the settlement tier each unit needs. No skills, buildings or technologies. Dwarfs and High Elves have their own `units_` and `characters_` files.", "",
               "| File | Race | Size |", "|---|---|---|"]
         for fs in races.values():
             title = re.search(r"^# (.+?) as an opponent", open(f"{out}/{fs[0]}", encoding="utf-8").read(), re.M)[1]

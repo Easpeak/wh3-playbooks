@@ -1,7 +1,7 @@
 # Vampire Counts as an opponent, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -20,6 +20,17 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Corpse Cart, Corpse Cart (Balefire), Corpse Cart (Unholy Lodestone), Crypt Horrors, Helman Ghorst, Helman Ghorst on corpse cart, Master Necromancer (Undeath) on corpse cart, Master Necromancer (Undeath) on corpse cart with balefire, Master Necromancer (Undeath) on corpse cart with lodestone, Master Necromancer (Vampires) on corpse cart, Master Necromancer (Vampires) on corpse cart with balefire, Master Necromancer (Vampires) on corpse cart with lodestone, Mortis Engine, Necromancer (Undeath) on corpse cart, Necromancer (Undeath) on corpse cart with balefire, Necromancer (Undeath) on corpse cart with lodestone, Necromancer (Vampires) on corpse cart, Necromancer (Vampires) on corpse cart with balefire, Necromancer (Vampires) on corpse cart with lodestone, Strigoi Ghoul King, Strigoi Ghoul King on terrorgheist, Strigoi Vampire Lord, Strigoi Vampire Lord on terrorgheist, Terrorgheist, The Claw of Nagash (Mortis Engine), The Sternsmen (Grave Guard), Verek's Reavers (Black Knights, Lances & Barding)
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- tier 1: Crypt Ghouls, Dire Wolves
+- tier 2: Cairn Wraiths, Corpse Cart (Balefire), Corpse Cart (Unholy Lodestone), Grave Guard, Grave Guard (Great Weapons), Grave Guard (Halberds)
+- tier 3: Black Coach, Black Knights, Black Knights (Lances & Barding), Crypt Horrors, Lahmian Handmaidens (Death), Lahmian Handmaidens (Shadows), Vargheists, Zombie Dragon
+- tier 4: Coven Throne, Drakenhof Templars, Hexwraiths, Mortis Engine, Varghulf
+- tier 5: Blood Knights, Blood Knights (Lances), Terrorgheist
+- no ordinary building: landmark, ship, mechanic, script or battle only: Corpse Cart, Fell Bats, Skeleton Spearmen, Skeleton Warriors, Spirit Host, Sylvanian Crossbowmen, Sylvanian Handgunners, Zombies
 
 ## Units
 

@@ -1,7 +1,7 @@
 # Khorne as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -18,6 +18,17 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: none
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Bloodletters of Khorne, Chaos Warriors of Khorne
+- tier 1: Chaos Warhounds of Khorne, Khorngors
+- tier 2: Bloodbeasts of Khorne, Chaos Furies (Khorne), Chaos Warriors of Khorne (Halberds), Flesh Hounds of Khorne, Spawn of Khorne
+- tier 3: Blood Shrine of Khorne, Chaos Warriors of Khorne (Dual Weapons), Exalted Bloodletters of Khorne, Gorebeast Chariots of Khorne, Minotaurs of Khorne, Minotaurs of Khorne (Great Weapons), Skullreapers, Slaughterbrute
+- tier 4: Skullcannon, Soul Grinder of Khorne, Wrathmongers
+- tier 5: Bloodcrushers of Khorne, Bloodthirster, Skullcrushers of Khorne
 
 ## Units
 

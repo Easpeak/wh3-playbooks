@@ -1,7 +1,7 @@
 # Skaven as an opponent, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -20,6 +20,17 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Brood Horror, Hell Pit Abomination, Packmaster on brood horror, The Thing-Thing (Hell Pit Abomination), Throt the Unclean, Throt the Unclean on brood horror, Warlord on brood horror, Warpfire's Wheel (Doomwheel)
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Skavenslave Slingers, Skavenslave Spears, Skavenslaves
+- tier 1: Clanrat Spears, Clanrats, Pusbags
+- tier 2: Clanrat Spears (Shields), Clanrats (Shields), Night Runners, Night Runners (Slings), Warp-Grinders, Warpfire Throwers, Wolf Rats, Wolf Rats (Poison)
+- tier 3: Gutter Runner Slingers, Gutter Runner Slingers (Poison), Gutter Runners, Gutter Runners (Poison), Plague Monks, Plagueclaw Catapults, Poisoned Wind Globadiers, Rat Ogres, Ratling Guns, Stormvermin (Halberds), Stormvermin (Swords & Shields)
+- tier 4: Brood Horror, Death Globe Bombardiers, Death Runners, Doom-Flayers, Eshin Triads, Mutant Rat Ogre, Plague Monk Censer Bearers, Poisoned Wind Mortars, Stormfiends (Doom-flayer Gauntlets), Stormfiends (Grinderfists), Stormfiends (Windlaunchers), Warp Lightning Cannons, Warplock Jezzails
+- tier 5: Cauldron of a Thousand Poxes, Doomwheel, Hell Pit Abomination, Stormfiends (Ratling Cannons), Stormfiends (Shock Gauntlets), Stormfiends (Warpfire Projectors), Warp-Doom Magma-Cannon
 
 ## Units
 

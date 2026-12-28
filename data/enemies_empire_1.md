@@ -1,7 +1,7 @@
 # The Empire as an opponent, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,18 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: none
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Archers, Spearmen
+- tier 1: Free Company Militia, Pistoliers, Spearmen (Shields), Swordsmen
+- tier 2: Crossbowmen, Empire Knights, Flagellants, Halberdiers, Handgunners, Hunting Hounds, Mortars, Outriders, War Wagons, Warriors of Ulric
+- tier 3: Great Cannons, Greatswords, Hochland Long Rifles, Huntsmen, Knights Panther, Knights of the Black Rose, Knights of the Blazing Sun, Knights of the White Wolf, Nuln Ironsides, Outriders (Grenade Launchers), Reiksguard, War Wagons (Mortars), Wolf-kin
+- tier 4: Demigryph Knights, Demigryph Knights (Halberds), Helblaster Volley Guns, Helstorm Rocket Battery, Land Ship, Teutogen Guard
+- tier 5: Celestial Hurricanum, Luminark of Hysh, Steam Tank, Steam Tank (Volley Gun)
+- no ordinary building: landmark, ship, mechanic, script or battle only: Amethyst Helstorm Rocket Battery, Amethyst Ironsides, Amethyst Land Ship, Amethyst Outriders, Carroburg Greatswords (Greatswords), Eldred's Guard (Spearmen, Shields), Gunderman's Surefires (Handgunners), Knights of Morr (Empire Knights), Knights of the Everlasting Light (Empire Knights), Nordland Mariners (Halberdiers), Obsinite Gyrocopters, Sootson's Guns (Mortars), Stir River Patrol (Crossbowmen), Swords of Ulric (Swordsmen), The Bordermen (Outriders, Grenade Launchers), The Emperor's Wrath (Steam Tank), The Noble Sons Abroad (Pistoliers), The Stubborn Bulls (Empire Knights, Greatswords)
 
 ## Units
 

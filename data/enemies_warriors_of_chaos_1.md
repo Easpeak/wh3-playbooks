@@ -1,7 +1,7 @@
 # Warriors of Chaos as an opponent, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -20,6 +20,12 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Bane of Wittengast (Giant Spined Chaos Beast), Chaos Trolls, Chaos Trolls (Armoured), Giant Spined Chaos Beast, Morbidex Twiceborn, Morbidex Twiceborn on tripletongue
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- no ordinary building: landmark, ship, mechanic, script or battle only: Aspiring Champions, Basilisk, Chaos Chariots, Chaos Chariots of Khorne, Chaos Chariots of Nurgle, Chaos Chariots of Slaanesh, Chaos Chariots of Tzeentch, Chaos Feral Manticore, Chaos Giant, Chaos Knights, Chaos Knights (Lances), Chaos Knights of Khorne, Chaos Knights of Khorne (Lances), Chaos Knights of Nurgle, Chaos Knights of Nurgle (Lances), Chaos Knights of Slaanesh, Chaos Knights of Slaanesh (Lances), Chaos Knights of Tzeentch (Lances), Chaos Siege Giant, Chaos Spawn, Chaos Trolls, Chaos Trolls (Armoured), Chaos Warhounds, Chaos Warhounds (Poison), Chaos Warriors, Chaos Warriors (Great Weapons), Chaos Warriors (Halberds), Chaos Warriors of Nurgle, Chaos Warriors of Nurgle (Great Weapons), Chaos Warriors of Slaanesh, Chaos Warriors of Slaanesh (Hellscourges), Chaos Warriors of Tzeentch, Chaos Warriors of Tzeentch (Halberds), Chaos Warshrine, Chaos Warshrine of Khorne, Chaos Warshrine of Nurgle, Chaos Warshrine of Slaanesh, Chaos Warshrine of Tzeentch, Chosen, Chosen (Great Weapons), Chosen (Halberds), Chosen of Khorne, Chosen of Khorne (Dual Weapons), Chosen of Nurgle, Chosen of Nurgle (Great Weapons), Chosen of Slaanesh, Chosen of Slaanesh (Hellscourges), Chosen of Tzeentch, Chosen of Tzeentch (Halberds), Dragon Ogre Shaggoth, Dragon Ogres, Flayerkin, Forsaken, Forsaken of Khorne, Forsaken of Slaanesh, Giant Spined Chaos Beast, Gorebeast Chariots, Hellcannon, Marauder Horsemasters, Marauder Horsemen, Marauder Horsemen (Throwing Axes), Marauder Horsemen of Khorne (Throwing Axes), Marauder Horsemen of Nurgle (Throwing Axes), Marauder Horsemen of Slaanesh, Marauder Horsemen of Tzeentch, Marauders, Marauders (Great Weapons), Marauders of Khorne, Marauders of Khorne (Dual Weapons), Marauders of Nurgle, Marauders of Nurgle (Great Weapons), Marauders of Slaanesh, Marauders of Slaanesh (Hellscourges), Marauders of Tzeentch, Marauders of Tzeentch (Spears), Putrid Blightkings, Putrid Blightkings (Dual Axes), Putrid Blightkings (Great Weapons)
 
 ## Units
 

@@ -1,7 +1,7 @@
 # Chaos Dwarfs as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -18,6 +18,17 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - fire: 35% Astragoth Ironhand, Bale Taurus, Daemonsmith Sorcerer (Death) on bale taurus, Daemonsmith Sorcerer (Death) on great taurus, Daemonsmith Sorcerer (Fire) on bale taurus, Daemonsmith Sorcerer (Fire) on great taurus, Daemonsmith Sorcerer (Hashut) on bale taurus, Daemonsmith Sorcerer (Hashut) on great taurus, Daemonsmith Sorcerer (Metal) on bale taurus, Daemonsmith Sorcerer (Metal) on great taurus, Drazhoath the Ashen, Drazhoath the Ashen on bale taurus cinderbreath, Great Taurus, K'daai Destroyer, K'daai Fireborn, Overseer on great taurus, Sorcerer-Prophet (Death) on bale taurus, Sorcerer-Prophet (Death) on great taurus, Sorcerer-Prophet (Fire) on bale taurus, Sorcerer-Prophet (Fire) on great taurus, Sorcerer-Prophet (Hashut) on bale taurus, Sorcerer-Prophet (Hashut) on great taurus, Sorcerer-Prophet (Metal) on bale taurus, Sorcerer-Prophet (Metal) on great taurus, The Blazing Beards of Bazherak (Chaos Dwarf Warriors), Zhatan the Black on great taurus; 25% Bull Centaur Taur'ruk, Daemonsmith Sorcerer (Death), Daemonsmith Sorcerer (Death) on lammasu, Daemonsmith Sorcerer (Fire), Daemonsmith Sorcerer (Fire) on lammasu, Daemonsmith Sorcerer (Hashut), Daemonsmith Sorcerer (Hashut) on lammasu, Daemonsmith Sorcerer (Metal), Daemonsmith Sorcerer (Metal) on lammasu, Infernal Castellan, Infernal Guard, Infernal Guard (Fireglaives), Infernal Guard (Great Weapons), Infernal Ironsworn, Lammasu, Overseer, Overseer on lammasu, Sorcerer-Prophet (Death), Sorcerer-Prophet (Death) on lammasu, Sorcerer-Prophet (Fire), Sorcerer-Prophet (Fire) on lammasu, Sorcerer-Prophet (Hashut), Sorcerer-Prophet (Hashut) on lammasu, Sorcerer-Prophet (Metal), Sorcerer-Prophet (Metal) on lammasu, The Granite Guard (Chaos Dwarf Blunderbusses), The Immortals (Infernal Ironsworn), Zhatan the Black, Zhatan the Black on lammasu; 15% Bull Centaur Renders, Bull Centaur Renders (Dual Axes), Bull Centaur Renders (Great Weapons), Chaos Dwarf Blunderbusses, Chaos Dwarf Warriors, Chaos Dwarf Warriors (Great Weapons), Deathshrieker Rocket Launcher, Dreadquake Mortar, Hashut's Dark Ravagers (Bull Centaur Renders, Dual Axes), Iron Daemon, Iron Daemon, Dreadquake Mortar, Magma Cannon, Skullcracker, Skullcracker, Dreadquake Mortar, Supply Train, The Daemon's Tongue (Iron Daemon), The Daemon's Tongue, Dreadquake Mortar
 - ward: none
 - Regeneration: none
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- tier 1: Goblin Labourers, Hobgoblin Archers, Hobgoblin Cutthroats, Hobgoblin Sneaky Gits, Orc Labourers
+- tier 2: Bull Centaur Renders, Chaos Dwarf Blunderbusses, Chaos Dwarf Warriors, Chaos Dwarf Warriors (Great Weapons), Great Taurus, Hobgoblin Bolt Thrower, Hobgoblin Wolf Raiders (Bows), Hobgoblin Wolf Raiders (Spears), Iron Daemon, Magma Cannon, Skullcracker
+- tier 3: Bull Centaur Renders (Dual Axes), Bull Centaur Renders (Great Weapons), Deathshrieker Rocket Launcher, Infernal Guard, Infernal Guard (Great Weapons), K'daai Fireborn, Lammasu
+- tier 4: Bale Taurus, Infernal Guard (Fireglaives), Infernal Ironsworn
+- tier 5: Chaos Siege Giant, Dreadquake Mortar, Iron Daemon, Dreadquake Mortar, K'daai Destroyer, Skullcracker, Dreadquake Mortar
+- no ordinary building: landmark, ship, mechanic, script or battle only: Supply Train
 
 ## Units
 

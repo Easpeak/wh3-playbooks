@@ -15,6 +15,7 @@ CODES = {"tmb": "wh2_dlc09_sc_tmb_tomb_kings", "cst": "wh2_dlc11_sc_cst_vampire_
          "tze": "wh3_main_sc_tze_tzeentch", "bst": "wh_dlc03_sc_bst_beastmen", "wef": "wh_dlc05_sc_wef_wood_elves", "nor": "wh_dlc08_sc_nor_norsca", "brt": "wh_main_sc_brt_bretonnia",
          "chs": "wh_main_sc_chs_chaos", "dwf": "wh_main_sc_dwf_dwarfs", "emp": "wh_main_sc_emp_empire", "grn": "wh_main_sc_grn_greenskins", "vmp": "wh_main_sc_vmp_vampire_counts"}
 ORDER = {"melee_infantry": 0, "missile_infantry": 1, "melee_cavalry": 2, "missile_cavalry": 3, "chariot": 4, "war_beast": 5, "monstrous_infantry": 6, "monstrous_cavalry": 6, "monster": 7, "warmachine": 8}
+SHIP = re.compile(r"spirit_of_grungni|dragonship|black_ark|blackark|horde|colony|special_settlement")        # buildings that do not stand in an ordinary settlement
 RES = (("damage_mod_physical", "physical"), ("damage_mod_missile", "missile"), ("damage_mod_magic", "spell"), ("damage_mod_flame", "fire"), ("damage_mod_all", "ward"))
 
 
@@ -62,6 +63,54 @@ class Enemies:
             abil[r["land_unit"]].append((r["ability"], r["culture"]))
         self.abil = abil
         self.burn = num(-next(float(r["value"]) for r in T("special_ability_phase_stat_effects") if r["phase"] == "wh_main_unit_passive_regeneration" and r["stat"] == "stat_weakness_flame"))
+
+    def prepare_tiers(self):
+        """Buildings that give a unit, and the chains that belong to a landmark."""
+        g, T = self.g, self.g.T
+        F = bd.Files.__new__(bd.Files)
+        F.g, F.regs = g, {r["region"].replace(bd.CAMPAIGN + "_region_", ""): r["region"] for r in T("region_to_province_junctions") if bd.CAMPAIGN in r["region"]}
+        mine, g.chains = g.chains, sorted({b["chain"] for b in T("building_levels")})
+        self.landmark = {c for c, ns in F.places().items() if ns}
+        g.chains = mine
+        self.gives = collections.defaultdict(list)
+        for r in T("building_units_allowed"):
+            if r["building"] in g.levels:
+                self.gives[r["unit"]].append((r["building"], r["faction"]))
+        sets = collections.defaultdict(set)
+        for c in T("building_chain_availability_sets"):
+            sets[c["id"]].add(c["building_chain"])
+        self.open_to = collections.defaultdict(set)         # culture -> chains that every faction of it can build
+        for a in T("building_chain_availabilities"):
+            if a["campaign"] in ("", bd.CAMPAIGN) and a["culture"] and not a["faction"]:
+                self.open_to[a["culture"]] |= sets[a["set_id"]]
+        self.variant = collections.defaultdict(list)
+        for r in T("building_culture_variants"):
+            self.variant[r["building"]].append(r)
+
+    def tier(self, u, s):
+        """(lowest settlement tier of an ordinary building that gives the unit, the factions if only they have it). None = no such building."""
+        if not hasattr(self, "gives"):
+            self.prepare_tiers()
+        cul, plain, own = self.culture[s], [], collections.defaultdict(set)
+        for b, f in self.gives.get(u, []):
+            c = self.g.levels[b]["chain"]
+            if c not in self.open_to[cul] or c in self.landmark or SHIP.search(c):
+                continue
+            vs = [r for r in self.variant[b] if r["culture"] in ("", cul)]
+            some = {f} if f else {r["faction"] for r in vs if r["disables"] != "true"} if vs and all(r["faction"] for r in vs) else set()
+            n = bd.level(self.g.levels[b])
+            if some - {""}:
+                own[n] |= {self.g.faction(x) for x in some if x}
+            else:
+                plain.append(n)
+        return (min(plain), "") if plain else (min(own), ", ".join(sorted(own[min(own)]))) if own else None
+
+    def tier_lines(self, s, us):
+        by = collections.defaultdict(set)
+        for u in us:
+            t = self.tier(u, s)
+            by[t[0] if t else 9].add(self.U.name(u) + (f" (only {t[1]})" if t and t[1] else ""))
+        return ["- " + ("any settlement" if t == 0 else "no ordinary building: landmark, ship, mechanic, script or battle only" if t == 9 else f"tier {t}") + ": " + ", ".join(sorted(by[t])) for t in sorted(by)]
 
     def slug(self, s):
         return "enemies_" + re.sub(r"^the_|^grand_", "", re.sub(r"[^a-z]+", "_", self.name[s].lower()).strip("_"))
@@ -120,7 +169,9 @@ class Enemies:
                     seen.add(tuple(r))
                     out.append(r)
             return out
-        blocks = [["## Resistances at a glance", "", "Base values. A minus is a weakness. Every unit, lord and hero of the tables below is counted.", ""] + self.summary(mine) + [""]]
+        blocks = [["## Resistances at a glance", "", "Base values. A minus is a weakness. Every unit, lord and hero of the tables below is counted.", ""] + self.summary(mine) + [""],
+                  ["## Settlement tier a unit needs", "", "The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.", ""]
+                  + self.tier_lines(s, us["unit"]) + [""]]
         parts = collections.OrderedDict((("Units", us["unit"]), ("Regiments of Renown", us["ror"])))
         for h, list_ in parts.items():
             rs = rows(list_)

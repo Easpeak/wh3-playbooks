@@ -1,7 +1,7 @@
 # High Elves: units
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this unit, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
@@ -21,7 +21,7 @@ Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has t
 | Phoenix Guard | melee infantry | 1400 | 350 | Temple of Asuryan (settlement tier 4); Twin Throne Citadel (settlement tier 4), only High Elf Sea Patrol; Oathsworn Sanctum (Dragonship) |
 | Archers | missile infantry | 475 | 119 | any settlement building |
 | Archers (Light Armour) | missile infantry | 525 | 131 | Militia Camp (settlement tier 1); Laurelorn Forest (settlement tier 3) in Laurelorn Forest; Asur Martial Field (settlement tier 1), only High Elf Sea Patrol; Militia Deck (Dragonship) |
-| Lothern Sea Guard | missile infantry | 650 | 163 | any settlement building |
+| Lothern Sea Guard | missile infantry | 650 | 163 | Rally Field (settlement tier 2); Harbour (settlement tier 3); Harbour of Lothern (settlement tier 3) in Lothern; Asur Colony (main building of a colony, level 3); Dawn's Harbour (settlement tier 3) in Fortress of Dawn; Colony Docks (settlement tier 1) in Bordeleaux, Erengrad, Fortress of Dawn, Fu-Chow, Lothern, Marienburg; Sea Guards' Tent (settlement tier 2), only High Elf Sea Patrol; Dragonship Halls (Dragonship); Halls of the Kalendirian (Dragonship) |
 | Lothern Sea Guard (Shields) | missile infantry | 750 | 188 | War Hall (settlement tier 3); Colony Harbour (settlement tier 3) in Bordeleaux, Erengrad, Fortress of Dawn, Fu-Chow, Lothern, Marienburg; Barracks of the Ten Realms (settlement tier 3), only High Elf Sea Patrol; Soldier Quarters (Dragonship) |
 | Sentinels of Astaril | missile infantry | 750 | 188 | Mistwalkers' Keep (settlement tier 4), only Yvresse; Tor Yvresse (Elven City), only Yvresse |
 | Shadow Warriors | missile infantry | 850 | 213 | Aesanar Camp (settlement tier 2), only Nagarythe; War Hall (settlement tier 3); Barracks of the Ten Realms (settlement tier 3), only High Elf Sea Patrol; Specialist Training Hall (Dragonship) |

@@ -1,7 +1,7 @@
 # Dark Elves as an opponent
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
@@ -19,6 +19,18 @@ Base values. A minus is a weakness. Every unit, lord and hero of the tables belo
 - ward: none
 - Regeneration: Chill of Sontar (War Hydra), War Hydra
   The ability also makes its owner 20% weaker to fire, on top of the values above.
+
+## Settlement tier a unit needs
+
+The lowest tier of an ordinary building that gives the unit. Landmarks, ships and buildings of single factions count only where a line says so. It shows what can stand in a late army, not what the AI recruits. `[T]`: only the game tables.
+
+- any settlement: Dreadspears
+- tier 1: Bleakswords, Darkshards
+- tier 2: Dark Riders, Dark Riders (Repeater Crossbows), Darkshards (Shields), Shades, Witch Elves
+- tier 3: Black Ark Corsairs, Black Ark Corsairs (Handbows), Bloodwrack Medusa, Dark Riders (Shields), Doomfire Warlocks, Harpies, Reaper Bolt Throwers, Scourgerunner Chariots, Shades (Dual Weapons), Shades (Greatswords), Sisters of Slaughter
+- tier 4: Black Guard of Naggarond, Cold One Chariots, Cold One Knights, Feral Manticore, Har Ganeth Executioners, Kharibdyss, War Hydra
+- tier 5: Black Dragon, Bloodwrack Shrine, Cold One Dread Knights
+- no ordinary building: landmark, ship, mechanic, script or battle only: Explosive Squig, Feral Mammoth, Giant Wolves
 
 ## Units
 

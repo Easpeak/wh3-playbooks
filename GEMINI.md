@@ -32,7 +32,8 @@ If a file is missing, if you cannot open it, or if you cannot see the END line o
 | 1. Overview | `factions_<race>` for the start, the lord effect and the victory conditions, `mechanics_<race>`, `campaign_rules` for difficulty and supply lines |
 | 3. Skill build | `skills_<race>_shared`, then `_lords`, then `_lookup` for the unit lists |
 | 4 and 5. Armies, formation and battle | `units_<race>`, `units_<race>_special`, `characters_<race>`, `formation_<race>` (width, depth, firing arc and skirmish mode of each unit) |
-| Every claim about an enemy, in any section | `enemies_<race of the enemy>`. Dwarfs and High Elves as enemies: `units_` and `characters_` of that race |
+| Every claim about an enemy, in any section | `enemies_<race of the enemy>`: numbers, resistances, and the settlement tier each unit needs. Dwarfs and High Elves as enemies: `units_` and `characters_` of that race. What is special about one faction: `rivals` |
+| Friends, treaties, and friends who become enemies | `diplomacy` for the base relation between races and what each deed costs, `rivals` for wars and treaties on turn 1, `map_<lord>` for the distance |
 | 6. Heroes, items and runes | `skills_<race>_shared`, `_heroes`, `items_<race>`, `items_common`, `lookup_<race>_abilities`, `mechanics_<race>` for legendary heroes. Gotrek, Felix and Ulrika: `skills_gotrek_felix_ulrika`, `characters_gotrek_felix_ulrika` |
 | 7. Defence and risks | Garrisons in `buildings_<race>_settlement`, `campaign_rules` |
 | 8. Empire | `map_<lord>` for the land around his start: distance, climate, walls, resources, landmarks, neighbours. `map_settlements` for the rest of the world, `factions_<race>` for climates, `buildings_<race>_core`, `_settlement`, `_landmarks`, `_foreign`, `technologies_<race>`, `traits_defeated_lords` |
@@ -60,9 +61,9 @@ The page shows a map with a tier for every settlement in section 8. The user val
 - Go through the 30 nearest settlements in `map_<lord>_1.md` first, then the landmarks further away. 15 to 25 rows are enough. Settlements that deserve the same answer can share a row, but only when they lie together.
 - Distances in `map_<lord>` are straight lines on the map, not turns.
 
-## The six newer parts
+## The nine newer parts
 
-The user asked for them on 2026-12-26 and 2026-12-27. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
+The user asked for them between 2026-12-26 and 2026-12-28. Every brief has them. The page shows each one as a table or as cards, and Claude checks names and counts with a script.
 
 1. **Control groups**, one row per group, for every army. Name every unit of the army once, so that each army adds up to 20. Write units with their count: `4 Ironbreakers, 1 Gotrek`. Guard mode, fire at will and skirmish are `on`, `off` or `none`. `none` means that the switch does nothing for this group. Skirmish can only be `on` if every unit of the group has a skirmish mode: the column "Skirmish" in `formation_<race>` says which ones do.
 2. **Abilities and Runes**: the 12 to 20 that matter most for this lord, his heroes and his units. Verdict is `core` (use it in every battle), `situational` or `ignore`. Say when to use it and when to leave it. Include the ones that look good and are not. Do not repeat the numbers, the page adds them from the data.
@@ -78,6 +79,20 @@ The user asked for them on 2026-12-26 and 2026-12-27. Every brief has them. The 
    - **Trait of**: which beaten lords give the trait this build needs most, with the reason. Only for lords whose build gains from it. The data has the traits for beaten lords, no others.
    - **Swaps**: for each new army 2 to 4 enemies it really meets at that stage, 1 or 2 units out and the same number in. Same table as part 4, one row for each enemy and army.
    For a generic lord you would never use, write one sentence below the tables that says why.
+7. **Late enemies**: what the late armies of a race bring, and what you would change against them, if anything. Always for Skaven, The Empire, Dark Elves, High Elves and Wood Elves, the lord's own race included if it can become an enemy, and for the neighbours he will still fight late. "No change" is a good answer when it is true: say why the army is already right. The tables:
+   - **Late enemy**: one row for the race with the faction `any`. A second row only for a faction that fights in another way, for example because of its lord effect. Name units that stand under tier 3 to 5 in his `enemies_` file. The data does not say what the AI recruits: write what he can bring, not what he will bring.
+   - **Answer to**: one row for each late enemy and each late army of a build, with a verdict: `no change`, `places` (same units, other places), `units` (a swap) or `both`. For one faction write the race and the faction: `The Empire (Wissenland & Nuln)`.
+   - **Places against**: only for the verdicts `places` and `both`. One row for each kind of unit that moves. Use the units the army has after the swap. The column To is one of these: `front`, `centre`, `second row`, `rear`, `left flank`, `right flank`, `both flanks`, `air`, `reserve`, `hidden`. How says the rest: distances in metres, wide or deep lines, gaps, who guards whom.
+   - **Swaps** for the verdicts `units` and `both`: the same table as part 4, 1 or 2 units each way. A new row for an enemy and an army replaces the old one.
+8. **Friends who become enemies**: in a long campaign a friend by lore can turn into an enemy, because wars and treaties go wrong or because the player wants his land. 5 to 8 cases for the factions that matter to this lord, the closest friends first. Say how it happens, the first sign, what the player loses in trade, shields and goals, what he would gain, what to do, and whether it is worth it. At least one case is greed: the player attacks for land or a landmark. Use the values in `diplomacy`. If a friend next door has units your late armies are not built for, add rows for his race to the tables of part 7.
+
+9. **Places**: the formation has to fit the tactics (user, 2026-12-28). Every army has its own places, and the page builds the table "Who stands where", the battle map and the steps of the battle from the same rows. So never write one formation for all armies. The advice against a late enemy wins over the places of the army, and the places of the army win over the general formation table. The tables:
+   - **Front line of**: one row for each army with infantry. Shape is one of these: `Chevron` (pairs of units at 45 degrees with open lanes between them), `Straight line` (side by side), `Two lines` (a second line behind the first), `Refused flanks` (a straight line, the outer unit on each side stands back), `No front line` (everything flies or hides). How says the gaps and who stands ahead of the line.
+   - **Place of**: one row for each kind of unit in each army whose place the general formation table does not say, or says differently. All units of that kind stand in one row, with their count. If some stand elsewhere, say it in How. The column To has the same words as in part 7.
+   - Auras: before you write that an aura covers units, compare its radius with the width of the units in `formation_<race>.md`. A radius of 55 m is a circle 110 m wide. Four Giant Slayers of 60 m with gaps of 10 m are 270 m wide, so he covers two of them.
+   - **Step against**: one row where the step `Contact` of a battle is different against one enemy. Say in one or two short sentences who holds, who strikes and who fires when the lines meet. Write `Anyone` as the enemy for the normal step of an army.
+
+The assessment of threats in sections 1, 7 and 8 follows the same rule: friends by lore are not safe for ever. Say which borders are open if a friend turns, and which plans depend on him.
 
 ## Turn numbers
 
@@ -193,6 +208,20 @@ Swaps for one enemy, 1 or 2 units each way:
 | When this happens | Do this | Why |
 |---|---|---|
 
+Places of each army, for every army of section 4 and every new army:
+
+| Front line of | Shape | How | Why |
+|---|---|---|---|
+| <name of the army> | <Chevron, Straight line, Two lines, Refused flanks or No front line> | <gaps in metres, who stands ahead> | <reason> |
+
+| Place of | Units | To | How | Why |
+|---|---|---|---|---|
+| <name of the army> | <4 Quarrellers> | <front, centre, second row, rear, left flank, right flank, both flanks, air, reserve or hidden> | <distances, who guards whom> | <reason> |
+
+| Step against | Army | Step | What to do | Why |
+|---|---|---|---|---|
+| <race, race (faction), or Anyone> | <name of the army> | <Contact> | <who holds, who strikes, who fires> | <reason> |
+
 Control groups, one row per group, every army of section 4:
 
 | Control group | Army | Units | Guard mode | Fire at will | Skirmish | Use in battle | Why |
@@ -204,6 +233,20 @@ Abilities and Runes, 12 to 20 rows:
 | Ability or Rune | Who uses it | Verdict | Use it when | Leave it when | Why |
 |---|---|---|---|---|---|
 | <exact name> | <unit or character> | <core, situational or ignore> | <condition> | <condition> | <reason> |
+
+Late enemies:
+
+| Late enemy | Faction | What it can bring late | What hurts you most | Kill first | Best army against it | Why |
+|---|---|---|---|---|---|---|
+| <race> | <any, or an exact faction name> | <exact unit names> | <exact unit name, and how it hurts> | <exact unit name> | <name of a late army> | <reason> |
+
+| Answer to | Army | Verdict | What changes | Why |
+|---|---|---|---|---|
+| <race, or race (faction)> | <name of a late army> | <no change, places, units or both> | <in one sentence> | <reason> |
+
+| Places against | Army | Units | To | How | Why |
+|---|---|---|---|---|---|
+| <race, or race (faction)> | <name of a late army> | <2 Longbeards> | <front, centre, second row, rear, left flank, right flank, both flanks, air, reserve or hidden> | <distances, wide or deep, who guards whom> | <reason> |
 
 ## 6. Heroes, items and runes
 
@@ -259,6 +302,12 @@ What if, 5 to 8 cases:
 | What happens | First sign | What to do | What to give up | Why |
 |---|---|---|---|---|
 | <case> | <what you see> | <action> | <what you let go> | <reason> |
+
+Friends who become enemies, 5 to 8 cases:
+
+| Friend turned enemy | How it happens | First sign | What you lose | What you gain | What to do | Worth it? | Why |
+|---|---|---|---|---|---|---|---|
+| <exact faction name> | <event, or greed> | <what you see> | <trade, shield, goal> | <land, landmark, trait> | <action> | <never, only if ..., or yes> | <reason> |
 
 ## 8. Empire
 

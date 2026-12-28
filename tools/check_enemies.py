@@ -97,8 +97,47 @@ test("every race lists its whole roster", not gone, f"{len(listed)} races {gone[
 fire = {name(main[u]["land_unit"]) for u in roster["wh3_main_sc_kho_khorne"] if float(land[main[u]["land_unit"]]["damage_mod_flame"] or 0)}
 test("glance line and table agree, example: fire resistance of Khorne", not fire and "- fire: none" in files["enemies_khorne.md"])
 test("the second source has every unit", unmarked)
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))      # the rule for the settlement tier, tried on the two races whose buildings are written out one by one
+import build_enemies
+E, off, seen = build_enemies.Enemies(A.dump, {"patch": "", "date": "", "commit": ""}, None), [], 0
+for race, s in (("dwarfs", "wh_main_sc_dwf_dwarfs"), ("high_elves", "wh2_main_sc_hef_high_elves")):
+    known = {m[1]: m[2].split("; ") for m in re.finditer(r"^\| ([^|]+?) \| [a-z ]+ \| [\d-]+ \| [\d-]+ \| ([^|]+?) \|$", open(f"{A.data}/units_{race}.md", encoding="utf-8").read(), re.M)}
+    for u in E.roster[s]:
+        if E.U.name(u) in known and E.home[u] == s and main[u]["caste"] not in ("lord", "hero") and main[u]["is_renown"] != "true":
+            ways = known[E.U.name(u)]
+            t = [0] * ("any settlement building" in ways) or [int(m[1]) for w in ways for m in [re.search(r"\(settlement tier (\d)\)$", w)] if m]
+            mine = E.tier(u, s)
+            seen += 1
+            if t and (not mine or mine[1] or mine[0] != min(t)) or not t and mine and not mine[1]:
+                off.append((E.U.name(u), ways, mine))
+test("settlement tier: the rule gives the buildings of units_dwarfs and units_high_elves", not off, f"{seen} units {off[:4] or ''}")
+none = [f for f, t in files.items() if "## Resistances at a glance" in t and "## Settlement tier a unit needs" not in t]
+test("every race has its settlement tiers", not none, str(none or ""))
+text = {n: "".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(f"{A.data}/{n}*.md"))) for n in ("rivals", "diplomacy")}
+cells = lambda t: [[x.strip() for x in l.strip().strip("|").split(" | ")] for l in t.split("\n") if l.startswith("| ")]
+people = {(r["faction"], r["agent_subtype_record"]) for r in T("frontend_faction_leaders")} & {(f["faction"], r["agent_subtype_record"]) for f in T("start_pos_factions") if f["campaign"] == "wh3_main_combi" for r in T("frontend_faction_leaders")}
+rows = [c for c in cells(text["rivals"]) if len(c) == 6 and c[0] != "Lord"]
+test("every playable lord of Immortal Empires stands in rivals", len(rows) == len(people) and all(c[5] != "-" for c in rows), f"{len(rows)} lords, {len(people)} in the tables")
+rel = {(r["source"], r["target"]): r for r in T("campaign_cultural_relations") if not r["campaign"]}
+key_of = {r["text"]: r["key"].replace("cultures_subcultures_name_", "") for r in T("cultures_subcultures", "text/db/{}__.loc.tsv")}
+wrong_ = []
+for who, s in (("Dwarfs", "wh_main_sc_dwf_dwarfs"), ("High Elves", "wh2_main_sc_hef_high_elves")):
+    block = text["diplomacy"].split(f"## Base relations of the {who}")[1].split("\n## ")[0]
+    for c in cells(block):
+        if c[0] != "Race" and [float(c[1]), float(c[2])] != [float(rel[key_of[c[0]], s]["attitude_base"]), float(rel[s, key_of[c[0]]]["attitude_base"])]:
+            wrong_.append(c)
+deed = {}
+for r in T("cai_personality_diplomatic_event_values"):
+    deed.setdefault(r["event_id"], {})[r["component_id"]] = (float(r["value"]), float(r["falloff"]))
+pairs = collections.Counter((v["wh3_default"], v["wh3_holds_grudges"]) for v in deed.values() if "wh3_default" in v)
+for c in cells(text["diplomacy"]):
+    if len(c) == 6 and c[0] != "Deed" and ((float(c[1]), float(c[2])), (float(c[3]), float(c[4]))) not in pairs:
+        wrong_.append(c)
+test("diplomacy: relations and deeds have the values of the raw tables", not wrong_ and len(cells(text["diplomacy"])) > 80, str(wrong_[:3] or ""))
+files.update({n: t for n, t in text.items()})
 junk = [(f, m) for f, t in files.items() for m in re.findall(r"\{\{|\[\[|_onscreen_|placeholder|\bwh\d?_\w+|\\\\|[\u2013\u2014\u2019]", t)]
 test("no leftover codes or long dashes", not junk, str(junk[:5]) if junk else "")
-big = {f: len(t.encode()) for f, t in files.items() if len(t.encode()) > 28 * 1024}
-test("size of every file", not big, f"{len(files)} files, largest {max(len(t.encode()) for t in files.values()) / 1024:.1f} KB")
+big = {f: len(t.encode()) for f, t in files.items() if f.endswith(".md") and len(t.encode()) > 28 * 1024}
+test("size of every file", not big, f"{len(files)} files, largest {max(len(t.encode()) for f, t in files.items() if f.endswith(".md")) / 1024:.1f} KB")
 sys.exit(1 if bad else 0)

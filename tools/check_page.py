@@ -63,6 +63,15 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
     for above, head, rows in bp.tables(bp.SEC[sec]):
         if sec == 3 and above.startswith("Variant ") and not any(v["n"] in above for v in data["variants"] if len(v["rows"]) < 49):
             continue                                        # new builds have taken the place of the old variants
+        if sec == 5 and head[0] == "Unit":                  # the formation: every sentence has to stand in the table of some army
+            for r in rows:
+                for c in [x for k, col in enumerate(r[2:]) for x in bp.clauses(col) if k or bp.PLACEWORD.search(col) and not bp.cb.extra["Front line of"]]:      # a job that names no place stands there in the words of the army
+                    if any(bp.same_unit(m, n) for m in bp.named(c)[0] if any(bp.OWNUNITS[m] & bp.OWNUNITS[x] for x in bp.named(r[0])[0]) for q in bp.cb.extra["Place of"] for _, n in bp.cb.counted(q["units"])):
+                        continue                            # Place of has taken the place of this row for that unit
+                    cells += 1
+                    if word(bp.T(re.sub(r"^and |[ ,;.]+$", "", c))) not in have and "rear guns" not in c:
+                        missing.append((sec, c[:80]))
+            continue
         for r in rows:
             for h, c in zip(head, r):
                 if re.fullmatch(r"[\d ,to]*", c) or h.startswith(("Track", "Skills in order", "Stage", "Order", "Count", "Points in this")) or h in ("Line", "Rank"):
@@ -78,8 +87,17 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
             missing += [(sec, p[:80]) for p in parts if word(bp.T(p)) not in have]
 for k, rs in bp.cb.extra.items():                            # the additions
     for r in rs:
+        if k in ("Front line of", "Place of"):              # sentence by sentence, each in the row of its unit
+            own_ = {n for q in bp.cb.extra["Place of"] if bp.OWN(q["name"])[0] == bp.OWN(r["name"])[0] for _, n in bp.cb.counted(q["units"])}
+            for c in bp.clauses(r["how"]) + bp.clauses(r["why"]):
+                if k == "Front line of" and c in bp.clauses(r["how"]) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in own_):
+                    continue                                # Place of says it again for that unit, in more detail
+                cells += 1
+                if word(bp.T(re.sub(r"[ ,;.]+$", "", c))) not in have:
+                    missing.append((k, r["name"], c[:80]))
+            continue
         for col, c in r.items():
-            if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count") and c:
+            if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count", "units", "to", "shape") and c and c != "Anyone":
                 cells += 1
                 if word(bp.T(c)) not in have:
                     missing.append((k, c[:80]))
@@ -106,7 +124,13 @@ say(all(sum(u["c"] for u in a["u"]) == 20 for a in data["armies"] if a["id"] not
 
 def after(a, s):
     """The units of an army after the swap s, as the page puts them together."""
+    if not s:
+        return a["u"]
     return [{**u, "at": s["at"].get(str(i), u["at"]), "c": len(s["at"].get(str(i), u["at"]))} for i, u in enumerate(a["u"])] + s["add"]
+
+
+def steps_of(a, s):
+    return [{**(a["steps"][k] if k >= 0 else {}), **d} for k, d in s["steps"]] if s else a["steps"]
 
 
 wrong = []
@@ -117,11 +141,82 @@ for a in data["armies"]:
             want[n] -= c
         for n, c in s["i"]:
             want[n] = want.get(n, 0) + c
-        if have != {n: c for n, c in want.items() if c} or sum(have.values()) != sum(u["c"] for u in a["u"]) or not all(st["u"] for st in s["steps"]):
+        if have != {n: c for n, c in want.items() if c} or sum(have.values()) != sum(u["c"] for u in a["u"]) or not all(st["u"] for st in steps_of(a, s)):
             wrong.append(f"{a['id']} against {s['r']}")
 rows = len(bp.cb.extra["Enemy race"])
-say(not wrong and sum(len(a["swaps"]) for a in data["armies"]) == rows, f"{rows} swaps give the army of the table", str(wrong[:3]) if wrong else "")
+got = sum(bool(s["o"]) for a in data["armies"] for s in a["swaps"])
+say(not wrong and got == rows, f"{rows} swaps give the army of the table", str(wrong[:3]) if wrong else f"page has {got}" if got != rows else "")
+told, places = bp.cb.extra.get("Answer to", []), bp.cb.extra.get("Places against", [])
+against = {bp.key(s["r"], a["n"]): s for a in data["armies"] for s in a["swaps"]}
+wrong = [f"{r['army']}: {r['name']}" for r in told if (s := against.get(bp.key(r["name"], r["army"]))) is None or s.get("v") != r["verdict"] or bool(s["o"]) != (r["verdict"] in ("units", "both")) or bool(s.get("mv")) != (r["verdict"] in ("places", "both"))]
+say(not wrong and sum("v" in s for s in against.values()) == len(told), f"{len(told)} answers to late enemies, each with its verdict, its swap and its new places", str(wrong[:3]) if wrong else "")
+wrong = [f"{a['id']} against {s['r']}: {i}-{j}" for a in data["armies"] for s in a["swaps"] for i, j in (map(int, m.split("-")) for m in s.get("mv") or []) if i >= len(after(a, s)) or j >= after(a, s)[i]["c"]]
+say(not wrong and sum(len(s.get("m") or []) for s in against.values()) == len(places) + sum(map(len, getattr(bp.L, "STEP_PLACES", {}).values())), f"{len(places)} new places, every moved unit is in the army", str(wrong[:3]) if wrong else "")
+say(set(data["foes"]) >= {r["name"] for r in told} and all(any(a["id"] == f["a"] for a in data["armies"]) for f in data["foes"].values()), f"{len(data['foes'])} late enemies, each with what it brings and the best army")
 say({s["a"] for b in data["builds"] for s in b["st"].values()} == {a["id"] for a in data["armies"]} and all(any(u["n"] == b["lord"] for a in data["armies"] if a["id"] == s["a"] for u in a["u"]) for b in data["builds"] for s in b["st"].values()), f"{len(data['builds'])} builds, each with its lord in every army")
+
+# ------------------------------------------------------------ text, map and steps name the same places
+def true_place(z, u, p, us, rows, forest):
+    """Does the place on the map fit the word in the table? Metres from the middle of the army: y grows to the rear."""
+    x, y, _ = p
+    front = [q[1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for q in [us[i]["at"][j] for j in at] if us[i]["k"] == "line"]
+    guns = [q for v in us if bp.BATTERIES(v["n"]) for q in v["at"]]
+    if z == "hidden":
+        return bool(forest) and forest[0] - 1 <= x <= forest[0] + forest[2] + 1 and forest[1] - 1 <= y <= forest[1] + forest[3] + 1
+    if z == "air":
+        return u["k"] == "air"
+    if z == "front":                                        # heroes and lords ahead of the infantry, a second line at most 45 m deep
+        if u["k"] in ("hero", "lord"):
+            return y < min(front + [q[1] for v in us if v["k"] == "shot" for q in v["at"]] + [40])
+        return y < min([q[1] for q in guns] + [60]) and y < 45
+    if z in ("flank", "both flanks", "left flank", "right flank"):      # outside of the middle, or a second pair that closes the back of the guns
+        return abs(x) >= 60 or bool(guns) and (abs(x) + u["w"] / 2 >= max(abs(q[0]) for q in guns) or y > max(q[1] for q in guns))
+    if z == "centre" and u["k"] in ("lord", "hero") and abs(x) < 20:      # in the open lane of a Chevron, or behind the middle of the line
+        return y > min(front + [0]) - 20 and (not guns or y < min(q[1] for q in guns))
+    if z in ("second row", "centre"):
+        near = [us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "line" and abs(us[i]["at"][j][0] - x) < 30]
+        return y > max(near + [0]) and abs(x) <= max([110] + [abs(us[i]["at"][j][0]) + us[i]["w"] / 2 for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at]) and (not guns or y < max(q[1] for q in guns)) or not front
+    if z == "rear":
+        return y >= 60
+    return y >= 20 + max([us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "hero"] + [-20])      # reserve
+
+
+plainly = lambda t: html.unescape(re.sub(r"<[^>]+>|which\?", "", t))
+once, orange, off, alone, foreign, sight, guns_, still, number_ = [], [], [], [], [], [], [], [], []
+for a in data["armies"]:
+    for s in [None, *a["swaps"]]:
+        us, rows, steps, who = after(a, s), (s or a)["rows"], steps_of(a, s), a["id"] + (" against " + s["r"] if s else "")
+        race_ = re.sub(r" \(.*", "", s["r"]) if s else ""
+        ids = [(i, j) for us_, *_ in rows for i, at in us_ for j in at]
+        once += [who] * (sorted(ids) != [(i, j) for i, u in enumerate(us) for j in range(u["c"])])
+        orange += [who] * ({f"{i}-{j}" for us_, _, _, _, src, _ in rows if src == "foe" for i, at in us_ for j in at} != set((s or {}).get("mv") or []))
+        off += [f"{who}: {us[i]['n']} is not {z}, it stands at {us[i]['at'][j]}" for us_, z, *_ in rows for i, at in us_ for j in at if not true_place(z, us[i], us[i]["at"][j], us, rows, (s or {}).get("forest") or a["forest"])]
+        loose = any(z == "front" and src == "foe" and us[us_[0][0]]["k"] == "line" and len(us_[0][1]) == us[us_[0][0]]["c"] and "Chevron" not in data["texts"][h] for us_, z, h, _, src, _ in rows)
+        for us_, z, h, w, src, job in rows:
+            for t in (h, w, job):
+                mine, theirs = bp.named(plainly(data["texts"][t]))
+                if src != "foe":
+                    alone += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for c in bp.clauses(plainly(data["texts"][t])) for m in bp.absent(c, us) if t != h]
+                    foreign += [f"{who}: {m} in the row of {us[us_[0][0]]['n']}" for m in theirs if race_ and t == w and not any(race_ in bp.FOEWORDS[x] for x in theirs)]
+                    still += [f"{who}: Chevron in the row of {us[us_[0][0]]['n']}"] * (loose and "Chevron" in data["texts"][t])
+        number_ += [f"{who}: {m}" for t in [plainly(data["texts"][t]) for r in rows for t in (r[2], r[3])] + [plainly(st["p"] + " " + st.get("y", "")) for st in steps] for c in bp.clauses(t) for m in bp.stale(c, us)]
+        moved = {us[i]["n"] for us_, _, _, _, src, _ in rows if src == "foe" for i, _ in us_}
+        for st in steps:
+            mine, theirs = bp.named(plainly(st["p"]))
+            alone += [f"{who}, step {st['h']}: {m}" for m in bp.absent(plainly(st["p"]), us) if race_ != "Dwarfs" or any(bp.same_unit(m, u["n"]) for u in a["u"] if not (s and any(o[0] in u["n"] for o in s["o"])))]      # against Dwarfs the enemy has our units too
+            foreign += [f"{who}, step {st['h']}: {m}" for m in theirs if race_ and race_ not in bp.FOEWORDS[m]]
+            sight += [f"{who}, step {st['h']}: {c}" for c in bp.clauses(plainly(st["p"])) if s and "y" not in st and bp.PLACED.search(c) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in moved)]
+            sight += [f"{who}, step {st['h']}: row {k} is no new place" for k in st["n"] if rows[k][4] != "foe"]
+            guns_ += [f"{who}, step {st['h']}: {st['f']}"] * bool(s and st["f"] and st["f"] not in dict(data["guns"][s["r"]]))
+        if s and any(set(range(len(us))) & {i for i, _ in us_} for us_, _, _, _, src, _ in rows if src == "foe") and any(st["h"] == "Contact" and not st["n"] and "y" not in st and {i for us_, _, _, _, src, _ in rows if src == "foe" for i, _ in us_} & set(st["u"]) for st in steps):
+            sight.append(who + ": the step Contact is silent about a new place")
+n_ = sum(1 + len(a["swaps"]) for a in data["armies"])
+cut_ = sorted({plainly(data["texts"][t])[:120] for a in data["armies"] for x in [a, *a["swaps"]] for r in x["rows"] for t in (r[2], r[3]) if re.search(r"^[a-z]|\. (?:and|while|or|but) ", plainly(data["texts"][t]))})
+say(not cut_, "every sentence of the table of places is whole", str(cut_[:4]) if cut_ else "")
+for bad_, text in ((once, "every unit has exactly one row in the table of places"), (orange, "the orange units on the map are those of the orange rows"), (off, "every unit stands on the map where the table says"), (still, "no Chevron in the words when the line spreads out"),
+                   (alone, "no place and no step names a unit the army does not have"), (foreign, "no step and no reason is about another enemy"), (sight, "no step keeps the old place of a unit that has a new one"), (guns_, "the gun on the map belongs to the chosen enemy"),
+                   (sorted(set(number_)), "every number of units in the table and the steps fits the army")):
+    say(not bad_, f"{n_} armies: {text}", f"{len(bad_)}: {bad_[:4]}" if bad_ else "")
 
 land = {r[0]: r for r in data["land"]}
 where = {m[0]: (int(m[1]), int(m[2])) for f, t in bp.DATA.items() if f.startswith(f"map_{A.lord}") for m in re.findall(r"^\| ([^|]+?)(?: \(capital\))? \| [^|]+ \| [^|]+ \| (\d+) (\d+) \|", t, re.M)}
@@ -292,14 +387,28 @@ if A.browser:
                     pg.locator(f'#choose [data-pick="{x["id"]}|{k}|"]').click()
                     a = next(a for a in data["armies"] if a["id"] == s["a"])
                     for foe in [None] + a["swaps"]:
-                        pg.locator(f'#choose [data-pick="||{foe["r"] if foe else "-"}"]').click()
+                        if foe and not pg.locator(f'#choose [data-pick="||{foe["r"]}"]').count():      # a faction has its button once its race is chosen
+                            pg.locator("#choose .pills:not(.kin) button", has_text=re.compile("^" + re.escape(foe["r"].split(" (")[0]) + "$")).click()
+                        pg.locator(f'#choose [data-pick="||{foe["r"] if foe else "-"}"]').first.click()
                         us, what = after(a, foe) if foe else a["u"], f"{x['id']} {k} {foe['r'] if foe else ''}"
-                        if slots() != sorted(u["n"] for u in us for _ in range(u["c"])) or pg.locator("#slots .new").count() != (sum(c for _, c in foe["i"]) if foe else 0) or pg.locator("#swapbox .swapin").count() != bool(foe):
+                        if slots() != sorted(u["n"] for u in us for _ in range(u["c"])) or pg.locator("#slots .new").count() != (sum(c for _, c in foe["i"]) if foe else 0) or pg.locator("#swapbox .swapin").count() != bool(foe and foe["o"]):
                             bad.append(what + ": wrong units")
+                        if foe and (pg.locator("#swapbox .moves li").count() != len(foe.get("m") or []) or foe.get("v") and not pg.locator("#swapbox .told .tag").count()):
+                            bad.append(what + ": wrong answer")
                         up = int(pg.locator("#armyfacts b").first.inner_text())
                         if up != sum(u["g"][1] * u["c"] for u in us):
                             bad.append(what + ": wrong upkeep")
-                        steps = foe["steps"] if foe else a["steps"]
+                        steps, rows = steps_of(a, foe), (foe or a)["rows"]
+                        guns = data["guns"][foe["r"]] if foe else [[r["n"], r["m"]] for r in data["reach"] if r["f"]]
+                        seen = pg.evaluate("""() => ({rows: document.querySelectorAll('#who tbody tr').length, hot: document.querySelectorAll('#who tbody tr.np').length, steps: document.querySelectorAll('#steps li').length, np: document.querySelectorAll('#steps .np').length,
+                          guns: document.querySelectorAll('#reach .foe').length, options: document.querySelectorAll('#foe option').length - 1, cases: [...document.querySelectorAll('#drills > details:not(#drills-off) h3')].map(e => e.textContent)})""")
+                        here = [d["h"] for d in data["drills"] if all(any(u["c"] and u["n"] == n for u in us) for n in d["n"]) and (not d["r"] or not foe or foe["r"].split(" (")[0] in d["r"])]
+                        if seen["rows"] != len(rows) or seen["hot"] != sum(r[4] == "foe" for r in rows) or seen["steps"] != len(steps) or seen["np"] != sum(len(st["n"]) for st in steps) or seen["guns"] != len(guns) or seen["options"] != len(guns) or sorted(html.unescape(h) for h in here) != sorted(seen["cases"]):
+                            bad.append(f"{what}: places, steps, guns or cases {seen}")
+                        for k in range(len(rows)):
+                            pg.locator(f'[data-who="{k}"]').evaluate("b => b.click()")
+                            if pg.locator('#slots .slot[aria-pressed="true"]').count() != sum(len(at) for _, at in rows[k][0]):
+                                bad.append(f"{what} row {k + 1}")
                         for i, st in enumerate(steps):
                             pg.locator(f'[data-bstep="{i}"]').evaluate("b => b.click()")
                             if pg.locator('#slots .slot[aria-pressed="true"]').count() != sum(us[j]["c"] for j in st["u"]):
@@ -318,7 +427,7 @@ if A.browser:
             kept = pg.locator("#choose [aria-pressed=true]").first.get_attribute("data-pick")
             say(kept == data["builds"][-1]["id"] + "||", f"{name}: the chosen build is still there after a reload", str(kept))
             pg.locator("#opensearch").click()
-            foe = next(((a, s) for a in data["armies"] for s in a["swaps"]), None)
+            foe = next(((a, s) for a in data["armies"] for s in a["swaps"] if s["o"]), None)
             if foe:
                 pg.locator("#q").fill("against " + foe[1]["r"])
                 pg.locator("#res button").first.click()

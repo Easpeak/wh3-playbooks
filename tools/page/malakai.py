@@ -97,7 +97,8 @@ MAPS = {
 MAPS["mid-sky-squadron"] = {**{u: MAPS["sky"][u] for u in ("Gyrobombers", "Bugman's Rangers", "Runelord", "Master Engineer", "Thane")}, "Gyrocopters": MAPS["sky"]["Gyrocopters"] + [(-32, 52, 0), (32, 52, 0)]}
 # best places by unit for armies without a map by hand, from the formation table of the brief: tips 10 to 15 m ahead, Goblin Hewers and Slayers on the flank
 TIPS = [(-45, -10, 0), (45, -10, 0)]
-PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (0, 62, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+PLACES = {"Thane": TIPS, "Garagrim Ironfist": [(45, -10, 0), (-45, -10, 0)], "Dragon Slayer": [(-24, -12, 0), (24, -12, 0)], "Goblin Hewers": [(-88, 50, 0), (88, 50, 0), (132, 58, 0)], "Ulrika Magdova": [(14, 50, 0), (-14, 50, 0)],
+          "Thunderbarge": [(-84, 104, 0), (84, 104, 0)],
           "Doomseekers": [(-112, -14, 0), (112, -14, 0), (-146, 24, -20), (146, 24, 20)]}
 FOREST = {"sky": (-144, 72, 72, 40), "mid-sky-squadron": (-144, 72, 72, 40)}
 MAP_NOTES = {"": "The guns stand in two rows for a reason: side by side, four batteries are 160 m wide, and the 35 m of Gatekeeper's Helm would miss the outer ones.",
@@ -110,6 +111,18 @@ GROUPS_OF = {"sky": {"Air": GROUPS["Air"], "In the forest": ["Bugman's Rangers",
 GROUPS["Front"] += ["Dragon Slayer"]
 GROUPS["Flanks"] += ["Goblin Hewers", "Slayers"]
 GROUPS_OF["mid-sky-squadron"] = GROUPS_OF["sky"]
+# places that only the control groups of the brief name: (army, unit) -> (number of the group, place, his words)
+HIDE = "Hide deep in forest cover to prevent airborne leadership penalties"
+PLACE_FROM_GROUP = {("early", "Dwarf Warriors"): (1, "front", "Form the early Chevron wall"), ("early", "Doomseekers"): (2, "flank", "Doomseekers guard the rear flank or shred low-armour infantry blobs"),
+                    ("gunline", "Runelord"): (2, "second row", "Runelord stays behind the center casting Master Rune of Slowness and Rune of Negation"),
+                    **{("sky", n): (1, "hidden", HIDE) for n in ("Runelord", "Thane", "Master Engineer", "Bugman's Rangers")}}
+# short names the strategist uses in his texts
+NICK = {"Trollhammers": "Irondrakes (Trollhammer Torpedoes)", "Brimstone Guns": "Gyrocopters (Brimstone Guns)"}
+NICK_FOE = {"Deathshrieker rockets": "Deathshrieker Rocket Launcher"}
+# cases of "What to do when" that need an enemy or a unit: words of the case -> (races, units). The others fit every battle
+DRILL_FOR = {"Fighting Khorne": (["Khorne", "Warriors of Chaos", "Daemons of Chaos"], []), "Fighting Chaos Dwarfs": (["Chaos Dwarfs"], []), "Fighting Norsca or Clan Moulder": (["Norsca", "Skaven"], []),
+             "Fighting Vampire Counts": (["Vampire Counts"], []), "Enemy infantry blobs around Gotrek": ([], ["Gotrek", "Ulrika Magdova"]), "120 seconds have elapsed": ([], ["Malakai Makaisson"]),
+             "A Thunderbarge (11560 HP) or Gyrocopter takes": ([], ["Malakai Makaisson", "Thunderbarge"]), "Malakai takes chip damage": ([], ["Malakai Makaisson"])}
 # circles on the map: unit -> abilities of the brief. Radius or reach comes from the ability tables. The first one shows at once
 AURAS = {"Malakai Makaisson": ["Artillery Master", "The Eyes of Grungni", "Deranged Munitions Upgraded", "Makaisson's Persuader"], "Master Engineer": ["Gatekeeper's Helm", "Prospector's Spyglass", "Ballistics Calibration", "Restock!", "Flash Bomb"],
          "Garagrim Ironfist": ["The War-Mourner"], "Felix": ["Blood Oath", "Committed Blood Oath"], "Runelord": ["Rune of Oath & Steel", "Rune of Negation", "Rune of Wrath & Ruin", "Master Rune of Slowness"], "Thunderbarge": ["Spear of Grungni"]}
@@ -143,7 +156,37 @@ STEPS_OF = {"sky": [
 STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 # without the steps of the Thunderbarges, which this army does not have yet
 MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
 ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
+# A reason of the strategist says how many units an ability covers. The build measures it on the map and speaks up when it covers fewer, for every army and enemy where his words stand on the page: army, who, ability, units with his number, his words
+REACH_CLAIMS = [("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers": 4}, "covers all 4 Ironbreakers instead of only 2"),
+                ("mid-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "Two lines fit all 4 wide Giant Slayer units"),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "Two lines fit all 4 wide Giant Slayer units"),
+                ("mid-runic-daemon-guard", "Garagrim Ironfist", "The War-Mourner", {"Longbeards": 4}, "covers all 4 Longbeards instead of only 2"),
+                ("mid-runic-gunline", "Runelord", "Rune of Hearth & Home", {"Thane": 2, "Longbeards": 4}, "covers both Thanes and the central Longbeards with 55 m"),
+                ("mid-runic-gunline", "Runelord", "Forgefire", {"Longbeards": 2}, "2 central Longbeards with 35 m Forgefire"),
+                ("mid-hold-phalanx", "Lord", "Aura of Endurance", {"Thane": 2, "Longbeards": 2}, "cover both Thanes and the 2 central Longbeards"),
+                ("late-hold-bulwark", "Lord", "Aura of Endurance", {"Ironbreakers": 2, "Hammerers": 2}, "cover the 2 central Ironbreakers and both Hammerers"),
+                ("mid-slayer-hunt", "Daemon Slayer", "Glorious Death", {"Slayers": 4}, "covers 4 of 6 Slayers"),
+                ("late-slayer-throng", "Daemon Slayer", "Glorious Death", {"Giant Slayers": 3}, "covers 3 of 5 Giant Slayers"),
+                ("steel", "Garagrim Ironfist", "The War-Mourner", {"Ironbreakers": 4}, "covering all 4 spread Ironbreakers with magical attacks"),
+                *(("steel", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 2}, words) for words in ("inside Garagrim Ironfist's 55 m The War-Mourner aura", "Organ Guns inside Garagrim Ironfist's 55 m aura", "inside Garagrim Ironfist's 55 m magical-attack aura")),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "The War-Mourner aura over all 4 Giant Slayers at launch"),
+                ("late-slayer-airship", "Garagrim Ironfist", "The War-Mourner", {"Giant Slayers": 4}, "The War-Mourner aura centered on all 4 Giant Slayers"),
+                ("mid-hold-phalanx", "Lord", "Aura of Endurance", {"Hammerers": 2}, "inside his 35 m Aura of Endurance"),
+                ("mid-airship-battery", "Malakai Makaisson", "Deranged Munitions Upgraded", {"Irondrakes": 1}, "inside Malakai Makaisson's 35 m Deranged"),
+                ("late-hold-bulwark", "Lord", "Aura of Endurance", {"Ironbreakers": 2}, "over both front Ironbreakers"),
+                *((army, "Master Engineer", "Gatekeeper's Helm", {"Organ Guns": n}, words) for army, n, words in (
+                    ("flagship", 2, "still within 35 m of Master Engineer"), ("gunline", 2, "staying inside Master Engineer's 35 m aura"),
+                    *((x, 2, "behind the centre inside Master Engineer's aura") for x in ("flagship", "gunline", "steel", "late-hold-bulwark"))))]
+# A step of the strategist that also gives a place: the unit goes there on the map and in the table. (enemy, army): units, where, his words
+STEP_PLACES = {("Skaven (Clan Eshin)", "late-hold-bulwark"): [("1 Lord", "rear", "the Lord plus 2 Hammerers wait inside behind the guns")]}
 SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
+FOE_FACTS = {**{n: "Flyers see hidden units no better than your other units do. They are only faster, so they get close sooner." for n in ("Clan Eshin", "Dark Elves", "Wood Elves")},
+             "Kislev": "Daughters of the Forest, the faction of Mother Ostankya, can recruit Cave Bats, and those fly. No other faction of Kislev has a flyer.",
+             "High Elves": "Arcane Phoenix and Flamespyre Phoenix resist 40% of fire damage. Frostheart Phoenix has no fire resistance."}
+FRIEND_FACTS = {"Reikland": "On turn 1 Middenheim belongs to Middenland, not to Reikland.",
+                "Knights of Caledor": "On turn 1 Darkhold belongs to Dark Land Orcs. Imrik holds The Fortress of Vorag, and he starts at war with Clan Helhein, a Dwarf faction.",
+                "The Great Orthodoxy": "The tables have the -60 for a destroyed faction. They do not say who holds it against you.",
+                "Ursun Revivalists": "+40 is the value for giving a settlement away. The tables do not say if a sale counts too."}
 HERO_FACTS = {"Runesmith": "Hold Warden Throng already uses all 3 copies of Rune of Iron. In the place of a Thane the Runesmith can wear that one, as an extra hero he goes without."}
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
@@ -169,6 +212,10 @@ GENERIC = ["Runelord", "Lord", "Daemon Slayer"]                               # 
 
 # for make_additions.py: characters whose skill trees go to the strategist, the parts of his answer, and what the player wants
 LEVELS = ["Malakai Makaisson", "Runelord", "Lord", "Daemon Slayer", "Thane", "Master Engineer", "Runesmith", "Dragon Slayer", "Gotrek", "Felix", "Ulrika Magdova", "Garagrim Ironfist"]
+# part "late": the late enemies the user named on 2026-12-28, the friends next door, and the words by which a row of the brief counts on a friend
+LATE = dict(enemies=["Skaven", "The Empire", "Dark Elves", "High Elves", "Wood Elves"], next_door=["Kislev", "Dwarfs"], friends=["Kislev", "Dwarfs", "The Empire", "Bretonnia", "Grand Cathay", "High Elves", "Wood Elves"],
+            words=r"Kislev|Ice Court|Ursun Revivalists|Great Orthodoxy|Druzhina|Ropsmenn|Karak Kadrin|Karaz-a-Karak|Ungrim|Thorgrim|Trade Agreement|non-aggression|\| Ally|allied|Confederat",
+            guards=["Spirit of Grungni Flagship", "Standard Karaz Ankor Gunline"])
 LEVEL_PARTS = ["Malakai's builds: the tables Build, Stage of and New army",
                "Malakai's builds: Level path of Malakai for each build, Gear of and Trait of Malakai",
                "generic lords: the tables Build, Stage of and New army",
