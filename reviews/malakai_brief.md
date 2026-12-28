@@ -7,6 +7,8 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
+- Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
+
 - Fourth answer, 2026-12-26: the five newer parts and the open questions about the map, saved as `strategy/malakai_additions.md`. **On the page.**
 
 ## Fourth answer: passed
@@ -27,11 +29,17 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 | What if, Age of Reckoning | Delay the next age for recovery | Script: the target after it rises by 20%, but the delayed age ends at level 0, without a penalty. A played age below 25% doubles the upkeep of Grudge Settler units, below 50% it adds half | Delaying has a price and a use. Both are on the page |
 | Holding army Northern Cauldron Defender | 2 Cannons (Malakai's Adventures) | Dragonsbane gives 3 in all, the Early Northern Crusher uses 2 | The fact stands beside the text |
 
-## Sixth answer, 2026-12-28: late enemies and friends who become enemies, part 1 of 4
+## Sixth answer, 2026-12-28: late enemies and friends who become enemies
 
-Saved as `strategy/malakai_late.md`: the tables Late enemy (five races and four factions) and Friend turned enemy (eight cases).
+Four parts, saved as `strategy/malakai_late.md` (left out: only the last line of each part, which announces the next one). 11 late enemies, 85 answers for the nine late armies, 188 new places, 8 friends who can become enemies.
 
-Checked against the data, and right: every unit name, range, armour, resistance and health, the tier of each unit (all 3 to 5, or a unit of the faction), the units of the five armies he recommends, eight traits, seven landmarks, the values for treaties, gifts and treachery, climates, and the missions of Malakai's Adventures.
+`tools/check_brief.py`: no fault. Every name exists, every swap keeps 20 units, every verdict fits its swap and its places, and every late army answers all five races the user asked for.
+
+**Two old rows are gone.** Gemini wrote new swaps against Skaven for the Spirit of Grungni Flagship and the Late Slayer Airship. They replace the rows in `malakai_additions.md` and `malakai_builds.md`.
+
+Part 1, checked against the data, and right: every unit name, range, armour, resistance and health, the tier of each unit (all 3 to 5, or a unit of the faction), the units of the five armies he recommends, eight traits, seven landmarks, the values for treaties, gifts and treachery, climates, and the missions of Malakai's Adventures.
+
+Parts 2 to 4, read by hand against the enemy files, and right: Kislev (Little Grom 420 m, War Bear Riders, Elemental Bear, By Our Blood), Eagle Claw Bolt Throwers 380 m, 40% fire resistance of Irondrakes, 55% physical resistance of the Ancestor Heroes, the anti-large and anti-infantry bonuses of Giant Slayers, Dragon Slayers and Doomseekers, the ammunition of the Ironbeard, magical attacks of Hammerers and Doomseekers, and which units the airship can recruit.
 
 Facts that go beside his text on the page. None of them changes a verdict:
 
@@ -39,9 +47,13 @@ Facts that go beside his text on the page. None of them changes a verdict:
 |---|---|---|
 | Reikland | Greed for the Stolen Flame of Ulric in Middenheim | On turn 1 Middenheim belongs to Middenland (Boris Todbringer), not to Reikland |
 | Knights of Caledor | Darkhold as a prize of the war with Imrik | On turn 1 Darkhold belongs to Dark Land Orcs. Imrik holds The Fortress of Vorag. He starts at war with Clan Helhein, a Dwarf faction |
-| Gyrobombers against Clan Eshin and Wood Elves | They spot units with Stalk | The tables give them the same spotting values as every other Dwarf unit. Their speed is the advantage: they can fly close |
+| Gyrobombers against Clan Eshin, Dark Elves and Wood Elves | They spot units with Stalk | The tables give them the same spotting values as every other Dwarf unit. Their speed is the advantage: they can fly close |
 | The Great Orthodoxy | -60 relations with friends if you destroy his faction | The table has the value, not who sees it |
 | Ursun Revivalists, The Ice Court | A sold settlement gives +40 relations | The table has +40 for a gift of a settlement. Whether a sale counts too needs a look in the game |
+| Kislev | It has no flying units at all | Daughters of the Forest can recruit Cave Bats, which fly. All other Kislev factions have none |
+| High Elves | 25% to 40% fire resistance on Phoenixes | Arcane Phoenix and Flamespyre Phoenix 40%, Frostheart Phoenix none |
+
+Not in the data, so not checked: where a unit should stand, what the AI recruits late, and when it breaks a treaty. The guide gives places in words, such as "both flanks" or "behind the Cannons". The page turns them into metres.
 
 ## Fifth answer, 2026-12-27: nine builds
 

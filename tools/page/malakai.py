@@ -144,6 +144,13 @@ STEPS_OF["mid-sky-squadron"] = STEPS_OF["sky"]                                 #
 MAP_NOTES["mid-sky-squadron"] = "The ground units hide in a forest at the side."
 ARMY_FACTS = {a: f"Dragonsbane gives 3 Cannons (Malakai's Adventures) for all your armies together. This army uses {n} of them." for a, n in (("early", 2), ("early-slayer-trial", 2), ("early-runic-frontier", 1), ("early-hold-levy", 1))}
 SWAP_FACTS = {("Early Runic Frontier", "Warriors of Chaos"): "The swap takes this army from 3 Thunderers to 5."}
+FOE_FACTS = {**{n: "Flyers see hidden units no better than your other units do. They are only faster, so they get close sooner." for n in ("Clan Eshin", "Dark Elves", "Wood Elves")},
+             "Kislev": "Daughters of the Forest, the faction of Mother Ostankya, can recruit Cave Bats, and those fly. No other faction of Kislev has a flyer.",
+             "High Elves": "Arcane Phoenix and Flamespyre Phoenix resist 40% of fire damage. Frostheart Phoenix has no fire resistance."}
+FRIEND_FACTS = {"Reikland": "On turn 1 Middenheim belongs to Middenland, not to Reikland.",
+                "Knights of Caledor": "On turn 1 Darkhold belongs to Dark Land Orcs. Imrik holds The Fortress of Vorag, and he starts at war with Clan Helhein, a Dwarf faction.",
+                "The Great Orthodoxy": "The tables have the -60 for a destroyed faction. They do not say who holds it against you.",
+                "Ursun Revivalists": "+40 is the value for giving a settlement away. The tables do not say if a sale counts too."}
 HERO_FACTS = {"Runesmith": "Hold Warden Throng already uses all 3 copies of Rune of Iron. In the place of a Thane the Runesmith can wear that one, as an extra hero he goes without."}
 FIELD_VIEWS = [("Formation", (-165, -66, 330, 220)), ("Up to 200 m", (-255, -224, 510, 340)), ("Up to 450 m", (-480, -510, 960, 640))]
 
