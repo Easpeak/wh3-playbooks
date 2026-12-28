@@ -7,7 +7,7 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 - Third answer, 2026-12-26: the 34 rows and lines that were left. **All five points below are settled, the brief is clean.**
 
-- Seventh answer, 2026-12-28: the places, three parts, saved as `strategy/malakai_places.md`. **On the page, nothing is open.**
+- Seventh answer, 2026-12-28: the places, three parts, saved as `strategy/malakai_places.md`. **On the page.** Open, and small: the places of Irondrakes and Hammerers that come in as a swap, 21 battles, see part 3.
 
 - Sixth answer, 2026-12-28: late enemies and friends who become enemies, four parts, saved as `strategy/malakai_late.md`. **On the page, nothing goes back to Gemini.**
 
@@ -33,7 +33,9 @@ Gemini's brief `strategy/malakai.md` against patch 9.0.6. Facts only, no judgeme
 
 ## Seventh answer, 2026-12-28: places, part 3
 
-29 new places in ten battles: Late Slayer Airship against The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Slayer Throng against Clan Eshin, The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Hold Bulwark against Wood Elves. No place on the page says "Not written yet" any more.
+29 new places in ten battles: Late Slayer Airship against The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Slayer Throng against Clan Eshin, The Empire, Wissenland & Nuln, High Elves and Wood Elves, Late Hold Bulwark against Wood Elves. Every unit of the 22 armies now has a written place, in every battle where it stands.
+
+Still "Not written yet": units that only come in as a swap. 2 Irondrakes in 16 battles and 2 Hammerers in 5, all early and mid armies and two late ones against Greenskins and Norsca. The table shows where the map puts them, which is the ground of the unit that goes out, or the nearest free one.
 
 Checked and right: all five heroes and both Slayer units can hide in a forest. Armour, speed, ranges and resistances of every enemy unit he names. Committed Blood Oath reaches 50 m and heals up to 2 allies, Guardian 35 m. Elfslayer gives missile block, and Gotrek takes it in this build. The War-Mourner covers all 4 Giant Slayers in the forest, Aura of Endurance both front Ironbreakers against Wood Elves, measured on the map.
 

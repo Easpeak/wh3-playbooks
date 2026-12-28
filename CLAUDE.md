@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in three answers, checked and on the page. Nothing is open with Gemini. Next: phase 2 for Thorgrim, step 1 of the workflow below. It needs his screenshot of turn 1 from the user. Update this line when the phase changes.
+**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in three answers, checked and on the page. Small gap, no need to wait for it: the places of Irondrakes and Hammerers that come in as a swap in 21 battles. Next: phase 2 for Thorgrim, step 1 of the workflow below. It needs his screenshot of turn 1 from the user. Update this line when the phase changes.
 
 ## Repo
 
