@@ -1,7 +1,7 @@
 # Dwarfs: abilities of units, items, buildings and army abilities
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-29 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only the game tables.
 
@@ -121,6 +121,7 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | The Eyes of Grungni | Augment (Area) | passive, radius 55 m | self, allies: Armour-Piercing Missile Damage x1.1, Base Missile Damage x1.1, Range x1.1 |
 | The Great Book of Grudges | Augment (Area) | passive, radius 55 m | self, allies: Melee Attack +8 |
 | The Hammer of Karak Drazh | Hex | lasts 50 s, recharge 90 s, reach 50 m, max 1 enemy unit | enemies: Melee Attack -40, Base Weapon Damage x0.7 |
+| The Hammer of Smednir (in effects: "Hammer of Smednir") | Explosion | lasts 10 s, recharge 120 s, 3 uses, reach 100 m | only on: Grounded and Not climbing or manning equipment or on a platform. self: Charge Speed x0.4, Speed x0.4. damage area: 10 + 20 armour-piercing per hit, radius 15 m, 1 s, also hurts allies. game notes: Large, randomly-moving area of effect, Strong vs multiple combatants, Weak vs a single combatant |
 | The Hunger | Regeneration | passive | only while: In melee and Leadership is higher than broken. self: heals 0.1% health every 1 s. game notes: Replenishes hit points of combatants |
 | The Old Grumblers | Augment (Area) | passive, lasts 5 s, recharge 25 s, radius 35 m | self, allies: fatigue rate -0.01 |
 | The Other Trickster's Shard | Ward Save Hex (Area) | passive, radius 55 m | enemies: Damage Resistance -20%, Flame Resistance -20%, Spell Resistance -20%, Missile Resistance -20%, Physical Resistance -20% |
@@ -135,10 +136,10 @@ Abilities that come from skills stand in `skills_dwarfs_lookup.md`. `[T]` = only
 | Wards of Grimnir | Augment | passive | self: Damage Resistance +20%. game notes: Effect intensity increases with each kill made by the unit. (Maximum intensity at 300 kills) |
 | Warrior Bane | Hex (Area) | passive, radius 35 m | enemies: Base Weapon Damage x0.88 |
 | Warrior Familiar | Augment | lasts 57 s, recharge 90 s, 1 use | self: Melee Attack +24, Melee Defence +24 |
-| Wayfarer | Augment | passive | self: Acceleration x3, Deceleration x3, Strider |
 
 | Ability | Type | Use | What it does |
 |---|---|---|---|
+| Wayfarer | Augment | passive | self: Acceleration x3, Deceleration x3, Strider |
 | Whirlwind of Death | Vortex | lasts 6 s, recharge 90 s, first use after 90 s, 1 use | damage area: 0 + 4 armour-piercing per hit, radius 4 m, 4 s |
 | Whirlwind of Death Upgraded | Vortex | lasts 6 s, recharge 90 s, first use after 90 s, 1 use | damage area: 0 + 6 armour-piercing per hit, radius 4 m, 4 s |
 | Wounds | Hex | passive | self: Speed x0.9, Armour-Piercing Weapon Damage x0.8, Base Weapon Damage x0.8 |

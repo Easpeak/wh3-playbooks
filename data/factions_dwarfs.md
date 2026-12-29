@@ -57,7 +57,7 @@ No time limit.
 
 | Turn | Mission | Goal | Reward |
 |---|---|---|---|
-| 1 | The Return to Karak Dum | Capture Karak Dum | item The Hammer of Smednir; 2500 gold |
+| 1 | The Return to Karak Dum | Capture Karak Dum | item The Hammer of Smednir (Weapon. Ability: "Hammer of Smednir"; Melee attack: +8; Weapon strength: +20%); 2500 gold |
 
 ## Thorgrim Grudgebearer: Karaz-a-Karak
 
@@ -107,7 +107,7 @@ No time limit.
 
 | Turn | Mission | Goal | Reward |
 |---|---|---|---|
-| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite |
+| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite (Rune. Passive ability: "Master Rune of Spite") |
 | 1 | The Mad Rodent Grudge | Win 5 battles against Clan Mors | 2500 gold |
 
 ## Belegar Ironhammer: Clan Angrund
@@ -159,7 +159,7 @@ No time limit.
 |---|---|---|---|
 | 1 | The Greatest of Grudges | Capture Karak Eight Peaks | An Oath Fulfilled: Unit experience gain per turn: +100 & Leadership: +10 when fighting against Greenskins (all armies); Control: +4 & Lord recruit rank: +5 (all provinces) |
 | 1 | The Dragonback Grudge | Use a Hero to successfully perform an action against the following settlement: Ekrund | 300 Settled Grudges; 2500 gold |
-| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite |
+| 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite (Rune. Passive ability: "Master Rune of Spite") |
 | 1 | The Mad Rodent Grudge | Win 5 battles against Clan Mors | 2500 gold |
 | 1 | The Immediate Threat | Win 2 battles against Broken Nose | A choice: Confederate (Karak Hirn joins you); Take Tribute (2000 gold); Spread the Word (better relations (value 3)). The mission is cancelled if Karak Hirn is destroyed. Until then anybody can still confederate or attack Karak Hirn |
 

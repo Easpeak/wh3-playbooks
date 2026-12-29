@@ -77,6 +77,7 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
   - The search finds late enemies, their guns, words and troubles, and a word in the plural.
   - "Words used here" at the end of Battle explains the words of the playbook that the game does not have: `GLOSSARY` in the lord file. The build stops when a word is not used any more.
   - A new unit on the map has a dark gap, a second green edge and a plus, because a green edge on a green flyer does not show.
+- Missions that the game starts on turn 1 stand on the Goals page, with goal, reward, the ability of a reward item and the facts of the place, and can be ticked. An orange circle with ! marks the goal on the map of the land when the plan has no pin there. All of it comes from the table "Missions the scripts give at the start" in `data/factions_<race>.md`, so the next lord gets it for free. Whether and when to go is strategy.
 - Strong core structure, not turn-by-turn orders. Events are too random to script.
 - Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
   - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
@@ -160,7 +161,7 @@ Remove a line when it is settled.
 - Starting armies of Malakai, Thorgrim and Tyrion: not in the tables. They need a screenshot of turn 1 from the user. Belegar's stands in his brief.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
 - Belegar: Sartosa is only an option, so Wine has no sure source. Ironwarden's Shield needs it. What do King Lunn, Halkenhaf and the Thanes wear until then? A question for Gemini, in the one file with the gaps of the page.
-- Malakai: a mission from turn 1 is not on his page. The Return to Karak Dum: capture Karak Dum, reward The Hammer of Smednir and 2500 gold. Found on 2026-12-28 while working on Belegar.
+- Malakai: when a trip to Karak Dum pays is not written. The mission The Return to Karak Dum is on his page since 2026-12-29 with facts only, and says "Not written yet" for the time. Gemini decides if the user asks for it.
 - The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.

@@ -220,7 +220,7 @@ class Campaign:
         g, rows, b = self.g, [], []
         if g.code == "dwf":
             for k in self.lua("wh3_campaign_grudges_starting_missions.lua", "starting_grudge_missions")["faction_missions"]["main_warhammer"].get(fac, []):
-                rows.append(["1", g.text(g.get("missions", "missions_localised_title_" + k)), self.first_goal(k), self.prize(k)])
+                rows.append(["1", g.text(g.get("missions", "missions_localised_title_" + k)), self.first_goal(k), self.prize(k, full=True)])
         for c in self.lua("wh2_campaign_confederation_missions.lua", "confed_missions_data").values():
             if fac not in (c["factions"] if isinstance(c["factions"], list) else [c["factions"]]):
                 continue
@@ -386,7 +386,8 @@ class Campaign:
             return f"{t.replace('_', ' ').capitalize()}: {n}"
         return (t.replace("_", " ").capitalize() + (f" ({n})" if n else "")) if t else "not in the tables read"
 
-    def prize(self, k, script=None):
+    def prize(self, k, script=None, full=False):
+        """Rewards of a mission. full = with slot and effects of an item."""
         self.missions_prepare()
         g, out, script = self.g, [], script or {}
 
@@ -404,7 +405,8 @@ class Campaign:
                 out.append(f"{f.get('AMOUNT')} {g.get('pooled_resources', 'pooled_resources_display_name_' + f.get('RESOURCE', '')) or f.get('RESOURCE')}")
             elif a == "ADD_ANCILLARY":
                 self.items_prepare()
-                out.append("item " + self.item_name(f.get("ANCILLARY_KEY", "")))
+                x = f.get("ANCILLARY_KEY", "")
+                out.append("item " + self.item_name(x) + (f" ({self.item_kind(x)}. {g.effects(self.anc_eff[x])}" + (f". Only {self.who(x)}" if self.who(x) else "") + ")" if full else ""))
             elif a not in ("TEXT_DISPLAY",):
                 out.append(a.replace("_", " ").lower() + (" " + ", ".join(f.values()) if f else ""))
         if script.get("effect_bundle_payload"):
