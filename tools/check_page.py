@@ -105,6 +105,8 @@ for k, rs in bp.cb.extra.items():                            # the additions
                     missing.append((k, r["name"], c[:80]))
             continue
         for col, c in r.items():
+            if k == "Build" and col == "label":             # the user's label wins over the one of the brief
+                c = getattr(bp.L, "LABELS", {}).get(r["name"], c)
             if c in getattr(bp.L, "LEFT_OUT", {}) or k == "Level path" and bp.PARTS and r["name"] == data["meta"]["lord"]:      # his reasons stand rank by rank in the skill table of the brief
                 continue
             if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count", "units", "to", "shape") and c and c != "Anyone":

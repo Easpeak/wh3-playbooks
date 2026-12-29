@@ -305,6 +305,9 @@ REACH_FOE = [("empire", "Helstorm Rocket Battery"), ("chaos_dwarfs", "Dreadquake
 TRAITS = [("tr1", "Ikit Claw", "Next door in Skavenblight, and the whole faction researches faster."), ("tr2", "Gorbad Ironclaw", "He stands on your road to Karak Eight Peaks."), ("tr3", "Skarsnik", "The old rival. The Short Victory asks for his faction anyway."),
           ("tr4", "Queek Headtaker", "The other rival for the Eight Peaks."), ("tr5", "Drazhoath the Ashen", "More income from every settlement.")]
 
+# what each build is for, in the words of the user (2026-12-29): "Most efficient" and "Best option" said nothing. Wins over the label in strategy/belegar_builds.md
+LABELS = {"True King's Throng": "All-rounder", "Ironwall Gunline": "Against monsters and armour", "Sky Fleet of Angrund": "Against artillery",
+          "Runic Chevron": "All-rounder", "Cold Steel and Gromril": "Against Chaos", "Sky Fleet": "Against artillery"}
 BUILDS = {"main": {"late": ("true-king", "")}}               # the tables Build and Stage of in strategy/belegar_builds.md win over this
 START_ARMY = "exile-rush"
 GENERIC = ["Runelord", "Lord", "Daemon Slayer"]               # every other lord is legendary and stands on the page of the main lord
