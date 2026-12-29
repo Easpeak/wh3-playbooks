@@ -9,7 +9,7 @@ strategy/<lord>_builds.md, if it exists, too: builds, stages, new armies, level 
 strategy/<lord>_late.md, if it exists, too: late enemies, what changes against them, friends who become enemies.
 strategy/<lord>_places.md, if it exists, too: the front line of each army, places of units, battle steps against one enemy.
 """
-import argparse, collections, glob, os, re
+import argparse, ast, collections, glob, os, re
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 for a in ("brief", "race", "lord"):
@@ -432,7 +432,24 @@ if extra["What happens"]:
 TREE = lambda who: {"Gotrek": "Gotrek (Legendary Hero)"}.get(re.sub(r" \(.*", "", who), re.sub(r" \(.*", "", who))
 armies_of = lambda t: ["*"] if t.strip().lower() == "all" else [x.strip() for x in t.split(",")]      # "all" or names of builds or armies
 builds = collections.OrderedDict((r["name"], r) for r in extra["Build"])
+
+
+def label_errors(told, main):
+    """A label says what a build is for (user, 2026-12-29). told: build -> (lord, label)."""
+    err = [f"{n}: '{x}' does not say what for" for n, (_, x) in told.items() if x.lower() in ("", "most efficient", "best option")]
+    err += [f"{l}: two builds are '{x}'" for l, x in dict.fromkeys(told.values()) if sum(v == (l, x) for v in told.values()) > 1]
+    for who, group in (("the lord", [x for l, x in told.values() if l == main]), ("the generic lords", [x for l, x in told.values() if l != main])):
+        if group and group.count("All-rounder") != 1:
+            err.append(f"{who}: {group.count('All-rounder')} builds are 'All-rounder', one must be")
+    return err + ([] if any(x == "Lore friendly" for _, x in told.values()) else ["no build is 'Lore friendly'"])
+
+
 if builds:
+    own_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "page", os.path.basename(A.brief)[:-3] + ".py")      # labels the user has changed stand in the lord file
+    own_ = re.search(r"^LABELS = (\{.*?\})", open(own_, encoding="utf-8").read(), re.M | re.S) if os.path.exists(own_) else None
+    own_ = ast.literal_eval(own_[1]) if own_ else {}
+    err = label_errors({n: (r["lord"], own_.get(n, r["label"])) for n, r in builds.items()}, A.lord)
+    say(not err, "labels of the builds", f"{len(builds)} builds" + (f", {len(own_)} labels from the lord file" if own_ else "") + ("; " + "; ".join(err) if err else ""))
     err = [f"{n}: written twice" for n in builds if sum(r["name"] == n for r in extra["Build"]) > 1] + [f"{r['name']}: no lord '{r['lord']}' in the data" for r in builds.values() if r["lord"] not in units] + [f"{n}: a comma in the name" for n in builds if "," in n] + [f"{n}: no stage" for n in builds if not any(x["name"] == n for x in extra["Stage of"])]
     for r in extra["Stage of"]:
         a, b, s1 = short_army(r["army"]), builds.get(r["name"]), r["stage"].lower()

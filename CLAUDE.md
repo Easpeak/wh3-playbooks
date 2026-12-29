@@ -66,6 +66,7 @@ A brief in eight parts, as `GEMINI.md` asks for since Belegar, is found by its h
 | `ASK`, `ASK_STEPS` | Questions for the file with the gaps |
 | `STEP_FACTS`, `STEP_WHY` | A fact beside the reason of a step, and his older reason when the newer one is no reason |
 | `GIVES_WAY` | General steps that go when his step against one enemy says the opposite |
+| `LABELS` | What each build is for, where the user has changed the label of the brief. Malakai has it too |
 | `MARKER`, `CSS` | The symbol that travels along the turns, and drawings of the theme |
 
 ## Naming rule
@@ -186,6 +187,7 @@ Remove a line when it is settled.
 
 Decided by the user on 2026-12-29:
 
+- The label of a build says what it is for: "All-rounder" for the one to take when nothing special is ahead, "Against ..." for one kind of enemy, another job such as "Defends a hold", or "Lore friendly". "Most efficient" and "Best option" are gone, because nobody had said what they mean and Gemini used them the other way round in the two playbooks. One All-rounder for the lord, one for the generic lords. `check_brief.py` tests it. For Malakai and Belegar the labels stand in `LABELS` in the lord file, the briefs stay as written.
 - Belegar: Sartosa is not part of the plan. If the campaign leads there, it is a good option. The page says so beside Gemini's tier.
 
 Decided by the user on 2026-12-28:
@@ -196,7 +198,7 @@ Decided by the user on 2026-12-28:
 Decided by the user on 2026-12-27:
 
 - Norscan Mountain Holds are tier C: take them and sell them, for example to Kislev. Holding the land costs too much, selling pays in the mid and late game. In `TIER_PLAYER` in `tools/page/malakai.py`, it beats Gemini's letter.
-- Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds, labelled as most efficient, best option or lore friendly. All builds can be chosen on the Battle page as early, mid and late army.
+- Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds with a label (for the labels see 2026-12-29). All builds can be chosen on the Battle page as early, mid and late army.
 - His armies are built around Thanes, not Runesmiths. Lowering corruption is not their main job.
 - Neighbours: compare provinces, not single settlements. Gianthome Mountains and Goromadny Mountains touch, so Karak Vlag does count as next to Kraka Drak. Directions on the map are meant roughly.
 

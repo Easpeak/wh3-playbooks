@@ -1557,7 +1557,10 @@ if cb.builds:
         bid = by_name[n] = "main" if mine and first else v["id"] if v else slug(n)      # the ids of the brief stay, because old saves name them
         first = first and not mine
         st = {x["stage"].lower(): {"a": OWN(x["army"])[0], "t": T(x["turns"]), "w": T(x["why"])} for x in cb.extra["Stage of"] if x["name"] == n}
-        D["builds"].append({"id": bid, "lord": r["lord"], "n": T(n), "label": T(r["label"]), "f": T(r["field"]), "t": T(r["when"]), "w": T(r["why"]), "st": {k: st[k] for k in ("early", "mid", "late") if k in st}})
+        D["builds"].append({"id": bid, "lord": r["lord"], "n": T(n), "label": T(getattr(L, "LABELS", {}).get(n, r["label"])), "f": T(r["field"]), "t": T(r["when"]), "w": T(r["why"]), "st": {k: st[k] for k in ("early", "mid", "late") if k in st}})
+    need(set(getattr(L, "LABELS", {})) <= set(cb.builds), "a build for every name in LABELS")
+    for bad in cb.label_errors({n: (r["lord"], getattr(L, "LABELS", {}).get(n, r["label"])) for n, r in cb.builds.items()}, M["lord"]):
+        need(False, "labels that say what a build is for. " + bad)
     D["builds"] += keep
 order = list(D["builds"])
 D["builds"].sort(key=lambda b: (b["lord"] != M["lord"], b["lord"] in L.GENERIC, [x["lord"] for x in order].index(b["lord"])))

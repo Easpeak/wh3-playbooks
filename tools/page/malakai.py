@@ -232,6 +232,9 @@ TRAITS = [("tr1", "Throt the Unclean", "Hell Pit is your second target anyway.")
 # the ids are those of the older page, so finished Adventures stay finished
 ADV = {"Dragonsbane": ("adv1", "flame"), "Dreadquake Destruction": ("adv2", "bomb"), "Bloodletting": ("adv3", "droplet"), "Vampireslayer": ("adv5", "moon"), "The Skaven Scheme": ("adv4", "rat"), "Goblin's Monstrosity": ("adv6", "axe"), "Anger of the Forest": ("adv7", "tree-pine")}
 
+# what each build is for, in the words of the user (2026-12-29): "Most efficient" and "Best option" said nothing. Wins over the label in strategy/malakai_builds.md
+LABELS = {"Sky Artillery Flagship": "All-rounder", "Ironbreaker Anvil": "Against melee armies", "Blackpowder Gunline": "Maximum firepower",
+          "Karaz Ankor Gunline": "All-rounder", "Sky Fleet Armada": "Against artillery", "Runic Daemon Breaker": "Against Daemons", "Hold Warden Throng": "Defends a hold"}
 # builds: a kind of army and the lord who leads it. Levels, gear and heroes follow the build. id -> army and time for each stage of the campaign.
 # The builds of the main lord are the main build and the variants of the brief, by letter. The other builds have the id of their army. New tables of the strategist (Build, Stage of) win over this list
 OWN_STAGES = {"early": ("early", "Turns 1 to 25"), "late": ("flagship", "")}    # the brief gives all his builds the same two armies
@@ -254,7 +257,7 @@ LEVEL_PARTS = ["Malakai's builds: the tables Build, Stage of and New army",
                "swaps for the new armies"]
 LEVEL_WISH = ["Malakai and the generic lords are kept completely apart.",
               "Malakai gets options: a main build, one for the front line with Ironbreakers, one for the gunline. How he is levelled, what he wears, which traits he hunts and which heroes go with him depend on the army he leads.",
-              "The generic lords get optional builds too. Say which are the most efficient, which are the best options and which are lore friendly.",
+              "The generic lords get optional builds too. The label of each one says what it is for: All-rounder, against one kind of enemy, or lore friendly.",
               "Every build can be chosen in the Battle tab as an early, a mid and a late army. For one enemy he swaps up to 2 units out and 2 in.",
               "He builds his armies around Thanes rather than Runesmiths. Lowering corruption is not their main job."]
 MAIN_BUILD = ("Caps Alert at +30% ambush defence", "Main build: ambush defence and experience", "Alert against ambushes outside Airship Camp, then Mentor for the heroes.")
