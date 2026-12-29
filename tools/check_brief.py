@@ -507,13 +507,14 @@ if builds and extra["Gear of"]:                              # 3 Runes each, Ulr
     err = [f"{n} in {b}: {c}" for (n, b), c in many.items() if c > (1 if n == "Ulrika Magdova" else 3)]
     say(not err, "Runes for each character", "; ".join(err))
 if extra["Rune"]:                                           # who gets the copies first, when several armies want them
-    worn = collections.defaultdict(set)
+    worn = collections.defaultdict(set)                     # who wears it in any build. A Rune with a copy for each of them needs no order
     for r in extra["Gear of"]:
-        for b in builds:
-            if r["item"] in rare and r["slot"] == "Rune" and (b in armies_of(r["spec"]) or "*" in armies_of(r["spec"])):
-                worn[r["item"]].add(b)
+        if r["item"] in rare and r["slot"] == "Rune":
+            worn[r["item"]].add(r["name"])
     told = {r["name"]: r["copies"] for r in extra["Rune"]}
-    err = [f"{n}: written {c}, data {rare[n]}" for n, c in told.items() if n in rare and str(rare[n]) != c] + [f"unknown: {n}" for n in told if n not in items] + [f"no row for {n}" for n in worn if n not in told]
+    gift = lambda n: len(re.findall(rf"^\| \d+ \| [^|]+ \| [^|]+ \| [^|\n]*item {re.escape(n)} \(", next((x for x in re.split(r"^## ", ALL, flags=re.M) if re.match(rf"{re.escape(A.lord)}: ", x)), ""), re.M))      # copies from missions of this faction, "2 (1 forged, 1 mission)"
+    count = lambda c: (int(m[1]), int(m[2]), int(m[3])) if (m := re.fullmatch(r"(\d+) \((\d+) forged, (\d+) missions?\)", c)) else (int(c), int(c), 0) if c.isdigit() else None
+    err = [f"{n}: written {c}, data {rare[n]} forged, {gift(n)} from missions" for n, c in told.items() if n in rare and (not count(c) or count(c)[1:] not in ((rare[n], gift(n)), (rare[n], 0)) or sum(count(c)[1:]) != count(c)[0])] + [f"unknown: {n}" for n in told if n not in items] + [f"no row for {n}" for n in worn if n not in told and len(worn[n]) > rare[n]]
     say(not err, "who gets a Rune first", f"{len(told)} rows" + ("; " + "; ".join(err) if err else ""))
 
 if extra["Trait of"]:

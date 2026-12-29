@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes one text file with which Gemini can add newer parts to a finished brief. --part five: control groups, abilities and Runes, what if,
-army swaps, holding armies. --part places: front line of each army, missing places, steps against one enemy. --part late: what changes against late enemies, and friends who become enemies (two files: the task, and the numbers of the enemies). --part builds: builds of the main lord and of the generic lords, with armies by stage, level paths, gear, traits and swaps. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
+army swaps, holding armies. --part places: front line of each army, missing places, steps against one enemy. --part gaps: what the page of a finished brief still lacks, places against one enemy, the step Contact, and the questions in ASK of the lord file. --part late: what changes against late enemies, and friends who become enemies (two files: the task, and the numbers of the enemies). --part builds: builds of the main lord and of the generic lords, with armies by stage, level paths, gear, traits and swaps. It holds the task, the tables to fill in, and the facts from data/ and the brief that they need.
 The answer is saved unchanged as strategy/<lord>_additions.md. Then check_brief.py and build_page.py read it with the brief.
 
   python3 -B tools/make_additions.py --lord malakai --out ../upload --part builds
@@ -10,7 +10,7 @@ import argparse, contextlib, io, os, re, sys
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--lord", required=True)
 ap.add_argument("--out", required=True)
-ap.add_argument("--part", choices=("five", "builds", "late", "places"), default="five")
+ap.add_argument("--part", choices=("five", "builds", "late", "places", "gaps"), default="five")
 A = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -407,6 +407,99 @@ What is left of the old step, and your new places, which the page shows beside i
     write(f"{A.lord}_12_places.txt", text, f"{len(lines)} front lines, {len(missing)} places, {len(steps)} steps")
 
 
+def gaps():
+    """What a finished page still shows as our own guess or as Not written yet. One file, one answer."""
+    clean = lambda t: bp.html.unescape(re.sub(r"<[^>]+>|which\?", "", t or ""))
+    name = {x[0]: re.sub(r" \(.*", "", cb.short_army(x[1])) for x in bp.ARMIES}
+    text_ = lambda i: clean(D["texts"][i])
+    L = bp.L
+    place_, step_, used = [], [], []
+    for a in D["armies"]:
+        base = next((clean(s["p"]) for s in a["steps"] if s["h"] == "Contact"), "")
+        lone = []                                           # battles without moves whose step is gone: one row for Anyone answers them all
+        for s in a["swaps"]:
+            us = a["u"] + s["add"]
+            for u, z, h, w, src, job in s["rows"]:
+                if src == "ours":
+                    ps = [p for k, at in u for x in at for p in [(s["add"][int(k) - len(a["u"])]["at"] if int(k) >= len(a["u"]) else {str(q): v for q, v in s["at"].items()}.get(str(k), us[int(k)]["at"]))[x]]]
+                    front = min(p[1] for x in us if x["k"] == "line" for p in x["at"])
+                    place_.append([s["r"], name[a["id"]], ", ".join(f"{len(at)} {us[int(k)]['n']}" for k, at in u), f"{z}: " + " and ".join(dict.fromkeys(f"{p[1] - front:.0f} m behind the first infantry, " + (f"{abs(p[0]):.0f} m from the middle" if abs(p[0]) > 2 else "in the middle") for p in ps)), clean(s.get("w")) or clean(s.get("c"))])
+            st = next(({**(a["steps"][k] if k >= 0 else {}), **d} for k, d in s["steps"] if d.get("h", a["steps"][k]["h"] if k >= 0 else "") == "Contact"), None)
+            says = clean(st["p"]) if st else ""
+            if says and not (a["id"] in getattr(L, "ASK_STEPS", {}) and says != base):
+                continue
+            moves = "; ".join(f"{', '.join(f'{c} {bp.html.unescape(n)}' for n, c in m['u'])}: {m['to']}. {clean(m['h'])}" for m in s.get("m", []))
+            if moves:
+                step_.append([s["r"], name[a["id"]], says or "nothing", moves])
+            else:
+                lone.append(s["r"])
+        if lone:
+            step_.append(["Anyone", name[a["id"]], "nothing for " + ", ".join(lone), "no new places. The step of the brief names units of other enemies: " + base])
+        if any(name[a["id"]] in x[1:2] for x in place_ + step_):
+            used.append(a)
+    why_ = "\n".join(f"- {name[k]}: {v}" for k, v in getattr(L, "ASK_STEPS", {}).items())
+    ask = getattr(L, "ASK", [])
+    base_ = lambda a: [[", ".join(f"{len(at)} {a['u'][int(k)]['n']}" for k, at in u), z, text_(h), ", ".join(f"{a['u'][int(k)]['r']} m" if a["u"][int(k)]["r"] else "-" for k, _ in u)] for u, z, h, *_ in (e if isinstance(e, list) else [list(e["u"].items()), e["z"], bp.keep_text(e["h"])] for e in a["rows"])]
+    armies_ = [f"### {name[a['id']]}\n\n{clean(a['p'])}\n\n" + tab(["Units", "To", "How", "Range"], base_(a)) for a in used]
+    text = f"""GAPS: {bp.M['lord'].upper()} AND THE GENERIC LORDS
+
+Your brief is checked and on the page. This file asks for the little that is still missing. You decide it, because it is strategy. Everything else stays as it is: do not send it again.
+
+1. {len(place_)} places of units against one enemy. Today the page shows a place that we chose, or that your words no longer explain.
+2. {len(step_)} times the step Contact. Your general step names units that stand somewhere else in that battle, so the page leaves the sentence out.
+3. {len(ask)} question{'s' if len(ask) != 1 else ''} about gear.
+
+Read this file up to its END line. If you cannot see that line, say so and stop.
+It needs no other file. If you want to look up a unit or an enemy, use the data files you already have in this chat.
+
+===== THE TASK =====
+
+- Send one answer with only the tables below, with their header row, and nothing else.
+- Use the exact names of units, armies and enemies from the tables below.
+- The words in the column To are fixed, because the battle map draws them: front, centre, second row, rear, left flank, right flank, both flanks, air, reserve, hidden.
+- "As it is" is a real answer: if the place in the column "Now" is right, write it down with your reason. Do not invent a change.
+- How has distances in metres where they matter: how far behind or beside which unit.
+- What to do has one or two short sentences: who holds, who strikes and who fires when the lines meet. It must fit the places of that battle. Name nobody at a place he has left.
+- Short sentences. No long dashes. Finish with the line END OF GAPS.
+
+===== THE TABLES TO FILL IN =====
+
+| Places against | Army | Units | To | How | Why |
+|---|---|---|---|---|---|
+| ... | ... | ... | ... | ... | ... |
+
+| Step against | Army | Step | What to do | Why |
+|---|---|---|---|---|
+| ... | ... | Contact | ... | ... |
+
+{(chr(10) * 2).join(x[2] for x in ask)}
+
+===== GAP 1: PLACES AGAINST ONE ENEMY, {len(place_)} ROWS =====
+
+{tab(['Enemy', 'Army', 'Units', 'Now', 'Your words about this battle'], place_)}
+
+===== GAP 2: THE STEP CONTACT, {len(step_)} ROWS =====
+
+{why_}
+
+{tab(['Enemy', 'Army', 'What the step still says', 'Your places in this battle'], step_)}
+
+===== GAP 3: QUESTIONS =====
+
+{(chr(10) * 2).join(x[0] + chr(10) + chr(10) + x[1] + (chr(10) * 2 + tab(["Item", "Type", "Price", "What it does", "Copies"], [c[:5] for f, t in bp.DATA.items() if re.match(rf"items_{bp.M['race']}", f) for c in cb.rows(t) if len(c) == 5 and re.search(x[3], " | ".join(c))]) if len(x) > 3 else "") for x in ask)}
+
+===== YOUR ARMIES, AS THEY STAND WITHOUT A CHOSEN ENEMY =====
+
+{(chr(10) * 2).join(armies_)}
+
+===== END OF GAPS =====
+"""
+    write(f"{A.lord}_13_gaps.txt", text, f"{len(place_)} places, {len(step_)} steps, {len(ask)} questions, {len(used)} armies")
+
+
+if A.part == "gaps":
+    gaps()
+    sys.exit()
 if A.part == "places":
     places()
     sys.exit()

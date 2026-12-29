@@ -29,6 +29,7 @@ WHAT = [  # start of the file name, race specific or not, contents
     ("lookup_*_abilities", "Abilities of units, items and buildings"),
     ("map_settlements", "Every settlement on turn 1: province, climate, owner"),
     ("map_malakai", "The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours"),
+    ("map_belegar", "The land around Belegar's start: the same, and Kraka Drak in the far north"),
     ("traits_defeated_lords", "Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1"),
     ("campaign_rules", "Difficulty effects and supply lines"),
     ("rivals", "Every legendary lord and his faction: start, wars and treaties on turn 1, lord effect"),

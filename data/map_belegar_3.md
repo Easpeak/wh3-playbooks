@@ -1,9 +1,9 @@
 # The land around Zarakzil, start of Clan Angrund, part 3
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-28 by `tools/build_map.py`. Do not edit by hand, run the script again.
+Built: 2026-12-29 by `tools/build_map.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
-Every settlement up to 460 from Zarakzil, nearest first. 338 settlements.
+Every settlement up to 460 from Zarakzil, nearest first, and Kraka Drak further away, because the plan names it. 339 settlements.
 Distance = straight line on the campaign map, with the whole map 1374 wide. It is not a number of turns: mountains, seas and roads are not in it. x grows to the east, y to the south.
 Climate = for Clan Angrund. Suitable has no penalty. What the others cost stands in `factions_dwarfs.md`.
 Walls = can the main settlement building give walls? It does so only in a province capital, and never in Wood Elf, Ogre or Norscan homeland. A garrison building such as Guard Hall adds defenders, but the battle stays unwalled. Special settlements with a chain of their own: see the landmarks files.
@@ -147,3 +147,4 @@ Part 3 of 3: `map_belegar_1.md`, `map_belegar_2.md`, `map_belegar_3.md`.
 | Sarl Encampment | Trollheim Mountains | 457 N | 586 144 | Mountain, suitable | no, minor | - | - | Sarl | 5: Bay of Blades, Longship Graveyard, Naglfari Plain, The Forbidden Citadel, The Tower of Khrakk |
 | The Black Forests | The Clawed Coast | 458 NW | 207 283 | Frozen, unsuitable | no, minor | - | - | The Forgebound | 2: The Monoliths, The Twisted Glade |
 | Spektazuma (capital) | The Creeping Jungle | 460 W | 87 683 | Jungle, uninhabitable | yes | Gemstones | - | Clan Mange | 4: Floating Pyramid, Monument of Izzatal, Temple of Kara, Wellsprings of Eternity |
+| Kraka Drak (capital) | Gianthome Mountains | 481 N | 710 149 | Mountain, suitable | yes | Gemstones | The Silver Hall | Masters of Innovation | 3: Lair of the Troll King, Sjoktraken, Winter Pyre |

@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-29:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Belegar is in phase 2: Gemini's brief came on 2026-12-29 in eight parts, saved in `strategy/belegar.md`, `belegar_builds.md`, `belegar_places.md` and `belegar_late.md`, and checked in `reviews/belegar_brief.md`. The six points that went back are settled, the brief is clean. Next: his page. Set up `tools/page/belegar.py`, let `GAPS` list what is missing, above all the step Contact in battles with new places, and send Gemini one file for all of it. Update this line when the phase changes.
+**Status, 2026-12-29:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Belegar is through phase 2 and 3: his brief came on 2026-12-29 in eight parts, saved in `strategy/belegar.md`, `belegar_builds.md`, `belegar_places.md` and `belegar_late.md`, checked in `reviews/belegar_brief.md`, and all of it is on his page. One file with gaps is open with Gemini: places against one enemy, the step Contact, and gear until Wine is there. Save his answer as `strategy/belegar_additions.md`, let `check_brief.py` read the table Gear until Wine, take the places of our own out of `SWAP_PLACES` in `tools/page/belegar.py`, build again. Next: Thorgrim, workflow step 1 and 2. Update this line when the phase changes.
 
 ## Repo
 
@@ -33,7 +33,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 | `strategy/<lord>_late.md` | Optional: late enemies, what changes against them, friends who become enemies. Saved as written | Gemini, saved by Claude |
 | `strategy/<lord>_places.md` | Optional: front line of each army, places of units, battle steps against one enemy. Saved as written | Gemini, saved by Claude |
 | `strategy/malakai_map.md` | Tiers from Gemini's older map. Used only while the brief has no Tier column | Gemini, saved by Claude |
-| `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` is generated, never edit it by hand | Claude, phase 3 only |
+| `*_playbook.html`, `index.html` | The pages. `malakai_playbook.html` and `belegar_playbook.html` are generated, never edit them by hand | Claude, phase 3 only |
 | `tools/page/` | Style, logic, fonts and icons of the new pages, and one file per lord with theme, short lines and map positions | Claude |
 
 ## Workflow for each playbook
@@ -51,6 +51,20 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 
    Look at the page yourself, on a desktop and a phone size. In `index.html` set `checkedPatch`, `maxBadges` and the highlights of the lord. After a change of the brief or the data, build again.
 6. The five newer parts (chosen by the user on 2026-12-26): control groups, abilities and Runes, what if, swaps for one enemy, holding armies. They are strategy, so Gemini writes them. New briefs have them in the template. For a brief that is already finished: `python3 -B tools/make_additions.py --lord malakai --out ../upload` writes one file for Gemini with the task, the tables and the facts. Save the answer as `strategy/<lord>_additions.md`, run `check_brief.py`, build the page. The same file can hold a table Settlement, Tier, Reason with later answers about the map: they win over older tiers and add settlements. Where a reason of Gemini is not exact, do not rewrite it: put the fact beside it with `FACTS` or `LAND_NOTES` in the lord file. A sixth part are the builds: `--part builds` writes that file for Gemini, with the tables Build, Stage of, New army, Level path, Gear of, Trait of and swaps for the new armies. `check_brief.py` tests units and counts, every rank, need and lock, items, prices and traits. Save it as `strategy/<lord>_builds.md`. The answer can come in pieces: what is missing shows as "Not written yet". A test that fails and waits for Gemini goes into `OPEN` in the lord file: the page is then built without that army and says what is open. The build stops when an entry in `OPEN` is settled. The table Rune, Copies, First, Then, Why says who gets the few copies first, and stands under the gear of each build. Facts beside a reason: `ARMY_FACTS`, `SWAP_FACTS` and `HERO_FACTS` in the lord file. A seventh and an eighth part are the late enemies and the friends who become enemies (user, 2026-12-28): `--part late` writes two files for Gemini, the task with the facts about his own side, and the numbers of the enemies. Tables Late enemy, Answer to, Places against, Friend turned enemy, and new rows of Enemy race. Which races and friends: `LATE` in the lord file. Save it as `strategy/<lord>_late.md`. `check_brief.py` tests names, factions, units, and that each verdict fits the swaps and the new places. A new swap for an army and enemy that already had one replaces the old row: delete it in the older file and say so in the review. `moved()` in `build_page.py` turns the words of Places against into metres. Look at every army and enemy after a change. Facts beside a reason: `FOE_FACTS` and `FRIEND_FACTS` in the lord file. A ninth part are the places (user, 2026-12-28): `--part places` writes one file with the gaps that `GAPS` in `build_page.py` finds, tables Front line of, Place of, Step against. Save it as `strategy/<lord>_places.md`. Until the table Build is there, `BUILDS` in the lord file says which army belongs to which build. A new army gets its places on the battle map from `positions()` in `build_page.py`, a swapped unit from `place()`. The best places by unit are in `PLACES` in the lord file. To set a whole army by hand, add it to `MAPS`. The user does not want movable units on the battle map, nor battle scenarios by the second.
+7. What the page still lacks after all of this goes into one file: `python3 -B tools/make_additions.py --lord belegar --part gaps --out ../upload`. It lists the places that are our own guess, the battles without a step Contact, and the questions in `ASK` in the lord file. Do not commit it.
+
+A brief in eight parts, as `GEMINI.md` asks for since Belegar, is found by its headings `## 1.` and so on (`PARTS` in `build_page.py`). It needs more in the lord file, all explained there. `tools/page/belegar.py` is the model for the next lord:
+
+| Name in the lord file | What it does |
+|---|---|
+| `SET_BY_HAND`, `MAPS` | Every army stands in `MAPS` in metres. `by_words()` in `build_page.py` then turns the words of Places against into new places. The build stops at a sentence it cannot read |
+| `SWAP_PLACES` | Our own places for units that come in as a swap and have no words yet |
+| `FIRST_PLAN` | What the brief says about the missions of turn 1, and a fact beside it |
+| `SKILL_FACTS`, `KIT_FACTS`, `OATH_FACTS` | Facts beside a skill, an item, an oath |
+| `ASIDE` | A paragraph of the brief that belongs to no table |
+| `LEFT_OUT`, `COUNT_OK` | Sentences that are no advice, and numbers that mean a part of the units |
+| `ASK`, `ASK_STEPS` | Questions for the file with the gaps |
+| `MARKER`, `CSS` | The symbol that travels along the turns, and drawings of the theme |
 
 ## Naming rule
 
@@ -82,7 +96,8 @@ Every skill has its exact in-game name, its line, the points spent and the rank.
 - Top of the first tab: the timeline mini game with achievements. The user finds it fun, so every playbook gets it.
   - Timeline: bars per track (opening, threats, faction mechanic, research, army) over the campaign turns. They are usual windows, not deadlines.
   - Achievements: about 16 named badges in three stages. The player ticks a badge once the thing has happened in the game. A short message then says what was gained, and the page shows the next goal. Progress is saved in the browser.
-  - Model: the user's artifact "Malakai Makaisson Tactical & Empire Playbook" of 2026-12-25. Copy its first page, not its facts: it still has the old skill names. Malakai's page has it since 2026-12-26. The other three pages still have a checklist of five steps.
+  - Belegar's marker is his banner with the four Ancestors. It travels along the turns to the Eight Peaks.
+  - Model: the user's artifact "Malakai Makaisson Tactical & Empire Playbook" of 2026-12-25. Copy its first page, not its facts: it still has the old skill names. Malakai's page has it since 2026-12-26. Belegar's page has it since 2026-12-29. The other two pages still have a checklist of five steps.
 - Every page has a theme from the lord's own lore, in the title, the headings, the badge names and the look. The user finds this immersive: keep the Eight Peaks theme of Belegar and the airship and engineering theme of Malakai. The theme is decoration. It never replaces an exact in-game name.
 - Plain English, no em or en dashes.
 - Do not change the `storageKey` of a page. Saved progress in the user's browser depends on it. The same goes for the ids inside a save (`adv1`, `tr1`, `act1`, `oath1`, `gotrek_felix`): a new page keeps the ids of the old one.
@@ -160,9 +175,10 @@ Remove a line when it is settled.
 - Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
 - Starting armies of Malakai, Thorgrim and Tyrion: not in the tables. They need a screenshot of turn 1 from the user. Belegar's stands in his brief.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
-- Belegar: Sartosa is only an option, so Wine has no sure source. Ironwarden's Shield needs it. What do King Lunn, Halkenhaf and the Thanes wear until then? A question for Gemini, in the one file with the gaps of the page.
+- Belegar: Sartosa is only an option, so Wine has no sure source. Ironwarden's Shield needs it. What do King Lunn, Halkenhaf and the Thanes wear until then? Asked in the file with the gaps. Until the answer is there, the page says "not written yet" beside the shield.
+- Belegar: does The Dragonback Grudge still work once Ekrund is his? Does Lightning Strike keep reinforcements out of a siege? Both need a look in the game.
 - Malakai: when a trip to Karak Dum pays is not written. The mission The Return to Karak Dum is on his page since 2026-12-29 with facts only, and says "Not written yet" for the time. Gemini decides if the user asks for it.
-- The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
+- The pages of Thorgrim and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.
 
