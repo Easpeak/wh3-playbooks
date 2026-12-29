@@ -4,8 +4,33 @@ Gemini's brief for Belegar Ironhammer against patch 9.0.6. Facts only, no judgem
 
 - First answer, 2026-12-29: the whole brief in eight parts, saved in four files: `strategy/belegar.md` (parts 1, 2 and 8), `strategy/belegar_builds.md` (parts 3, 5 and 6), `strategy/belegar_places.md` (part 4), `strategy/belegar_late.md` (part 7). Six points went back to Gemini.
 - Second answer, 2026-12-29: 98 corrected rows and two lines. 53 rows and both lines stand in the place of the old ones, 45 places are new. His reasons stand at the end of section 2 of `strategy/belegar.md`. **All six points are settled, the brief is clean.**
+- Third answer, 2026-12-29: the gaps of the finished page, 68 rows, saved unchanged as `strategy/belegar_additions.md`. **Clean, nothing goes back to Gemini.**
 
 Left out when saving: only the last line of each part, which announces the next one. 91 table rows had a line break before their last column (15 in part 7, 76 in part 8) and were joined again. Every word is as pasted.
+
+## Third answer: the gaps of the page
+
+20 places against one enemy, 45 times the step Contact, and 3 pieces of gear until there is Wine. All rows are there. Checked by script: names of units, armies and enemies, counts after each swap, items, prices and slots. Read by hand: every step against the places of the same battle, every number and every claim about an enemy.
+
+| Part | Result |
+|---|---|
+| Places | Right. 9 rows say that the place on the map is right, 11 are new. All of them fit on the map without a unit in the way of another |
+| Contact | Right. Every step fits the places of its battle. The Thunderbarges wait where his places keep them back, and go in at once where no long gun can reach them |
+| Gear until Wine | Right. Old Guard's Armour for King Lunn Ironhammer and Halkenhaf Stonebeard: +15% ward save against Greenskins, Ogres and Skaven, 90 Oathgold and Iron. Veteran's Armour for the Thanes: +5 melee defence, +35 armour, 200 Oathgold |
+
+Two rows for Anyone replace older rows of `strategy/belegar_places.md`, which are deleted there: Contact of Cold Steel and Gromril, and of Underway Ambushers. The new steps name no unit of a single enemy, so they fit every battle.
+
+Not exact, handled on the page:
+
+| Where | He says | On the page |
+|---|---|---|
+| Cold Steel and Gromril against Wissenland & Nuln | "Physical heroes ignore magical Amethyst damage" | The fact stands beside it. Nobody ignores magical damage. The Lord and the Thanes only have no 55% physical resistance to lose |
+| Both rows for Anyone | The reason speaks about the table, not about the battle | The reason of the older row stands there. For Cold Steel and Gromril only without a chosen enemy, because it is about Daemons and Chaos Dwarfs |
+| Exile Rush against Greenskins | Irondrakes 20 m behind the gap, beside the Thunderers | The Hammerers stand behind the same gap, so on the map the Irondrakes stand beside the Thunderers, a few metres further back than he says |
+
+The general step "Hold the Thunderbarges out of range" is left out in the battles where his new step sends them in at once.
+
+One small gap is left, and it changes nothing: Slayer Oathsworn against High Elves. The general step sends the Giant Slayers in "immediately", his place holds them back until the Cannons have suppressed the Sisters of Avelorn. The page shows the place and leaves the sentence out.
 
 ## Second answer: all six points settled
 
@@ -130,10 +155,10 @@ The map has no row for Magritta (125 W), Fyrus (125 S) and Montenas (125 W). Mat
 - **Entrenchment works on Cannons.** Checked in the game. The brief is right to use it on artillery. The condition "not manning equipment" does not shut out a gun crew.
 - **Sartosa is optional.** The brief already says "optionally" in the timeline, and the achievement Pawnshop of the Sea has a second way without it. The tier and "Take" in the map table are still Gemini's. The page has to say that the detour is not part of the plan.
 
-**One gap follows from it: Wine.** Of the trade goods his gear needs, only Wine hangs on Sartosa. Dwarf Beer comes from a Refectory at tier 2. The brief names two sources of Wine, Sartosa and trade. The next settlement with Wine is Bilbali of Estalia (144 W, beside Skavenblight), and which goods a trade partner sends is not in our data. Ironwarden's Shield needs it, the armour of King Lunn Ironhammer in three of four builds, of Halkenhaf Stonebeard in all, and of most Thanes. For Felix the brief names Veteran's Armour until Starmetal Plate is possible, for the others it names nothing. This question goes into the one file for Gemini when the page is built.
+**One gap follows from it: Wine.** Of the trade goods his gear needs, only Wine hangs on Sartosa. Dwarf Beer comes from a Refectory at tier 2. The brief names two sources of Wine, Sartosa and trade. The next settlement with Wine is Bilbali of Estalia (144 W, beside Skavenblight), and which goods a trade partner sends is not in our data. Ironwarden's Shield needs it, the armour of King Lunn Ironhammer in three of four builds, of Halkenhaf Stonebeard in all, and of most Thanes. For Felix the brief names Veteran's Armour until Starmetal Plate is possible, for the others it names nothing. Settled with the third answer, see above.
 
 ## The check itself
 
 `tools/check_brief.py` now reads a brief in eight parts: sections that come back later, level paths split by build, and technologies written as a chain. Seven planted errors (rank, count, order, price, name, swap, place) are all found, and the result for Malakai is the same as before.
 
-The one FAIL is "who gets a Rune first". It expects 1 copy of Master Rune of Spite. Gemini is right: 1 from the forge and 1 as the reward of The Perfidious Sneak Grudge. The table also has no row for Rune of Striking, Rune of Fear, Rune of Impact and Rune of Fire. No army needs more of them than there are.
+The script finds no error. Two tests were changed for that: "who gets a Rune first" counts copies from missions, because Master Rune of Spite comes once from the forge and once as the reward of The Perfidious Sneak Grudge, and it asks for a row only when more characters wear a Rune than there are copies. The table "Gear until Wine" has a test of its own.

@@ -61,6 +61,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `items_common.md` | Items every race can find | 7 KB |
 | `map_settlements_1.md` to `map_settlements_2.md` | Every settlement on turn 1: province, climate, owner | 38 KB |
 | `map_malakai_1.md` to `map_malakai_3.md` | The land around Malakai's start: distance, climate for him, walls, resources, landmarks, neighbours | 75 KB |
+| `map_belegar_1.md` to `map_belegar_3.md` | The land around Belegar's start: the same, and Kraka Drak in the far north | 70 KB |
 | `traits_defeated_lords.md` | Trait and effect for each beaten legendary lord, with his faction and its settlements on turn 1 | 20 KB |
 | `campaign_rules.md` | Difficulty effects and supply lines | 9 KB |
 | `rivals_1.md` to `rivals_3.md` | Every legendary lord and his faction: start, wars and treaties on turn 1, lord effect | 55 KB |
@@ -95,8 +96,6 @@ Numbers, resistances, shots, attributes and ability names of all units, lords an
 | `enemies_vampire_counts_1.md` to `enemies_vampire_counts_2.md` | Vampire Counts | 32 KB |
 | `enemies_warriors_of_chaos_1.md` to `enemies_warriors_of_chaos_2.md` | Warriors of Chaos | 52 KB |
 | `enemies_wood_elves.md` | Wood Elves | 23 KB |
-
-Other files: `map_belegar_1.md`, `map_belegar_2.md`, `map_belegar_3.md`.
 
 ## Rules for an AI that uses these files
 

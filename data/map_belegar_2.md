@@ -1,9 +1,9 @@
 # The land around Zarakzil, start of Clan Angrund, part 2
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-28 by `tools/build_map.py`. Do not edit by hand, run the script again.
+Built: 2026-12-29 by `tools/build_map.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
-Every settlement up to 460 from Zarakzil, nearest first. 338 settlements.
+Every settlement up to 460 from Zarakzil, nearest first, and Kraka Drak further away, because the plan names it. 339 settlements.
 Distance = straight line on the campaign map, with the whole map 1374 wide. It is not a number of turns: mountains, seas and roads are not in it. x grows to the east, y to the south.
 Climate = for Clan Angrund. Suitable has no penalty. What the others cost stands in `factions_dwarfs.md`.
 Walls = can the main settlement building give walls? It does so only in a province capital, and never in Wood Elf, Ogre or Norscan homeland. A garrison building such as Guard Hall adds defenders, but the battle stays unwalled. Special settlements with a chain of their own: see the landmarks files.

@@ -274,7 +274,7 @@ say(not err, "items and prices", f"{len(gear)} rows" + ("; " + "; ".join(err) if
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
          "Holding army": ("when", "where", "units", "job", "why"), "What happens": ("sign", "do", "give", "why"),
          "Specialisation": ("lord", "units", "field", "when", "why"), "Build": ("lord", "label", "field", "when", "why"), "Stage of": ("stage", "army", "turns", "why"), "New army": ("unit", "count", "job", "why"),
-         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why"),
+         "Level path": ("spec", "ranks", "skill", "points", "why"), "Gear of": ("spec", "slot", "item", "cost", "why"), "Gear until Wine": ("spec", "slot", "item", "cost", "why"), "Trait of": ("spec", "trait", "beat", "why"), "Rune": ("copies", "first", "then", "why"),
          "Late enemy": ("faction", "brings", "hurts", "first", "best", "why"), "Answer to": ("army", "verdict", "change", "why"), "Places against": ("army", "units", "to", "how", "why"),
          "Friend turned enemy": ("how", "sign", "lose", "gain", "do", "worth", "why"),
          "Front line of": ("shape", "how", "why"), "Place of": ("units", "to", "how", "why"), "Step against": ("army", "step", "do", "why")}
@@ -485,6 +485,13 @@ if extra["Gear of"]:
     err = gear_errors([[r[k] for k in ("name", "slot", "item", "cost", "why")] for r in extra["Gear of"]]) + [f"no build or army '{r['spec']}'" for r in extra["Gear of"] if not all(known(x) for x in armies_of(r["spec"]))]
     say(not err, "gear for each army", f"{len(extra['Gear of'])} rows" + ("; " + "; ".join(err) if err else ""))
 
+if extra["Gear until Wine"]:                                 # what a character wears while the item he should have waits for a resource nobody can count on
+    late_kit = lambda r: any(re.search(r"\bWine\b", x["cost"]) and x["slot"] == r["slot"] and re.sub(r" \(.*", "", x["name"]) == r["name"] and (set(armies_of(x["spec"])) & set(armies_of(r["spec"])) or "*" in armies_of(x["spec"]) + armies_of(r["spec"])) for x in extra["Gear of"])
+    err = gear_errors([[r[k] for k in ("name", "slot", "item", "cost", "why")] for r in extra["Gear until Wine"]]) + [f"no build or army '{r['spec']}'" for r in extra["Gear until Wine"] if not all(known(x) for x in armies_of(r["spec"]))]
+    err += [f"{r['item']} is no {r['slot']}" for r in extra["Gear until Wine"] if not any(x[1] == r["slot"] for x in items.get(r["item"], []))] + [f"{r['item']} needs Wine itself" for r in extra["Gear until Wine"] if "Wine" in r["cost"]]
+    err += [f"{r['name']} has nothing that needs Wine there" for r in extra["Gear until Wine"] if not late_kit(r)]
+    say(not err, "gear until there is Wine", f"{len(extra['Gear until Wine'])} rows" + ("; " + "; ".join(err) if err else ""))
+
 rare = {n: int(re.match(r"once, (\d+)", r[4])[1]) for n, rs in items.items() for r in rs if len(r) == 5 and r[4].startswith("once")}      # item -> copies in a campaign
 scarce = {}                                                 # build -> {item: how many characters of one army wear it}, where that is more than the forge gives
 for b in builds:
@@ -507,13 +514,14 @@ if builds and extra["Gear of"]:                              # 3 Runes each, Ulr
     err = [f"{n} in {b}: {c}" for (n, b), c in many.items() if c > (1 if n == "Ulrika Magdova" else 3)]
     say(not err, "Runes for each character", "; ".join(err))
 if extra["Rune"]:                                           # who gets the copies first, when several armies want them
-    worn = collections.defaultdict(set)
+    worn = collections.defaultdict(set)                     # who wears it in any build. A Rune with a copy for each of them needs no order
     for r in extra["Gear of"]:
-        for b in builds:
-            if r["item"] in rare and r["slot"] == "Rune" and (b in armies_of(r["spec"]) or "*" in armies_of(r["spec"])):
-                worn[r["item"]].add(b)
+        if r["item"] in rare and r["slot"] == "Rune":
+            worn[r["item"]].add(r["name"])
     told = {r["name"]: r["copies"] for r in extra["Rune"]}
-    err = [f"{n}: written {c}, data {rare[n]}" for n, c in told.items() if n in rare and str(rare[n]) != c] + [f"unknown: {n}" for n in told if n not in items] + [f"no row for {n}" for n in worn if n not in told]
+    gift = lambda n: len(re.findall(rf"^\| \d+ \| [^|]+ \| [^|]+ \| [^|\n]*item {re.escape(n)} \(", next((x for x in re.split(r"^## ", ALL, flags=re.M) if re.match(rf"{re.escape(A.lord)}: ", x)), ""), re.M))      # copies from missions of this faction, "2 (1 forged, 1 mission)"
+    count = lambda c: (int(m[1]), int(m[2]), int(m[3])) if (m := re.fullmatch(r"(\d+) \((\d+) forged, (\d+) missions?\)", c)) else (int(c), int(c), 0) if c.isdigit() else None
+    err = [f"{n}: written {c}, data {rare[n]} forged, {gift(n)} from missions" for n, c in told.items() if n in rare and (not count(c) or count(c)[1:] not in ((rare[n], gift(n)), (rare[n], 0)) or sum(count(c)[1:]) != count(c)[0])] + [f"unknown: {n}" for n in told if n not in items] + [f"no row for {n}" for n in worn if n not in told and len(worn[n]) > rare[n]]
     say(not err, "who gets a Rune first", f"{len(told)} rows" + ("; " + "; ".join(err) if err else ""))
 
 if extra["Trait of"]:

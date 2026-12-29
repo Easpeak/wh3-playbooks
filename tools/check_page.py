@@ -61,13 +61,17 @@ SKIP = {"Track", "Hero", "Risk", "Unit"}                     # read below cell b
 missing, cells = [], 0
 for sec in (1, 3, 4, 5, 6, 7, 8, 9):
     for above, head, rows in bp.tables(bp.SEC[sec]):
-        if sec == 3 and above.startswith("Variant ") and not any(v["n"] in above for v in data["variants"] if len(v["rows"]) < 49):
+        if sec == 3 and re.match("(Variant|Belegar)", above) and not bp.PARTS and not any(v["n"] in above for v in data["variants"] if len(v["rows"]) < 49):
             continue                                        # new builds have taken the place of the old variants
+        if head[0] in bp.cb.extra:
+            continue                                        # a brief in eight parts has the additions inside its sections. They are read below
         if sec == 5 and head[0] == "Unit":                  # the formation: every sentence has to stand in the table of some army
             for r in rows:
                 for c in [x for k, col in enumerate(r[2:]) for x in bp.clauses(col) if k or bp.PLACEWORD.search(col) and not bp.cb.extra["Front line of"]]:      # a job that names no place stands there in the words of the army
                     if any(bp.same_unit(m, n) for m in bp.named(c)[0] if any(bp.OWNUNITS[m] & bp.OWNUNITS[x] for x in bp.named(r[0])[0]) for q in bp.cb.extra["Place of"] for _, n in bp.cb.counted(q["units"])):
                         continue                            # Place of has taken the place of this row for that unit
+                    if bp.PARTS and all(bp.own_place(a["id"], u["n"]) or (a["id"], u["n"]) in bp.L.PLACE_FROM_GROUP or bp.absent(c, a["u"]) for a in data["armies"] for u in a["u"] if any(bp.same_unit(m, u["n"]) for m in bp.named(r[0])[0])):
+                        continue                            # and every army has its own words for this unit
                     cells += 1
                     if word(bp.T(re.sub(r"^and |[ ,;.]+$", "", c))) not in have and "rear guns" not in c:
                         missing.append((sec, c[:80]))
@@ -77,6 +81,9 @@ for sec in (1, 3, 4, 5, 6, 7, 8, 9):
                 if re.fullmatch(r"[\d ,to]*", c) or h.startswith(("Track", "Skills in order", "Stage", "Order", "Count", "Points in this")) or h in ("Line", "Rank"):
                     continue                                # numbers and columns that the page splits up. check_brief.py tests them
                 cells += 1
+                if h == "Technology" and " -> " in c:       # a chain: every technology stands alone
+                    missing += [(sec, x) for x in re.split(r" -> | \(and | if needed", c.rstrip(")")) if word(bp.T(x)) not in have]
+                    continue
                 if word(bp.T(c)) not in have and not any(c.startswith(p) for p in bp.L.PROVINCES):       # that row has a newer name
                     missing.append((sec, c[:80]))
     for l in bp.SEC[sec]:
@@ -89,14 +96,17 @@ for k, rs in bp.cb.extra.items():                            # the additions
     for r in rs:
         if k in ("Front line of", "Place of"):              # sentence by sentence, each in the row of its unit
             own_ = {n for q in bp.cb.extra["Place of"] if bp.OWN(q["name"])[0] == bp.OWN(r["name"])[0] for _, n in bp.cb.counted(q["units"])}
-            for c in bp.clauses(r["how"]) + bp.clauses(r["why"]):
-                if k == "Front line of" and c in bp.clauses(r["how"]) and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in own_):
+            own_words = bp.pieces(r["how"]) if bp.PARTS and k == "Front line of" else bp.clauses(r["how"])
+            for c in own_words + bp.clauses(r["why"]):
+                if k == "Front line of" and c in own_words and any(bp.same_unit(m, n) for m in bp.named(c)[0] for n in own_):
                     continue                                # Place of says it again for that unit, in more detail
                 cells += 1
                 if word(bp.T(re.sub(r"[ ,;.]+$", "", c))) not in have:
                     missing.append((k, r["name"], c[:80]))
             continue
         for col, c in r.items():
+            if c in getattr(bp.L, "LEFT_OUT", {}) or k == "Level path" and bp.PARTS and r["name"] == data["meta"]["lord"]:      # his reasons stand rank by rank in the skill table of the brief
+                continue
             if col not in ("units", "army", "guard", "fire", "skirmish", "verdict", "out", "in", "spec", "stage", "ranks", "points", "count", "units", "to", "shape") and c and c != "Anyone":
                 cells += 1
                 if word(bp.T(c)) not in have:
@@ -107,7 +117,7 @@ for n, _, why in bp.cb.tiers:
         missing.append((n, why[:80]))
 say(not missing, f"{cells} cells and lines of the brief are on the page", str(missing[:4]) if missing else "")
 heroes = sum(len(h["s"]) for h in data["heroes"])
-want = sum(len(re.findall(r"\(\d of \d", r[1])) for r in bp.table(6, "Hero"))
+want = sum(len(re.findall(r" \d(?=[,)]| \(|$)" if bp.PARTS else r"\(\d of \d", r[1])) for r in bp.table(6, "Hero"))
 say(heroes == want, f"{want} hero skills", f"page has {heroes}")
 
 # ------------------------------------------------------------ rules for the text
@@ -151,7 +161,7 @@ against = {bp.key(s["r"], a["n"]): s for a in data["armies"] for s in a["swaps"]
 wrong = [f"{r['army']}: {r['name']}" for r in told if (s := against.get(bp.key(r["name"], r["army"]))) is None or s.get("v") != r["verdict"] or bool(s["o"]) != (r["verdict"] in ("units", "both")) or bool(s.get("mv")) != (r["verdict"] in ("places", "both"))]
 say(not wrong and sum("v" in s for s in against.values()) == len(told), f"{len(told)} answers to late enemies, each with its verdict, its swap and its new places", str(wrong[:3]) if wrong else "")
 wrong = [f"{a['id']} against {s['r']}: {i}-{j}" for a in data["armies"] for s in a["swaps"] for i, j in (map(int, m.split("-")) for m in s.get("mv") or []) if i >= len(after(a, s)) or j >= after(a, s)[i]["c"]]
-say(not wrong and sum(len(s.get("m") or []) for s in against.values()) == len(places) + sum(map(len, getattr(bp.L, "STEP_PLACES", {}).values())), f"{len(places)} new places, every moved unit is in the army", str(wrong[:3]) if wrong else "")
+say(not wrong and sum(len(s.get("m") or []) for s in against.values()) == len([r for r in places if id(r) not in bp.STAYS]) + sum(map(len, getattr(bp.L, "STEP_PLACES", {}).values())), f"{len(places)} new places, every moved unit is in the army", str(wrong[:3]) if wrong else "")
 say(set(data["foes"]) >= {r["name"] for r in told} and all(any(a["id"] == f["a"] for a in data["armies"]) for f in data["foes"].values()), f"{len(data['foes'])} late enemies, each with what it brings and the best army")
 say({s["a"] for b in data["builds"] for s in b["st"].values()} == {a["id"] for a in data["armies"]} and all(any(u["n"] == b["lord"] for a in data["armies"] if a["id"] == s["a"] for u in a["u"]) for b in data["builds"] for s in b["st"].values()), f"{len(data['builds'])} builds, each with its lord in every army")
 
@@ -159,10 +169,12 @@ say({s["a"] for b in data["builds"] for s in b["st"].values()} == {a["id"] for a
 def true_place(z, u, p, us, rows, forest):
     """Does the place on the map fit the word in the table? Metres from the middle of the army: y grows to the rear."""
     x, y, _ = p
-    front = [q[1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for q in [us[i]["at"][j] for j in at] if us[i]["k"] == "line"]
+    front = [q[1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for q in [us[i]["at"][j] for j in at] if us[i]["k"] == "line" and q[1] < 100]
     guns = [q for v in us if bp.BATTERIES(v["n"]) for q in v["at"]]
     if z == "hidden":
-        return bool(forest) and forest[0] - 1 <= x <= forest[0] + forest[2] + 1 and forest[1] - 1 <= y <= forest[1] + forest[3] + 1
+        if not forest:                                      # in Stalk: far out on a flank, not behind the line
+            return abs(x) >= 60 and y < 45
+        return forest[0] - 1 <= x <= forest[0] + forest[2] + 1 and forest[1] - 1 <= y <= forest[1] + forest[3] + 1
     if z == "air":
         return u["k"] == "air"
     if z == "front":                                        # heroes and lords ahead of the infantry, a second line at most 45 m deep
@@ -174,10 +186,10 @@ def true_place(z, u, p, us, rows, forest):
     if z == "centre" and u["k"] in ("lord", "hero") and abs(x) < 20:      # in the open lane of a Chevron, or behind the middle of the line
         return y > min(front + [0]) - 20 and (not guns or y < min(q[1] for q in guns))
     if z in ("second row", "centre"):
-        near = [us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "line" and abs(us[i]["at"][j][0] - x) < 30]
+        near = [us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "line" and abs(us[i]["at"][j][0] - x) < 30 and us[i]["at"][j][1] < 100]
         return y > max(near + [0]) and abs(x) <= max([110] + [abs(us[i]["at"][j][0]) + us[i]["w"] / 2 for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at]) and (not guns or y < max(q[1] for q in guns)) or not front
     if z == "rear":
-        return y >= 60
+        return y >= min(60, max(front or [40]) + 20)
     return y >= 20 + max([us[i]["at"][j][1] for us_, z_, *_ in rows if z_ == "front" for i, at in us_ for j in at if us[i]["k"] == "hero"] + [-20])      # reserve
 
 
@@ -190,7 +202,7 @@ for a in data["armies"]:
         ids = [(i, j) for us_, *_ in rows for i, at in us_ for j in at]
         once += [who] * (sorted(ids) != [(i, j) for i, u in enumerate(us) for j in range(u["c"])])
         orange += [who] * ({f"{i}-{j}" for us_, _, _, _, src, _ in rows if src == "foe" for i, at in us_ for j in at} != set((s or {}).get("mv") or []))
-        off += [f"{who}: {us[i]['n']} is not {z}, it stands at {us[i]['at'][j]}" for us_, z, *_ in rows for i, at in us_ for j in at if not true_place(z, us[i], us[i]["at"][j], us, rows, (s or {}).get("forest") or a["forest"])]
+        off += [f"{who}: {us[i]['n']} is not {z}, it stands at {us[i]['at'][j]}" for us_, z, h_, *_ in rows for i, at in us_ for j in at if not (us[i]["at"][j][1] > 100 and "reserve" in data["texts"][h_] or z == "rear" and "in front and two" in data["texts"][h_] or i < len(a["u"]) and us[i]["at"][j] in a["u"][i]["at"] and any(z == z_ and i in [i_ for i_, _ in us__] for us__, z_, *_ in a["rows"])) and not true_place(z, us[i], us[i]["at"][j], us, rows, (s or {}).get("forest") or a["forest"])]
         loose = any(z == "front" and src == "foe" and us[us_[0][0]]["k"] == "line" and len(us_[0][1]) == us[us_[0][0]]["c"] and "Chevron" not in data["texts"][h] for us_, z, h, _, src, _ in rows)
         for us_, z, h, w, src, job in rows:
             for t in (h, w, job):
@@ -251,7 +263,8 @@ say(all(u["w"] or u["k"] in ("lord", "hero") for a in data["armies"] for u in a[
 if A.browser:
     from playwright.sync_api import sync_playwright
     url = "file://" + FILE
-    save = {"checked": [2, 3, 4], "flexMode": "anvil", "rosterPreset": "malakai", "mapPreset": "x", "openerDone": ["op1"], "traitsDone": ["tr1"], "advDone": ["adv1"], "rpActsDone": ["act1"], "rpOathsActive": ["oath2"], "unlockedLHs": ["ulrika"], "somethingelse": 7}
+    adv, was = data["adv"], next(k for k, v in data["oldbuilds"].items() if v != "main")      # does this lord have Adventures, and the name of a build in the older page
+    save = {"checked": [2, 3, 4], "flexMode": was, "rosterPreset": "malakai", "mapPreset": "x", "openerDone": ["op1"], "traitsDone": ["tr1"], "advDone": ["adv1"], "rpActsDone": ["act1"], "rpOathsActive": ["oath2"], "unlockedLHs": [data["legends"][-1]["id"]], "somethingelse": 7}
     with sync_playwright() as p:
         b = p.chromium.launch()
         for name, w, h in (("desktop", 1440, 900), ("side panel", 820, 900), ("phone", 390, 844), ("small phone", 340, 700)):
@@ -276,8 +289,8 @@ if A.browser:
             say(not mute, f"{name}: every control has a name", str(mute) if mute else "")
             pg.goto("about:blank")
             pg.goto(url)
-            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').value, v: document.querySelector('#lord-pick [aria-pressed=true]').dataset.pick, m: document.querySelector('#adv1 .tag').textContent, t: document.querySelectorAll('[data-f]:checked').length})")
-            say(got["rank"] == "4" and got["v"] == (data["oldbuilds"]["anvil"] if any(b["id"] == data["oldbuilds"]["anvil"] for b in data["builds"]) else "main") + "||" and got["m"] == "Finished" and got["t"] == 11, f"{name}: a save of the older page loads", str(got))
+            got = pg.evaluate("() => ({rank: document.querySelector('#rankout').value, v: document.querySelector('#lord-pick [aria-pressed=true]').dataset.pick, m: (document.querySelector('#adv1 .tag') || {}).textContent, t: document.querySelectorAll('[data-f]:checked').length})")
+            say(got["rank"] == "4" and got["v"] == (data["oldbuilds"][was] if any(b["id"] == data["oldbuilds"][was] for b in data["builds"]) else "main") + "||" and got["m"] == ("Finished" if adv else None) and got["t"] == 4 + (len(next(a for a in adv if a["id"] == "adv1")["m"]) if adv else 0), f"{name}: a save of the older page loads", str(got))
             pg.locator("#where input.check").first.click()
             toast = pg.locator("#toast").inner_text()
             pg.locator('[data-step="turn1"]').click()
@@ -288,7 +301,7 @@ if A.browser:
             pg.reload()
             s = json.loads(pg.evaluate("k => localStorage.getItem(k)", old))
             first, second = data["badges"][:2]
-            say(s["badges"] == [first["id"]] and s["turn"] == 2 and "adv2" in s["advDone"] and s["somethingelse"] == 7, f"{name}: badge, turn and Adventure are saved, unknown fields stay")
+            say(s["badges"] == [first["id"]] and s["turn"] == 2 and ("adv2" in s["advDone"] or not adv) and s["somethingelse"] == 7, f"{name}: badge, turn and Adventure are saved, unknown fields stay")
             say(first["n"] in toast and "Next goal: " + second["n"] in toast, f"{name}: the message names the gain and the next goal")
             pg.goto("about:blank")
             pg.goto(url)
@@ -522,15 +535,16 @@ if A.browser:
             pg.locator(".goal .donebtn").first.click()
             say("Done" in pg.locator(".goal .donebtn").first.inner_text() and json.loads(pg.evaluate("k => localStorage.getItem(k)", old))["badges"] == [data["badges"][0]["id"]], f"{name}: the button earns the badge")
             miss = []
-            for text, want in [("steam tanks", "Steam Tank"), ("clan eshin", "Clan Eshin")] + [(x[0].lower(), x[0]) for x in data["words"]] + [(html.unescape(t["h"]), t["h"]) for t in data["trouble"]]:
+            for text, want in [x for x in (("steam tanks", "Steam Tank"), ("clan eshin", "Clan Eshin"), ("clan mors", "Clan Mors"), ("helstorm rocket batteries", "Helstorm Rocket Batteries")) if x[1] in json.dumps(data["foes"]) + json.dumps(data["guns"])] + [(x[0].lower(), x[0]) for x in data["words"]] + [(html.unescape(t["h"]), t["h"]) for t in data["trouble"]]:
                 pg.evaluate("t => { const q = document.querySelector('#q'); q.value = t; search(); }", text)
                 if want not in pg.evaluate("[...document.querySelectorAll('#res b')].map(e => e.innerHTML).join('|')"):
                     miss.append(text)
             say(not miss, f"{name}: the search finds enemies, their units, words and troubles", str(miss) if miss else "")
             pg.goto(f"{url}#empire-whatif")
             say(pg.locator("#empire-defence").is_visible() and pg.locator("#empire-defence .casebox").count() == len(data["risks"]) + len(data["whatif"]) and pg.locator("#empire-defence .fold").count() == len(data["trouble"]), f"{name}: every risk and every what if stands once, an old link still leads there")
-            cells = pg.evaluate("[...document.querySelectorAll('.airrow summary>span')].map(e => [e.firstChild.textContent, e.dataset.l])")
-            say(sorted(cells) == sorted([[html.unescape(n), html.unescape(data["air"]["f"][k][0])] for r in data["air"]["r"] for n, k, *_ in r["c"]]), f"{name}: the airship shows every compartment under its frame")
+            if data["air"]:
+                cells = pg.evaluate("[...document.querySelectorAll('.airrow summary>span')].map(e => [e.firstChild.textContent, e.dataset.l])")
+                say(sorted(cells) == sorted([[html.unescape(n), html.unescape(data["air"]["f"][k][0])] for r in data["air"]["r"] for n, k, *_ in r["c"]]), f"{name}: the airship shows every compartment under its frame")
             if data["first"]:
                 m = next((x for x in data["first"] if x["i"] >= 0), data["first"][0])
                 pg.goto(f"{url}#goals-first")

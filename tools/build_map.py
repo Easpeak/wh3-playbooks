@@ -10,9 +10,9 @@
 import argparse, collections, functools, json, math, os, re, glob
 import build_data as bd
 
-LORDS = {  # lord: (race, faction, name of the start capital in the regions table, radius on the map)
+LORDS = {  # lord: (race, faction, name of the start capital in the regions table, radius on the map, places further away that his plan names)
     "malakai": ("dwarfs", "wh3_dlc25_dwf_malakai", "kraka_drak", 585),
-    "belegar": ("dwarfs", "wh_main_dwf_karak_izor", "zarakzil", 460),      # up to Zharr-Naggrund and Hell Pit
+    "belegar": ("dwarfs", "wh_main_dwf_karak_izor", "zarakzil", 460, "kraka_drak"),      # up to Zharr-Naggrund and Hell Pit
 }
 NO_WALLS = {"wh_dlc05_sc_wef_wood_elves": "Wood Elf", "wh3_main_sc_ogr_ogre_kingdoms": "Ogre", "wh_dlc08_sc_nor_norsca": "Norscan"}      # condition WallEffect in building_effect_context_expressions
 fnv = lambda s: "%08x" % functools.reduce(lambda h, c: ((h ^ ord(c)) * 0x01000193) & 0xffffffff, s, 0x811C9DC5)
@@ -45,7 +45,7 @@ def main():
     ap.add_argument("--patch", required=True)
     ap.add_argument("--out", default="data")
     a = ap.parse_args()
-    race, fac, home, radius = LORDS[a.lord]
+    race, fac, home, radius, *far = LORDS[a.lord]
     g = bd.Game(a.dump, race)
     f = bd.Files(g, bd.meta_of(a), None)
     f.world()
@@ -62,7 +62,7 @@ def main():
     rows = []
     for k, (x, y, res, nb) in pos.items():
         d = math.hypot(x - hx, y - hy)
-        if d > radius:
+        if d > radius and k not in [f"{bd.CAMPAIGN}_region_{x}" for x in far]:
             continue
         c = f.climate.get(k, "")
         n = g.region(k)
@@ -72,7 +72,7 @@ def main():
     rows.sort(key=lambda r: r[0])
     cols = ["Settlement", "Province", "Distance and direction", "x y", "Climate", "Walls", "Resource", "Landmarks for this race", "Owner on turn 1", "Neighbours"]
     blocks = [bd.table(cols, [r for _, r in rows[i:i + 20]]) + [""] for i in range(0, len(rows), 20)]
-    note = [f"Every settlement up to {radius} from {g.region(home)}, nearest first. {len(rows)} settlements.",
+    note = [f"Every settlement up to {radius} from {g.region(home)}, nearest first" + "".join(f", and {g.region(f'{bd.CAMPAIGN}_region_{x}')} further away, because the plan names it" for x in far) + f". {len(rows)} settlements.",
             "Distance = straight line on the campaign map, with the whole map 1374 wide. It is not a number of turns: mountains, seas and roads are not in it. x grows to the east, y to the south.",
             f"Climate = for {g.faction(fac)}. Suitable has no penalty. What the others cost stands in `factions_{race}.md`.",
             "Walls = can the main settlement building give walls? It does so only in a province capital, and never in Wood Elf, Ogre or Norscan homeland. A garrison building such as Guard Hall adds defenders, but the battle stays unwalled. Special settlements with a chain of their own: see the landmarks files.",
