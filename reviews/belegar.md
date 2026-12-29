@@ -2,6 +2,8 @@
 
 Page: `belegar_playbook.html`, made for patch 9.0.5. Data: patch 9.0.6, `data/README.md`. Checked on 2026-12-28.
 
+Two points are settled since then, 2026-12-29: the trait Clan Angrund Ancestor gives each Ancestor +1 Hero capacity of his kind, so he takes no place away. The Dragonback Grudge asks for a Hero action against Ekrund. Both stand in `data/factions_dwarfs.md`. The check of Gemini's brief is `belegar_brief.md`.
+
 How to read this: `README.md` in this folder. A review lists where the page and the data disagree. It proposes no strategy. "Match" means the names that could be meant, not a recommendation.
 
 ## The points that matter most

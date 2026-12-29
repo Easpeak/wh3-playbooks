@@ -158,7 +158,7 @@ No time limit.
 | Turn | Mission | Goal | Reward |
 |---|---|---|---|
 | 1 | The Greatest of Grudges | Capture Karak Eight Peaks | An Oath Fulfilled: Unit experience gain per turn: +100 & Leadership: +10 when fighting against Greenskins (all armies); Control: +4 & Lord recruit rank: +5 (all provinces) |
-| 1 | The Dragonback Grudge | Hinder the settlement Ekrund. The tables have no words for this goal, the mission text in the game says what counts | 300 Settled Grudges; 2500 gold |
+| 1 | The Dragonback Grudge | Use a Hero to successfully perform an action against the following settlement: Ekrund | 300 Settled Grudges; 2500 gold |
 | 1 | The Perfidious Sneak Grudge | Win 4 battles against Crooked Moon | 2500 gold; item Master Rune of Spite (Rune. Passive ability: "Master Rune of Spite") |
 | 1 | The Mad Rodent Grudge | Win 5 battles against Clan Mors | 2500 gold |
 | 1 | The Immediate Threat | Win 2 battles against Broken Nose | A choice: Confederate (Karak Hirn joins you); Take Tribute (2000 gold); Spread the Word (better relations (value 3)). The mission is cancelled if Karak Hirn is destroyed. Until then anybody can still confederate or attack Karak Hirn |
@@ -173,7 +173,16 @@ No time limit.
 | Halkenhaf Stonebeard | Thane | 5 | Blade Master, Devastating Charge, Hard to Hit, Deadly Blade |
 | Dramar Hammerfist | Engineer | 5 | Break Open the Casks!, Increase Mobility, Wound, Boost Income |
 
-By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.
+By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. The trait below gives that capacity back, so each of them is even. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.
+
+**Trait "Clan Angrund Ancestor"**, one version for each Ancestor. Which of the two Thanes has which version is not in the tables:
+
+| For | Effects |
+|---|---|
+| Thane, first version | Enemy Hero action success chance: -100%; Attribute: Unbreakable; Weapon strength: +20%; Upkeep: -100%; Hero capacity: +1 for Thanes (faction*) |
+| Thane, second version | Enemy Hero action success chance: -100%; Attribute: Unbreakable; Bonus vs Large: +10; Upkeep: -100%; Hero capacity: +1 for Thanes (faction*) |
+| Runesmith | Enemy Hero action success chance: -100%; Attribute: Unbreakable; Leadership aura size: +20% when attacking; Upkeep: -100%; Hero capacity: +1 for Runesmiths (faction*) |
+| Master Engineer | Enemy Hero action success chance: -100%; Attribute: Unbreakable; Upkeep: -100%; Hero capacity: +1 for Master Engineers (faction*); Leadership: +5 (armies in local owned region) |
 
 ### Karak Eight Peaks
 

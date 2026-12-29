@@ -17,7 +17,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Belegar is in phase 2: `reviews/belegar.md` is written, his data is complete, and the user has the packed files for Gemini since 2026-12-28. Next: he uploads them with a screenshot of turn 1, and Gemini sends the brief in eight parts (`GEMINI.md`). Update this line when the phase changes.
+**Status, 2026-12-29:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Belegar is in phase 2: Gemini's brief came on 2026-12-29 in eight parts, saved in `strategy/belegar.md`, `belegar_builds.md`, `belegar_places.md` and `belegar_late.md`, and checked in `reviews/belegar_brief.md`. The six points that went back are settled, the brief is clean. Next: his page. Set up `tools/page/belegar.py`, let `GAPS` list what is missing, above all the step Contact in battles with new places, and send Gemini one file for all of it. Update this line when the phase changes.
 
 ## Repo
 
@@ -39,7 +39,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 370 thousand tokens, so the chat must hold 1 million. The brief comes back in eight parts, see `GEMINI.md`. Do not commit the packed files. After a change, pack again and start a new chat.
+2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 370 thousand tokens, so the chat must hold 1 million. The brief comes back in eight parts, see `GEMINI.md`: parts 1, 2 and 8 go into `strategy/<lord>.md`, parts 3, 5 and 6 into `_builds`, part 4 into `_places`, part 7 into `_late`. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, build the page. Copy `tools/page/malakai.py` to `tools/page/<lord>.py` and change the theme, the short lines of the first tab, and the battle map: positions, groups, auras and steps. Every short line names the line of the brief it stands for, and the build stops when that line is gone. Then:
@@ -158,14 +158,17 @@ Remove a line when it is settled.
 - The column `tier` of `main_units` is not the settlement tier (Ironbreakers have 3 there and need tier 4). `enemies_` files use the tier of the building instead, tested on all units of the Dwarfs and High Elves.
 - Selling a settlement: does it raise relations by 40 like a gift? The table only has the gift. Gemini's plan for the Chaotic Wastes counts on it. A look in the game would settle it.
 - Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
-- Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
+- Starting armies of Malakai, Thorgrim and Tyrion: not in the tables. They need a screenshot of turn 1 from the user. Belegar's stands in his brief.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
-- Belegar: do his four Ancestors use up Hero capacity? The tables say yes, the old playbook says no. The Hero panel on turn 1 settles it.
-- The Dragonback Grudge (Ekrund) has the goal type "hinder settlement". The tables have no words for it.
+- Belegar: Sartosa is only an option, so Wine has no sure source. Ironwarden's Shield needs it. What do King Lunn, Halkenhaf and the Thanes wear until then? A question for Gemini, in the one file with the gaps of the page.
 - Malakai: when a trip to Karak Dum pays is not written. The mission The Return to Karak Dum is on his page since 2026-12-29 with facts only, and says "Not written yet" for the time. Gemini decides if the user asks for it.
 - The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.
+
+Decided by the user on 2026-12-29:
+
+- Belegar: Sartosa is not part of the plan. If the campaign leads there, it is a good option. The page says so beside Gemini's tier.
 
 Decided by the user on 2026-12-28:
 
@@ -178,6 +181,10 @@ Decided by the user on 2026-12-27:
 - Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds, labelled as most efficient, best option or lore friendly. All builds can be chosen on the Battle page as early, mid and late army.
 - His armies are built around Thanes, not Runesmiths. Lowering corruption is not their main job.
 - Neighbours: compare provinces, not single settlements. Gianthome Mountains and Goromadny Mountains touch, so Karak Vlag does count as next to Kraka Drak. Directions on the map are meant roughly.
+
+Confirmed by the user in the game on 2026-12-29:
+
+- Entrenchment works on Cannons. Its condition "not manning equipment" does not shut out a gun crew.
 
 Confirmed by the user in the game on 2026-12-26, all as in `data/`:
 
