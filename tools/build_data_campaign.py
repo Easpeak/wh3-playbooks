@@ -212,7 +212,7 @@ class Campaign:
         if t == "CAPTURE_REGIONS" and place:
             return f"Capture {place}"
         if t == "HINDER_SETTLEMENT" and place:
-            return f"Hinder the settlement {place}. The tables have no words for this goal, the mission text in the game says what counts"
+            return f"{g.text(self.mtext['mission_text_text_mis_hinder_settlement']).strip().rstrip(':')}: {place}"
         return self.goal(k) + (f" ({place})" if place else "")
 
     def first_missions(self, fac):
@@ -252,7 +252,15 @@ class Campaign:
             b += ["### Characters at the start", ""] + table(["Name", "Type", "Rank given by the script", "Skills already taken"], rows) + [""]
             cap = {r["key"]: r["contributes_to_agent_cap"] for r in g.T("agent_subtypes") if re.match(r"wh_dlc06_dwf_\w+_ghost", r["key"])}
             assert len(cap) == 4 and set(cap.values()) == {"true"}, cap
-            b += ["By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.", ""]
+            eff = collections.defaultdict(list)
+            for r in g.T("trait_level_effects"):
+                if r["trait_level"].startswith("wh_dlc06_clan_angrund_ancestor_"):
+                    eff[r["trait_level"]].append((r["effect"], r["effect_scope"], float(r["value"]), ""))
+            up = {k: [e[2] for e in v if "_agent_cap_increase_" in e[0]] for k, v in eff.items()}
+            assert len(eff) == 4 and all(v == [1.0] for v in up.values()), up
+            b += ["By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. The trait below gives that capacity back, so each of them is even. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.", ""]
+            b += [f"**Trait \"{g.get('character_trait_levels', 'character_trait_levels_onscreen_name_' + min(eff))}\"**, one version for each Ancestor. Which of the two Thanes has which version is not in the tables:", ""]
+            b += table(["For", "Effects"], [[t, g.effects(eff["wh_dlc06_clan_angrund_ancestor_" + k + "_1"])] for k, t in (("thane", "Thane, first version"), ("thane_other", "Thane, second version"), ("runesmith", "Runesmith"), ("master_engineer", "Master Engineer"))]) + [""]
             b += ["### Karak Eight Peaks", ""]
             for k, t in (("wh_dlc06_belegar_karak_owned_false_first", "Until Clan Angrund takes it for the first time"), ("wh_dlc06_belegar_karak_owned_true", "While Clan Angrund holds it"),
                          ("wh_dlc06_belegar_karak_owned_false", "After it is lost again")):

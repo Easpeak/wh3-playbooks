@@ -1,6 +1,6 @@
 # Game data
 
-Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-28 by the scripts in `tools/`. Do not edit these files by hand.
+Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-29 by the scripts in `tools/`. Do not edit these files by hand.
 
 ## Dwarfs
 
@@ -22,7 +22,7 @@ Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. Built 2026-12-
 | `buildings_dwarfs_foreign.md` | Outposts and buildings in settlements of others | 4 KB |
 | `technologies_dwarfs.md` | Every technology: price, what it needs, effects | 12 KB |
 | `items_dwarfs_1.md` to `items_dwarfs_2.md` | Quest items with rank, forge or rare items, followers, banners | 29 KB |
-| `factions_dwarfs.md` | Start position, lord effect, victory conditions with rewards, climates | 12 KB |
+| `factions_dwarfs.md` | Start position, lord effect, victory conditions with rewards, climates | 13 KB |
 | `mechanics_dwarfs.md` | Faction mechanics with their numbers, legendary heroes | 22 KB |
 | `lookup_dwarfs_groups.md` | Unit lists that the skill files do not use | 5 KB |
 | `lookup_dwarfs_abilities.md` | Abilities of units, items and buildings | 19 KB |
