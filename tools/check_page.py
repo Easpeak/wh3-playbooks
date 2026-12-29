@@ -531,6 +531,21 @@ if A.browser:
             say(pg.locator("#empire-defence").is_visible() and pg.locator("#empire-defence .casebox").count() == len(data["risks"]) + len(data["whatif"]) and pg.locator("#empire-defence .fold").count() == len(data["trouble"]), f"{name}: every risk and every what if stands once, an old link still leads there")
             cells = pg.evaluate("[...document.querySelectorAll('.airrow summary>span')].map(e => [e.firstChild.textContent, e.dataset.l])")
             say(sorted(cells) == sorted([[html.unescape(n), html.unescape(data["air"]["f"][k][0])] for r in data["air"]["r"] for n, k, *_ in r["c"]]), f"{name}: the airship shows every compartment under its frame")
+            if data["first"]:
+                m = next((x for x in data["first"] if x["i"] >= 0), data["first"][0])
+                pg.goto(f"{url}#goals-first")
+                card = pg.locator(f"#first-{m['id']}")
+                card.locator(".check").click()
+                pg.reload()
+                got = [pg.locator(".firstm").count() == len(data["first"]), card.is_visible() and card.locator(".check").is_checked(), html.unescape(m["n"]) in card.inner_text() and all(html.unescape(x) in card.inner_text() for x in m["r"])]
+                if m["i"] >= 0:
+                    card.locator("button").last.click()
+                    pg.wait_for_timeout(200)
+                    got += [pg.locator("#empire-map").is_visible() and data["land"][m["i"]][0] in pg.locator("#landcard").inner_text()]
+                    pg.keyboard.press("Tab")
+                pg.evaluate("t => { const q = document.querySelector('#q'); q.value = t; search(); }", html.unescape(m["n"]).lower())
+                got += [f"first-{m['id']}" in pg.evaluate("[...document.querySelectorAll('#res button')].map(e => e.dataset.go)")]
+                say(all(got), f"{name}: missions from turn 1 stand on Goals, can be ticked, lead to the map and are found", str(got) if not all(got) else "")
             pg.goto(f"{url}#battle")
             few = []
             for a in data["armies"]:

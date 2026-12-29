@@ -1363,6 +1363,17 @@ index = {n: i for i, n in enumerate(land)}
 FIT = ["suitable", "unsuitable", "uninhabitable"]
 D["land"] = [[n, *map(int, c[3].split()), next((FIT.index(w) for w in FIT if c[4].endswith(", " + w)), 1), c[5], c[4], c[6], c[8], c[2], c[1], c[9]] for n, c in land.items()]
 D["mesh"] = sorted({tuple(sorted((index[n], index[q]))) for n, c in land.items() for q in c[9].partition(": ")[2].split(", ") if q in index})
+# missions that the scripts start for this faction. Facts only: when the trip pays is strategy, and nobody has written it yet
+sec = re.search(rf"^## [^\n]*: {re.escape(M['faction'])}\n(.*?)(?=^## |\Z)", DATA[f"factions_{M['race']}"], re.S | re.M)
+need(sec, "the faction in data/factions_" + M["race"])
+sec = re.search(r"^### Missions the scripts give at the start\n(.*?)(?=^### |\Z)", sec[1] if sec else "", re.S | re.M)
+D["first"], gift_of = [], {re.sub(r' \(in effects: .*', "", k): v for k, v in cb.ABILITY.items()}
+for c in [cells(l) for l in sec[1].split("\n") if l.startswith("|")][2:] if sec else []:
+    goal = re.fullmatch(r"(?:Capture|Hinder the settlement) (.+?)(?:\. .*)?", c[2])
+    gifts = re.split(r"; (?![^(]*\))", c[3])
+    items = [m[1] for m in (re.match(r"item (.+?) \(", x) for x in gifts) if m]
+    D["first"].append({"id": slug(c[1]), "n": T(c[1]), "t": int(c[0]), "g": T(c[2]), "r": [T(re.sub(r"^item ", "", x)) for x in gifts], "i": index.get(goal[1], -1) if goal else -1,
+                       "a": [T(re.sub(r"(?<=\. )[a-z]", lambda m: m[0].upper(), re.sub(r"only on: [^.]*\. | ?game notes:.*", "", ". ".join(gift_of[n])))) for n in items if n in gift_of]})
 old = f"{ROOT}/strategy/{A.lord}_map.md"                     # tiers of an older map, only while the brief has none
 tiers = [cells(l) for l in (open(old, encoding="utf-8").read() if os.path.exists(old) else "").split("\n") if re.match(r"\| [^|]+ \| [SABCD-] \|", l)]
 D["tiers"] = {k: {"n": n, "c": c} for k, (n, c) in L.TIERS.items()}
