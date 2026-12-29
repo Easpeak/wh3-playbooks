@@ -1,7 +1,7 @@
 # High Elves: abilities of units, items, buildings and army abilities
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Abilities that come from skills stand in `skills_high_elves_lookup_1.md` to `skills_high_elves_lookup_2.md`. `[T]` = only the game tables.
 

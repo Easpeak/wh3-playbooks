@@ -457,6 +457,8 @@ class Units:
             t = self.g.get("unit_attributes", "unit_attributes_bullet_text_" + a)
             if t:
                 out.append(t.split(": ")[0])
+        if self.main[u]["can_siege"] == "true":             # a column of its own, not in the attribute groups
+            out.append(self.g.get("random_localisation_strings", "random_localisation_strings_string_can_siege_tooltip").split(": ")[0])
         return sorted(dict.fromkeys(out))
 
     def abilities(self, u, note=True):
@@ -600,7 +602,7 @@ class Files(Campaign):
         shot = ["Unit", "Shot", "Range", "Damage", "Explosion", "Strength per 10 s", "Reload s", "Ammo", "Notes"]
         notes = [f"All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.",
                  self.second("units", "unit")]
-        legend = ["Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes.", ""]
+        legend = ["Block = chance to block a missile with the shield. Strength per 10 s = all shots of one model, with explosion, as on the unit card. Bonus vs = melee attacks only, a bonus of a shot stands in its notes. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.", ""]
 
         def stats_of(us):
             b = ["### Numbers", ""] + table(stat, [[U.name(u) + self.mark("units", u)] + U.stat_row(u) for u in us])
@@ -688,7 +690,7 @@ class Files(Campaign):
                 b += ["", "Attributes that differ on a mount: " + "; ".join(ex) + "."]
             blocks.append(b + [""])
         self.add(stem, title, self.meta,
-                 ["Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing.",
+                 ["Base values at rank 1 on Ultra unit size, before skills, items and technologies. Damage is normal + armour piercing. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.",
                   self.second("units", "character"), "The same lord can stand here twice when the game has several variants."], blocks)
 
     def mount_name(self, u, icon):

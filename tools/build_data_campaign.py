@@ -200,21 +200,73 @@ class Campaign:
             return f"the army of {g.faction(ch[1])} gets " + ", ".join(u(x) for x in ch[4])
         return " ".join(str(x) for x in ch)
 
+    def first_goal(self, k):
+        """Goal of a mission that a script starts on turn 1."""
+        self.missions_prepare()
+        g, o, t = self.g, dict(self.opt.get(k, [])), self.mtype.get(k, "")
+        n, w = o.get("VAR_OBJECTIVE_NUM_ARMIES", ""), self.mtext["mission_text_text_mis_defeat_n_armies_of_faction"]
+        if t == "DEFEAT_N_ARMIES_OF_FACTION":
+            who = g.faction(o["GEN_CND_FACTION"]) if "GEN_CND_FACTION" in o else "any faction of the subculture " + (g.get("cultures_subcultures", "cultures_subcultures_name_" + o.get("VAR_OBJECTIVE_SUBCULTURE", "")) or "not named")
+            return g.text(w).replace("%n", n).replace("the following faction:", who).strip().rstrip(".")
+        place = g.region(o["GEN_CND_REGION"]) if "GEN_CND_REGION" in o else ""
+        if t == "CAPTURE_REGIONS" and place:
+            return f"Capture {place}"
+        if t == "HINDER_SETTLEMENT" and place:
+            return f"Hinder the settlement {place}. The tables have no words for this goal, the mission text in the game says what counts"
+        return self.goal(k) + (f" ({place})" if place else "")
+
+    def first_missions(self, fac):
+        """Missions that the scripts start for this faction: the grudges of turn 1, and a mission that offers a confederation."""
+        g, rows, b = self.g, [], []
+        if g.code == "dwf":
+            for k in self.lua("wh3_campaign_grudges_starting_missions.lua", "starting_grudge_missions")["faction_missions"]["main_warhammer"].get(fac, []):
+                rows.append(["1", g.text(g.get("missions", "missions_localised_title_" + k)), self.first_goal(k), self.prize(k)])
+        for c in self.lua("wh2_campaign_confederation_missions.lua", "confed_missions_data").values():
+            if fac not in (c["factions"] if isinstance(c["factions"], list) else [c["factions"]]):
+                continue
+            who, d, m = g.faction(c["target_faction"]), c.get("dilemma_key"), c.get("mission_key")
+            pay = collections.defaultdict(list)
+            for r in g.T("cdir_events_dilemma_payloads"):
+                if r["dilemma_key"] == d:
+                    f = dict(re.findall(r"(\w+)\[([^\]]*)\]", r["value"]))
+                    pay[r["choice_key"]].append({"TREASURY": f"{f.get('AMOUNT')} gold", "DIPLOMATIC_STANDING": "better relations (value " + f.get("AMOUNT", "") + ")"}.get(r["payload_key"], ""))
+            opts = []
+            for i, x in enumerate(("FIRST", "SECOND", "THIRD", "FOURTH")):
+                n = g.get("cdir_events_dilemma_choice_details", f"cdir_events_dilemma_choice_details_localised_choice_label_{d}{x}")
+                if n:
+                    what = [p for p in pay[x] if p] + ([f"{who} joins you"] if c["confed_choices"][i] else [])
+                    opts.append(f"{n} ({', '.join(what) or 'nothing named in the tables'})")
+            rows.append([num(c.get("turn_number") or 1), g.text(g.get("missions", "missions_localised_title_" + m)) if m else "-", self.first_goal(m) if m else "-", f"A choice: {'; '.join(opts)}. The mission is cancelled if {who} is destroyed" + ("" if c.get("disable_diplomatic_confed") else f". Until then anybody can still confederate or attack {who}")])
+        if rows:
+            b = ["### Missions the scripts give at the start", "", "No time limit.", ""] + table(["Turn", "Mission", "Goal", "Reward"], rows) + [""]
+        return b
+
     def faction_extra(self, fac):
-        g, b = self.g, []
+        g, b = self.g, self.first_missions(fac)
         if fac == "wh_main_dwf_karak_izor":
             src = open(f"{g.dump}/script/campaign/main_warhammer/wh_dlc06_karak_eight_peaks.lua", encoding="utf-8").read()
             rows = []
             for m in re.finditer(r"-- ([^\n]+) \[(\w+)\]\s*\n\s*\{.*?start_rank = (\d+), kill_if_AI = (\w+), start_skills = \{(.*?)\}\}", src):
-                sk = [g.d.skill_name(x) for x in re.findall(r'"(\w+)"', m.group(5))]
+                sk = [g.d.skill_name(x) for x in re.findall(r'"([\w&]+)"', m.group(5))]
                 rows.append([m.group(1), m.group(2), m.group(3) if int(m.group(3)) else "1", ", ".join(sk) or "-"])
             b += ["### Characters at the start", ""] + table(["Name", "Type", "Rank given by the script", "Skills already taken"], rows) + [""]
+            cap = {r["key"]: r["contributes_to_agent_cap"] for r in g.T("agent_subtypes") if re.match(r"wh_dlc06_dwf_\w+_ghost", r["key"])}
+            assert len(cap) == 4 and set(cap.values()) == {"true"}, cap
+            b += ["By the tables all four Ancestors count against the Hero capacity of their kind, like a normal Thane, Runesmith or Master Engineer. How much capacity the faction has on turn 1 is not in the tables: the Hero panel shows it.", ""]
             b += ["### Karak Eight Peaks", ""]
             for k, t in (("wh_dlc06_belegar_karak_owned_false_first", "Until Clan Angrund takes it for the first time"), ("wh_dlc06_belegar_karak_owned_true", "While Clan Angrund holds it"),
                          ("wh_dlc06_belegar_karak_owned_false", "After it is lost again")):
                 n, e = self.bundle(k)
                 b.append(f"- {t} (\"{n}\"): {e or 'no effect in the tables'}")
-            b += ["- Peace between Clan Angrund and Crooked Moon (Skarsnik) is switched off by the script. The Crooked Moon Mutinous Gits accept no diplomacy at all.", ""]
+            b += ["- Peace between Clan Angrund and Crooked Moon (Skarsnik) is switched off by the script. The Crooked Moon Mutinous Gits accept no diplomacy at all."]
+            u = lambda t: ", ".join(f"{n} {x}" for x, n in collections.Counter(g.d.unit_name(k) for k in re.findall(r'grant_unit\("settlement:" \.\. karak_eight_peaks_region_name, "(\w+)"\)', t)).items())
+            setup = src[src.index("function eight_peaks_setup"):]
+            solo = setup[setup.index("local difficulty"):setup.index("-- Give him XP")]
+            assert re.findall(r"difficulty > (\d)", solo) == ["1", "2", "3"], "the script of Karak Eight Peaks has changed"
+            steps = [u(x) for x in re.split(r"if difficulty > \d then", solo)[1:]]
+            defend = self.bundle("wh_dlc06_bundle_eight_peaks_defender")[1]
+            b += [f"- Its defenders, the army of the Crooked Moon Mutinous Gits, get on turn 1 on top of their own units: {u(setup[:setup.index('if cm:is_multiplayer')])}. On Normal and above also {steps[0]}, on Hard and above also {steps[1]}, on Very Hard and above also {steps[2]}. Their lord gets experience on turn 1 and more every turn, and the army does not leave the settlement on its own. Its effects: {defend}",
+                  f"- When you play Belegar, Crooked Moon (Skarsnik) gets a hidden boost for the whole campaign: {self.bundle('wh_dlc06_rival_hidden_boost')[1]}", ""]
         return b
 
     # ------------------------------------------------------------ settlements

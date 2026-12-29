@@ -1,7 +1,7 @@
 # Dwarfs: landmarks and special settlements, part 1
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Tier = tier the main settlement building needs. Cost in gold before discounts. Settlement buildings have no tier, their own level is the tier.
 Unit lists such as [U4]: `skills_dwarfs_lookup.md` for [U1] to [U31], `lookup_dwarfs_groups.md` for higher numbers. A star, as in (faction*), marks a scope the game does not print.

@@ -5,7 +5,7 @@ Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 Part 1 of 2: `enemies_warriors_of_chaos_1.md`, `enemies_warriors_of_chaos_2.md`.
 
@@ -109,26 +109,26 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | Gorebeast Chariots | chariot | 8 | 6560 | 130 | 0% | 70 | 66 | 30 | 32 | 80 | 26 + 44 | +30 infantry | - | - | Causes Fear, Hide (forest) |
 | Chaos Warhounds | war beast | 80 | 6080 | 15 | 0% | 38 | 95 | 26 | 17 | 20 | 19 + 3 | - | 15% missile | - | Hide (forest), Strider, Vanguard Deployment |
 | Chaos Warhounds (Poison) | war beast | 80 | 6080 | 15 | 0% | 38 | 95 | 26 | 17 | 20 | 19 + 3 | - | 15% missile | - | Hide (forest), Strider, Vanguard Deployment |
-| Chaos Trolls | monstrous infantry | 16 | 7904 | 40 | 0% | 45 | 54 | 34 | 32 | 24 | 30 + 70 | - | - | - | Causes Fear, Hide (forest), Regeneration |
-| Chaos Spawn | monstrous infantry | 16 | 8768 | 10 | 0% | 100 | 42 | 36 | 28 | 35 | 120 + 50 | - | - | - | Causes Fear, Hide (forest), Unbreakable |
-| Chaos Trolls (Armoured) | monstrous infantry | 16 | 7904 | 110 | 0% | 45 | 54 | 34 | 32 | 24 | 30 + 70 | - | - | - | Causes Fear, Hide (forest), Regeneration |
-| Dragon Ogres | monstrous infantry | 16 | 9856 | 60 | 0% | 72 | 64 | 32 | 40 | 42 | 33 + 77 | +26 large | 25% missile | - | Causes Fear, Hide (forest) |
-| Chaos Feral Manticore | monster | 1 | 5103 | 45 | 0% | 56 | 85 flying | 40 | 34 | 50 | 290 + 155 | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Feral Rage I, Feral Rage II |
-| Chaos Warshrine | monster | 1 | 11250 | 60 | 0% | 60 | 38 | 35 | 30 | 25 | 250 + 125 | - | - | - | Causes Fear, Encourage, Favour of the Ruinous Powers, Giver of Glory |
-| Chaos Warshrine of Khorne | monster | 1 | 11250 | 70 | 0% | 60 | 38 | 35 | 25 | 25 | 250 + 125 flaming | - | 35% spell | - | Causes Fear, Encourage, Mark of Khorne, Favour of the Ruinous Powers, Frenzy, Giver of Furious Glory |
-| Chaos Warshrine of Nurgle | monster | 1 | 12376 | 60 | 0% | 60 | 38 | 30 | 35 | 25 | 250 + 125 | - | - | - | Causes Fear, Encourage, Mark of Nurgle, Favour of the Ruinous Powers, Giver of Abundant Glory |
+| Chaos Trolls | monstrous infantry | 16 | 7904 | 40 | 0% | 45 | 54 | 34 | 32 | 24 | 30 + 70 | - | - | - | Causes Fear, Hide (forest), Siege Attacker, Regeneration |
+| Chaos Spawn | monstrous infantry | 16 | 8768 | 10 | 0% | 100 | 42 | 36 | 28 | 35 | 120 + 50 | - | - | - | Causes Fear, Hide (forest), Siege Attacker, Unbreakable |
+| Chaos Trolls (Armoured) | monstrous infantry | 16 | 7904 | 110 | 0% | 45 | 54 | 34 | 32 | 24 | 30 + 70 | - | - | - | Causes Fear, Hide (forest), Siege Attacker, Regeneration |
+| Dragon Ogres | monstrous infantry | 16 | 9856 | 60 | 0% | 72 | 64 | 32 | 40 | 42 | 33 + 77 | +26 large | 25% missile | - | Causes Fear, Hide (forest), Siege Attacker |
+| Chaos Feral Manticore | monster | 1 | 5103 | 45 | 0% | 56 | 85 flying | 40 | 34 | 50 | 290 + 155 | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Feral Rage I, Feral Rage II |
+| Chaos Warshrine | monster | 1 | 11250 | 60 | 0% | 60 | 38 | 35 | 30 | 25 | 250 + 125 | - | - | - | Causes Fear, Encourage, Siege Attacker, Favour of the Ruinous Powers, Giver of Glory |
+| Chaos Warshrine of Khorne | monster | 1 | 11250 | 70 | 0% | 60 | 38 | 35 | 25 | 25 | 250 + 125 flaming | - | 35% spell | - | Causes Fear, Encourage, Mark of Khorne, Siege Attacker, Favour of the Ruinous Powers, Frenzy, Giver of Furious Glory |
+| Chaos Warshrine of Nurgle | monster | 1 | 12376 | 60 | 0% | 60 | 38 | 30 | 35 | 25 | 250 + 125 | - | - | - | Causes Fear, Encourage, Mark of Nurgle, Siege Attacker, Favour of the Ruinous Powers, Giver of Abundant Glory |
 
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Chaos Warshrine of Slaanesh | monster | 1 | 11250 | 60 | 0% | 60 | 43 | 35 | 30 | 25 | 250 + 125 | - | 5% physical | - | Causes Fear, Encourage, Immune to Psychology, Mark of Slaanesh, Strider, Favour of the Ruinous Powers, Giver of Torturous Glory |
-| Chaos Warshrine of Tzeentch | monster | 1 | 11250 | 60 | 0% | 60 | 38 | 35 | 30 | 25 | 250 + 125 magical | - | - | - | Causes Fear, Encourage, Mark of Tzeentch, Favour of the Ruinous Powers, Giver of Arcane Glory |
-| Giant Spined Chaos Beast | monster | 1 | 6780 | 60 | 0% | 70 | 75 | 49 | 27 | 56 | 150 + 290 | - | 15% missile | - | Causes Fear, Causes Terror, Hide (forest), Strider, Frenzy, Regeneration, Spiky |
-| Chaos Giant | monster | 1 | 12620 | 50 | 0% | 100 | 39 | 65 | 30 | 40 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Wallbreaker |
-| Basilisk | monster | 1 | 7800 | 70 | 0% | 65 | 82 | 42 | 44 | 38 | 160 + 320 | - | 25% missile | - | Causes Fear, Causes Terror, Hide (forest), Strider, Aura of Vitriol, Maleficient Gaze |
-| Chaos Siege Giant | monster | 1 | 12620 | 110 | 60% | 100 | 35 | 70 | 34 | 45 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Directional Shield, Wallbreaker, Disembowelling Sweep, Yell and Brawl |
-| Dragon Ogre Shaggoth | monster | 1 | 8588 | 70 | 0% | 75 | 76 | 58 | 44 | 52 | 160 + 400 | +30 large | 25% missile | - | Causes Fear, Causes Terror, Wallbreaker |
-| Hellcannon | warmachine | 12 | 3957 | 30 | 0% | 70 | 28 | 18 | 14 | 5 | 21 + 7 | - | - | 420 m, 72 + 262, explosion 30 + 90, 378 per 10 s, magical | Cannot Run, Unbreakable, Blooood!, Boom! |
+| Chaos Warshrine of Slaanesh | monster | 1 | 11250 | 60 | 0% | 60 | 43 | 35 | 30 | 25 | 250 + 125 | - | 5% physical | - | Causes Fear, Encourage, Immune to Psychology, Mark of Slaanesh, Siege Attacker, Strider, Favour of the Ruinous Powers, Giver of Torturous Glory |
+| Chaos Warshrine of Tzeentch | monster | 1 | 11250 | 60 | 0% | 60 | 38 | 35 | 30 | 25 | 250 + 125 magical | - | - | - | Causes Fear, Encourage, Mark of Tzeentch, Siege Attacker, Favour of the Ruinous Powers, Giver of Arcane Glory |
+| Giant Spined Chaos Beast | monster | 1 | 6780 | 60 | 0% | 70 | 75 | 49 | 27 | 56 | 150 + 290 | - | 15% missile | - | Causes Fear, Causes Terror, Hide (forest), Siege Attacker, Strider, Frenzy, Regeneration, Spiky |
+| Chaos Giant | monster | 1 | 12620 | 50 | 0% | 100 | 39 | 65 | 30 | 40 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Siege Attacker, Wallbreaker |
+| Basilisk | monster | 1 | 7800 | 70 | 0% | 65 | 82 | 42 | 44 | 38 | 160 + 320 | - | 25% missile | - | Causes Fear, Causes Terror, Hide (forest), Siege Attacker, Strider, Aura of Vitriol, Maleficient Gaze |
+| Chaos Siege Giant | monster | 1 | 12620 | 110 | 60% | 100 | 35 | 70 | 34 | 45 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Directional Shield, Siege Attacker, Wallbreaker, Disembowelling Sweep, Yell and Brawl |
+| Dragon Ogre Shaggoth | monster | 1 | 8588 | 70 | 0% | 75 | 76 | 58 | 44 | 52 | 160 + 400 | +30 large | 25% missile | - | Causes Fear, Causes Terror, Siege Attacker, Wallbreaker |
+| Hellcannon | warmachine | 12 | 3957 | 30 | 0% | 70 | 28 | 18 | 14 | 5 | 21 + 7 | - | - | 420 m, 72 + 262, explosion 30 + 90, 378 per 10 s, magical | Cannot Run, Siege Attacker, Unbreakable, Blooood!, Boom! |
 
 ## Regiments of Renown
 
@@ -142,9 +142,9 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | The Repugnauts of Brass Keep (Putrid Blightkings, Dual Axes) | melee infantry | 32 | 11840 | 80 | 0% | 95 | 34 | 66 | 62 | 45 | 35 + 45 | +20 infantry | 10% physical | - | Causes Fear, Hide (forest), Mark of Nurgle, Chosen of the Plaguefather, Scions of the Downfall |
 | Swords of Chaos (Chaos Knights) | melee cavalry | 24 | 7872 | 120 | 30% | 85 | 70 | 52 | 61 | 44 | 24 + 56 flaming | - | - | - | Causes Fear, Hide (forest), Immune to Psychology, Apocalyptic Charge, Guardian |
 | The Sibilant Slaughtercade (Chaos Chariots) | chariot | 8 | 5736 | 110 | 0% | 80 | 100 | 29 | 36 | 76 | 29 + 11 | +18 infantry | 5% physical | - | Causes Fear, Devastating Flanker, Hide (forest), Immune to Psychology, Mark of Slaanesh, Strider, Vanguard Deployment, Soul Hunters |
-| Wyrd Spawn (Chaos Spawn) | monstrous infantry | 16 | 8768 | 10 | 0% | 100 | 42 | 45 | 36 | 35 | 120 + 50 magical | - | 20% physical | - | Causes Fear, Causes Terror, Hide (forest), Mark of Tzeentch, Unbreakable |
-| Summoners of Rage (Dragon Ogres) | monstrous infantry | 16 | 9856 | 60 | 0% | 82 | 64 | 41 | 50 | 42 | 33 + 77 magical | +26 large | 25% missile | - | Causes Fear, Hide (forest), Chain Lightning |
-| Bane of Wittengast (Giant Spined Chaos Beast) | monster | 1 | 6780 | 60 | 0% | 80 | 75 | 60 | 35 | 56 | 150 + 290 | - | 10% physical, 15% missile | - | Causes Fear, Causes Terror, Hide (forest), Strider, Frenzy, Regeneration, Spiky, Warp-Fueled Rampage |
-| Bilious Thunderguff (Chaos Giant) | monster | 1 | 13882 | 50 | 0% | 110 | 39 | 73 | 43 | 40 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Mark of Nurgle, Wallbreaker, Violent Wind |
-| Bloodshriek Chimera (Chimera) | monster | 1 | 6390 | 80 | 0% | 70 | 85 flying | 64 | 48 | 45 | 240 + 280 magical flaming | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Immune to Flanking, Flaming Breath, Perfect Predator |
-| The Soul of Damnation (Hellcannon) | warmachine | 12 | 3957 | 30 | 0% | 80 | 28 | 24 | 19 | 5 | 21 + 7 | - | - | 420 m, 72 + 262, explosion 30 + 90, 461 per 10 s, magical | Cannot Run, Unbreakable, Blooood!, Boom!, Soul Devourer |
+| Wyrd Spawn (Chaos Spawn) | monstrous infantry | 16 | 8768 | 10 | 0% | 100 | 42 | 45 | 36 | 35 | 120 + 50 magical | - | 20% physical | - | Causes Fear, Causes Terror, Hide (forest), Mark of Tzeentch, Siege Attacker, Unbreakable |
+| Summoners of Rage (Dragon Ogres) | monstrous infantry | 16 | 9856 | 60 | 0% | 82 | 64 | 41 | 50 | 42 | 33 + 77 magical | +26 large | 25% missile | - | Causes Fear, Hide (forest), Siege Attacker, Chain Lightning |
+| Bane of Wittengast (Giant Spined Chaos Beast) | monster | 1 | 6780 | 60 | 0% | 80 | 75 | 60 | 35 | 56 | 150 + 290 | - | 10% physical, 15% missile | - | Causes Fear, Causes Terror, Hide (forest), Siege Attacker, Strider, Frenzy, Regeneration, Spiky, Warp-Fueled Rampage |
+| Bilious Thunderguff (Chaos Giant) | monster | 1 | 13882 | 50 | 0% | 110 | 39 | 73 | 43 | 40 | 200 + 500 | - | 15% missile | - | Causes Fear, Causes Terror, Mark of Nurgle, Siege Attacker, Wallbreaker, Violent Wind |
+| Bloodshriek Chimera (Chimera) | monster | 1 | 6390 | 80 | 0% | 70 | 85 flying | 64 | 48 | 45 | 240 + 280 magical flaming | - | 15% missile | - | Can Fly, Causes Fear, Causes Terror, Immune to Flanking, Siege Attacker, Flaming Breath, Perfect Predator |
+| The Soul of Damnation (Hellcannon) | warmachine | 12 | 3957 | 30 | 0% | 80 | 28 | 24 | 19 | 5 | 21 + 7 | - | - | 420 m, 72 + 262, explosion 30 + 90, 461 per 10 s, magical | Cannot Run, Siege Attacker, Unbreakable, Blooood!, Boom!, Soul Devourer |

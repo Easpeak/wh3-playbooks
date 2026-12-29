@@ -1,7 +1,7 @@
 # High Elves: special units
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this unit, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
@@ -93,18 +93,18 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | Heralds of the Wind (Ellyrian Reavers, Bows) | Fire Whilst Moving, Hide (forest), Vanguard Deployment | Martial Prowess |
 | Sons of Kalagan (Lothern Skycutter) | - | - |
 | Rahagra's Pride (War Lions of Chrace) | Causes Fear, Hide (forest), Strider | Mighty Roar |
-| Bruwor, Protector of Life | Can Fly, Causes Fear, Causes Terror, Hide (forest) | Soporific Breath |
-| Gordinar, Champion of the Flame | Can Fly, Causes Fear, Causes Terror, Vanguard Deployment | Gordinar's Dragon Breath, Rebirth |
-| Lamoureux the Frozen Breath | Can Fly, Causes Fear, Causes Terror, Encourage | Frost Breath, The Chilling Aura |
-| Shackolot the Calamity | Can Fly, Causes Fear, Causes Terror | Shackolot's Noxious Breath |
-| Ymwrath the Eternal | Can Fly, Causes Fear, Causes Terror, Unbreakable | Primal Rage, Star Dragon's Breath |
-| Gordinar, Champion of the Flame | Can Fly, Causes Fear, Causes Terror, Unbreakable | Gordinar's Dragon Breath, Rebirth |
-| Bruwor, Protector of Life | Can Fly, Causes Fear, Causes Terror, Unbreakable | Regeneration |
-| Shackolot the Calamity | Can Fly, Causes Fear, Causes Terror, Unbreakable | Shackolot's Noxious Breath |
+| Bruwor, Protector of Life | Can Fly, Causes Fear, Causes Terror, Hide (forest), Siege Attacker | Soporific Breath |
+| Gordinar, Champion of the Flame | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Vanguard Deployment | Gordinar's Dragon Breath, Rebirth |
+| Lamoureux the Frozen Breath | Can Fly, Causes Fear, Causes Terror, Encourage, Siege Attacker | Frost Breath, The Chilling Aura |
+| Shackolot the Calamity | Can Fly, Causes Fear, Causes Terror, Siege Attacker | Shackolot's Noxious Breath |
+| Ymwrath the Eternal | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Primal Rage, Star Dragon's Breath |
+| Gordinar, Champion of the Flame | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Gordinar's Dragon Breath, Rebirth |
+| Bruwor, Protector of Life | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Regeneration |
+| Shackolot the Calamity | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Shackolot's Noxious Breath |
 | Omen of Asuryan (Arcane Phoenix) | Can Fly, Causes Fear, Causes Terror | Attuned to Magic, Emberstorm, Fiery Rebirth, Omen of Hope |
-| Lamoureux the Frozen Breath | Can Fly, Causes Fear, Causes Terror, Unbreakable | Frost Breath, The Chilling Aura |
-| Silak One-eye (Merwyrm) | Causes Fear, Causes Terror, Wallbreaker | Abyssal Cloak, Enfeebling Cold, Regeneration |
-| Ymwrath the Eternal | Can Fly, Causes Fear, Causes Terror, Unbreakable | Star Dragon's Breath |
+| Lamoureux the Frozen Breath | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Frost Breath, The Chilling Aura |
+| Silak One-eye (Merwyrm) | Causes Fear, Causes Terror, Siege Attacker, Wallbreaker | Abyssal Cloak, Enfeebling Cold, Regeneration |
+| Ymwrath the Eternal | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Star Dragon's Breath |
 
 ## Other units in the tables
 
@@ -136,6 +136,6 @@ No High Elf building recruits these: summoned units, units from missions, rites,
 | Oceanids | Causes Fear, Elemental, Hide (forest), Immune to Contact Effects, Perfect Vigour, Strider | Elemental Instability, Fade Away!, Unbinding |
 | Oceanids | Causes Fear, Elemental, Hide (forest), Immune to Contact Effects, Perfect Vigour, Strider | Elemental Instability, Fade Away!, Unbinding |
 | Great Eagle | Can Fly, Causes Fear | Unbinding |
-| Rhuagh | Can Fly, Causes Fear, Causes Terror, Unbreakable | Flaming Sword of Rhuin, Kindleflame, Sun Dragon's Breath |
-| Forest Dragon | Can Fly, Causes Fear, Causes Terror | Soporific Breath |
-| Merwyrm | Causes Fear, Causes Terror, Wallbreaker | Abyssal Cloak, Regeneration, Unbinding |
+| Rhuagh | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Flaming Sword of Rhuin, Kindleflame, Sun Dragon's Breath |
+| Forest Dragon | Can Fly, Causes Fear, Causes Terror, Siege Attacker | Soporific Breath |
+| Merwyrm | Causes Fear, Causes Terror, Siege Attacker, Wallbreaker | Abyssal Cloak, Regeneration, Unbinding |

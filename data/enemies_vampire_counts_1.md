@@ -5,7 +5,7 @@ Built: 2026-12-28 by `tools/build_enemies.py`. Do not edit by hand, run the scri
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Base values on Ultra unit size, before skills, technologies, items, difficulty and rank. Damage is normal + armour piercing. Roster: the custom battle list of the race.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values, `[CHECK]` = it has other values, `[T]` = not on the site.
-Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them.
+Bonus vs = melee attacks only. Shots: range, damage of one projectile, explosion, strength of one model per 10 s, bonus of the shot. A shot can aim at flying units if nothing else stands there. Abilities stand here by name only: do not state numbers for them. Siege Attacker = can attack city gates, so a siege battle can start at once, without siege towers or rams.
 Flaming attacks, in the words of the game: a unit that is on fire heals at half the usual rate.
 Part 1 of 2: `enemies_vampire_counts_1.md`, `enemies_vampire_counts_2.md`.
 
@@ -67,15 +67,15 @@ The lowest tier of an ordinary building that gives the unit. Landmarks, ships an
 | Mortis Engine | chariot | 18 | 7236 | 40 | 0% | 60 | 48 | 30 | 13 | 12 | 50 + 70 magical | +15 infantry | - | - | Causes Fear, Causes Terror, Strider, Undead, Blasphemous Tome, Crumbling, Disintegrating, Regeneration, The Reliquary Binding, The Reliquary Corruption |
 | Fell Bats | war beast | 60 | 4200 | 0 | 0% | 30 | 110 flying | 19 | 44 | 6 | 20 + 6 | - | - | - | Can Fly, Causes Fear, Undead, Vanguard Deployment, Crumbling, Disintegrating |
 | Dire Wolves | war beast | 80 | 6080 | 0 | 0% | 35 | 95 | 26 | 14 | 28 | 19 + 3 | - | - | - | Causes Fear, Hide (forest), Strider, Undead, Vanguard Deployment, Crumbling, Disintegrating |
-| Crypt Horrors | monstrous infantry | 16 | 9952 | 30 | 0% | 50 | 50 | 39 | 28 | 30 | 18 + 52 | - | - | - | Causes Fear, Hide (forest), Undead, Crumbling, Disintegrating, Regeneration |
+| Crypt Horrors | monstrous infantry | 16 | 9952 | 30 | 0% | 50 | 50 | 39 | 28 | 30 | 18 + 52 | - | - | - | Causes Fear, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating, Regeneration |
 
 
 | Unit | Type | Models | Health | Armour | Block | Leadership | Speed | Melee attack | Melee defence | Charge | Weapon damage | Bonus vs | Resistance | Shots | Attributes and abilities |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Vargheists | monstrous infantry | 16 | 6320 | 10 | 0% | 62 | 92 flying | 40 | 25 | 26 | 30 + 70 | - | - | - | Can Fly, Causes Fear, Undead, Crumbling, Disintegrating, Frenzy, The Hunger |
-| Varghulf | monster | 1 | 8248 | 40 | 0% | 45 | 80 | 50 | 42 | 50 | 105 + 205 | - | - | - | Causes Fear, Causes Terror, Immune to Flanking, Undead, Crumbling, Disintegrating, The Hunger |
-| Terrorgheist | monster | 1 | 8289 | 80 | 0% | 45 | 90 flying | 41 | 47 | 40 | 145 + 385 | +25 large | - | - | Can Fly, Causes Fear, Causes Terror, Undead, Crumbling, Death Shriek, Disintegrating, Regeneration |
-| Zombie Dragon | monster | 1 | 8236 | 90 | 0% | 60 | 90 flying | 46 | 50 | 40 | 135 + 405 | - | 25% missile | - | Can Fly, Causes Fear, Causes Terror, Undead, Crumbling, Disintegrating, Pestilential Breath, Swarm of Flies |
+| Varghulf | monster | 1 | 8248 | 40 | 0% | 45 | 80 | 50 | 42 | 50 | 105 + 205 | - | - | - | Causes Fear, Causes Terror, Immune to Flanking, Siege Attacker, Undead, Crumbling, Disintegrating, The Hunger |
+| Terrorgheist | monster | 1 | 8289 | 80 | 0% | 45 | 90 flying | 41 | 47 | 40 | 145 + 385 | +25 large | - | - | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Undead, Crumbling, Death Shriek, Disintegrating, Regeneration |
+| Zombie Dragon | monster | 1 | 8236 | 90 | 0% | 60 | 90 flying | 46 | 50 | 40 | 135 + 405 | - | 25% missile | - | Can Fly, Causes Fear, Causes Terror, Siege Attacker, Undead, Crumbling, Disintegrating, Pestilential Breath, Swarm of Flies |
 
 ## Regiments of Renown
 
@@ -100,14 +100,14 @@ Without skills and items. Mount: - is the version without a mount to choose.
 | Blood Dragon Vampire Lord | - | lord | 4068 | 90 | 0% | 80 | 38 | 70 | 40 | 35 | 310 + 170 | +20 infantry | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Frenzy |
 | Blood Dragon Vampire Lord | barded nightmare | lord | 4680 | 110 | 0% | 80 | 78 | 70 | 40 | 60 | 310 + 170 | +20 infantry | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Frenzy |
 | Blood Dragon Vampire Lord | hellsteed | lord | 4680 | 90 | 0% | 80 | 105 flying | 70 | 40 | 60 | 310 + 170 | +20 infantry | 15% missile | - | Can Fly, Causes Fear, Encourage, Undead, Crumbling, Disintegrating, Frenzy |
-| Blood Dragon Vampire Lord | zombie dragon | lord | 8244 | 90 | 0% | 80 | 90 flying | 52 | 44 | 40 | 135 + 405 | - | 25% missile | - | Can Fly, Causes Fear, Causes Terror, Encourage, Undead, Crumbling, Disintegrating, Frenzy, Pestilential Breath, Swarm of Flies |
-| Heinrich Kemmler | - | lord | 3808 | 15 | 0% | 75 | 34 | 38 | 45 | 25 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating |
-| Heinrich Kemmler | barded nightmare | lord | 4680 | 35 | 0% | 75 | 78 | 38 | 45 | 40 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating |
-| Helman Ghorst | - | lord | 4608 | 15 | 0% | 70 | 34 | 30 | 44 | 13 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Regeneration |
-| Helman Ghorst | corpse cart | lord | 5908 | 45 | 0% | 70 | 23 | 30 | 44 | 13 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Regeneration, The Reliquary Corruption, Unholy Lodestone, Vigour Mortis |
-| Isabella von Carstein | - | lord | 4208 | 90 | 0% | 80 | 40 | 50 | 65 | 25 | 310 + 170 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Master of Beguilement |
-| Isabella von Carstein | hellsteed | lord | 4860 | 90 | 0% | 80 | 105 flying | 50 | 65 | 50 | 310 + 170 | - | 15% missile | - | Can Fly, Causes Fear, Encourage, Undead, Crumbling, Disintegrating, Master of Beguilement |
-| Isabella von Carstein | barded nightmare | lord | 4860 | 110 | 0% | 80 | 78 | 50 | 65 | 50 | 310 + 170 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating, Master of Beguilement |
+| Blood Dragon Vampire Lord | zombie dragon | lord | 8244 | 90 | 0% | 80 | 90 flying | 52 | 44 | 40 | 135 + 405 | - | 25% missile | - | Can Fly, Causes Fear, Causes Terror, Encourage, Siege Attacker, Undead, Crumbling, Disintegrating, Frenzy, Pestilential Breath, Swarm of Flies |
+| Heinrich Kemmler | - | lord | 3808 | 15 | 0% | 75 | 34 | 38 | 45 | 25 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating |
+| Heinrich Kemmler | barded nightmare | lord | 4680 | 35 | 0% | 75 | 78 | 38 | 45 | 40 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating |
+| Helman Ghorst | - | lord | 4608 | 15 | 0% | 70 | 34 | 30 | 44 | 13 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating, Regeneration |
+| Helman Ghorst | corpse cart | lord | 5908 | 45 | 0% | 70 | 23 | 30 | 44 | 13 | 220 + 120 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating, Regeneration, The Reliquary Corruption, Unholy Lodestone, Vigour Mortis |
+| Isabella von Carstein | - | lord | 4208 | 90 | 0% | 80 | 40 | 50 | 65 | 25 | 310 + 170 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating, Master of Beguilement |
+| Isabella von Carstein | hellsteed | lord | 4860 | 90 | 0% | 80 | 105 flying | 50 | 65 | 50 | 310 + 170 | - | 15% missile | - | Can Fly, Causes Fear, Encourage, Siege Attacker, Undead, Crumbling, Disintegrating, Master of Beguilement |
+| Isabella von Carstein | barded nightmare | lord | 4860 | 110 | 0% | 80 | 78 | 50 | 65 | 50 | 310 + 170 | - | 15% missile | - | Causes Fear, Encourage, Hide (forest), Siege Attacker, Undead, Crumbling, Disintegrating, Master of Beguilement |
 | Lahmian Vampire Lord | - | lord | 4068 | 70 | 0% | 80 | 46 | 65 | 50 | 35 | 300 + 180 | - | 20% physical | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating |
 | Lahmian Vampire Lord | barded nightmare | lord | 4676 | 110 | 0% | 80 | 78 | 65 | 50 | 50 | 310 + 170 | - | 20% physical | - | Causes Fear, Encourage, Hide (forest), Undead, Crumbling, Disintegrating |
 | Lahmian Vampire Lord | hellsteed | lord | 4676 | 90 | 0% | 80 | 105 flying | 65 | 50 | 50 | 310 + 170 | - | 20% physical | - | Can Fly, Causes Fear, Encourage, Undead, Crumbling, Disintegrating |

@@ -1,7 +1,7 @@
 # Dwarfs: special units
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 All numbers are base values on Ultra unit size, before skills, technologies, difficulty and rank. Damage is normal + armour piercing.
 Compared on 2026-12-26 with twwstats.com (Patch 9.0.6): no mark = the site has the same raw values for this unit, `[T]` = not on the site, `[CHECK]` = the site has another value. Health and strength per 10 seconds are worked out from those values with the formulas of the site.
@@ -77,9 +77,9 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | Long Drong's Slayer Pirates | Fire Whilst Moving, Hide (forest), Slayer, Unbreakable, Vanguard Deployment | Deathblow, Dwarf Rum |
 | The Grimdelvers (Thunderers) | Stalk, Strider, Vanguard Deployment | Frenzy |
 | The Skolder Guard (Irondrakes) | Hide (forest) | - |
-| Gob-Lobbers (Grudge Throwers) | Cannot Run | - |
+| Gob-Lobbers (Grudge Throwers) | Cannot Run, Siege Attacker | - |
 | Skyhammer Squadron (Gyrobombers) | Can Fly, Fire Whilst Moving | Skyhammer Bomb |
-| The Spirit of Grungni | Always Flying, Encourage, Fire Whilst Moving, Gunship, Immune to Psychology | Disengage!, Spear of Grungni, Thunderburner |
+| The Spirit of Grungni | Always Flying, Encourage, Fire Whilst Moving, Gunship, Immune to Psychology, Siege Attacker | Disengage!, Spear of Grungni, Thunderburner |
 
 ## Grudge Settlers units (reward of the Age of Reckoning)
 
@@ -124,9 +124,9 @@ Rank = the character rank the tables ask for before the regiment can be hired.
 | Hammerers (Grudge Settlers) | Hide (forest) | Frenzy |
 | Quarrellers (Great Weapons, Grudge Settlers) | Hide (forest) | - |
 | Irondrakes (Grudge Settlers) | Hide (forest) | - |
-| Grudge Throwers (Grudge Settlers) | Cannot Run | - |
+| Grudge Throwers (Grudge Settlers) | Cannot Run, Siege Attacker | - |
 | Gyrocopters (Trollhammers, Grudge Settlers) | Can Fly | Gyrocopter Bomb (Trollhammer) |
-| Flame Cannons (Grudge Settlers) | Cannot Run | - |
+| Flame Cannons (Grudge Settlers) | Cannot Run, Siege Attacker | - |
 
 ## Units of Malakai's Adventures
 
@@ -165,5 +165,5 @@ No Dwarf building recruits these: summoned units, units from landmarks, quests o
 | Unit | Attributes | Abilities |
 |---|---|---|
 | Miners (Blasting Charges) | Hide (forest), Vanguard Deployment | - |
-| Yoked Carnosaur | Causes Fear, Causes Terror, Unbreakable | Frenzy, Predatory Fighter, Primal Instincts |
+| Yoked Carnosaur | Causes Fear, Causes Terror, Siege Attacker, Unbreakable | Frenzy, Predatory Fighter, Primal Instincts |
 | Gyrocopters | Can Fly | Gyrocopter Bomb, Unbinding |

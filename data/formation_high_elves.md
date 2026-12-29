@@ -1,7 +1,7 @@
 # High Elves: room on the battlefield and firing arcs
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Units, and the lords and heroes who shoot (on foot).
 Line = width x depth in metres of the first formation on Ultra unit size: models per rank times the spacing of the tables. In battle the player can drag a unit wider or deeper, the area stays about the same.

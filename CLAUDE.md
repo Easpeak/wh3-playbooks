@@ -13,11 +13,11 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Order of work (do not skip ahead)
 
 1. **Data.** Build what is needed to check the four playbooks. Dwarfs first, then High Elves.
-2. **Revision.** Gemini rewrites what is wrong. Order: Malakai, Thorgrim, Belegar, Tyrion. A playbook starts only when its race's data is on `main`.
+2. **Revision.** Gemini rewrites what is wrong. Order: Malakai, Belegar, Thorgrim, Tyrion (changed by the user on 2026-12-28). A playbook starts only when its race's data is on `main`.
 3. **Pages.** Check each revised brief, then update its HTML.
 4. **New factions.** Only after all four are corrected and the user says so.
 
-**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Next: phase 2 for Thorgrim, step 1 of the workflow below. It needs his screenshot of turn 1 from the user. Update this line when the phase changes.
+**Status, 2026-12-28:** Malakai is through phase 2 and 3. His brief in `strategy/malakai.md` is clean, with the five newer parts in `strategy/malakai_additions.md` and the nine builds in `strategy/malakai_builds.md`, and all of it is on the page. Late enemies and friends who become enemies are in `strategy/malakai_late.md`, checked and on the page too. Places are complete in `strategy/malakai_places.md`, in four answers, checked and on the page. Nothing is open with Gemini. The fixes of the audit are under "Easier to use" in the page rules. Belegar is in phase 2: `reviews/belegar.md` is written, his data is complete, and the files for Gemini are packed. Next: the user uploads them with a screenshot of turn 1, and Gemini sends the brief in eight parts (`GEMINI.md`). Update this line when the phase changes.
 
 ## Repo
 
@@ -39,7 +39,7 @@ Check Gemini for facts, not taste. Do not write or rewrite strategy. Do not use 
 ## Workflow for each playbook
 
 1. Compare every tab with the data and write `reviews/<lord>.md`: what the page says, what the data says, which tab. If a skill name is unclear, list the possible matches. Do not guess and do not fix.
-2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 370 thousand tokens, so the chat must hold 1 million. Do not commit the packed files. After a change, pack again and start a new chat.
+2. Pack the lord for Gemini and send the user all files: `python3 -B tools/make_upload.py --lord malakai --out ../upload`. He uploads them into a new Gemini chat, with a screenshot of turn 1. Gemini writes a revised brief with the reason for each change. Do not use the GitHub import of the Gemini app: on 2026-12-26 it showed Gemini only the file names, not the text. The app also cuts a long text file without a warning: on 2026-12-26 a file of 544 KB ended at 384 KB. The script splits at 240 KB. Together the files need about 370 thousand tokens, so the chat must hold 1 million. The brief comes back in eight parts, see `GEMINI.md`. Do not commit the packed files. After a change, pack again and start a new chat.
 3. The user pastes the brief. Save it unchanged, then check every name, number, rank, lock, the "Needs" of each skill and the 49 points. `python3 -B tools/check_brief.py --brief strategy/malakai.md --race dwarfs --lord "Malakai Makaisson"` does the countable part. Read the rest by hand, above all the reasons and every claim about an enemy unit: compare it with the `enemies_` file of that race. Write the result to `reviews/<lord>_brief.md`.
 4. If an error is left that changes the build or its reasoning, write a short message the user can paste to Gemini. Do not correct strategy yourself.
 5. When the brief is clean, build the page. Copy `tools/page/malakai.py` to `tools/page/<lord>.py` and change the theme, the short lines of the first tab, and the battle map: positions, groups, auras and steps. Every short line names the line of the brief it stands for, and the build stops when that line is gone. Then:
@@ -159,7 +159,9 @@ Remove a line when it is settled.
 - Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
 - Starting armies of Malakai, Thorgrim, Belegar and Tyrion: not in the tables. They need a screenshot of turn 1 from the user.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
-- Belegar page: Quartermaster, which no Dwarf has, is still recommended in Tab 1 (twice) and Tab 7. Wary, which no Dwarf has either, is in Tabs 5 and 8.
+- Belegar: do his four Ancestors use up Hero capacity? The tables say yes, the old playbook says no. The Hero panel on turn 1 settles it.
+- The Dragonback Grudge (Ekrund) has the goal type "hinder settlement". The tables have no words for it.
+- Malakai: a mission from turn 1 is not on his page. The Return to Karak Dum: capture Karak Dum, reward The Hammer of Smednir and 2500 gold. Found on 2026-12-28 while working on Belegar.
 - The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.

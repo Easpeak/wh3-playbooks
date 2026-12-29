@@ -1,7 +1,7 @@
 # Immortal Empires: every settlement on turn 1, part 2
 
 Game: Total War: WARHAMMER III, Vanilla, Immortal Empires, patch 9.0.6. No mods.
-Built: 2026-12-26 by `tools/build_data.py`. Do not edit by hand, run the script again.
+Built: 2026-12-28 by `tools/build_data.py`. Do not edit by hand, run the script again.
 Source: game files, github.com/Shazbot/WH3-Dump commit ca81f8b of 2026-12-09.
 Sorted by province. Owners are those of the start position. Scripts can change a few of them when certain factions are played by a human, for example the Oak of Ages.
 `[T]` for the whole file: one source. Distances and travel times are not in the tables.

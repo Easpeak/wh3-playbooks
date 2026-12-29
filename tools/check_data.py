@@ -175,6 +175,30 @@ c2 = collections.Counter(r[3] for r in s_rows)
 top = [k for k, _ in c1.most_common(12) if k]
 test("settlements per faction", all(c2[fname[k].replace("\u2019", "'")] >= c1[k] for k in top), f"for example {fname[top[0]]}: {c1[top[0]]}")
 
+# missions that a script starts on turn 1, and the bundles of Karak Eight Peaks: every number of the raw tables stands in the file
+if A.race == "dwarfs":
+    start = open(f"{A.dump}/script/campaign/wh3_campaign_grudges_starting_missions.lua", encoding="utf-8").read().split("wh3_main_chaos")[0]
+    title = {r["key"].replace("missions_localised_title_", ""): r["text"] for r in T("missions", "text/db/{}__.loc.tsv")}
+    parts = {re.match(r"[^\n]*?: ([^\n]+)", x)[1]: x for x in re.split(r"\n## ", text["factions_dwarfs.md"])[1:] if re.match(r"[^\n]*?: [^\n]+", x)}
+    pays, lost, n = collections.defaultdict(list), [], 0
+    for r in T("cdir_events_mission_payloads"):
+        pays[r["mission_key"]].append(r["value"])
+    eff = collections.defaultdict(list)
+    for r in T("effect_bundles_to_effects_junctions"):
+        eff[r["effect_bundle_key"]].append((r["effect_key"], "%g" % float(r["value"])))
+    for fac, keys in re.findall(r"(\w+) = \{\s*((?:\"\w+\",?\s*)+)\}", start):
+        part = parts.get(fname[fac], "")
+        for k in re.findall(r'"(\w+)"', keys) if part else []:
+            n += 1
+            row = next((l for l in part.split("\n") if l.startswith("| 1 |") and l.split(" | ")[1] == re.sub(r"\{\{tr:missions_localised_title_(\w+)\}\}", lambda m: title[m[1]], title[k]).replace("\u2019", "'")), "")
+            nums = [x for v in pays[k] for x in re.findall(r"AMOUNT\[(\d+)\]", v)] + [v for p in pays[k] for b in re.findall(r"KEY\[(\w+)\]", p) for e, v in eff[b] if "hidden" not in e]
+            if not row or any(x not in row for x in nums):
+                lost.append(k)
+    test("missions of turn 1 with their rewards", n > 4 and not lost, f"{n} missions" + (f", wrong: {lost}" if lost else ""))
+    own = parts["Clan Angrund"]
+    wrong = [e for b in ("wh_dlc06_rival_hidden_boost", "wh_dlc06_belegar_karak_owned_false") for e, v in eff[b] if v != "1" and not re.search(rf"(?<!\d)[+-]?{re.escape(v.lstrip('-'))}(?!\d)", own)]
+    test("Karak Eight Peaks: hidden boost and loss", not wrong, str(wrong) if wrong else "")
+
 # 6. links inside the data
 defined = set(re.findall(r"^\| (U\d+) \|", "".join(t for n, t in text.items() if A.race in n and "lookup" in n), re.M))
 used = set(re.findall(r"\[(U\d+)\]", "".join(mine.values())))
