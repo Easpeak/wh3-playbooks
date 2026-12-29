@@ -159,11 +159,15 @@ Remove a line when it is settled.
 - Hero capacity at the start of a campaign is not in the tables. Early Slayer Trial needs a Dragon Slayer with only Hardened Hull, which unlocks him but adds no capacity.
 - Starting armies of Malakai, Thorgrim and Tyrion: not in the tables. They need a screenshot of turn 1 from the user. Belegar's stands in his brief.
 - Difficulty: the tables do not say which step of the AI effects belongs to which campaign difficulty. Marked `[CHECK]` in `data/campaign_rules.md`.
-- Belegar: Entrenchment has the condition "not manning equipment". Does it work on the crew of a Cannon? A look in the game would settle it.
+- Belegar: Sartosa is only an option, so Wine has no sure source. Ironwarden's Shield needs it. What do King Lunn, Halkenhaf and the Thanes wear until then? A question for Gemini, in the one file with the gaps of the page.
 - Malakai: a mission from turn 1 is not on his page. The Return to Karak Dum: capture Karak Dum, reward The Hammer of Smednir and 2500 gold. Found on 2026-12-28 while working on Belegar.
 - The pages of Thorgrim, Belegar and Tyrion name patch 9.0.5. The start page says so on their cards until they are revised.
 - Ulrika Magdova: does her one slot take a Rune? The tables give her a slot of that kind and do not shut her out.
 - Malakai: is he immortal from the start? His skill tree has no such skill.
+
+Decided by the user on 2026-12-29:
+
+- Belegar: Sartosa is not part of the plan. If the campaign leads there, it is a good option. The page says so beside Gemini's tier.
 
 Decided by the user on 2026-12-28:
 
@@ -176,6 +180,10 @@ Decided by the user on 2026-12-27:
 - Legendary lords and generic lords are kept completely apart. The legendary lord has options too: main build, front line of Ironbreakers, gunline. Levels, gear, traits and heroes depend on the army he leads. The generic lords get optional builds, labelled as most efficient, best option or lore friendly. All builds can be chosen on the Battle page as early, mid and late army.
 - His armies are built around Thanes, not Runesmiths. Lowering corruption is not their main job.
 - Neighbours: compare provinces, not single settlements. Gianthome Mountains and Goromadny Mountains touch, so Karak Vlag does count as next to Kraka Drak. Directions on the map are meant roughly.
+
+Confirmed by the user in the game on 2026-12-29:
+
+- Entrenchment works on Cannons. Its condition "not manning equipment" does not shut out a gun crew.
 
 Confirmed by the user in the game on 2026-12-26, all as in `data/`:
 

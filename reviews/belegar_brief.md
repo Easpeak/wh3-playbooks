@@ -123,11 +123,14 @@ The map has no row for Magritta (125 W), Fyrus (125 S) and Montenas (125 W). Mat
 | Do two auras of the same item add up? | Not in the tables |
 | Units of the Southern Realms | Not in our data yet, needed only for a war with them |
 | What the AI pays for a settlement, auto-resolve | Not in the tables |
-| Sartosa: tier A detour, or skip it | A choice for the user |
+| Sartosa: tier A detour, or skip it | The user, 2026-12-29: not planned, but a good option if the campaign leads there. What that means for the Forge stands below |
 
-## Open, needs a look in the game
+## Settled by the user on 2026-12-29
 
-- Entrenchment has the condition "not manning equipment". Does it work on the crew of a Cannon? The brief uses it on artillery in most armies.
+- **Entrenchment works on Cannons.** Checked in the game. The brief is right to use it on artillery. The condition "not manning equipment" does not shut out a gun crew.
+- **Sartosa is optional.** The brief already says "optionally" in the timeline, and the achievement Pawnshop of the Sea has a second way without it. The tier and "Take" in the map table are still Gemini's. The page has to say that the detour is not part of the plan.
+
+**One gap follows from it: Wine.** Of the trade goods his gear needs, only Wine hangs on Sartosa. Dwarf Beer comes from a Refectory at tier 2. The brief names two sources of Wine, Sartosa and trade. The next settlement with Wine is Bilbali of Estalia (144 W, beside Skavenblight), and which goods a trade partner sends is not in our data. Ironwarden's Shield needs it, the armour of King Lunn Ironhammer in three of four builds, of Halkenhaf Stonebeard in all, and of most Thanes. For Felix the brief names Veteran's Armour until Starmetal Plate is possible, for the others it names nothing. This question goes into the one file for Gemini when the page is built.
 
 ## The check itself
 
