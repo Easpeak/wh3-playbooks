@@ -10,7 +10,7 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ---------- save. Fields of the older page keep their names, and fields we do not know stay in the save ---------- */
 const KEY = D.meta.storageKey;
-const FRESH = { checked: [], flexMode: "main", rosterPreset: "early", mapPreset: "early", openerDone: [], traitsDone: [], advDone: [], rpActsDone: [], rpOathsActive: [], unlockedLHs: [], turn: 1, badges: [], missions: [], techDone: [], ranks: {}, wish: "", wishAt: "", foe: "" };
+const FRESH = { checked: [], flexMode: "main", rosterPreset: "early", mapPreset: "early", openerDone: [], traitsDone: [], advDone: [], rpActsDone: [], rpOathsActive: [], unlockedLHs: [], turn: 1, badges: [], missions: [], techDone: [], firstDone: [], ranks: {}, wish: "", wishAt: "", foe: "" };
 const okTurn = n => Math.min(999, Math.max(1, Math.round(+n) || 1));
 /* a save from this browser or from a pasted text, on top of a fresh copy: what is broken falls back to the start */
 function take(raw) {
@@ -435,11 +435,15 @@ function drawSkills() {
 
 /* ---------- page 5: goals ---------- */
 function goals() {
-  $("#p-goals").innerHTML = title("goals", "Goals", "Tick a badge once it has happened in the game. The page then says what you gained and what comes next.", [["goals-badges", "Badges"], ...(D.adv.length ? [["goals-adventures", D.w.advtitle]] : [])])
+  $("#p-goals").innerHTML = title("goals", "Goals", "Tick a badge once it has happened in the game. The page then says what you gained and what comes next.", [["goals-badges", "Badges"], ...(D.first.length ? [["goals-first", "Missions from turn 1"]] : []), ...(D.adv.length ? [["goals-adventures", D.w.advtitle]] : [])])
   + `<section class="band" id="goals-badges"><div class="wrap"><div class="stages" id="stages"></div></div></section>`
+  + (D.first.length ? band("goals-first", D.first.length > 1 ? "Missions from turn 1" : "A mission from turn 1", "The game starts it at the beginning of the campaign. There is no time limit.", D.first.map(firstCard).join("")) : "")
   + (D.adv.length ? band("goals-adventures", D.w.advhead, D.w.advtext, `<div id="advs"></div>${`<details class="more"><summary>Rules from the campaign script</summary><ul class="lines plain">${D.advnote.map(a => `<li><p>${a}</p></li>`).join("")}</ul></details>`}`, 1) : "");
   drawGoals();
 }
+/* a mission that the game starts by itself: goal, reward and the facts of the place. When to go is strategy, so nobody has written it until the brief says so */
+const inPlan = i => D.places.findIndex(p => p.pins.some(x => x[0] === i)), seeMap = i => inPlan(i) >= 0 ? `data-pin="${inPlan(i)}"` : `data-dot="${i}"`;
+const firstCard = m => `<article class="firstm ${has("firstDone", m.id) ? "dn" : ""}" id="first-${m.id}"><div><label>${tick("firstDone", m.id, strip(m.n))}<h3>${m.n}</h3></label><dl class="dw"><div><dt>Goal</dt><dd>${m.g}</dd></div><div><dt>Reward</dt><dd>${m.r.join("<br>")}</dd></div>${m.a.length ? `<div><dt>The ability of the item</dt><dd>${m.a.join("<br>")}</dd></div>` : ""}<div><dt>When to go</dt><dd>Not written yet. What stands here comes from the game files.</dd></div></dl></div>${m.i >= 0 ? `<div><h4>${D.land[m.i][0]}</h4>${facts({ pins: [[m.i]] })}<button class="btn" ${seeMap(m.i)}>Show on the map</button></div>` : ""}</article>`;
 function drawGoals() {
   $("#stages").innerHTML = Object.entries(D.stages).map(([k, name]) => { const bs = D.badges.filter(b => b.st === k), n = bs.filter(b => has("badges", b.id)).length;
     return `<section class="stage ${n === bs.length ? "full" : ""}"><header><h3>${name}</h3><span class="soft">${n} of ${bs.length}</span><div class="meter"><i style="width:${n / bs.length * 100}%"></i></div></header>${bs.map(b => { const g = has("badges", b.id); return `<article class="goal ${g ? "got" : ""}" id="goal-${b.id}"><div class="gl"><span class="medal ${g ? "got" : ""}">${ic(b.ic)}</span><h4>${b.n}</h4></div><p>${b.goal}</p><p class="w">${b.why}</p><p class="g"><b>${g ? "Gained: " : "You gain: "}</b>${b.gain}</p><button class="donebtn" data-badge="${b.id}" aria-pressed="${g}"><i aria-hidden="true"></i>${g ? "Done. Tap to undo" : "Mark as done"}</button></article>`; }).join("")}</section>`; }).join("");
@@ -485,15 +489,19 @@ function landMap() {
     lab.block(r[1] - R, r[2] - R, r[1] + R, r[2] + R);
     out.push(`<g data-pin="${i}" tabindex="0" role="button" aria-label="${r[0]}, ${D.tiers[t].n}" style="cursor:pointer" opacity="${dim ? .2 : 1}"><title>${r[0]}</title><circle cx="${r[1]}" cy="${r[2]}" r="${R * 1.35}" fill="transparent"/><circle cx="${r[1]}" cy="${r[2]}" r="${R}" fill="${tc(t)}" stroke="${on ? "var(--hot)" : "var(--deep)"}" stroke-width="${(on ? 4 : 2) * k}"/><text x="${r[1]}" y="${r[2] + 5 * k}" text-anchor="middle" font-size="${15 * k}" font-weight="600" fill="var(--deep)" font-family="var(--cond)" pointer-events="none">${mark(t)}</text></g>`); }));
   const g = R + 4 * k;
+  /* the goal of a mission from turn 1, if the plan has no pin there */
+  D.first.forEach(m => { if (m.i < 0 || pinned.has(m.i)) return; const r = D.land[m.i]; if (!inside(r)) return; lab.block(r[1] - R, r[2] - R, r[1] + R, r[2] + R);
+    out.push(`<g data-dot="${m.i}" tabindex="0" role="button" aria-label="${r[0]}, goal of a mission from turn 1" style="cursor:pointer"><title>${r[0]}: ${strip(m.n)}</title><circle cx="${r[1]}" cy="${r[2]}" r="${R * 1.35}" fill="transparent"/><circle cx="${r[1]}" cy="${r[2]}" r="${R * .9}" fill="var(--deep)" stroke="var(--hot)" stroke-width="${(at.dot === m.i ? 4 : 2.5) * k}"/><text x="${r[1]}" y="${r[2] + 5.5 * k}" text-anchor="middle" font-size="${16 * k}" font-weight="700" fill="var(--hot)" font-family="var(--cond)" pointer-events="none">!</text></g>`);
+    if (at.dot !== m.i) lab.put(r[1], r[2], g, g, r[0], small ? 13 : 15, "var(--hot)", ["r", "b", "t", "l", "br", "tr"]); });
   D.places.map((p, i) => [p, i]).sort((a, b) => (at.place === b[1]) - (at.place === a[1]) || order.indexOf(a[0].t) - order.indexOf(b[0].t)).forEach(([p, i]) => p.pins.forEach(([li, t], n) => { const r = D.land[li]; if (!inside(r) || !fitsPin(p, [li, t]) || (n && at.place !== i && k > .75)) return;
     lab.put(r[1], r[2], g, g, r[0], small ? 13 : 15, "var(--ink)", [p.side, "r", "l", "t", "b", "tl", "tr", "bl", "br"]); }));
   D.areas.forEach(([n, x, y]) => { for (const d of [0, -1.3, 1.3, -2.6, 2.6]) if (lab.put(x, y + d * 20 * k, 0, 0, n, small ? 14 : 18, "var(--mute)", ["b"])) break; });
-  if (at.dot >= 0) { const r = D.land[at.dot]; if (inside(r)) lab.put(r[1], r[2], 10 * k, 10 * k, r[0], 15, "var(--ink)", ["r", "l", "t", "b"]); }
+  if (at.dot >= 0) { const r = D.land[at.dot], w = D.first.some(m => m.i === at.dot) ? g : 10 * k; if (inside(r)) lab.put(r[1], r[2], w, w, r[0], 15, "var(--ink)", ["r", "l", "t", "b"]); }
   /* close up there is room for the name of every settlement */
   if (k < .62 && !F.t && !F.k) D.land.forEach((r, i) => { if (inside(r) && !pinned.has(i) && i !== at.dot && fitsLand(r)) lab.put(r[1], r[2], 6 * k, 6 * k, r[0], small ? 11 : 13, "var(--soft)", ["r", "l", "t", "b"]); });
   svg.innerHTML = out.join("") + lab.out.join("");
   const p = D.places[at.place], r = D.land[at.dot];
-  $("#landcard").innerHTML = p ? `<div><div class="tierhead" style="--c:${tc(p.t)}"><span class="no">${mark(p.t)}</span><div><h3>${p.n.replace(/ \(.*/, "")}</h3><b>${D.tiers[p.t].n}</b></div></div>${placeWhy(p)}</div><div>${facts(p)}</div>` : `<div><h3>${r[0]}</h3><p class="soft">Not in the plan of this playbook. These are the facts from the game.</p></div><div>${facts({ pins: [[at.dot]] })}<dl class="kv"><dt>Province</dt><dd>${r[9]}</dd></dl></div>`;
+  $("#landcard").innerHTML = p ? `<div><div class="tierhead" style="--c:${tc(p.t)}"><span class="no">${mark(p.t)}</span><div><h3>${p.n.replace(/ \(.*/, "")}</h3><b>${D.tiers[p.t].n}</b></div></div>${placeWhy(p)}</div><div>${facts(p)}</div>` : `<div><h3>${r[0]}</h3><p class="soft">Not in the plan of this playbook. These are the facts from the game.</p>${D.first.filter(m => m.i === at.dot).map(m => `<dl class="dw"><div><dt>Mission from turn 1</dt><dd><a class="link" href="#first-${m.id}">${m.n}</a>. Reward: ${m.r.join(", ")}.</dd></div></dl>`).join("")}</div><div>${facts({ pins: [[at.dot]] })}<dl class="kv"><dt>Province</dt><dd>${r[9]}</dd></dl></div>`;
 }
 function drawFilters() {
   const b = (g, v, t, more = "") => `<button data-filter="${g}" data-v="${v}" aria-pressed="${F[g] === v}" ${more}>${t}</button>`, dot = c => `<i class="dot" style="--c:var(--fit${c})"></i>`;
@@ -523,7 +531,7 @@ function drawTech() {
 function empire() {
   $("#p-empire").innerHTML = title("empire", "Empire", "What to take, what to sell, what to build, and why.", [["empire-places", "Map of the land"], ["empire-airship", D.w.shiptab], ["empire-buildings", "Buildings"], ["empire-tech", "Technologies"], ["empire-mechanics", "Mechanics"], ["empire-defence", "When things go wrong"], ["empire-guard", "Who guards home"], ...(D.friends.length ? [["empire-friends", "Friends"]] : [])])
   + `<section class="band" id="empire-places"><div class="wrap"><header class="head"><h2>Which land to hold, and which to leave</h2><p>Real positions from the campaign map. Every dot is a settlement, a line means the two regions touch. Few lines means few ways in. The orange line is the way through the three acts. Drag to move the map. Zoom with the wheel, two fingers or the buttons.</p></header>
-  <div class="seg views" id="views"></div><div class="field" id="empire-map"><div><div class="mapbox"><svg id="land" class="cammap" tabindex="0" role="group" aria-label="Map of the settlements. Arrow keys move it, plus and minus zoom."></svg>${camButtons("land")}</div><div class="tools" id="filters"></div><p class="soft sm mapnote">Climate, owners and walls: game files, patch ${D.meta.patch}. Positions, borders and resources: <a class="link" href="https://twdatabase.com/map" target="_blank" rel="noopener">TW Database</a>, patch 9.0.4. The tiers are a judgement, not a measurement.</p></div><aside class="insp" id="landcard" aria-live="polite"></aside></div>
+  <div class="seg views" id="views"></div><div class="field" id="empire-map"><div><div class="mapbox"><svg id="land" class="cammap" tabindex="0" role="group" aria-label="Map of the settlements. Arrow keys move it, plus and minus zoom."></svg>${camButtons("land")}</div><div class="tools" id="filters"></div><p class="soft sm mapnote">Climate, owners and walls: game files, patch ${D.meta.patch}. Positions, borders and resources: <a class="link" href="https://twdatabase.com/map" target="_blank" rel="noopener">TW Database</a>, patch 9.0.4. The tiers are a judgement, not a measurement.${D.first.some(m => m.i >= 0 && inPlan(m.i) < 0) ? " An orange circle with ! is the goal of a mission from turn 1." : ""}</p></div><aside class="insp" id="landcard" aria-live="polite"></aside></div>
   <div class="listhead"><h3>All of them, by value</h3><p class="soft" id="fitcount" aria-live="polite"></p></div><div id="places"></div></div></section>`
   + band("empire-airship", D.w.ship, D.w.shiptext, D.air ? shipPlan() : `<div class="ladder">${D.ship.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`, 1)
   + band("empire-buildings", "Buildings on the ground", "", `<div class="ladder">${D.build.map(b => `<div class="rung"><div><h3>${b.n}</h3><small>${b.where}. ${b.when}</small></div><p>${b.w}</p></div>`).join("")}</div>`)
@@ -558,7 +566,7 @@ const INDEX = [
   ...D.levels.flatMap(l => l.s.map(s => [s.n, `Skill of ${l.n}, rank ${s.a}. ${s.w}`, "hero-" + slug(l.who)])), ...D.traits.map(t => [t.t, `Trait for beating ${t.n}. ${t.e}`, "lord-traits"]), ...D.badges.map(b => [b.n, `Badge. ${b.goal}`, "goal-" + b.id]), ...D.adv.flatMap(a => [[a.n, `Adventure, ${a.price} for ${a.units}`, a.id], ...a.m.map(m => [m[1], `${a.n}. Gives: ${m[2]}`, a.id])]),
   ...D.places.map((p, i) => [p.n, `${D.tiers[p.t].n}. ${p.do ? p.do + ". " : ""}${p.w}`, "place-" + i]), ...D.ship.map(b => [b.n, `${D.w.shiptab}. ${b.w}`, "empire-airship"]), ...D.build.map(b => [b.n, `Building, ${b.where}. ${b.w}`, "empire-buildings"]), ...D.tech.map(t => [t.n, `Technology. ${t.w}`, "tech-" + slug(t.n)]),
   ...D.mech.map(m => [m.h, m.p, "mech-" + slug(m.h)]), ...D.risks.map(r => [r.h, r.p, "risk-" + slug(r.h)]), ...D.drills.map(d => [d.h, d.p, "drill-" + slug(d.h)]), ...D.abil.map(a => [a.n, `Ability, ${a.who}. ${a.p}`, "battle-abilities"]), ...D.armies.flatMap(a => a.swaps.map(x => { const b = D.builds.find(b => stageOf(b, a.id)), l = t => t.map(([n, c]) => c + " " + n).join(", "); return ["Against " + x.r, `${a.n}: ${x.v ? VERDICT[x.v] + ". " + x.c : x.o.length ? `out ${l(x.o)}, in ${l(x.i)}` : "no advice yet"}`, "battle-army", , `${b.id}|${stageOf(b, a.id)}|${x.r}`]; })), ...D.builds.map(b => [b.n, `Build of ${b.lord}. ${b.f || b.w}`, sideOf(b.leg) + "-build", , b.id + "||"]), ...D.holding.map(h => [h.n, `Holding army. ${h.p}`, "empire-guard"]), ...D.whatif.map(c => [c.h, c.p, "case-" + slug(c.h)]), ...D.friends.map(c => [c.n, `Friend who can become an enemy. ${c.p}`, "friend-" + slug(c.n)]), ...D.never.map(n => [n.h, n.p, "overview-never"]), ...D.bars.map(b => [b.s, b.p, "overview-plan"]),
-  ...D.words.map(([w, m]) => [w, `Word. ${m}`, "word-" + slug(w)]), ...D.trouble.map(t => [t.h, "When things go wrong. " + [...t.r.map(i => D.risks[i].h), ...t.c.map(i => D.whatif[i].h)].join(". "), "trouble-" + slug(t.h)]),
+  ...D.first.map(m => [m.n, `Mission from turn 1. ${m.g}. Reward: ${m.r.join(", ")}`, "first-" + m.id]), ...D.words.map(([w, m]) => [w, `Word. ${m}`, "word-" + slug(w)]), ...D.trouble.map(t => [t.h, "When things go wrong. " + [...t.r.map(i => D.risks[i].h), ...t.c.map(i => D.whatif[i].h)].join(". "), "trouble-" + slug(t.h)]),
   ...Object.entries(D.foes).map(([n, f]) => { const b = D.builds.find(b => stageOf(b, f.a)); return [n + ", late", `Enemy. Kill first: ${f.k}. Hurts you most: ${f.h} Can bring: ${f.b}. ${f.w}`, "battle-army", , `${b.id}|${stageOf(b, f.a)}|${n}`]; }),
   ...Object.entries(D.guns).filter(([n]) => !/ \(/.test(n)).flatMap(([n, l]) => l.map(([u, m]) => { const a = D.armies.filter(a => a.swaps.some(x => x.r === n)).pop(), b = D.builds.find(b => stageOf(b, a.id)); return [u, `Enemy unit of ${n}, shoots ${m} m.`, "battle-reach", , `${b.id}|${stageOf(b, a.id)}|${n}`]; }))
 ].map(r => ({ n: strip(r[0]), t: strip(r[1]), go: r[2], a: r[3], p: r[4] }));
@@ -577,7 +585,7 @@ function search() {
 
 /* ---------- moving around ---------- */
 const PAGES = ["overview", "battle", "lord", "command", "goals", "empire", "lore"];
-const OWN = [["sk-", "lord"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"], ["friend-", "empire"], ["trouble-", "empire"], ["tech-", "empire"], ["word-", "battle"]];
+const OWN = [["sk-", "lord"], ["goal-", "goals"], ["adv", "goals"], ["place-", "empire"], ["mech-", "empire"], ["risk-", "empire"], ["drill-", "battle"], ["case-", "empire"], ["friend-", "empire"], ["trouble-", "empire"], ["tech-", "empire"], ["word-", "battle"], ["first-", "goals"]];
 const MOVED = { "empire-whatif": "empire-defence" };      /* parts of an older page that now stand elsewhere */
 let booted = 0, cur = "";
 /* where a lord or hero stands: with the builds on the page now, or with another build, which is then chosen */
@@ -605,7 +613,7 @@ function go(id, push = true) {
   const y = el.getBoundingClientRect().top + scrollY - 118;
   scrollTo({ top: Math.max(0, y), behavior: fresh || calm.matches ? "auto" : "smooth" });
   if (page === "empire") landMap();
-  if (/^(sk|lord-hero|command-hero|goal|adv\d|place|mech|risk|drill|case|friend|trouble|tech|word)/.test(id)) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  if (/^(sk|lord-hero|command-hero|goal|adv\d|place|mech|risk|drill|case|friend|trouble|tech|word|first)/.test(id)) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
   spy();
 }
 function spy() { const links = $$(".page.on .sub a"); let on = links[0]; links.forEach(a => { const e = document.getElementById(a.hash.slice(1)); if (e && e.getBoundingClientRect().top < 170) on = a; }); links.forEach(a => a === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); if (cur === "battle" && barUp !== null && barUp !== choosing()) drawBar(); }
@@ -657,7 +665,7 @@ document.addEventListener("click", e => {
   const av = q("[data-aura]"); if (av) { FIELD.aura[av.dataset.of] = +av.dataset.aura; FIELD.auras = true; return drawField(); }
   const j = q("[data-jump]"); if (j) return go(j.dataset.jump);
   const pin = q("[data-pin]"); if (pin) { at = { place: +pin.dataset.pin }; const r = D.land[D.places[at.place].pins[0][0]]; if (pin.tagName === "BUTTON") cams.land.show(r[1], r[2]); landMap(); if (pin.tagName !== "g" && !$(".field.big")) go("empire-map"); return; }
-  const dot = q("[data-dot]"); if (dot) { at = { dot: +dot.dataset.dot }; landMap(); return; }
+  const dot = q("[data-dot]"); if (dot) { at = { dot: +dot.dataset.dot }; if (dot.tagName === "BUTTON") { cams.land.show(D.land[at.dot][1], D.land[at.dot][2]); landMap(); go("empire-map"); } else landMap(); return; }
   const vw = q("[data-view]"); if (vw) { cams.land.to(D.views[vw.dataset.view].slice(1)); return; }
   const tr = q("[data-filter]"); if (tr) { const { filter: g, v } = tr.dataset; if (g) F[g] = F[g] === v ? "" : v; else for (const x in F) F[x] = ""; drawFilters(); landMap(); return; }
   const act = q("[data-act]");
@@ -687,7 +695,7 @@ document.addEventListener("change", e => {
   if (c.dataset.f === "badges") return setBadge(c.dataset.id, c.checked);
   flip(c.dataset.f, c.dataset.id, c.checked);
   if (c.dataset.f === "missions") { const a = D.adv.find(a => c.dataset.id.startsWith(a.id + "-")); flip("advDone", a.id, a.m.every((_, j) => has("missions", a.id + "-" + j))); save(); drawGoals(); const again = $(`[data-id="${c.dataset.id}"]`); if (again) again.focus({ preventScroll: true }); return; }
-  save(); if (c.dataset.f === "techDone") drawTech(); const l = c.closest(".trait"); if (l) l.classList.toggle("dn", c.checked);
+  save(); if (c.dataset.f === "techDone") drawTech(); const l = c.closest(".trait,.firstm"); if (l) l.classList.toggle("dn", c.checked);
 });
 /* the strip of the turns: a mouse can drag the airship, the arrow keys move it turn by turn */
 document.addEventListener("pointerdown", e => { const sky = e.target.closest && e.target.closest("#sky"); if (!sky || e.pointerType !== "mouse" || e.button) return; const move = m => { const r = $("#sky").getBoundingClientRect(), t = Math.max(1, Math.min(D.meta.maxTurn, Math.round((m.clientX - r.left) / r.width * (D.meta.maxTurn - 1)) + 1)); if (t !== S.turn) setTurn(t); }; const end = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", end); }; addEventListener("pointermove", move); addEventListener("pointerup", end); });
@@ -697,7 +705,7 @@ $("#q").addEventListener("input", search);
 document.addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); $("#opensearch").click(); } if (e.key === "Escape") $("#tip").hidden = true; });
 addEventListener("resize", () => { if (cur === "empire") cams.land.fit(); if (cur === "battle") cams.map.fit(); });
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("dialog[open]")) small(); });
-document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-pin]")) { e.preventDefault(); const i = e.target.dataset.pin; at = { place: +i }; landMap(); const n = $(`g[data-pin="${i}"]`); if (n) n.focus(); } });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g[data-pin],g[data-dot]")) { e.preventDefault(); const pin = "pin" in e.target.dataset, i = pin ? e.target.dataset.pin : e.target.dataset.dot; at = pin ? { place: +i } : { dot: +i }; landMap(); const n = $(`g[data-${pin ? "pin" : "dot"}="${i}"]`); if (n) n.focus(); } });
 addEventListener("popstate", () => go(location.hash.slice(1), false));
 addEventListener("scroll", () => { lastScroll = performance.now(); requestAnimationFrame(spy); }, { passive: true });
 
