@@ -368,7 +368,7 @@ function battleStep(i) {
 /* ---------- pages 3 and 4: the legendary lords and the generic lords. Both have the same parts in the same order, and all of it follows the chosen build ---------- */
 const LC = l => ({ Blue: "var(--Blue)", Red: "var(--Red)", Yellow: "var(--Yellow)" })[l] || "var(--soft)";
 const baseName = n => n.replace(/ \(.*/, "");
-const slots = l => `<div class="slotsg">${l.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span>${D.once[s.i] ? `<span class="soft sm">The forge makes it once: ${D.once[s.i] > 1 ? D.once[s.i] + " copies" : "1 copy"}</span>` : ""}</div>`).join("")}</div>`;
+const slots = l => `<div class="slotsg">${l.map(s => `<div class="item"><span class="lab">${s.slot}</span><h4>${s.i}</h4><p>${s.w}</p><span class="cost">${s.c}</span>${s.u ? `<div class="until"><span class="lab">Until there is Wine</span><h4>${s.u[0]}</h4><p>${s.u[2]}</p><span class="cost">${s.u[1]}</span></div>` : ""}${D.once[s.i] ? `<span class="soft sm">The forge makes it once: ${D.once[s.i] > 1 ? D.once[s.i] + " copies" : "1 copy"}</span>` : ""}</div>`).join("")}</div>`;
 const inBuild = (l, b) => l.in.includes("*") || l.in.includes(b.id) || Object.values(b.st).some(s => l.in.includes(s.a));
 /* gear and skills of a character in a build. What is not split by build yet is the same in every build, and the page says so */
 const kitOf = (n, b) => D.kit.filter(x => x.who === n && inBuild(x, b)), levelOf = (n, b) => D.levels.filter(x => x.who === n && inBuild(x, b));

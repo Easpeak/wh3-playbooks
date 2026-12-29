@@ -183,7 +183,7 @@ GROUPS_OF = {**{a: _groups(Front=["Longbeards"]) for a in ("eight-peaks-assault"
 # short names the strategist uses in his texts. NO_NICK: first words that mean something else
 NICK = {"Trollhammers": "Irondrakes (Trollhammer Torpedoes)", "Brimstone Gyrocopters": "Gyrocopters (Brimstone Guns)", "Brimstone guns": "Gyrocopters (Brimstone Guns)", "King Lunn": "King Lunn Ironhammer", **{w: ("King Lunn Ironhammer", "Halkenhaf Stonebeard") for w in ("Ancestor Thanes", "Ethereal Thanes", "V-tip heroes")}, "Slayers": ("Slayers", "Giant Slayers"), "Rangers": ("Rangers", "Bugman's Rangers", "Rangers (Great Weapons)")}
 NO_NICK = ("King", "Dragon", "Daemon")
-NICK_FOE = {"Jezzails": "Warplock Jezzails", "Deathshriekers": "Deathshrieker Rocket Launcher", "Helstorm Rocket Batteries": "Helstorm Rocket Battery"}
+NICK_FOE = {"Jezzails": "Warplock Jezzails", "Terrorgheists": ("Terrorgheist", "Death Shriek Terrorgheist"), "Deathshriekers": "Deathshrieker Rocket Launcher", "Helstorm Rocket Batteries": "Helstorm Rocket Battery"}
 # paragraphs of the brief that belong to no table: place on the page, heading, first and last words
 ASIDE = {"start": ("Another way to start: upkeep first", "If you prefer immediate upkeep relief over early missile damage", "Skrag, and Ikit Claw."), "command": ("A lord with a name", "Mikael Leadstrong (unlocked only by completing"),
          "tech": ("Not before Ikit Claw", "Valaya's Protection requires 9 earlier Guilds technologies", "early Ikit Claw")}
@@ -235,23 +235,28 @@ REACH_CLAIMS = [("true-king", "Belegar Ironhammer", _AURA, {"Ironbreakers": 2}, 
                 ("runic-chevron", "Runelord", "Rune of Hearth & Home", {"Ironbreakers": 2}, "inner pair sits inside Runelord's 55 m Rune of Hearth & Home aura"),
                 ("slayer-throng", "Daemon Slayer", "Glorious Death", {"Slayers": 2}, "covers the center two to three units once compressed in melee"), ("slayer-oathsworn", "Daemon Slayer", "Glorious Death", {"Giant Slayers": 2}, "covers the center two to three units in melee")]
 ARMY_FACTS = {}
-FOE_FACTS = {"Khorne": "Chaos Furies (Khorne) and Valkia the Bloody fly too. No unit of Khorne resists fire. The Daemons resist 20% to 25% of physical damage.",
+_magic = "Magical damage hurts a Lord and Thanes like any other damage. They only have no 55% physical resistance to lose, as the Ancestors have."
+FOE_FACTS = {"Dark Elves": _magic, "Bretonnia": _magic, "Khorne": "Chaos Furies (Khorne) and Valkia the Bloody fly too. No unit of Khorne resists fire. The Daemons resist 20% to 25% of physical damage.",
              "High Elves": "Arcane Phoenix and Flamespyre Phoenix resist 40% of fire damage. Frostheart Phoenix has no fire resistance.",
              "Wood Elves": "Glade Guard (Starfire Shafts) come from a building of tier 1, so they are not only a late enemy.", "Vampire Counts": "Cairn Wraiths come from a building of tier 2, so they can be there early.",
              "Vampire Coast": "Carronades and Syreens come from buildings of tier 2, so they can be there early.", "Chaos Dwarfs": "The Iron Daemon comes from a building of tier 2, so it can be there early."}
 RESERVE = {"Gotrek": "Embed both into Belegar's stack", "Felix": "Embed both into Belegar's stack", "Garagrim Ironfist": "Embed him in the Slayer Oathsworn army", "Runesmith": "Generic Runesmiths are not embedded in standard generic armies"}
 SKILL_FACTS = {("Throni Ironbrow", s): f"{s} is an action of the Hero on the campaign map. The skill opens it and makes it stronger. It does nothing by itself." for s in ("Sharpen Weapons", "Harden Armour")}
-KIT_FACTS = {"Ironwarden's Shield": "It needs Wine. The only sure source is Sartosa, and that is not part of the plan. What he wears until then is not written yet.",
+KIT_FACTS = {"Ironwarden's Shield": "It needs Wine. The only sure source is Sartosa, and that is not part of the plan.",
              "Ironwarden's Tankard": "Liquid Fortification heals 0.1% of health per second, and only while his leadership is above wavering.",
              "Alaric's Armour": "One copy in a campaign: for King Lunn in the Ranger Vanguard or for a Lord in Cold Steel and Gromril, not for both."}
-# for make_additions.py --part gaps: armies whose step Contact does not fit the places against an enemy, and questions with the table for the answer
-ASK_STEPS = {"belegar-sky-fleet": "your general step sends the Thunderbarges in right behind the Gyrocopters. Against most enemies your own places keep them back until the enemy anti-air is gone. Say when they come in.",
-             "sky-fleet": "the same question."}
-ASK = [("Ironwarden's Shield needs Wine", "The only sure source of Wine is Sartosa. The user decided that Sartosa is not part of the plan, only an option if the campaign leads there. Trade can bring Wine, but nobody can count on it. King Lunn Ironhammer, Halkenhaf Stonebeard and the Thanes of Runic Chevron, Cold Steel and Gromril, Slayer Oathsworn and Sky Fleet all wear this shield. What do they wear until Wine is there? One row for each of them. Use an item from the table below whose resources the plan brings in early.",
-        "| Gear until Wine | Build | Slot | Item | Cost | Why |\n|---|---|---|---|---|---|\n| King Lunn Ironhammer | ... | Armour | ... | ... | ... |\n| Halkenhaf Stonebeard | ... | Armour | ... | ... | ... |\n| Thane | ... | Armour | ... | ... | ... |", r"\| Armour \| \d+ Oathgold")]
+# general steps that give way when his step against one enemy sends the same flyers in at once
+_at_once = r"Thunderbarges (?:advance immediately|and \w+ (?:non-flaming |AP )?Gyrocopters (?:engage immediately|push in immediately|focus-fire))"
+GIVES_WAY = {"Thunderbarges": _at_once, "Gyrocopters": _at_once}
+# a fact beside the reason of a step: (enemy, army) -> text
+STEP_FACTS = {("The Empire (Wissenland & Nuln)", "cold-steel"): _magic, ("Khorne", "cold-steel"): _magic}
 # numbers in his words that mean a part of the units: one for each lane, the four in the arms of the Chevron
 COUNT_OK = ("One Thunderer covers each open lane", "all four Longbeards")
 LEFT_OUT = {"Updates the remaining count cleanly after swapping two Bugman's Rangers out for Giant Slayers.": "a remark about the table, not about the battle"}
+LEFT_OUT.update({w: "a remark about the table, not about the battle" for w in ("Covers every non-swapped late opponent cleanly without referencing race-specific enemy units.", "Fits both the base army and every enemy swap cleanly without hardcoding counts that change in swaps.")})
+# the reason of his older row for the same step, because the newer row only has a remark about the table. True = it fits every enemy
+STEP_WHY = {("Anyone", "underway-ambushers"): ("Destroys enemy lines from three unseen directions without ever giving enemy shooters a target.", True),
+            ("Anyone", "cold-steel"): ("Neutralizes Daemonic magical melee and Chaos Dwarf fire resistance with 100% physical Tankard heroes and non-flaming AP firepower.", False)}
 OATH_FACTS = {"oath1": "The plan for The Dragonback Grudge takes Dramar Hammerfist or Throni Ironbrow out of the army for a turn."}
 # missions of turn 1: first and last words of what the brief says about them, and a fact beside it
 FIRST_PLAN = {"The Greatest of Grudges": ("push east across the Badlands", "onto Karak Eight Peaks", ""),
