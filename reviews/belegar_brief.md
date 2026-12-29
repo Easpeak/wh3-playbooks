@@ -2,15 +2,37 @@
 
 Gemini's brief for Belegar Ironhammer against patch 9.0.6. Facts only, no judgement of the strategy.
 
-- First answer, 2026-12-29: the whole brief in eight parts, saved in four files: `strategy/belegar.md` (parts 1, 2 and 8), `strategy/belegar_builds.md` (parts 3, 5 and 6), `strategy/belegar_places.md` (part 4), `strategy/belegar_late.md` (part 7). **Six points go back to Gemini, see below. The rest is clean.**
+- First answer, 2026-12-29: the whole brief in eight parts, saved in four files: `strategy/belegar.md` (parts 1, 2 and 8), `strategy/belegar_builds.md` (parts 3, 5 and 6), `strategy/belegar_places.md` (part 4), `strategy/belegar_late.md` (part 7). Six points went back to Gemini.
+- Second answer, 2026-12-29: 98 corrected rows and two lines. 53 rows and both lines stand in the place of the old ones, 45 places are new. His reasons stand at the end of section 2 of `strategy/belegar.md`. **All six points are settled, the brief is clean.**
 
 Left out when saving: only the last line of each part, which announces the next one. 91 table rows had a line break before their last column (15 in part 7, 76 in part 8) and were joined again. Every word is as pasted.
 
-## Passed
+## Second answer: all six points settled
+
+| Point | His answer | Checked |
+|---|---|---|
+| 1. Flyers and artillery | Sky Fleet stays the best army against these six enemies. The Gyrocopters go for the guns first, the Thunderbarges, Gyrobombers and Gyrocopters (Brimstone Guns) wait beyond 450 m, against The Empire and Wissenland & Nuln beyond 480 m | Right. Every waiting distance is longer than the range of every gun he names. All 12 battles have a place for every aircraft |
+| 2. Clan Mors | Only the two Crooked Moon factions count for the Short Victory | Right |
+| 3. The Dragonback Grudge | Dramar Hammerfist leaves the army for one turn before Ekrund falls and uses Steal Technology, or Throni Ironbrow uses Damage Walls | Both have the action from the start, without a skill point. It can fail, see below |
+| 4. Aura of Endurance | Belegar and the Lord stand 12 m ahead, not 20. Two tips and a lane, as we read it | Measured again: 60% of each inner unit in True King's Throng, 58% in Gromril Anvil, 53% in Belegar Ironwall and Cold Steel and Gromril |
+| 5. Khorne | Cold Steel and Gromril stays, with the true reason. True King's Throng keeps its Hammerers and gives up 2 Bugman's Rangers | Right. The army still has 20 units, and the last Bugman's Rangers have a place. Ancestor Tombs at tier 5 do make shots magical: the tables use the same entry as for the shots of Gyrobombers and Organ Guns |
+| 6. Waywatchers | The swap stays: 280 m against 190 m, and 15 armour | Right |
+
+Not exact, the fact goes beside the text on the page:
+
+| Where | He says | Game files say |
+|---|---|---|
+| Reasons, point 3 | Sending Dramar "guarantees the mission fires" | The action has a base chance of 50% for Steal Technology and 60% for Damage Walls, and a failure can wound the Hero. The trait of the Ancestors only stops actions of enemy Heroes against them. From `agent_actions` and `action_results_additional_outcomes` in the dump, not yet in `data/` |
+| Optional rule Oath of the Restless Dead | All four Ancestors stay in the army until Karak Eight Peaks falls | The plan for Ekrund takes one of them out for a turn |
+| Khorne, last Bugman's Rangers | The reason speaks about the count of units, not about the battle | Leave the reason off the page |
+
+For the page: the step Contact of both air fleets still sends the Thunderbarges in early, which no longer fits the new places against these six enemies. 102 battles have new places, and only one of them has a step of its own. When the page is built, `GAPS` finds all of these at once, and one file goes to Gemini.
+
+## Passed in the first answer
 
 - `tools/check_brief.py`: 76 lines PASS, one FAIL that is no mistake of the brief, see "The check itself".
 - 49 points in the main build, in all three variants and in every level path of 14 characters. Every rank, need, lock and maximum fits.
-- 15 armies with 20 units each. 106 control groups, 76 swaps, 15 late enemies, 120 answers, 15 front lines, 120 places, 192 places against late enemies, 3 holding armies: every name exists and every count adds up. Every swapped unit has a place.
+- 15 armies with 20 units each. 106 control groups, 76 swaps, 15 late enemies, 120 answers, 15 front lines, 120 places, 192 places against late enemies (237 with the second answer), 3 holding armies: every name exists and every count adds up. Every swapped unit has a place.
 - 40 technologies in a valid order. 117 rows of gear, Runes and banners with the right price. 22 traits.
 - The starting army fits the screenshot: 3 Dwarf Warriors, 1 Hammerers, 2 Miners and 2 Rangers cost 2,048 gold with +50% upkeep, exactly the number on it.
 - Read by hand against the data: the number in every reason for a skill, item, Rune, trait and ability. Climate, owner, distance, neighbours, resource and landmark of all 26 rows of the map. All buildings, The Deeps, commandments, Age of Reckoning, Book of Grudges, Legendary Grudges, both victories, treaties and diplomacy values. Garagrim Ironfist, Gotrek and Felix.
@@ -18,7 +40,7 @@ Left out when saving: only the last line of each part, which announces the next 
 - The errors of the old page (`reviews/belegar.md`) are gone.
 - The artillery boxes: in a 2x2 box all four guns stand about 26 m from the engineer, in the triangle and in the 2x3 grid they are inside 35 m too.
 
-## Wrong, and it changes a reason or a plan: goes to Gemini
+## First answer: wrong, and it changes a reason or a plan. All settled
 
 ### 1. Flyers do not take the targets away from artillery
 
@@ -67,7 +89,7 @@ Two pairs at 45 degrees have two tips with a lane between them. The brief speaks
 
 Six rows call "Treemen and Waywatchers" or "Tree Spirits and Waywatchers" weak to fire. Only the Tree Spirits have -25%. Waywatchers have 15 armour and no weakness, so Flame Cannons hurt them like any other unit in light armour. It is part of the reason for swapping Organ Guns or Hammerers for Flame Cannons.
 
-## Not exact: the fact goes beside the text on the page
+## First answer, not exact: the fact goes beside the text on the page
 
 | Where | Brief says | Game files say |
 |---|---|---|
