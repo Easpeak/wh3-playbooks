@@ -124,7 +124,25 @@ def walk(S, groups, locks, order, fixed):
 
 
 # ------------------------------------------------------------ 1. the lord's build
-sec = {int(m[1]): m[2] for m in re.finditer(r"^(?:## )?(\d{1,2})\. [A-Z][^\n]*\n(.*?)(?=^(?:## )?\d{1,2}\. [A-Z]|\Z)", B, re.S | re.M)}
+HEAD = r"## " if len(re.findall(r"^## \d{1,2}\. ", B, re.M)) > 4 else r"(?:## )?"      # with headings, a numbered list such as "1. Only the ..." opens no section
+sec = collections.defaultdict(str)                          # a brief in eight parts opens sections 4, 5 and 6 several times: all of them count
+for m in re.finditer(rf"^{HEAD}(\d{{1,2}})\. [A-Z][^\n]*\n(.*?)(?=^{HEAD}\d{{1,2}}\. [A-Z]|\Z)", B, re.S | re.M):
+    sec[int(m[1])] += m[2] + "\n"
+
+
+def table_of(text, first):
+    """The rows of every table whose first column has this name, without the head."""
+    out, on = [], False
+    for l in text.split("\n"):
+        if not l.startswith("|"):
+            on = False
+        elif l.strip().strip("|").split("|")[0].strip() == first:
+            on = True
+        elif on and not re.fullmatch(r"[|\s:-]*---[|\s:-]*", l):
+            out.append([c.strip() for c in l.strip().strip("|").split("|")])
+    return out
+
+
 S, G, L = tree(A.lord)
 build, variants, cur = [], {}, None
 for l in sec[3].split("\n"):
@@ -167,8 +185,8 @@ for n, us in armies.items():
     say(tot == 20 and not unknown or "Starting" in n and not unknown, f"army: {n[:60]}", f"{tot} units" + (f", not in the data: {unknown}" if unknown else ""))
 
 # ------------------------------------------------------------ 3. heroes
-for r in rows(sec[6]):
-    if len(r) == 4 and "of" in r[1]:
+for r in table_of(sec[6], "Hero"):
+    if len(r) == 4 and re.search(r"\(\d of \d", r[1]):
         who = re.sub(r" \(.*", "", r[0])
         who_tree = {"Gotrek": "Gotrek (Legendary Hero)"}.get(who, who)
         s, g, l = tree(who_tree)
@@ -182,12 +200,31 @@ for r in rows(sec[6]):
         if pts > 49:
             err.append(f"{pts} points, a character has 49")
         say(not err, f"hero: {who}", f"{pts} points" + ("; " + "; ".join(err) if err else ""))
+    elif len(r) == 4:                                       # short form: "Foe-Seeker 1, Scarred Veteran [b] 1, ... Scarred Veteran [b] 3", the number is the total after this step
+        who = re.sub(r" \(.*", "", r[0])
+        s, g, l = tree({"Gotrek": "Gotrek (Legendary Hero)"}.get(who, who))
+        text = re.sub(r" \((?:or|second in army:)[^)]*\)", "", r[1])      # the other choice of another build: its Level path tests it
+        names, order, err, have = sorted(s, key=len, reverse=True), [], [], collections.Counter()
+        if len(re.findall(r" \d(?=[,;)]|$)", text)) < 5:
+            print(f"NOTE  hero: {who} has no list of skills in this table")
+            continue
+        for x in re.split(r"[,;] (?=\S)", re.sub(r"^Script R2 to R5 \((.*?)\),", r"\1,", text).replace("Army of One, Slayer", "Army of One_Slayer")):
+            m = re.fullmatch(r"(.+?) (\d)", x.replace("Army of One_Slayer", "Army of One, Slayer").strip())
+            if not m or m[1] not in s:
+                err.append(f"cannot read '{x}'" if not m else f"{m[1]}: not on this tree")
+                continue
+            if int(m[2]) <= have[m[1]] or int(m[2]) > s[m[1]]["max"]:
+                err.append(f"{m[1]}: {m[2]} points after {have[m[1]]}, most {s[m[1]]['max']}")
+            order += [(None, m[1], None)] * (int(m[2]) - have[m[1]])
+            have[m[1]] = int(m[2])
+        more, pts, at = walk(s, g, l, order, False)
+        say(not err + more, f"hero: {who}", f"{pts} points" + ("; " + "; ".join(err + more) if err + more else ""))
 
 # ------------------------------------------------------------ 4. technologies in order
 tech = {r[0]: r[2] for n, t in MINE.items() if n.startswith("technologies_") for r in rows(t) if len(r) == 4}
 done, err = [], []
-for r in rows(sec[8]):
-    if len(r) == 3 and r[1].isdigit():
+for r in [[t.strip(), r[1]] for r in table_of(sec[8], "Technology") for t in re.sub(r" \(.*?\)$", "", r[0]).split(" -> ")]:      # one technology in a row, or a chain with arrows
+    if r[1]:
         t = r[0]
         if t not in tech:
             err.append(f"{t}: not in the data")
@@ -229,8 +266,9 @@ def gear_errors(table):
     return err
 
 
-err = gear_errors([r for r in rows(sec[6]) if len(r) == 5 and r[0] not in ("Character", "Level path")])
-say(not err, "items and prices", "; ".join(err))
+gear = [r for r in table_of(sec[6], "Character") if len(r) == 5]
+err = gear_errors(gear)
+say(not err, "items and prices", f"{len(gear)} rows" + ("; " + "; ".join(err) if err else ""))
 
 # ------------------------------------------------------------ 6. additions: tables that a brief can have, known by their first column
 EXTRA = {"Control group": ("army", "units", "guard", "fire", "skirmish", "use", "why"), "Ability or Rune": ("who", "verdict", "when", "leave", "why"), "Enemy race": ("army", "out", "in", "why"),
@@ -415,9 +453,20 @@ for r in extra["Level path"]:
         paths.setdefault((r["name"], r["spec"]), []).append([int(m[1]), int(m[2] or m[1]), r["skill"], int(p[1]), int(p[2]), r["why"]])
     else:
         say(False, f"level path of {r['name']}", f"cannot read '{r['ranks']}' or '{r['points']}'")
-for (who, where), rs in paths.items():
+for (who, where) in paths:
     if not all(known(x) for x in armies_of(where)):
         say(False, f"level path of {who}", f"no build or army '{where}'")
+whole = collections.OrderedDict()                           # a path can come in shares: rows for all builds, and rows for some of them. Each build then gets its own path
+for who in dict.fromkeys(w for w, _ in paths):
+    mine = {where: rs for (w, where), rs in paths.items() if w == who}
+    if all(sorted(k for a, b, *_ in rs for k in range(a, b + 1)) == list(range(2, 51)) for rs in mine.values()):
+        whole.update({(who, where): rs for where, rs in mine.items()})
+        continue
+    named = list(dict.fromkeys(x for where in mine for x in armies_of(where) if x != "*"))
+    for b in named or ["*"]:
+        rs = sorted((r for where, x in mine.items() if {b, "*"} & set(armies_of(where)) for r in x), key=lambda r: r[0])
+        whole[(who, b)] = rs
+for (who, where), rs in whole.items():
     s, g, l = tree(TREE(who))
     order, err, have = [], [], collections.Counter()
     for a, b, sk, after, most, _ in rs:
